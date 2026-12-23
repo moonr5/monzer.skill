@@ -74,6 +74,19 @@ State table format:
 - **LOG-44** Changing a setting or rule does not silently rewrite past records.
 - **LOG-45** Scheduled jobs are safe to run twice, catch up after downtime, and alert when they do not run.
 
+## Reservations, balances and shared rules
+
+- **LOG-46** Anything set aside (stock, seats, leave days, credit) needs an exit for every ending: approved, rejected, cancelled, expired, failed. Test the visible balance after each one. The forgotten exit is usually rejection.
+- **LOG-47** Confirming a reservation compares against available *plus its own reserved amount*. Otherwise it counts itself twice, and requests above half the balance fail or are silently not deducted.
+- **LOG-48** Never ignore an `ok: false`. A rule function's result is checked, or the function throws.
+- **LOG-49** One rule, one function. List every entrance to the action (web, mobile, inbox, API, import, automation, AI assistant) and make them all call it. Copies drift, and the fix lands in only one.
+- **LOG-50** The client never recalculates what the server charges. Offer a read-only preview from the same function, and show that number before submitting.
+- **LOG-51** A full period gives the full entitlement exactly. Prorate only partial periods: average-length months turn 12 days into 11.96, and a 3-day right into one that can never be used.
+- **LOG-52** The same person, room or item cannot be booked twice for overlapping time. Name the clash in the message.
+- **LOG-53** Zero can mean "none" or "no limit". Store which one, and never block an unlimited thing with a zero balance.
+- **LOG-54** What has already happened cannot be undone by the person who gained from it; a privileged correction can, and is logged.
+- **LOG-55** After fixing a calculation, ask what it already wrote. Existing wrong records need a reviewed one-time repair, dry run first.
+
 ## Edge-case sweep
 
 For every feature, test: none · exactly one · very many · duplicate · longest allowed · other scripts · zero · negative · past · far future · midnight · twice at once · halfway failure · permission removed midway · deleted while open · two tabs · slow network · back button.

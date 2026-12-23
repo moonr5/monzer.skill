@@ -28,6 +28,8 @@
 - **REL-05** Shut down gracefully: finish requests and return jobs.
 - **REL-06** An error in one panel does not blank the page. Use error boundaries by section.
 - **REL-07** After a release, old open tabs may ask for files that are gone. Detect it and offer a refresh.
+- **REL-08** Only a refused session (401 after a failed refresh) signs the user out. A rate limit, a server error or no network keeps them signed in and offers a retry.
+- **REL-09** Count the requests one page makes, then compare with the rate limit for a whole office behind one IP address. Limit signed-in users by account, not by address.
 
 ## Seeing what happens
 

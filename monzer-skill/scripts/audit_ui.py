@@ -41,6 +41,9 @@ LINE = [
     ("SEC-07", "HIGH", re.compile(r"localStorage\.setItem\(\s*[\"'`][^\"'`]*(?:token|jwt|session|password)", I), "Credential in localStorage is readable by any script"),
     ("SEC-05", "HIGH", re.compile(r"dangerouslySetInnerHTML|\.innerHTML\s*=(?!=)|\bv-html\s*=|\{@html"), "Raw HTML injection point; confirm it is sanitised"),
 ]
+# Clicking a backdrop only repeats what Escape does, and menus catch clicks on the way up.
+A11Y_01_OK = re.compile(r"role\s*=\s*[\"'](?:menu|presentation|none)|aria-hidden|backdrop|overlay|(?:fixed|absolute) inset-0"
+                        r"|(?:onClick|onclick)\s*=\s*\{\s*\(?\w+\)?\s*=>\s*\w+\.stopPropagation\(\)\s*\}")
 TAG = re.compile(r"<(img|input|button|Button|html|a)\b((?:[^>\"'{]|\"[^\"]*\"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\})*)>", re.S)
 HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 SPACE = re.compile(r"(?<![\w-])(?:margin|padding|gap|row-gap|column-gap)(?:-[a-z-]+)?\s*:\s*([^;{}]+)")
@@ -86,8 +89,10 @@ def scan(path):
         n += 1
         ext = os.path.splitext(f)[1]
         src = re.sub(r"/\*.*?\*/|<!--.*?-->", blank, raw, flags=re.S)
+        if ext != ".css":  # "//" after a space or line start; leaves https:// alone
+            src = re.sub(r"(?m)(?:(?<=^)|(?<=\s))//[^\n]*", blank, src)
         is_test = bool(re.search(r"\.(?:test|spec|stories)\.", f))
-        lines = src.split("\n")
+        lines, raw_lines = src.split("\n"), raw.split("\n")
         line_at = lambda pos: src.count("\n", 0, pos) + 1
         focus = focus or "focus-visible" in src
         reduced = reduced or bool(re.search(r"prefers-reduced-motion|motion-safe:|motion-reduce:|useReducedMotion|MotionConfig", src))
@@ -98,8 +103,12 @@ def scan(path):
         for i, l in enumerate(lines, 1):
             if not is_test:
                 for rule, sev, rx, msg in LINE:
-                    if rx.search(l):
-                        add(rule, sev, f, i, msg, l)
+                    # Leftover notes live in comments, so that rule alone reads them.
+                    if rule == "A11Y-01" and A11Y_01_OK.search(l):
+                        continue
+                    text = raw_lines[i - 1] if rule == "QA-12" else l
+                    if rx.search(text):
+                        add(rule, sev, f, i, msg, text)
             if re.search(r"outline\s*:\s*(?:none|0)\b|\boutline-none\b", l):
                 outline.append((f, i, l))
             if re.search(r"@keyframes|\banimation\s*:|\banimate-(?!none)|<motion\.", l):
@@ -122,7 +131,7 @@ def scan(path):
                     if key in m.group(1):
                         libs.setdefault(name, (f, i))
 
-        if ext in STYLE:
+        if ext in STYLE or is_test:
             continue
         for m in TAG.finditer(src):
             tag, attrs, ln = m.group(1), m.group(2), line_at(m.start())
@@ -136,7 +145,8 @@ def scan(path):
             elif tag == "input" and not spread:
                 kind = re.search(r"type\s*=\s*[\"'](\w+)", attrs)
                 kind = kind.group(1) if kind else "text"
-                if kind in {"hidden", "submit", "button", "reset", "image"}:
+                if kind in {"hidden", "submit", "button", "reset", "image"} \
+                        or (kind == "file" and re.search(r"(?<![\w-])hidden(?![\w-])", attrs)):  # opened by a button
                     continue
                 before = src[:m.start()]
                 wrapped = before.rfind("<label") > before.rfind("</label")

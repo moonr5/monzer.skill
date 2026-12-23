@@ -20,6 +20,9 @@
 - **QA-14** Report what was not verified, plainly. Never claim a check that was not run.
 - **QA-15** Judge tests by whether they would fail if the code were wrong. High coverage with weak assertions proves nothing.
 - **QA-16** Emulators miss real touch, keyboards and Safari behaviour. Say so if no real device was used.
+- **QA-17** Record the project's test, type, lint and build results *before* changing anything, so old failures are not blamed on you or hidden by you.
+- **QA-18** Check that a file does not already exist before creating it, and read `git status` at the end: a "modified" you expected to be "new" means you overwrote someone's work.
+- **QA-19** When a check fails, find out whether the product or the check is wrong before changing either.
 
 ## Reviewing against a reference image
 
