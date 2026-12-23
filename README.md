@@ -26,6 +26,7 @@ Its internal name is `monzer-skill`, because skill names cannot contain a dot. I
 | `monzer-skill/scripts/library.py` | Searches the library and opens one skill at a time |
 | `monzer-skill/scripts/ledger.py` | Checklist that fails until every rule is answered |
 | `examples/` | The same screen before and after |
+| `skills/` | The collected skills as separate, installable folders, and `clone_skills.py`, which fetches all 1,000 in full. See [`skills/README.md`](skills/README.md) |
 
 After editing the skill, rebuild `monzer.skill`: it is a zip of the `monzer-skill` folder.
 
