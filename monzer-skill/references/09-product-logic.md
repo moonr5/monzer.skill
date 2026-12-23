@@ -90,3 +90,8 @@ State table format:
 ## Edge-case sweep
 
 For every feature, test: none · exactly one · very many · duplicate · longest allowed · other scripts · zero · negative · past · far future · midnight · twice at once · halfway failure · permission removed midway · deleted while open · two tabs · slow network · back button.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0553 architecture-decision-records · 0560 permissions-policy · 0583 building-role-mining-for-rbac-optimization · 0569 backend-architect · 0699 database-designer · 0481 import-survey · 0946 onboarding-and-offboarding

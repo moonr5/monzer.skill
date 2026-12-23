@@ -106,3 +106,8 @@ Name by **role**, never by looks: `surface-raised` not `white-box`; `text-muted`
 - **LAY-36** The surface people work on gets the most space. A thin table under a huge banner is upside down.
 - **LAY-37** Grid for rows and columns together, flex for one direction, subgrid when card parts must line up across cards.
 - **LAY-38** Fluid sizes with `clamp()` for marketing headings; fixed steps in application screens.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0167 better-layout · 0160 css-grid · 0151 wireframe · 0188 draft-wireframe · 0187 draft-ia · 0376 responsive-design · 0563 site-architecture · 0096 alignment · 0159 breadcrumb-navigation · 0162 heading-hierarchy · 0161 cumulative-layout-shift · 0182 maui-shell-navigation

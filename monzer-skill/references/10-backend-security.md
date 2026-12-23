@@ -35,6 +35,8 @@
 - **ARC-06** Keep server data in a query cache, filters in the URL, and only true UI state in local state.
 - **ARC-07** Strict types. No `any` crossing a boundary, and make impossible states unrepresentable.
 - **ARC-08** Follow the project's patterns before adding a library.
+- **ARC-09** Interface state holds only what cannot be worked out. Copies of server data and derived values drift; compute them while rendering.
+- **ARC-10** Every feature flag has a type (release, experiment, permission, kill switch), an owner and an end date. A flag that stays forever is a permission or a setting: build it as one.
 
 ## Security
 
@@ -65,3 +67,8 @@
 - **SEC-25** Verify `event.origin` on every `postMessage`.
 - **SEC-26** `Permissions-Policy` switches off camera, microphone and location where unused.
 - **SEC-27** Strip location and device metadata from uploaded photos before others can see them.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0652 api-design · 0670 api-design-principles · 0653 backend-patterns · 0654 database-migrations · 0676 postgresql-table-design · 0579 frontend-large-feature-architecture · 0597 feature-flags-architect · 0556 hexagonal-architecture · 0758 security-and-hardening · 0775 api-security · 0778 auth-implementation-patterns · 0780 threat-model · 0771 content-security-policy · 0783 gdpr-compliant · 0752 laravel-security · 0656 django-patterns · 0787 spring-security

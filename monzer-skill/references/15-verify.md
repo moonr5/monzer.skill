@@ -23,6 +23,8 @@
 - **QA-17** Record the project's test, type, lint and build results *before* changing anything, so old failures are not blamed on you or hidden by you.
 - **QA-18** Check that a file does not already exist before creating it, and read `git status` at the end: a "modified" you expected to be "new" means you overwrote someone's work.
 - **QA-19** When a check fails, find out whether the product or the check is wrong before changing either.
+- **QA-20** When comparing before and after, capture the "before" first. It cannot be recovered later.
+- **QA-21** Check printed and PDF output by turning every page into an image and looking. Extracted text hides split tables and near-empty pages.
 
 ## Reviewing against a reference image
 
@@ -41,3 +43,8 @@ Take the decisions, not the brand. Do not copy another company's logo, text, art
 ## Severity
 
 **Blocker**: cannot finish the task, loses data, leaks data or misleads. **Major**: slows, confuses or excludes people. **Minor**: polish. Fix in that order. Polish never hides a blocker.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0892 visual-qa · 0859 browser-qa · 0862 webapp-testing · 0855 test-driven-development · 0854 systematic-debugging · 0872 test-value · 0885 integration-testing · 0886 mutation-testing · 0884 cross-browser-testing · 0427 accessibility-audit · 0868 code-review-and-quality · 0450 browser-audit

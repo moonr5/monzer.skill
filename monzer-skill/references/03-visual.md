@@ -38,6 +38,8 @@ Contents: type scale · type rules · colour roles · colour rules · surfaces �
 - **TYP-18** Monospace for IDs, codes, keys and logs; nowhere else.
 - **TYP-19** Left-align (start-align) text of more than two lines. Centre only short headings and empty states.
 - **TYP-20** Labels are quieter than values. In "Status: Paid", "Paid" is what people came for.
+- **TYP-21** Neighbouring sizes in a hierarchy differ by about 20–25%. 14, 15 and 16 side by side look like a mistake.
+- **TYP-22** Centre short text only. Body text over two lines aligns to the start, and is not justified on screens.
 
 ## Colour roles
 
@@ -92,3 +94,8 @@ These are signs that nobody decided anything. Replace each with a choice drawn f
 - **SLOP-09** Tiny grey text on grey, called minimalism.
 - **SLOP-10** Fade-up animation on every section.
 - **SLOP-11** Buttons, tabs or menu items that do nothing. Wire it, or remove it.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0019 design-tokens · 0011 design-system-patterns · 0018 design-system-builder · 0024 color-palette-generator · 0037 tailwind-theme-builder · 0041 theming-components · 0304 better-typography · 0325 web-typography · 0301 font-loading · 0342 font-pairing-suggester · 0333 hierarchy-typographic · 0093 shadow-techniques · 0609 design-taste-frontend · 0388 unslop-anything

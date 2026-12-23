@@ -31,6 +31,7 @@ Motion has three jobs: show where something came from, confirm an action, or hol
 - **MOT-12** Hover effects inside `@media (hover: hover)`, so touch does not leave them stuck.
 - **MOT-13** Motion and duration values are tokens, like colour.
 - **MOT-14** Never make people wait for an animation before they can act.
+- **MOT-15** Before removing an animation, check what waits for it: elements that start invisible, and unmounting that depends on its end event.
 
 ## Response and feel
 
@@ -49,3 +50,10 @@ Motion has three jobs: show where something came from, confirm an action, or hol
 - **INT-13** Several people editing? Show who is there and what changed.
 - **INT-14** Offline: say so, keep what was typed, sync afterwards and report conflicts.
 - **INT-15** Sound and vibration are off or rare, and always optional.
+- **INT-16** Slips and mistakes need different help. A slip (wrong click by an expert) needs undo and distance between buttons. A mistake (wrong idea) needs clearer wording and a preview.
+- **INT-17** Confirm the unusual, not the routine: a new outside recipient, an amount ten times the normal, a date in another year.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0252 motion-foundations · 0253 motion-patterns · 0266 animation-vocabulary · 0267 find-animation-opportunities · 0269 remove-animations · 0268 improve-animations · 0264 reduced-motion · 0265 view-transitions · 0282 framer-motion · 0258 gsap-core · 0263 animation-performance · 0212 gestures

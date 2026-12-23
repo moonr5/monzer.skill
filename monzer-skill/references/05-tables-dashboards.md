@@ -62,6 +62,7 @@ Most business software is a table with rules around it. Treat it as the main pro
 - **DSH-10** Panels load and fail independently.
 - **DSH-11** Tailor by role: an owner sees money, an operator sees today's queue.
 - **DSH-12** Include a "needs attention" list. It turns looking into doing.
+- **DSH-13** Every figure has a written definition: what is counted, over what period, from which source, and what is left out. Two screens showing the same name show the same number.
 
 ## Chart rules
 
@@ -75,3 +76,12 @@ Most business software is a table with rules around it. Treat it as the main pro
 - **CHT-08** Distinguish zero from missing. A gap is a gap.
 - **CHT-09** Give a text summary or data table equivalent.
 - **CHT-10** A series keeps its colour when others are filtered out.
+- **CHT-11** Colour the one or two series that carry the message and mute the rest.
+- **CHT-12** Missing data looks missing: a gap or dashed line, never zero and never joined silently.
+- **CHT-13** Circles and bubbles scale by area, so the radius uses the square root of the value.
+- **CHT-14** Mark the current unfinished period, and leave out groups whose observation time has not ended. Otherwise every chart ends in a false fall.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0406 accessible-tables · 0512 pagination · 0501 dashboard-builder · 0484 data-forms · 0503 d3-visualization · 0550 datavis · 0549 creating-data-visualizations · 0530 metrics-dashboard · 0515 advanced-analytics-dashboard · 0525 officecli-data-dashboard

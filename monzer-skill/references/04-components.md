@@ -63,3 +63,12 @@ Every interactive part has more states than the mock-up shows. The unseen states
 - **CMP-37** Stepper shows done, current and upcoming, lets people go back without loss, and saves progress.
 - **CMP-38** Whole-card links keep inner buttons separately clickable and text selectable.
 - **CMP-39** The same component comes from one source file. Two hand-made buttons is a finding.
+- **CMP-40** Tooltips come in two kinds. One that names a familiar control waits about half a second; one that carries extra data (exact date, cut-off name) opens almost at once.
+- **CMP-41** Three locked states, shown differently: *no permission* (who can grant it), *not in your plan* (what unlocks it), *read-only now* (why, and until when). Never one grey control for all three.
+- **CMP-42** Order of checks on screen: loading, failed, not allowed, not found, empty, content. Showing "nothing here" while loading or after an error is a lie.
+- **CMP-43** Each row has its own pending state. Saving one must not freeze or spin the others.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0485 product-ui-taste · 0220 interaction-design · 0231 microinteractions · 0211 modal-accessibility · 0208 accessible-tooltips · 0209 aria-dialog-name · 0405 accessible-notifications · 0628 web-component-design · 0217 hig-components-dialogs · 0250 design-tooltips

@@ -23,3 +23,9 @@
 - **AI-21** Never fake confidence percentages. Show evidence, or say what is uncertain.
 - **AI-22** The product still works when the AI is down.
 - **AI-23** Announce streamed replies to screen readers in finished chunks, not word by word.
+- **AI-24** A model that grades answers is checked against people on a sample first, and again after any model change.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0657 claude-api · 0144 agent-chat-ux · 0703 agent-evals · 0704 agent-evaluation · 0806 prompt-caching-strategy · 0740 rag-design · 0718 detecting-indirect-prompt-injection · 0700 mcp-server-builder · 0722 prompt-engineering-dspy · 0773 ai-agent-security

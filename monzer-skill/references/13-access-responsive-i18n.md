@@ -50,3 +50,8 @@ Target WCAG 2.2 AA. Legal duties vary by country; this is an engineering baselin
 - **I18N-11** Language is separate from country and currency. Never guess language from IP alone.
 - **I18N-12** The language menu lists names in their own language: العربية, English, Bahasa Indonesia. No flags.
 - **I18N-13** PDFs, emails and exports get the same care: Arabic shaping, direction, and UTF-8 with BOM for CSV opened in Excel.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0413 better-accessibility · 0403 accessibility-engineering · 0189 keyboard-navigation-tester · 0433 contrast-checker · 0271 accessible-animation · 0443 inclusive-design · 0366 mobile-native · 0365 responsive-units · 0397 react-native-best-practices · 0369 flutter-expert · 0354 swiftui-patterns · 0367 android-jetpack-compose-expert · 0417 ios-accessibility-localization

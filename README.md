@@ -19,10 +19,14 @@ Its internal name is `monzer-skill`, because skill names cannot contain a dot. I
 | Path | What it is |
 |---|---|
 | `monzer-skill/SKILL.md` | How Claude works: what to read, build order, what to add unasked, when to ask |
-| `monzer-skill/references/01–15` | 571 numbered rules in 15 modules |
-| `monzer-skill/references/source-catalogue.tsv` | Index of the 1,000 collected skills, mapped to modules |
+| `monzer-skill/references/01–15` | 602 numbered rules in 15 modules |
+| `monzer-skill/library/` | All 1,000 collected skills: 875 in full, 125 as summaries because their licence does not allow a copy |
+| `monzer-skill/references/source-catalogue.tsv` | Index of the library, with licence and source link |
 | `monzer-skill/scripts/audit_ui.py` | Finds common detail mistakes in front-end code |
+| `monzer-skill/scripts/library.py` | Searches the library and opens one skill at a time |
 | `monzer-skill/scripts/ledger.py` | Checklist that fails until every rule is answered |
 | `examples/` | The same screen before and after |
 
 After editing the skill, rebuild `monzer.skill`: it is a zip of the `monzer-skill` folder.
+
+Library texts belong to their authors; see `monzer-skill/library/LICENSES.md` and `monzer-skill/NOTICE.md`.

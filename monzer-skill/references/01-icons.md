@@ -72,3 +72,8 @@ These are defaults. An existing design system's sizes win, provided it uses them
 - **ICO-37** Every image declares width and height or `aspect-ratio`, so nothing jumps when it loads.
 - **ICO-38** Content images get a 1px inner outline of 10% black (10% white in dark mode), so pale photos do not melt into the page.
 - **ICO-39** `object-fit: cover` for photos, `contain` for logos and products. Set a focal point when faces could be cropped.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0087 svg-icon-generator · 0059 svg-optimization · 0058 svg-inline · 0051 ios-icon-gen · 0086 macos-app-icon · 0099 raster-logo-svg · 0054 pixelbin-media · 0816 image-optimization · 0363 responsive-images · 0052 make-interfaces-feel-better

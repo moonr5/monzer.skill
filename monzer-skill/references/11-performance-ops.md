@@ -30,6 +30,8 @@
 - **REL-07** After a release, old open tabs may ask for files that are gone. Detect it and offer a refresh.
 - **REL-08** Only a refused session (401 after a failed refresh) signs the user out. A rate limit, a server error or no network keeps them signed in and offers a retry.
 - **REL-09** Count the requests one page makes, then compare with the rate limit for a whole office behind one IP address. Limit signed-in users by account, not by address.
+- **REL-10** Queues have a limit and an answer for when they are full (refuse, slow down or drop the oldest). An endless queue only hides the failure.
+- **REL-11** Cached copies of expensive processing are keyed by a hash of the content plus the version of the code. A damaged entry counts as a miss, never as a crash.
 
 ## Seeing what happens
 
@@ -39,6 +41,8 @@
 - **OBS-04** Alert on what users feel, each alert with an action and a runbook.
 - **OBS-05** Product events are few, named consistently (`invoice_sent`), and tied to a question.
 - **OBS-06** Watch business signals as well: a day with no orders is an outage even when servers are green.
+- **OBS-07** Event names stay in one style and describe what happened (`invoice_sent`), with details as properties. No personal data in event names, links or campaign tags.
+- **OBS-08** Fix the sample size and stopping rule before an experiment. With little traffic, talk to users instead: a 5% rate needs thousands of visitors per version to show a small change.
 
 ## Shipping
 
@@ -53,3 +57,8 @@
 - **OPS-09** Public pages: unique title and description, canonical, social image, sitemap, structured data where it fits. App pages are not indexed.
 - **OPS-10** Transactional email passes SPF, DKIM and DMARC.
 - **OPS-11** Paginated public pages point their canonical at themselves, not at page 1, and pages marked `noindex` stay out of the sitemap.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0808 performance-optimization · 0841 core-web-vitals · 0814 browser-caching · 0817 memory-leaks · 0803 content-hash-cache-pattern · 0804 latency-critical-systems · 0659 observability-and-instrumentation · 0832 incident-postmortem · 0951 deployment-patterns · 0952 docker-patterns · 0992 github-actions-creator · 0955 terraform-patterns · 0998 runbook-generator · 0184 sitemap-audit · 0897 ab-test-setup

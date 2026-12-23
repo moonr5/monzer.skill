@@ -19,3 +19,8 @@ When asked for one part of these systems, check the related parts. Users expect 
 - **DOM-15 Finance and wallet** — Ledger-based balance; pending vs available; limits; identity check; statement; receipt; step-up sign-in; reconciliation. *Often missed:* the user pressing pay twice on a bad connection.
 
 **Every business system, whatever the kind:** users and roles, settings, search, notifications, audit, import and export, printable or PDF documents, help, profile, sign-out on all devices, and an empty first day that makes sense.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0783 gdpr-compliant · 0467 shopify-checkout-extensions · 0944 customer-onboarding-and-implementation · 0908 hr-onboarding · 0554 enterprise-agent-ops · 0502 dashboard-chat-best-practices · 0848 incident-commander

@@ -50,3 +50,11 @@
 - **FRM-27** Autofocus the first field only on focused pages, on desktop.
 - **FRM-28** Help text is visible before the mistake. Password rules do not appear only after failure.
 - **FRM-29** Importing? Provide a template, column mapping, a preview with row errors, and a downloadable error file.
+- **FRM-30** Stop bots without punishing people: hidden trap field, too-fast submission, rate limits; show a challenge only when risk is high.
+- **FRM-31** Ask for each thing at the moment it is needed. Registration asks only what opens the account.
+- **FRM-32** Long codes and account numbers are shown in even groups (3-3-4), and accept pasting with or without the spaces.
+
+## Go deeper in the library
+
+`python3 scripts/library.py show ID`, only for what the task needs:
+0488 form-strategy · 0489 building-forms · 0498 forms-specialist · 0452 form-validation · 0461 form-cro · 0479 chunking-form-grouping · 0480 errors · 0458 file-uploads · 0460 zod-validation-expert · 0459 signup-flow-cro · 0473 ecommerce-checkout-optimization · 0470 autocomplete-engine · 0453 session-timeout-recovery
