@@ -57,6 +57,7 @@
 - **OPS-09** Public pages: unique title and description, canonical, social image, sitemap, structured data where it fits. App pages are not indexed.
 - **OPS-10** Transactional email passes SPF, DKIM and DMARC.
 - **OPS-11** Paginated public pages point their canonical at themselves, not at page 1, and pages marked `noindex` stay out of the sitemap.
+- **OPS-12** Build and run from a fresh clone. Ignore rules such as `dist/` silently drop vendored files, so the product works only on the author's machine.
 
 ## Go deeper in the library
 

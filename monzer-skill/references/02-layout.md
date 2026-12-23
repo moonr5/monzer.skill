@@ -106,6 +106,8 @@ Name by **role**, never by looks: `surface-raised` not `white-box`; `text-muted`
 - **LAY-36** The surface people work on gets the most space. A thin table under a huge banner is upside down.
 - **LAY-37** Grid for rows and columns together, flex for one direction, subgrid when card parts must line up across cards.
 - **LAY-38** Fluid sizes with `clamp()` for marketing headings; fixed steps in application screens.
+- **LAY-39** A list, conversation and details screen shows one pane at a time below about 1024px, with a named Back button. Stacking the panes or squeezing them is not a phone layout.
+- **LAY-40** Unknown routes keep the normal header, padding and scroll. A fallback that treats them as the full-screen home strips every new page.
 
 ## Go deeper in the library
 

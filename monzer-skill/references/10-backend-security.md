@@ -12,6 +12,8 @@
 - **API-08** Webhooks out: signed, timestamped, retried with backoff, replayable, with a delivery log. Webhooks in: verify the signature, dedupe by event ID, reply fast, process later.
 - **API-09** Every outside call has a timeout, limited retries with backoff and jitter, and a plan for failure.
 - **API-10** Third-party responses are untrusted input. Validate them.
+- **API-11** Reserve 401 for a missing or expired session. A wrong current password is 400: clients answer 401 by signing the person out.
+- **API-12** Every handler that changes data commits, and never returns ok from inside a swallowed exception. Test by ending the session after the write and reading again. A test that shares one database session hides a missing commit.
 
 ## Data
 

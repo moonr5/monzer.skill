@@ -66,6 +66,7 @@ Build two layers: **primitives** (`neutral-200`, `blue-600`) and **semantic role
 - **COL-15** Hover and pressed are derived steps (one and two steps darker, or lighter in dark mode), not new colours.
 - **COL-16** Disabled is quieter but still readable. Say why it is disabled when it is not obvious.
 - **COL-17** No raw hex in components. If a role is missing, add the role.
+- **COL-18** Measure text contrast on every page in both themes with a script, not by eye. Hard-coded `#fff`, `bg-white` and dark hex text are what break dark mode; element-level global CSS and undefined utility classes fail just as quietly.
 
 ## Surfaces
 

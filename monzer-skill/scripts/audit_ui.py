@@ -150,6 +150,8 @@ def scan(path):
                     continue
                 before = src[:m.start()]
                 wrapped = before.rfind("<label") > before.rfind("</label")
+                # <Field label="..."><input/></Field>: the wrapper names its control.
+                wrapped = wrapped or bool(re.search(r"<[A-Z]\w*\b[^<>]*\blabel=(?:\"[^\"]+\"|\{[^{}]+\})[^<>]*>\s*$", before[-400:]))
                 ident = re.search(r"(?<![\w-])id\s*=\s*[\"']([^\"']+)", attrs)
                 tied = ident and re.search(r"(?:for|htmlFor)\s*=\s*[\"']" + re.escape(ident.group(1)) + r"[\"']", src)
                 dynamic = re.search(r"(?<![\w-]):?id\s*=\s*\{", attrs)
