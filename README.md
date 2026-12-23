@@ -20,7 +20,7 @@ Its internal name is `monzer-skill`, because skill names cannot contain a dot. I
 |---|---|
 | `monzer-skill/SKILL.md` | How Claude works: what to read, build order, what to add unasked, when to ask |
 | `monzer-skill/references/01–15` | 602 numbered rules in 15 modules |
-| `monzer-skill/library/` | All 1,000 collected skills: 875 in full, 125 as summaries because their licence does not allow a copy |
+| `monzer-skill/library/` | All 1,000 collected skills: 875 in full with 4,103 of their extra files, 125 as summaries because their licence does not allow a copy |
 | `monzer-skill/references/source-catalogue.tsv` | Index of the library, with licence and source link |
 | `monzer-skill/scripts/audit_ui.py` | Finds common detail mistakes in front-end code |
 | `monzer-skill/scripts/library.py` | Searches the library and opens one skill at a time |

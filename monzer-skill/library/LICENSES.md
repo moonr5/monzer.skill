@@ -1,6 +1,6 @@
 # Licences for library text
 
-Each full-text entry is an unmodified SKILL.md from the repository named in its marker line, collected on 23 December 2026. Line endings were normalised. Related files from those repositories are not included. Entries marked `summary only` are original summaries, not copies.
+Each full-text entry is an unmodified SKILL.md from the repository named in its marker line, collected on 23 December 2026. Line endings were normalised. Extra files of each skill are in `files/NN.zip` under the entry number, also unmodified and under the same licence unless a licence file beside them says otherwise. The exact commit of each repository is in `sources.tsv`. Entries marked `summary only` are original summaries, not copies.
 
 ## AgriciDaniel/claude-blog
 

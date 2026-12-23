@@ -20,6 +20,10 @@ The rules here are written fresh. They distil common practice and ideas from the
 - **875 full text**: unmodified SKILL.md files whose licence allows copying (MIT, MIT-0, Apache-2.0, CC BY 4.0). Credits and licence texts are in `library/LICENSES.md`. Their licences continue to apply to them.
 - **125 summaries**: written for this skill, because the source has no licence, or one that limits copying or commercial use. Follow the link for the original.
 
+Alongside the 875 there are 4,103 extra files belonging to 626 of them (guides, scripts, templates, data), including files they link to outside their own folder. The other 249 have no bundled extra files. `library/sources.tsv` records the exact commit of each of the 110 repositories.
+
+Not bundled, listed in `library/not-bundled.tsv`: the photo and demo collection of skill 0609 (2,947 files, about 106 MB) and 14 fonts, audio, video or archive files. The rest of each repository, meaning its application code and unrelated content, was not copied.
+
 What was checked: every file was downloaded, compared with the bundled copy, and scanned by program for leaked keys, hidden characters, destructive commands and planted instructions. The matches were examined and were teaching examples or ordinary install commands. That is a screening, not a security review, and most entries were not read in full by a person or by Claude.
 
 Column `field`: `other` marks subjects far from building software, such as LaTeX, chemistry or forensics. These and the module labels were assigned automatically and can be wrong.
