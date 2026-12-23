@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Dashboard</title>
+<style>
+body{font-family:Arial;margin:0;background:#f5f5f5}
+.hero{background:linear-gradient(90deg,#7c3aed,#3b82f6);color:#fff;padding:45px;text-align:center}
+.box{background:#fff;margin:18px;padding:22px;border-radius:20px;box-shadow:0 4px 25px rgba(0,0,0,.25);transition:all .5s}
+.box:hover{transform:scale(1.03)}
+td,th{border:1px solid #ddd;padding:9px;text-align:left;font-size:10px}
+button{background:#7c3aed;color:#fff;border:0;border-radius:20px;padding:13px 27px;outline:none}
+input{padding:7px;outline:none}
+</style>
+</head>
+<body>
+<div class="hero"><h1>🚀 Welcome Back, John Doe!</h1><p>Supercharge your invoicing seamlessly</p></div>
+<div class="box">
+<input placeholder="Search"> <button>Submit</button>
+<table width="100%">
+<tr><th>ID</th><th>Name</th><th>Amount</th><th>Date</th><th>Status</th><th></th></tr>
+<tr><td>1</td><td>Al Noor Trading</td><td>$1200</td><td>12/1/2026</td><td style="color:green">paid</td><td><a href="#">click here</a></td></tr>
+<tr><td>2</td><td>Borneo Logistics Services International</td><td>$88.5</td><td>2026-12-03</td><td style="color:red">PENDING</td><td><a href="#">click here</a></td></tr>
+<tr><td>3</td><td>Clinic Sejahtera</td><td>$10450.00</td><td>Dec 9</td><td style="color:red">Overdue</td><td><a href="#">click here</a></td></tr>
+</table>
+<div onclick="if(confirm('Are you sure?'))alert('Oops! Something went wrong')">❌ Delete</div>
+</div>
+</body>
+</html>

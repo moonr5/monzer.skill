@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Invoices · Sample Billing</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f6f7f8,#101214); --surface:light-dark(#fff,#181b1e); --hover:light-dark(#f1f3f4,#202428);
+  --text:light-dark(#171a1c,#eceeef); --muted:light-dark(#596168,#a0a8ae);
+  --line:light-dark(#e3e6e8,#2a2f33); --control:light-dark(#868e95,#737c83);
+  --accent:light-dark(#0b6b57,#4cc3a5); --on-accent:light-dark(#fff,#06231c); --accent-soft:light-dark(#e2f2ee,#173029);
+  --ok:light-dark(#17663f,#7bd3a2); --ok-bg:light-dark(#e4f4ea,#15301f);
+  --warn:light-dark(#7d4b00,#efbd6b); --warn-bg:light-dark(#fcf0d9,#362a13);
+  --bad:light-dark(#a8231c,#f49a93); --bad-bg:light-dark(#fce9e7,#3b1c1a); --bad-solid:#b3261e; --on-bad:#fff;
+  --scrim:rgb(0 0 0 / .5); --shadow:0 1px 2px rgb(0 0 0 / .06),0 12px 32px rgb(0 0 0 / .18);
+  --ease:cubic-bezier(.2,0,0,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .875rem/1.45 system-ui,"Segoe UI","Noto Sans Arabic",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{flex-shrink:0;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{max-width:1120px;margin-inline:auto;padding:32px 24px}
+.page-header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between;margin-block-end:24px}
+h1{font-size:1.5rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0 0 4px}
+p{margin:0}.muted{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding-inline:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color .12s ease-out,scale .12s ease-out}
+.btn:active{scale:.98}
+.btn.danger{background:var(--bad-solid);color:var(--on-bad);border-color:transparent}
+.icon-btn{width:32px;height:32px;padding:0;border-color:transparent;background:transparent;color:var(--muted)}
+@media (hover:hover){.btn:hover{background:var(--hover)}.btn.danger:hover{background:color-mix(in srgb,var(--bad-solid),black 12%)}tbody tr:hover{background:var(--hover)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;border-block-end:1px solid var(--line)}
+.search{position:relative;flex:1 1 220px;max-width:320px}
+.search svg{position:absolute;inset-inline-start:12px;inset-block-start:10px;color:var(--muted);pointer-events:none}
+.search input,select{height:36px;width:100%;border:1px solid var(--control);border-radius:8px;background:var(--surface);padding-inline:12px}
+.search input{padding-inline-start:36px}select{width:auto}
+#count{margin-inline-start:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 16px;text-align:start;height:48px}
+th{font-size:.8125rem;font-weight:500;color:var(--muted);height:40px;padding-block:8px}
+tbody tr{border-block-start:1px solid var(--line)}
+.num{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.actions{width:56px;padding-inline-start:0;text-align:end}
+.sort{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 0;font-weight:500;color:inherit;cursor:pointer}
+.sort svg{width:12px;height:12px}
+.num .sort{flex-direction:row-reverse}
+:lang(ar) h1{letter-spacing:0;line-height:1.6}
+[aria-sort=ascending] .sort svg{rotate:180deg}
+.id{font-weight:500}.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;gap:4px;height:24px;padding-inline:8px;border-radius:6px;font-size:.75rem;font-weight:500;white-space:nowrap}
+.badge svg{width:12px;height:12px;stroke-width:2.5}
+.paid{color:var(--ok);background:var(--ok-bg)}.due{color:var(--warn);background:var(--warn-bg)}.overdue{color:var(--bad);background:var(--bad-bg)}
+.empty{padding:48px 24px;text-align:center}.empty h2{font-size:1rem;margin:0 0 4px}.empty .btn{margin-block-start:16px}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);padding:24px;width:min(440px,calc(100% - 32px));box-shadow:var(--shadow);overscroll-behavior:contain}
+dialog::backdrop{background:var(--scrim)}
+dialog h2{font-size:1.125rem;line-height:1.35;margin:0 0 8px}
+.footer-actions{display:flex;justify-content:flex-end;gap:12px;margin-block-start:24px}
+.toast{position:fixed;inset-block-end:calc(24px + env(safe-area-inset-bottom));inset-inline:16px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.toast[hidden],[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:in .2s var(--ease)}@keyframes in{from{opacity:0;scale:.97}}}
+@media (max-width:640px){
+  main{padding:24px 16px}.search{max-width:none;flex-basis:100%}
+  .search input,select{height:44px;font-size:1rem}.search svg{inset-block-start:14px}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:4px 12px;padding:12px 8px 12px 16px;align-items:center}
+  tbody td{padding:0;height:auto}
+  td.id{grid-area:2/1}td.customer{grid-area:1/1;font-weight:500}td.num{grid-area:1/2;font-weight:500}td.status{grid-area:2/2;text-align:end}td.date{grid-area:3/1;color:var(--muted)}td.actions{grid-area:1/3/span 2;width:auto}
+  .icon-btn{width:44px;height:44px}td.id{font-weight:400;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true"><defs>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="void" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+<symbol id="paid" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+<symbol id="due" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="overdue" viewBox="0 0 24 24"><path d="M12 4 2 20h20zM12 10v4m0 3v.01"/></symbol>
+</defs></svg>
+<main>
+  <header class="page-header">
+    <div><h1>Invoices</h1><p class="muted" id="summary"></p></div>
+    <button class="btn" id="lang" lang="ar">العربية</button>
+  </header>
+  <section class="panel" aria-labelledby="title-label">
+    <h2 class="sr" id="title-label">Invoice list</h2>
+    <div class="toolbar">
+      <div class="search"><svg aria-hidden="true"><use href="#search"/></svg>
+        <label class="sr" for="q" data-t="search"></label><input id="q" type="search" dir="auto" autocomplete="off"></div>
+      <label class="sr" for="status" data-t="status"></label>
+      <select id="status"><option value="" data-t="all"></option><option value="overdue" data-t="overdue"></option><option value="due" data-t="due"></option><option value="paid" data-t="paid"></option></select>
+      <p class="muted" id="count" role="status"></p>
+    </div>
+    <table>
+      <caption class="sr" data-t="title"></caption>
+      <thead><tr><th scope="col" data-t="number"></th><th scope="col" data-t="customer"></th><th scope="col" data-t="status"></th>
+        <th scope="col" data-key="date"><button class="sort"><span data-t="date"></span><svg aria-hidden="true"><use href="#down"/></svg></button></th>
+        <th scope="col" class="num" data-key="amount"><button class="sort"><span data-t="amount"></span><svg aria-hidden="true"><use href="#down"/></svg></button></th>
+        <th scope="col"><span class="sr" data-t="actions"></span></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" hidden><h2 id="empty-title"></h2><p class="muted" data-t="emptyHelp"></p><button class="btn" id="clear" data-t="clear"></button></div>
+  </section>
+</main>
+<dialog id="dlg" aria-labelledby="dlg-title"><h2 id="dlg-title"></h2><p class="muted" data-t="voidHelp"></p>
+  <div class="footer-actions"><button class="btn" id="keep" data-t="keep"></button><button class="btn danger" id="confirm" data-t="void"></button></div></dialog>
+<div class="toast" id="toast" hidden><span id="toast-text" role="status"></span><button class="btn" id="undo" data-t="undo"></button></div>
+<script>
+// Sample data. Money is integer minor units with its currency.
+const data=[
+ {id:"INV-1042",name:"Al Noor Trading",amount:120000,date:"2026-12-01",status:"paid"},
+ {id:"INV-1043",name:"Borneo Logistics Services International",amount:8850,date:"2026-12-31",status:"due"},
+ {id:"INV-1044",name:"Clinic Sejahtera",amount:1045000,date:"2026-12-09",status:"overdue"},
+ {id:"INV-1045",name:"شركة النور للتجارة",amount:349900,date:"2027-01-15",status:"due"},
+ {id:"INV-1046",name:"Jo",amount:500,date:"2026-11-28",status:"overdue"}];
+const T={en:{title:"Invoices",search:"Search by customer or number",status:"Status",all:"All statuses",overdue:"Overdue",due:"Due",paid:"Paid",number:"Number",customer:"Customer",date:"Due date",amount:"Amount",actions:"Actions",clear:"Clear search and filter",emptyHelp:"Check the spelling, or clear the filters to see every invoice.",none:"No matching invoices",voidHelp:"The customer can no longer pay it. The number is kept for your records.",keep:"Keep invoice",void:"Void invoice",undo:"Undo",ask:id=>`Void invoice ${id}?`,done:id=>`${id} voided`,back:id=>`${id} restored`,sum:(m,n)=>`${m} outstanding across ${n} open invoices`,count:{one:"# invoice",other:"# invoices"}},
+ ar:{title:"الفواتير",search:"ابحث باسم العميل أو الرقم",status:"الحالة",all:"كل الحالات",overdue:"متأخرة",due:"مستحقة",paid:"مدفوعة",number:"الرقم",customer:"العميل",date:"تاريخ الاستحقاق",amount:"المبلغ",actions:"الإجراءات",clear:"مسح البحث والتصفية",emptyHelp:"تحقق من الكتابة، أو امسح التصفية لعرض كل الفواتير.",none:"لا توجد فواتير مطابقة",voidHelp:"لن يتمكن العميل من دفعها. يبقى الرقم محفوظًا في سجلاتك.",keep:"إبقاء الفاتورة",void:"إلغاء الفاتورة",undo:"تراجع",ask:id=>`إلغاء الفاتورة ${id}؟`,done:id=>`أُلغيت الفاتورة ${id}`,back:id=>`استُعيدت الفاتورة ${id}`,sum:(m,n)=>`المبلغ المستحق: ${m} · الفواتير المفتوحة: ${n}`,count:{zero:"لا فواتير",one:"فاتورة واحدة",two:"فاتورتان",few:"# فواتير",many:"# فاتورة",other:"# فاتورة"}}};
+const $=id=>document.getElementById(id), P=new URLSearchParams(location.search);
+const st={q:P.get("q")||"",status:P.get("status")||"",sort:P.get("sort")||"date",dir:P.get("dir")||"desc",lang:P.get("lang")==="ar"?"ar":"en"};
+let target=null,trigger=null,timer;
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const icon=n=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("aria-hidden","true");const u=document.createElementNS(s.namespaceURI,"use");u.setAttribute("href","#"+n);s.append(u);return s};
+function render(){
+  const t=T[st.lang],loc=st.lang==="ar"?"ar-u-nu-latn":"en-GB";
+  const money=v=>new Intl.NumberFormat(loc,{style:"currency",currency:"USD",currencyDisplay:"code"}).format(v/100);
+  const day=d=>new Intl.DateTimeFormat(loc,{dateStyle:"medium",timeZone:"UTC"}).format(new Date(d));
+  document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==="ar"?"rtl":"ltr";
+  document.title=`${t.title} · Sample Billing`;document.querySelector("h1").textContent=t.title;$("title-label").textContent=t.title;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("q").placeholder=t.search;$("q").value=st.q;$("status").value=st.status;
+  $("lang").textContent=st.lang==="ar"?"English":"العربية";$("lang").lang=st.lang==="ar"?"en":"ar";
+  const live=data.filter(r=>!r.void),open=live.filter(r=>r.status!=="paid");
+  $("summary").textContent=t.sum(money(open.reduce((a,r)=>a+r.amount,0)),open.length);
+  const q=st.q.trim().toLocaleLowerCase(),sign=st.dir==="asc"?1:-1;
+  const rows=live.filter(r=>(!st.status||r.status===st.status)&&(!q||(r.name+" "+r.id).toLocaleLowerCase().includes(q)))
+    .sort((a,b)=>sign*(a[st.sort]>b[st.sort]?1:a[st.sort]<b[st.sort]?-1:0)||a.id.localeCompare(b.id));
+  document.querySelectorAll("th[data-key]").forEach(h=>{const on=h.dataset.key===st.sort;on?h.setAttribute("aria-sort",st.dir==="asc"?"ascending":"descending"):h.removeAttribute("aria-sort");h.querySelector("svg").style.visibility=on?"visible":"hidden"});
+  $("rows").replaceChildren(...rows.map(r=>{
+    const tr=el("tr"),name=el("td","customer"),b=el("span","badge "+r.status),s=el("td","status"),a=el("td","actions");
+    name.append(el("bdi","",r.name));b.append(icon(r.status),t[r.status]);s.append(b);
+    if(r.status!=="paid"){const x=el("button","btn icon-btn");x.setAttribute("aria-label",`${t.void} ${r.id}`);x.title=t.void;x.append(icon("void"));x.onclick=()=>{target=r;trigger=r.id;$("dlg-title").textContent=t.ask(r.id);$("dlg").showModal()};a.append(x)}
+    tr.append(el("td","id",r.id),name,s,el("td","date",day(r.date)),el("td","num",money(r.amount)),a);return tr}));
+  $("count").textContent=(t.count[new Intl.PluralRules(st.lang).select(rows.length)]||t.count.other).replace("#",rows.length);
+  document.querySelector("table").hidden=!rows.length;$("empty").hidden=!!rows.length;$("empty-title").textContent=t.none;
+  const u=new URLSearchParams(Object.entries(st).filter(([k,v])=>v&&v!=={sort:"date",dir:"desc",lang:"en"}[k]));
+  try{history.replaceState(null,"",u.size?"?"+u:location.pathname)}catch{}
+}
+function toast(text,undo){$("toast-text").textContent=text;$("undo").hidden=!undo;$("toast").hidden=false;clearTimeout(timer);if(!undo)timer=setTimeout(()=>$("toast").hidden=true,5000)}
+$("q").oninput=e=>{st.q=e.target.value;render()};
+$("status").onchange=e=>{st.status=e.target.value;render()};
+$("clear").onclick=()=>{st.q=st.status="";render();$("q").focus()};
+$("lang").onclick=()=>{st.lang=st.lang==="ar"?"en":"ar";$("toast").hidden=true;render()};
+document.querySelectorAll("th[data-key] .sort").forEach(b=>b.onclick=()=>{const k=b.closest("th").dataset.key;if(st.sort===k)st.dir=st.dir==="asc"?"desc":"asc";else{st.sort=k;st.dir="desc"}render()});
+$("keep").onclick=()=>$("dlg").close();
+$("confirm").onclick=()=>{if(!target||target.void)return;target.void=true;$("dlg").close();render();toast(T[st.lang].done(target.id),true);$("undo").focus()};
+$("undo").onclick=()=>{target.void=false;render();toast(T[st.lang].back(target.id),false);$("q").focus()};
+render();
+</script>
+</body>
+</html>
