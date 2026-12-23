@@ -14,6 +14,15 @@ git clone https://github.com/moonr5/monzer.skill && mkdir -p ~/.claude/skills &&
 
 Its internal name is `monzer-skill`, because skill names cannot contain a dot. It normally starts by itself for app and design work. In Claude Code you can also type `/monzer-skill`.
 
+## Browse the 1,000 skills
+
+- **Design and interface:** [Design system foundations](skills/01-design-system-foundations/README.md) · [UI micro-details](skills/02-ui-micro-details/README.md) · [Layout and information architecture](skills/04-layout-and-information-architecture/README.md) · [Interaction design](skills/05-interaction-design/README.md) · [Motion and animation](skills/06-motion-and-animation/README.md) · [Typography and readability](skills/07-typography-and-readability/README.md) · [Responsive and adaptive interfaces](skills/08-responsive-and-adaptive-interfaces/README.md) · [Accessibility and inclusive design](skills/09-accessibility-and-inclusive-design/README.md) · [Forms and input experiences](skills/10-forms-and-input-experiences/README.md) · [Data tables and dashboards](skills/11-data-tables-and-dashboards/README.md)
+- **Users, content and product:** [UX psychology and behavior](skills/03-ux-psychology-and-behavior/README.md) · [Content and product communication](skills/19-content-and-product-communication/README.md) · [Product maturity and operational excellence](skills/20-product-maturity-and-operational-excellence/README.md)
+- **Engineering:** [Complex application architecture](skills/12-complex-application-architecture/README.md) · [Frontend engineering excellence](skills/13-frontend-engineering-excellence/README.md) · [Backend engineering excellence](skills/14-backend-engineering-excellence/README.md) · [AI-native product experiences](skills/15-ai-native-product-experiences/README.md)
+- **Security, speed and quality:** [Security and privacy](skills/16-security-and-privacy/README.md) · [Performance and reliability](skills/17-performance-and-reliability/README.md) · [QA and testing methodology](skills/18-qa-and-testing-methodology/README.md)
+
+Start at [`skills/README.md`](skills/README.md) for counts, search and how to install one.
+
 ## Inside
 
 | Path | What it is |
