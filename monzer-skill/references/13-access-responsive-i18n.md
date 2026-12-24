@@ -37,6 +37,8 @@ Target WCAG 2.2 AA. Legal duties vary by country; this is an engineering baselin
 
 ## Languages and RTL
 
+For an Arabic product, also read [16-arabic-rtl](16-arabic-rtl.md).
+
 - **I18N-01** No user-facing text hard-coded once a second language is likely. Keys describe meaning.
 - **I18N-02** Allow 30–50% growth, and more for short labels. Test German and Arabic.
 - **I18N-03** Set `lang` and `dir` on the document, and change both together.

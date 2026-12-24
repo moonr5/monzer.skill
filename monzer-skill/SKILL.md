@@ -38,13 +38,15 @@ If there is a reference image, use "Reviewing against a reference image" in [15-
 | Chat, generation, agents, retrieval | [12-ai-features](references/12-ai-features.md) |
 | Accessibility, mobile, Arabic and RTL, translation, print | [13-access-responsive-i18n](references/13-access-responsive-i18n.md) |
 | CRM, ERP, HR, clinic, shop, booking, SaaS and other system types | [14-domains](references/14-domains.md) |
+| Arabic interface or Arabic data, beyond the basics in 13 | [16-arabic-rtl](references/16-arabic-rtl.md) |
+| Saudi or UAE invoicing, payroll, HR, IDs, privacy, WhatsApp | [17-gulf-business](references/17-gulf-business.md) |
 | Checking and reviewing (always, before finishing) | [15-verify](references/15-verify.md) |
 
 Read by size of job, because reading everything for a small fix wastes the attention the fix needs:
 - **Small fix** (one element): the one matching module, plus 15.
 - **Screen or component**: 01, 02, 03, 04, 15, and 05, 06 or 13 as they apply.
 - **Feature**: the screen set, plus 08, 09, 10.
-- **Whole system or "make it premium"**: all of them, one area at a time, starting with 14 and 09.
+- **Whole system or "make it premium"**: 01 to 15, one area at a time, starting with 14 and 09. Add 16 for any Arabic, and 17 for Saudi or UAE business.
 
 **The library: 1,000 collected skills.** The modules hold the decisions; the library holds the depth. Use it when the task names a framework, cloud, tool or specialism, when a module's "Go deeper" line fits, or when you are unsure how something is properly done.
 
@@ -60,6 +62,19 @@ python3 <skill-folder>/scripts/library.py show 0397
 
 - `show` also lists a skill's own extra files (guides, scripts, templates, data). Read one with `library.py file 0397 references/native-profiling.md`, or copy the whole skill out with `library.py extract 0397 --to <temporary folder>`. Read a bundled script fully before running it, and run it only when the user's task needs it.
 - Paths under `_linked/` are files an entry points to outside its own folder. If an entry names a file that is not listed, follow the source link. Entries marked `summary` are short because their licence does not allow a copy.
+
+**The collected rules: 18,552 checks from 63 open-source tools** (ESLint, Ruff, CodeQL, axe-core, OWASP ASVS, Checkov and others). Use them for code-level detail that the modules leave out: one language, framework, database or cloud.
+
+```bash
+python3 <skill-folder>/scripts/rules.py search s3 bucket public --topic cloud-aws
+python3 <skill-folder>/scripts/rules.py show R01967
+python3 <skill-folder>/scripts/rules.py topics
+```
+
+- Never open `rules/collected.tsv` whole; it is about 6 MB. Search for the few that fit the work.
+- If the project can run the tool itself (ESLint, Ruff, axe and so on), run it. That is more reliable than checking its rules by eye.
+- Many are style preferences and some contradict each other. The project's own configuration wins, then the modules.
+- For application security, search the topic `security-app` (OWASP ASVS 5.0) first.
 
 ### 3. Set the contract
 Before building a screen or feature, write a short contract and keep to it:
