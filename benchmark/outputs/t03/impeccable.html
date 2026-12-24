@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidewell Deliveries: today</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23114a3c'/%3E%3Cpath d='M3 11h10M10 4v8' stroke='%23c9f27b' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{
+  --shell:#114a3c; --shell-2:#0c3a2f; --shell-line:#2f6a5a; --on-shell:#f1f8f4; --on-shell-2:#b9d6ca; --lime:#c9f27b; --shell-red:#ffb3a6; --shell-amber:#ffd36b;
+  --ground:#e6eeea; --panel:#fff; --panel-2:#f3f7f5; --line:#d3dfd9; --line-2:#b4c5bd;
+  --ink:#10241d; --ink-2:#4a6057; --plan:#1c7d62; --todo:#a3b6ad;
+  --red:#b8231a; --red-bg:#fde7e3; --red-soft:#f6b9b0; --amber:#d98a00; --amber-ink:#7d4c00; --amber-bg:#fff0cf;
+  --r:6px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--line-2) var(--ground);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid #0b6bcb;outline-offset:2px}
+.shell :focus-visible{outline-color:var(--lime)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1760px;margin:0 auto;padding:0 24px}
+
+/* shell */
+.shell{background:var(--shell);color:var(--on-shell)}
+.bar{background:var(--shell-2)}
+.bar .wrap{display:flex;align-items:center;gap:8px 20px;min-height:48px}
+.brand{font-weight:700;font-size:16px}
+.bar .muted{color:var(--on-shell-2)}
+.bar .clock{margin-left:auto;font-size:20px;font-weight:650;line-height:1}
+.today.wrap{display:grid;grid-template-columns:minmax(340px,1.15fr) minmax(300px,auto) minmax(340px,1fr);gap:20px 48px;padding-top:20px;padding-bottom:20px;align-items:center}
+h1{font-size:28px;line-height:1.18;font-weight:680;letter-spacing:-.015em;text-wrap:balance}
+h1 .r{color:var(--shell-red)} h1 .a{color:var(--shell-amber)}
+.cause{margin-top:8px;color:var(--on-shell-2);max-width:62ch;font-size:15px}
+.since{margin-top:8px;display:flex;align-items:center;gap:12px;min-height:40px;line-height:1.35}
+.since button{white-space:nowrap;flex:none}
+.since button{background:none;border:1px solid var(--shell-line);border-radius:var(--r);padding:4px 10px;color:var(--on-shell);min-height:28px}
+.since button:hover{background:var(--shell-2);border-color:var(--on-shell-2)}
+.figs{display:grid;grid-template-columns:auto auto auto;gap:4px 16px;align-items:baseline}
+.figs>div{display:contents}
+.figs dt{color:var(--on-shell-2)}
+.figs dd{font-weight:680;font-size:20px;text-align:right;line-height:1.3}
+.figs dd+dd{font-weight:400;font-size:14px;text-align:left;color:var(--on-shell-2)}
+.figs .r{color:var(--shell-red)} .figs .a{color:var(--shell-amber)}
+.pace{position:relative;min-width:0}
+.pace h2{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pace h2 span{font-weight:400;color:var(--on-shell-2)}
+.pace svg{display:block;width:100%;height:124px;margin-top:6px;overflow:visible;touch-action:pan-y}
+.pace text{font-size:12px;fill:var(--on-shell-2)}
+.tip{position:absolute;pointer-events:none;background:#fff;color:var(--ink);border-radius:4px;padding:5px 9px;font-size:13px;white-space:nowrap;box-shadow:0 4px 12px rgba(4,28,21,.3);bottom:100%;transform:translate(-50%,24px)}
+
+/* main */
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:20px;padding-top:20px;padding-bottom:40px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:12px 16px}
+.head h2{font-size:17px;font-weight:680;margin-right:auto}
+.field{position:relative;display:block}
+.field svg{position:absolute;left:9px;top:8px;color:var(--ink-2);pointer-events:none}
+input[type=search],select{height:32px;border:1px solid #81958c;border-radius:var(--r);background:#fff;padding:0 10px}
+input[type=search]{width:250px;padding-left:31px;caret-color:var(--plan)}
+input::placeholder{color:#5a6f66}
+select:hover,input:hover{border-color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:3px 11px;border-radius:var(--r);border:1px solid var(--line-2);background:#fff;font-weight:550;text-decoration:none;color:var(--ink);white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--panel-2);border-color:var(--ink-2)}
+.btn:active{background:var(--line)}
+.btn.main{background:var(--shell);border-color:var(--shell);color:#fff}
+.btn.main:hover{background:var(--shell-2)}
+.btn:disabled{background:var(--panel-2);border-color:var(--line);color:#5f736a;cursor:default}
+
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;padding:0 16px 10px;color:var(--ink-2);font-size:13px}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend svg{width:16px;height:18px;overflow:visible}
+
+.cols{--cols:156px minmax(0,1fr) 104px 58px 62px;display:grid;grid-template-columns:var(--cols);column-gap:16px}
+.axis{position:sticky;top:0;z-index:3;background:var(--panel-2);border-block:1px solid var(--line);padding:6px 16px;font-size:13px;color:var(--ink-2);align-items:end}
+.axis .num,.row .num{text-align:right}
+.hours{position:relative;height:18px}
+.hours span{position:absolute;transform:translateX(-50%)}
+.hours .now{background:var(--ink);color:#fff;border-radius:3px;padding:0 6px;font-weight:600;z-index:1}
+.group{display:flex;align-items:baseline;gap:8px;padding:12px 16px 6px;font-size:14px;font-weight:680}
+.group span{font-weight:400;color:var(--ink-2)}
+.group.quiet{border-top:1px solid var(--line)}
+.row{padding:0 16px;border-top:1px solid var(--line);cursor:pointer;align-items:center;min-height:36px}
+.group+ul .row:first-child{border-top-color:transparent}
+.row:hover{background:var(--panel-2)}
+.row.sel{background:#e2f1ea}
+.row.att{padding-top:4px;padding-bottom:8px}
+.row.att .strip{height:34px}
+.who{background:none;border:0;padding:0;text-align:left;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;min-height:24px}
+.row:hover .who{text-decoration:underline;text-underline-offset:3px}
+.whobox{min-width:0;line-height:1.25}
+.whobox small,.sub{color:var(--ink-2);font-size:13px}
+.strip{display:block;width:100%;height:36px;overflow:visible}
+.row .num{white-space:nowrap}
+.why{grid-column:1/3;padding-right:36px;display:flex;gap:8px;align-items:baseline;min-width:0}
+.why b{font-weight:600}
+.acts{grid-column:3/6;display:flex;gap:6px;justify-content:flex-end}
+.b-red{color:var(--red);font-weight:680}.b-amb{color:var(--amber-ink);font-weight:600}
+.tag{display:inline-block;border-radius:3px;padding:0 6px;font-size:12px;font-weight:600;line-height:18px;background:#dbe9e2;color:#1b4436;white-space:nowrap}
+.tag.new{background:var(--ink);color:#fff}
+.empty{padding:14px 16px 18px;color:var(--ink-2);max-width:68ch}
+.empty b{color:var(--ink);display:block}
+
+/* late list */
+.side{position:sticky;top:16px;display:flex;flex-direction:column;max-height:calc(100vh - 32px);overflow:hidden}
+.seg{display:flex;gap:4px;padding:0 16px 12px}
+.seg button{flex:1;border:1px solid var(--line-2);background:#fff;border-radius:var(--r);min-height:34px;padding:2px 6px;white-space:nowrap}
+.seg button:hover{background:var(--panel-2)}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+.list{overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);scrollbar-width:thin}
+.item{display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 12px;padding:10px 16px 11px;border-bottom:1px solid var(--line)}
+.item .big{font-size:17px;font-weight:680;line-height:1.25}
+.item .big small{display:block;font-size:12px;font-weight:500}
+.item .addr{font-weight:600;line-height:1.3}
+.item .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px;min-height:30px}
+.link{background:none;border:0;padding:3px 0;color:#0d5c47;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.link:hover{text-decoration-thickness:2px}
+.more{display:none}
+.done{color:var(--ink-2);display:inline-flex;gap:5px;align-items:center;font-size:13px}
+
+/* driver panel */
+.drawer{position:fixed;inset:0 0 0 auto;width:min(476px,100vw);background:#fff;border-left:1px solid var(--line-2);box-shadow:-10px 0 32px rgba(10,45,35,.18);z-index:20;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .22s var(--ease),visibility 0s .22s}
+.drawer.open{transform:none;visibility:visible;transition:transform .22s var(--ease)}
+.dh{background:var(--shell);color:var(--on-shell);padding:14px 20px;display:flex;gap:12px;align-items:start}
+.dh h2{font-size:20px;line-height:1.25}
+.dh p{color:var(--on-shell-2)}
+.dh button{margin-left:auto;background:none;border:1px solid var(--shell-line);border-radius:var(--r);padding:6px 10px;display:flex;gap:6px;align-items:center}
+.dh button:hover{background:var(--shell-2)}
+.db{overflow:auto;flex:1;padding:16px 20px 32px}
+.db .now-is{font-size:16px;font-weight:600;line-height:1.4}
+.db .acts{justify-content:flex-start;margin:12px 0 18px;flex-wrap:wrap}
+.db .btn{min-height:34px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 20px;margin-bottom:20px}
+.facts dt{color:var(--ink-2)}
+.db h3{font-size:15px;margin:0 0 6px}
+.move{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:20px}
+.move label{display:flex;gap:10px;padding:6px 0;align-items:start;cursor:pointer}
+.move input{accent-color:var(--plan);width:17px;height:17px;margin:2px 0 0;flex:none}
+.move h3+*{margin-top:0}.move h3:not(:first-child){margin-top:12px}
+.move .acts{margin:12px 0 0}
+.stops li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:0 10px;padding:7px 0;border-top:1px solid var(--line)}
+.stops .st{text-align:right}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#fff;border-radius:8px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(5,30,22,.35)}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:var(--lime);font-weight:650;padding:5px 8px;border-radius:4px}
+.toast button:hover{background:#ffffff1f}
+.foot-note.wrap{padding-bottom:28px;color:var(--ink-2)}
+
+@media (max-width:1340px){
+  .today.wrap{grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr);gap:20px 32px}
+  h1{font-size:25px}
+  main.wrap{grid-template-columns:minmax(0,1fr) 348px}
+  .cols{--cols:150px minmax(0,1fr) 96px 50px 60px;column-gap:10px}
+}
+@media (max-width:1080px){
+  .today.wrap{grid-template-columns:1fr auto}
+  .pace{grid-column:1/-1}
+  main.wrap{grid-template-columns:minmax(0,1fr)}
+  .side{position:static;max-height:none;order:-1}
+  .side .list{max-height:432px}
+}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .bar .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:2px 12px}
+  .pace{grid-column:auto}
+  .bar .depot{order:3}.bar .sample{order:4}
+  .today.wrap{grid-template-columns:minmax(0,1fr);padding-top:16px;padding-bottom:16px;gap:18px}
+  h1{font-size:24px}
+  .figs{grid-template-columns:auto auto 1fr}
+  main.wrap{gap:16px;padding-top:16px}
+  .head h2{width:100%}
+  .field{flex:1 1 100%}.field input{width:100%}
+  input[type=search],select{height:44px;font-size:16px}
+  .field svg{top:14px}
+  .head select{flex:1;min-width:0}
+  .btn,.seg button,.since button,.link,.toast button,.dh button{min-height:44px}
+  .cols{--cols:minmax(0,1fr) auto auto;column-gap:16px}
+  .axis>*:not(.hours){display:none}
+  .axis .hours{grid-column:1/-1}
+  .hours span.odd{display:none}
+  .row{padding-top:6px;padding-bottom:8px}
+  .row .who{min-height:32px}
+  .row .stripbox{grid-column:1/-1;grid-row:2}
+  .row .strip{height:30px}
+  .row>.num:nth-child(5){display:none}
+  .why{grid-column:1/-1;padding-right:0}
+  .row .acts{grid-column:1/-1;margin-top:8px;justify-content:stretch}
+  .row .acts .btn{flex:1}
+  .side .list{max-height:none;overflow:visible}
+  .side:not(.all) .item:nth-child(n+4){display:none}
+  .more{display:block!important;width:calc(100% - 32px);margin:12px 16px}
+  .more[hidden]{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.drawer,.toast,.acts{display:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 16 16"><path d="M3.2 2.5h2.4l1.2 3-1.6 1.2a8 8 0 0 0 4.1 4.1l1.2-1.6 3 1.2v2.4c0 .5-.4.9-.9.9A10.300 10.300 0 0 1 2.300 3.400c0-.5.4-.9.9-.9Z"/></symbol>
+  <symbol id="search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.500"/><path d="m10.500 10.500 3.500 3.500"/></symbol>
+  <symbol id="x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="check" viewBox="0 0 16 16"><path d="m3 8.500 3.500 3.500L13 4.500"/></symbol>
+</svg>
+
+<header class="shell">
+  <div class="bar"><div class="wrap">
+    <span class="brand">Tidewell Deliveries</span>
+    <span class="muted depot">Bristol depot, <span id="date"></span></span>
+    <span class="muted sample">Sample data, day opens at 10:42</span>
+    <time class="clock" id="clock"></time>
+  </div></div>
+  <section class="wrap today" aria-label="Today so far">
+    <div>
+      <h1 id="headline"></h1>
+      <p class="cause" id="cause"></p>
+      <div class="since" id="since"></div>
+    </div>
+    <dl class="figs" id="figs"></dl>
+    <div class="pace" id="pace">
+      <h2 id="paceHead"></h2>
+      <div id="chart"></div>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+  </section>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="dh">
+    <div class="head">
+      <h2 id="dh">Drivers</h2>
+      <label class="field"><span class="vh">Find a driver, van, street or postcode</span><svg class="i"><use href="#search"/></svg><input type="search" id="q" placeholder="Driver, van or address" autocomplete="off"></label>
+      <label><span class="vh">Area</span><select id="area"><option value="">All areas</option></select></label>
+      <label><span class="vh">Sort drivers</span><select id="sort"><option value="need">Most urgent first</option><option value="name">Name</option><option value="behind">Most behind plan</option><option value="finish">Latest finish</option></select></label>
+    </div>
+    <ul class="legend" aria-label="Key to the day strips">
+      <li><svg><rect x="7" y="4" width="2.500" height="10" fill="#1c7d62"/></svg>Delivered</li>
+      <li><svg><rect x="7" y="4" width="2.500" height="10" fill="#a3b6ad"/></svg>To do</li>
+      <li><svg><rect x="6" y="1" width="4" height="16" fill="#b8231a"/></svg>Late now, at promised time</li>
+      <li><svg><rect x="6.500" y="1.500" width="3.500" height="15" fill="#ffd36b" stroke="#9a5f00"/></svg>Will be late</li>
+      <li><svg><path d="m4.500 5.500 7 7m0-7-7 7" stroke="#10241d" stroke-width="1.800"/></svg>Failed</li>
+      <li><svg><rect x="0" y="5" width="16" height="8" fill="#f6b9b0"/></svg>Time behind plan</li>
+    </ul>
+    <div class="axis cols" aria-hidden="true"><span>Driver</span><div class="hours" id="hours"></div><span class="num">Plan</span><span class="num">Stops</span><span class="num">Done by</span></div>
+    <div id="board"></div>
+  </section>
+
+  <section class="panel side" aria-labelledby="lh">
+    <div class="head"><h2 id="lh">Late deliveries</h2><span id="bulk"></span></div>
+    <div class="seg" id="seg" role="group" aria-label="Which deliveries to list"></div>
+    <ul class="list" id="late" tabindex="-1"></ul>
+    <button class="btn more" id="more" data-more></button>
+  </section>
+</main>
+<p class="wrap foot-note">Drivers, customers and deliveries here are invented. Actions change this page only: no texts are sent, and a reload starts the day again.</p>
+
+<aside class="drawer" id="drawer" role="dialog" aria-labelledby="dn"></aside>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="vh" id="live" aria-live="polite"></div>
+
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=(n,w,p)=>n+' '+(n===1?w:(p||w+'s'));
+const hm=m=>{m=Math.floor(m+1e-6);const h=Math.floor(m/60)%24;return String(h).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0')};
+const dur=m=>{m=Math.round(m);return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+const icon=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const A0=420,A1=1140,X=m=>(Math.max(0,Math.min(1,(m-A0)/(A1-A0)))*100).toFixed(2)+'%';
+
+/* ---------- clock: starts 10:42 and runs in real time (#t=15:30&speed=60 to preview other moments) ---------- */
+const hash=new URLSearchParams(location.hash.slice(1));
+const [h0,m0]=(/^\d\d?:\d\d$/.test(hash.get('t')||'')?hash.get('t'):'10:42').split(':').map(Number);
+const speed=Math.max(1,Math.min(600,+hash.get('speed')||1));
+const openedAt=Date.now(),midnight=new Date();midnight.setHours(0,0,0,0);
+function clock(){const mins=h0*60+m0+(Date.now()-openedAt)/60000*speed;return{day:Math.floor(mins/1440),t:mins%1440}}
+
+/* ---------- invented day ---------- */
+const AREAS=['Bristol North','Bristol East','Bristol South','City Centre','Bristol West'];
+const CODES=[['BS7','BS10','BS34'],['BS5','BS15','BS16'],['BS3','BS4','BS14'],['BS1','BS2','BS6'],['BS8','BS9','BS11']];
+const NAMES=['Priya Nair','Tom Adeyemi','Callum Reid','Zofia Lewandowska','Marcus Bright','Aisha Rahman','Owen Pritchard','Lena Fischer','Daniel Okafor','Megan Tully','Hassan Yusuf','Chloe Barnett','Ivan Petrov','Rosa Delgado','Kieran Walsh','Nadia Hussain','Jack Trelawney','Mei Lin Chen','Samir Patel','Gwen Howells','Luca Romano','Fatou Diallo','Ben Ashworth','Ines Carvalho','Ryan McKee','Joanna Kowalczyk','Tariq Aziz','Ellie Marsh','Victor Mensah','Hannah Voss','Dev Sharma','Sophie Lanning','Mateusz Zielinski','Abena Owusu','Craig Dunmore','Yasmin Farah','Peter Haskell','Thuy Nguyen','Alex Merriweather','Bronwen Ellis'];
+const STREETS=['Cotswold Road','Sefton Park Road','Ashley Hill','Kellaway Avenue','Fishponds Road','Whitehall Road','Stapleton Lane','Lodge Causeway','North Street','Bedminster Parade','Wells Road','Greville Street','Park Row','Colston Yard','Cheltenham Road','Picton Street','Whiteladies Road','Coldharbour Lane','Henleaze Road','Shirehampton Road','Church Lane','Victoria Terrace','Mill Avenue','Station Road'];
+const CUST=['Harcourt','Bose','Lindqvist','Okoro','Pemberton','Silva','Grant','Mistry','Kaur','Doyle','Fenwick','Abbott','Rossi','Tran','Whitlock','Hughes','Moreau','Bailey','Osman','Quayle'];
+const BIZ=['Redland Pharmacy','Oakfield Surgery','Harbour Dental','Gloucester Road Cycles','Temple Print Works','St Werburgh\u2019s Nursery','Marlow Opticians','Severn Vets'];
+const FAILS=['No answer','No access to building','Address not found','Customer refused it'];
+/* driver, kind, start, minutes lost, wording */
+const INC=[
+ [0,'stopped',574,104,'Van won\u2019t start on Cotswold Road'],
+ [1,'signal',606,62,'No signal from the van'],
+ [2,'delay',560,76,'Went back to the depot for a missing cage'],
+ [3,'delay',575,70,'Held up by the Portway road closure'],
+ [4,'failed',592,3,'no answer or no access at the last stops'],
+ [5,'delay',585,60,'Long waits at two loading bays'],
+ [11,'stopped',645,38,'Flat tyre on Bedminster Parade'],
+ [8,'delay',655,46,'Held up by a burst main on Park Row'],
+ [17,'stopped',710,52,'Warning light, pulled over on Station Road'],
+ [22,'delay',745,57,'Stuck behind a collision on Wells Road'],
+ [13,'signal',790,48,'No signal from the van'],
+ [29,'delay',800,54,'Long wait for a signature at Temple Print Works'],
+ [7,'failed',815,3,'no answer or no access at the last stops'],
+ [33,'delay',840,60,'Heavy school traffic on Kellaway Avenue'],
+ [19,'stopped',885,46,'Side door jammed on Whitehall Road'],
+ [26,'delay',905,52,'Held up by roadworks on Henleaze Road'],
+ [36,'signal',930,40,'No signal from the van']];
+let R;const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=a=>a[Math.floor(R()*a.length)],gauss=()=>(R()+R()+R()+R()-2)*1.7;
+
+let drivers,day=-1;
+function build(d){
+  R=rng(4021+d*77);day=d;
+  drivers=NAMES.map((name,i)=>{
+    const area=i%5,n=27+Math.floor(R()*9),inc=INC.filter(x=>x[0]===i).map(([,kind,at,len,text])=>({kind,at,len,text}));
+    const o={id:i,name,van:'Van '+String(i+1).padStart(2,'0'),area,phone:'07700 900'+String(110+i*7),inc,stops:[],handled:null};
+    let p=450+Math.floor(R()*35),delay=0,prev=0;const lunch=700+R()*50;let had=false;
+    for(let k=0;k<n;k++){
+      if(!had&&p>lunch){o.brk=p-10;p+=32;had=true}
+      const jitter=gauss()*2.2;delay=delay*.94+gauss()*1.300;
+      for(const c of inc)if(!c.hit&&c.kind!=='signal'&&c.kind!=='failed'&&p+delay>=c.at){delay+=c.len;c.hit=1}
+      const act=Math.max(prev+3,p+delay+jitter);prev=act;
+      const from=Math.floor((p-18)/15)*15,biz=R()<.13;
+      const s={id:i+'-'+k,plan:p,plan0:p,act,from,to:from+(R()<.38?45:60),addr:(1+Math.floor(R()*180))+' '+pick(STREETS),code:pick(CODES[area])+' '+(1+Math.floor(R()*9))+pick(['AB','DL','HP','JT','NX','RW','TY','EF']),who:biz?pick(BIZ):pick(['Mr','Ms','Mrs','Dr'])+' '+pick(CUST),biz,parcels:1+Math.floor(R()*R()*5),fail:R()<.018?pick(FAILS):null,texted:null,rebooked:false};
+      o.stops.push(s);p+=11+R()*9;
+    }
+    for(const c of inc)if(c.kind==='failed')o.stops.filter(s=>s.act>=c.at).slice(0,3).forEach((s,j)=>{s.fail=FAILS[j%2]});
+    return o;
+  });
+}
+
+/* ---------- what each driver looks like at minute t ---------- */
+function view(d,t){
+  const live=d.inc.find(c=>(c.kind==='stopped'||c.kind==='signal')&&t>=c.at&&t<c.at+c.len);
+  const sig=live&&live.kind==='signal'?live:null;
+  const done=[],todo=[];
+  for(const s of d.stops)(s.act<=t&&!(sig&&s.act>sig.at)?done:todo).push(s);
+  const last=done[done.length-1],next=todo[0];
+  let D=0;
+  const adv=s=>(s.adv||0)-(last&&last.adv||0); // minutes won because earlier stops were given away
+  if(last)D=last.act-last.plan;
+  if(next){D=Math.max(D,t+2-next.plan+adv(next));if(live&&live.kind==='stopped')D=Math.max(D,live.at+live.len+8-next.plan)}
+  if(sig)D=last?last.act-last.plan:0;
+  const at=new Map(todo.map((s,i)=>[s,i])),eta=s=>Math.max(t+1,s.plan-adv(s)+D*Math.pow(.94,at.get(s)||0)); // lost time is slowly won back
+  const late=[],risk=[];
+  if(next)for(const s of todo){if(s.to<t)late.push(s);else if(eta(s)>s.to)risk.push(s)}
+  const failed=done.filter(s=>s.fail);
+  const tail=done.slice(-4).filter(s=>s.fail).length;
+  const behind=Math.round(D);
+  const out=!next,wait=!last&&t<d.stops[0].plan-25;
+  const onBreak=!out&&!live&&d.brk&&t>=d.brk+D-2&&t<d.brk+D+28&&next.plan>d.brk;
+  let why='',lead='';
+  if(live&&next){lead=live.text;why=sig?`Last heard from ${dur(t-live.at)} ago at ${hm(live.at)}.`:`Stopped for ${dur(t-live.at)}, expected to move at ${hm(live.at+live.len)}.`}
+  else if(next&&tail>=3){lead=`${tail} failed deliveries in the last ${Math.min(4,done.length)}`;why='No answer or no access.'}
+  else if(next&&behind>=25){const c=d.inc.filter(c=>c.kind==='delay'||c.kind==='stopped').filter(c=>c.at<=t).pop();lead=c?(c.kind==='stopped'?`Moving again after ${c.len} min stopped`:c.text):'Slower than plan at recent stops'}
+  else if(late.filter(s=>!s.moved).length>1&&next)lead='Several promised times missed';
+  const flag=!!lead&&!wait;
+  const score=late.length*12+risk.length*4+Math.max(0,behind)+(live?40:0)+(tail>=3?25:0);
+  return{d,t,live,sig,done,todo,next,last,D,behind,eta,late,risk,failed,out,wait,onBreak,lead,why,flag,score,finish:out?last.act:eta(d.stops[d.stops.length-1])};
+}
+
+/* ---------- state ---------- */
+let V=[],T=0,tab='late',openId=null,moving=null,lastTouch=0,pointerDown=false,order=[],returnTo=null,seen=null,announced=null,spoken='';
+const ui={q:'',area:'',sort:'need'};
+
+function stripSvg(v){
+  const t=v.t,g=[];
+  for(let h=480;h<A1;h+=60)g.push(`<line x1="${X(h)}" x2="${X(h)}" y1="0" y2="36" stroke="#edf2ef"/>`);
+  if(v.next&&!v.sig&&v.behind>=5&&!v.wait)g.push(`<rect x="${X(t-v.behind)}" width="${(Math.min(v.behind,t-A0)/7.2).toFixed(2)}%" y="12" height="12" fill="${v.behind>=25?'#f6b9b0':'#dfe6e2'}"/>`);
+  if(v.sig)g.push(`<line x1="${X(v.sig.at)}" x2="${X(t)}" y1="18" y2="18" stroke="#10241d" stroke-dasharray="2 4" stroke-width="1.500"/>`);
+  for(const s of v.done)g.push(s.fail?`<svg x="${X(s.act)}" y="18" overflow="visible"><path d="m-3.500-3.500 7 7m0-7-7 7" stroke="#10241d" stroke-width="1.800"/></svg>`:`<rect x="${X(s.act)}" y="13" width="2.500" height="10" fill="#1c7d62"/>`);
+  const L=new Set(v.late),K=new Set(v.risk);
+  for(const s of v.todo)if(!L.has(s)){const e=X(v.eta(s));g.push(K.has(s)?`<rect x="${e}" y="10.500" width="3.500" height="15" fill="#ffd36b" stroke="#9a5f00"/>`:`<rect x="${e}" y="13" width="2.500" height="10" fill="#a3b6ad"/>`)}
+  for(const s of v.late)g.push(`<rect x="${X(s.to)}" y="9" width="4" height="18" fill="#b8231a" stroke="#fff" stroke-width=".8"/>`);
+  if(t>A0&&t<A1)g.push(`<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="36" stroke="#10241d" stroke-width="1.500"/>`);
+  return`<svg class="strip" role="img" aria-label="${v.done.length} of ${v.d.stops.length} stops done, ${v.late.length} late now, ${v.risk.length} will be late">${g.join('')}</svg>`;
+}
+function planCell(v){
+  if(v.out)return'<span class="sub">Finished</span>';
+  if(v.wait)return'<span class="sub">At depot</span>';
+  if(v.sig)return'<span class="b-red">No signal</span>';
+  if(v.behind>=25)return`<span class="b-red">${v.behind<60?v.behind+' min':Math.floor(v.behind/60)+'h '+String(v.behind%60).padStart(2,'0')+'m'} late</span>`;
+  if(v.behind>=10)return`<span class="b-amb">${v.behind} min late</span>`;
+  if(v.onBreak)return'<span class="sub">On break</span>';
+  if(v.behind<=-5)return`${-v.behind} min early`;
+  return'On plan';
+}
+const impact=v=>{const a=[];if(v.late.length)a.push(`<b class="b-red">${v.late.length} late now</b>`);if(v.risk.length)a.push(`${v.late.length?v.risk.length+' more will be':pl(v.risk.length,'delivery','deliveries')+' will be late'}`);return a.length?a.join(', ')+'.':'No promised times missed.'};
+const tel=d=>'tel:'+d.phone.replace(/ /g,'');
+function rowHtml(v,big,hit){
+  const d=v.d,nw=big&&seen&&!seen.flags.has(d.id)&&!d.handled;
+  return`<div class="whobox"><button class="who" data-open="${d.id}" data-k="who">${esc(d.name)}</button>${big?`<br><small>${d.van}, ${AREAS[d.area].replace('Bristol ','')}</small>`:hit?`<br><small>${esc(hit)}</small>`:''}</div>
+  <div class="stripbox">${stripSvg(v)}</div><div class="num">${planCell(v)}</div><div class="num">${v.done.length}/${d.stops.length}</div><div class="num">${hm(v.finish)}</div>`+
+  (big?`<div class="why">${nw?'<span class="tag new">New</span>':''}${d.worse&&!d.handled?'<span class="tag new">Got worse</span>':''}<span><b>${esc(v.lead||'Back under control')}.</b> ${v.why} ${impact(v)}${d.handled?` <span class="sub">You took this at ${hm(d.handled.at)}.</span>`:''}</span></div>
+  <div class="acts"><a class="btn" href="${tel(d)}" data-k="call" aria-label="Call ${esc(d.name)}, ${d.phone}">${icon('phone')}Call</a>${v.late.length+v.risk.length?`<button class="btn" data-move="${d.id}" data-k="move" aria-label="Move stops from ${esc(d.name)}">Move stops</button>`:''}${d.handled?`<button class="btn" data-unhandle="${d.id}" data-k="hand">Put back</button>`:`<button class="btn" data-handle="${d.id}" data-k="hand" aria-label="I\u2019m on it: ${esc(d.name)}">I\u2019m on it</button>`}</div>`:'');
+}
+
+/* update innerHTML only when it changed; keep keyboard focus on the same control */
+function put(el,html){if(el._h===html)return;const a=document.activeElement,k=a&&el.contains(a)&&a.dataset.k;el._h=html;el.innerHTML=html;if(k){const f=el.querySelector(`[data-k="${CSS.escape(k)}"]`);if(f)f.focus({preventScroll:true})}}
+
+const sorters={need:(a,b)=>b.score-a.score||b.behind-a.behind,name:(a,b)=>a.d.name.localeCompare(b.d.name),behind:(a,b)=>b.behind-a.behind,finish:(a,b)=>b.finish-a.finish};
+const groupOf=v=>v.d.handled?1:v.flag?0:2;
+function hitText(v){
+  const q=ui.q.trim().toLowerCase();if(!q)return'';
+  const d=v.d;if((d.name+' '+d.van+' '+AREAS[d.area]).toLowerCase().includes(q))return d.van+', '+AREAS[d.area];
+  const i=d.stops.findIndex(s=>(s.addr+' '+s.code+' '+s.who).toLowerCase().includes(q));
+  return i<0?null:`Stop ${i+1}: ${d.stops[i].addr}, ${d.stops[i].code}`;
+}
+function renderBoard(force){
+  const hold=!force&&Date.now()-lastTouch<8000&&order.length;
+  if(!hold)order=[...V].sort(sorters[ui.sort]).map(v=>({id:v.d.id,g:groupOf(v)}));
+  const groups=[[],[],[]];
+  for(const o of order){const v=V[o.id];if(ui.area!==''&&v.d.area!==+ui.area)continue;const hit=hitText(v);if(hit===null)continue;groups[o.g].push([v,hit])}
+  const total=groups.flat().length,filtered=ui.q.trim()||ui.area!=='';
+  const board=$('#board');
+  if(!board.children.length)board.innerHTML=[0,1,2].map(i=>`<div class="group${i?' quiet':''}" role="heading" aria-level="3"></div><ul></ul><div class="empty"></div>`).join('');
+  const heads=board.querySelectorAll('.group'),uls=board.querySelectorAll('ul'),emp=board.querySelectorAll('.empty');
+  const allDone=V.every(v=>v.out),none=V.every(v=>v.wait);
+  ['Need attention','You\u2019re handling','Everyone else'].forEach((n,i)=>{
+    const g=groups[i];
+    heads[i].hidden=!g.length&&(i>0||!!filtered);heads[i].style.display=heads[i].hidden?'none':'';
+    put(heads[i],`${n} <span>${g.length}</span>`);
+    const want=g.map(([v,hit])=>{const id='row'+v.d.id;let li=document.getElementById(id);if(!li){li=document.createElement('li');li.id=id;li.dataset.row=v.d.id}
+      li.className='row cols'+(i<2?' att':'')+(openId===v.d.id?' sel':'');put(li,rowHtml(v,i<2,hit));return li});
+    const keep=new Set(want);[...uls[i].children].forEach(c=>{if(!keep.has(c)&&!want.includes(c))c.remove()});
+    want.forEach((li,j)=>{if(uls[i].children[j]!==li){const a=document.activeElement,f=li.contains(a)?a:null;uls[i].insertBefore(li,uls[i].children[j]||null);if(f)f.focus({preventScroll:true})}});
+    let e='';
+    if(i===0&&!g.length&&!filtered)e=allDone?'<b>All 40 drivers have finished.</b>Nothing left to chase on the road.':none?'<b>No one has left the depot yet.</b>First vans go out just after 07:00.':'<b>No driver needs you right now.</b>A driver appears here when the van stops or loses signal, falls 25 minutes behind, misses several promised times, or has three failed deliveries.';
+    if(i===2&&!total)e=`<b>No driver or stop matches.</b><button class="link" data-clear>Clear search and area</button>`;
+    put(emp[i],e);emp[i].style.display=e?'':'none';
+  });
+}
+
+const entries=k=>{const a=[];for(const v of V)for(const s of(k==='late'?v.late:k==='risk'?v.risk:v.failed))a.push({v,s,by:k==='late'?T-s.to:v.eta(s)-s.to});return k==='failed'?a.sort((x,y)=>y.s.act-x.s.act):a.sort((x,y)=>y.by-x.by)};
+function renderLate(){
+  const E={late:entries('late'),risk:entries('risk'),failed:entries('failed')};
+  put($('#seg'),[['late','Late now'],['risk','Will be late'],['failed','Failed']].map(([k,n])=>`<button data-tab="${k}" data-k="${k}" aria-pressed="${tab===k}">${n} ${E[k].length}</button>`).join(''));
+  const L=E[tab],open=L.filter(e=>tab==='failed'?!e.s.rebooked:!e.s.texted);
+  put($('#bulk'),L.length?`<button class="btn" data-bulk data-k="bulk" ${open.length?'':'disabled'}>${open.length?(tab==='failed'?`Rebook ${open.length===1?'1':'all '+open.length}`:`Text ${open.length===1?'1 customer':'all '+open.length}`):(tab==='failed'?'All rebooked':'All texted')}</button>`:'');
+  const blank={late:['Nothing is late.','Any delivery that passes its promised time shows up here.'],risk:['Everything left should arrive in time.','A delivery shows up here as soon as its driver falls too far behind to make it.'],failed:['No failed deliveries so far.','Stops where the driver could not hand over the parcel are listed here.']}[tab];
+  put($('#late'),L.length?L.map(({v,s,by})=>`<li class="item"><div class="big ${tab==='late'?'b-red':tab==='risk'?'b-amb':''}">${tab==='failed'?hm(s.act)+'<small>tried</small>':by>=60?dur(by).replace(' min','').replace(' h ','h ')+'<small>late</small>':Math.max(1,Math.round(by))+'<small>min late</small>'}</div>
+    <div><div class="addr">${esc(s.addr)}, ${esc(s.code)}</div><div>${esc(s.who)}, ${pl(s.parcels,'parcel')}</div>
+    <div class="sub">${tab==='failed'?esc(s.fail):`Promised by ${hm(s.to)}, ${v.sig?'arrival unknown':'now due '+hm(v.eta(s))}`}</div>
+    <div class="foot"><button class="link" data-open="${v.d.id}" data-k="o${s.id}">${esc(v.d.name)}</button>${tab==='failed'?(s.rebooked?`<span class="done">${icon('check')}Rebooked for tomorrow</span>`:`<button class="btn" data-rebook="${s.id}" data-k="${s.id}">Rebook for tomorrow</button>`):s.texted?`<span class="done">${icon('check')}Texted ${hm(s.texted)}</span>`:`<button class="btn" data-text="${s.id}" data-k="${s.id}">Text customer</button>`}</div></div></li>`).join(''):`<li class="empty"><b>${blank[0]}</b>${blank[1]}</li>`);
+  $('#more').hidden=L.length<4;$('#more').textContent=$('.side').classList.contains('all')?'Show the first 3':`Show all ${L.length}`;
+  return E;
+}
+
+let series=null;
+function renderTop(E){
+  const all=drivers.flatMap(d=>d.stops),total=all.length;
+  const del=V.flatMap(v=>v.done.filter(s=>!s.fail)),nd=del.length,ontime=del.filter(s=>s.act<=s.to).length;
+  const doneN=V.reduce((a,v)=>a+v.done.length,0),planN=all.filter(s=>s.plan0<=T).length,gap=doneN-planN;
+  const nl=E.late.length,nr=E.risk.length,flags=V.filter(v=>v.flag&&!v.d.handled),att=flags.length;
+  const allDone=V.every(v=>v.out),none=V.every(v=>v.wait);
+  const rate=nd?ontime/(nd+nl)*100:0; // overdue deliveries count against it
+  let h,c='';
+  if(none){h='No vans are out yet.';c=`${total} deliveries are loaded for 40 drivers. First stop is at ${hm(Math.min(...all.map(s=>s.plan)))}.`}
+  else if(allDone){h='The day is done.';c=`${nd} of ${total} delivered, ${rate.toFixed(1)}% on time. ${pl(E.failed.length,'delivery','deliveries')} failed.`}
+  else{
+    h=nl?`<span class="r">${pl(nl,'delivery is','deliveries are')} late</span>`+(nr?` and <span class="a">${nr} more ${nr===1?'is':'are'} heading that way</span>.`:'.'):nr?`Nothing is late yet, but <span class="a">${pl(nr,'delivery is','deliveries are')} heading that way</span>.`:'Nothing is late and nothing is heading that way.';
+    const top=V.filter(v=>v.late.length).sort((a,b)=>b.late.length-a.late.length).slice(0,2),sum=top.reduce((a,v)=>a+v.late.length,0);
+    if(nl)c=(top.length===1?`${nl===1?'It is':'All are'} with ${esc(top[0].d.name)}. `:`${sum===nl?(nl===2?'Both':'All '+nl):sum+' of the '+nl} are with ${esc(top[0].d.name)} and ${esc(top[1].d.name)}. `);
+    const ok=V.filter(v=>groupOf(v)===2).length;c+=att?`${pl(att,'driver needs','drivers need')} attention; the other ${40-att} ${40-att===1?'is':'are'} running or in hand.`:`All ${ok} other drivers are running normally.`;
+  }
+  put($('#headline'),h);put($('#cause'),c);
+  put($('#figs'),[
+    ['Delivered',nd,'of '+total,''],
+    ['Against plan',Math.abs(gap),gap<0?'stops behind':gap>0?'stops ahead':'exactly on plan',gap<-15?'a':''],
+    ['On time',nd?rate.toFixed(1)+'%':'\u2013',nd?(rate>=95?'above':'below')+' the 95% target':'target 95%',nd&&rate<95?'a':''],
+    ['Failed',E.failed.length,E.failed.length?E.failed.filter(e=>!e.s.rebooked).length+' to rebook':'none so far','']
+  ].map(([a,b,x,k])=>`<div><dt>${a}</dt><dd class="${k}">${b}</dd><dd>${x}</dd></div>`).join(''));
+
+  // since last look
+  const now={t:T,done:nd,late:new Set(E.late.map(e=>e.s.id)),flags:new Set(V.filter(v=>v.flag).map(v=>v.d.id))};
+  if(!seen)seen=now;
+  const newLate=[...now.late].filter(x=>!seen.late.has(x)).length,newFlag=[...now.flags].filter(x=>!seen.flags.has(x)).length,cleared=[...seen.flags].filter(x=>!now.flags.has(x)).length;
+  const bits=[];if(now.done>seen.done)bits.push(now.done-seen.done+' delivered');if(newLate)bits.push(newLate+' newly late');if(newFlag)bits.push(pl(newFlag,'more driver needs','more drivers need')+' attention');if(cleared)bits.push(pl(cleared,'driver')+' recovered');
+  put($('#since'),bits.length?`<span>Since ${hm(seen.t)}: ${bits.join(', ')}.</span><button data-seen data-k="seen">Mark as seen</button>`:`<span class="muted" style="color:var(--on-shell-2)">Live. Changes since ${hm(seen.t)} will be listed here.</span>`);
+  $('#since')._now=now;
+  document.title=allDone||none?'Tidewell Deliveries: today':`${nl} late, ${pl(att,'driver')} to check | Tidewell`;
+  if(announced!==null&&(nl>announced.nl||att>announced.att)){const m=`${nl} deliveries late, ${pl(att,'driver')} need attention`;if(m!==spoken)$('#live').textContent=spoken=m}
+  announced={nl,att};
+
+  // pace chart
+  const W=480,H=124,pb=18,step=10,plan=[],act=[];
+  const ends=V.map(v=>v.finish),last=Math.max(...ends),X1=Math.max(A1,last);
+  const cum=(arr)=>{arr.sort((a,b)=>a-b);let i=0;const o=[];for(let m=A0;m<=X1;m+=step){while(i<arr.length&&arr[i]<=m)i++;o.push(i)}return o};
+  const pc=cum(all.map(s=>s.plan0)),doneT=V.flatMap(v=>v.done.map(s=>s.act)),fc=cum([...doneT,...V.flatMap(v=>v.todo.map(s=>v.eta(s)))]),ac=cum([...doneT]);
+  const x=m=>(m-A0)/(X1-A0)*W,y=n=>H-pb-n/total*(H-pb-6);
+  const path=(o,f)=>{let s='';o.forEach((n,i)=>{const m=A0+i*step;if(f(m))s+=(s?'L':'M')+x(m).toFixed(1)+' '+y(n).toFixed(1)});return s};
+  const tt=Math.min(Math.max(T,A0),X1),ap=path(ac,m=>m<=T),nx=x(tt),ny=y(doneN);
+  const lastAct=ap?ap+`L${nx.toFixed(1)} ${ny.toFixed(1)}`:'';
+  put($('#paceHead'),`Stops done against plan <span>${allDone?'Last van finished '+hm(last):'Last van due to finish '+hm(last)}</span>`);
+  const hrs=[];for(let m=A0;m<=X1;m+=120)hrs.push(`<text x="${(m-A0)/(X1-A0)*100}%" y="${H-2}" text-anchor="${m===A0?'start':m+60>X1?'end':'middle'}">${hm(m)}</text>`);
+  put($('#chart'),`<svg role="img" aria-label="${doneN} stops done against ${planN} planned by ${hm(T)}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" width="100%" height="100%" overflow="visible">
+   <path d="M0 ${H-pb}H${W}" stroke="#2f6a5a" vector-effect="non-scaling-stroke"/>
+   ${lastAct?`<path d="${lastAct}V${H-pb}H0Z" fill="#c9f27b" fill-opacity=".16"/>`:''}
+   <path d="${path(pc,()=>1)}" fill="none" stroke="#b9d6ca" stroke-width="1.500" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+   ${lastAct?`<path d="${lastAct}" fill="none" stroke="#c9f27b" stroke-width="2.500" vector-effect="non-scaling-stroke"/>`:''}
+   <path id="cross" d="" stroke="#fff" vector-effect="non-scaling-stroke"/></svg>${hrs.join('')}
+   ${lastAct&&!allDone?`<circle cx="${nx/W*100}%" cy="${ny}" r="4.500" fill="#c9f27b" stroke="#114a3c" stroke-width="2"/><text x="${nx/W*100}%" dx="10" y="${ny+15}" style="fill:#c9f27b;font-weight:600">${doneN} done</text>`:''}
+   <text x="${x(A0+500)/W*100}%" dx="-8" y="${y(pc[50])-6}" text-anchor="end">Plan</text></svg>`);
+  series={pc,ac,fc,X1,step};
+  put($('#date'),new Date(midnight.getTime()+day*864e5+432e5).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}));
+}
+function renderAxis(){let s='';for(let m=A0;m<=A1;m+=60){const o=((m-A0)/60)%2;if(Math.abs(m-T)<(innerWidth<721?66:50))continue;s+=`<span class="${o?'odd':''}" style="left:${X(m)}">${hm(m).slice(0,2)}</span>`}
+  if(T>A0&&T<A1)s+=`<span class="now" style="left:${X(T)};${T<A0+30?'transform:none':T>A1-30?'transform:translateX(-100%)':'transform:translateX(-50%)'}">${hm(T)}</span>`;put($('#hours'),s)}
+
+/* ---------- moving stops ---------- */
+const SVC=9;
+function plans(v,ids){
+  const list=v.todo.filter(s=>ids.has(s.id));if(!list.length)return[];
+  const base=list.filter(s=>v.eta(s)>s.to).length;
+  return V.filter(o=>o.d!==v.d&&!o.flag&&!o.d.handled&&!o.out&&!o.wait&&!o.live&&o.behind<12&&o.todo.length>1).map(o=>{
+    const near=o.d.area===v.d.area,start=Math.max(T+(near?12:24),o.eta(o.todo[0])+(near?8:18));
+    const etas=list.map((s,i)=>start+i*SVC),shift=list.length*6+(near?4:14),slip=(s,i)=>shift*Math.pow(.94,i);
+    const lateMoved=list.filter((s,i)=>etas[i]>s.to).length;
+    const own=o.todo.slice(1).filter((s,i)=>o.eta(s)<=s.to&&o.eta(s)+slip(s,i)>s.to).length,gain=list.reduce((a,s,i)=>a+v.eta(s)-etas[i],0)/list.length;
+    return{o,near,etas,slip,gain,lateMoved,own,cost:lateMoved*10+own*12+(start-T)/8+shift/20};
+  }).filter(p=>p.gain>=2||(v.sig&&p.lateMoved<list.length)).sort((a,b)=>a.cost-b.cost).slice(0,3).map(p=>({...p,base,list}));
+}
+function startMove(id){const v=V[id];openId=id;const can=[...v.late,...v.risk].filter(s=>v.live||s!==v.next),pre=[];
+  for(const s of can.slice(0,8))if(pre.length<3&&s.to>=T+14+pre.length*SVC)pre.push(s); // start with the ones that can still arrive in time
+  if(!pre.length)pre.push(...can.slice(0,2));moving={from:id,ids:new Set(pre.map(s=>s.id)),show:can.slice(0,8).map(s=>s.id),to:null};openDrawer(id,true)}
+function doMove(){
+  const v=V[moving.from],P=plans(v,moving.ids),p=P.find(q=>q.o.d.id===moving.to)||P[0];if(!p)return;
+  const a=v.d,b=p.o.d,ids=new Set(p.list.map(s=>s.id)),first=p.list[0];
+  const snap=[a,b].map(d=>({d,stops:d.stops.map(s=>({...s}))}));
+  a.stops=a.stops.filter(s=>!ids.has(s.id));
+  const n=p.list.length;let prev=T;
+  const rest=a.stops.filter(s=>s.act>T);
+  rest.forEach(s=>{const before=p.list.filter(m=>m.plan<s.plan).length;s.act=Math.max(prev+(prev===T?Math.min(3,s.act-T):4),s.act-before*SVC);s.adv=(s.adv||0)+before*SVC;prev=s.act});
+  const at=b.stops.indexOf(p.o.todo[0])+1;
+  const D=p.o.D;
+  b.stops.slice(at).forEach((s,i)=>{s.act+=p.slip(s,i)});
+  b.stops.splice(at,0,...p.list.map((s,i)=>({...s,moved:true,adv:p.o.last&&p.o.last.adv||0,plan:p.etas[i]-D,act:p.etas[i]+(R()*4-2)})));
+  moving=null;tick(true);
+  toast(`${pl(n,'stop')} moved from ${a.name} to ${b.name}. First arrival about ${hm(p.etas[0])}.`,()=>{snap.forEach(s=>{s.d.stops=s.stops})});
+  const f=$('#drawer [data-k="move"], #drawer [data-k="call"]');if(f)f.focus();
+}
+function moveHtml(v){
+  moving.show=moving.show.filter(id=>v.todo.some(s=>s.id===id));moving.ids.forEach(id=>{if(!moving.show.includes(id))moving.ids.delete(id)});
+  const P=plans(v,moving.ids);if(P.length&&!P.some(p=>p.o.d.id===moving.to))moving.to=P[0].o.d.id;
+  return`<div class="move"><h3>Stops to move</h3>${moving.show.length?moving.show.map(id=>{const s=v.todo.find(s=>s.id===id);return`<label><input type="checkbox" data-pick="${id}" data-k="p${id}" ${moving.ids.has(id)?'checked':''}><span>${esc(s.addr)}, ${s.code}<br><span class="sub">Promised by ${hm(s.to)}, ${v.sig?'arrival unknown':'now due '+hm(v.eta(s))}</span></span></label>`}).join(''):`<p class="sub">Nothing to move: ${esc(v.d.name.split(' ')[0])} is already on the way to the only late stop.</p>`}
+  <h3>Give them to</h3>${P.length?P.map(p=>{const d=p.o.d,n=p.list.length,ok=n-p.lateMoved;return`<label><input type="radio" name="to" data-to="${d.id}" data-k="t${d.id}" ${moving.to===d.id?'checked':''}><span><b>${esc(d.name)}</b>, ${AREAS[d.area]}<br><span class="sub">Arrives ${hm(p.etas[0])}${n>1?' to '+hm(p.etas[n-1]):''}. ${ok===n?(n===1?'In time':'All in time'):ok?`${ok} of ${n} in time`:'Still late'}${p.gain>=2&&!v.sig?`, about ${Math.round(p.gain)} min sooner`:''}. ${p.own?`Makes ${pl(p.own,'of their own stops','of their own stops')} late.`:'Own stops stay on time.'}</span></span></label>`}).join(''):`<p class="sub">${moving.ids.size?'No one could get there sooner. Try later stops in the list.':'Tick at least one stop to see who can take it.'}</p>`}
+  ${P.length?`<p style="margin-top:8px">Frees about ${P[0].list.length*SVC} min of ${esc(v.d.name.split(' ')[0])}\u2019s day.</p>`:''}
+  <div class="acts"><button class="btn main" data-domove data-k="domove" ${P.length?'':'disabled'}>Move ${pl(moving.ids.size,'stop')}</button><button class="btn" data-cancelmove data-k="cancelmove">Cancel</button></div></div>`;
+}
+function renderDrawer(){
+  if(openId===null)return;const v=V[openId],d=v.d,el=$('#drawer'),L=new Set(v.late),K=new Set(v.risk);
+  if(!el.firstChild)el.innerHTML='<div class="dh"></div><div class="db" tabindex="-1"></div>';
+  put(el.children[0],`<div><h2 id="dn">${esc(d.name)}</h2><p>${d.van}, ${AREAS[d.area]}, ${d.phone}</p></div><button data-close data-k="close">${icon('x')}Close</button>`);
+  const status=v.out?`Finished at ${hm(v.finish)}.`:v.wait?`At the depot. First stop at ${hm(d.stops[0].plan)}.`:v.lead?`${esc(v.lead)}. ${v.why}`:v.onBreak?'On a break.':v.behind>=10?`${v.behind} min behind plan.`:'Running to plan.';
+  const st=s=>v.done.includes(s)?(s.fail?`<b>Failed</b><br><span class="sub">${esc(s.fail)}</span>`:`Delivered ${hm(s.act)}${s.act>s.to?`<br><span class="b-red">${dur(Math.max(1,s.act-s.to))} late</span>`:''}`):v.sig?(L.has(s)?'<span class="b-red">Not confirmed</span>':'Waiting for signal'):L.has(s)?`<span class="b-red">Late, due ${hm(v.eta(s))}</span>`:K.has(s)?`<span class="b-amb">Due ${hm(v.eta(s))}, late</span>`:`Due ${hm(v.eta(s))}`;
+  const li=(s,i)=>`<li><span>${s.from<0?'':hm(s.to)}</span><span>${esc(s.addr)}, ${s.code}<br><span class="sub">${esc(s.who)}, ${pl(s.parcels,'parcel')}</span></span><span class="st">${st(s)}</span></li>`;
+  const top=el.children[1].scrollTop;
+  put(el.children[1],`<p class="now-is">${status}${v.out||v.wait?'':' '+impact(v)}</p>
+  <div class="acts"><a class="btn${moving?'':' main'}" href="${tel(d)}" data-k="call">${icon('phone')}Call ${esc(d.name.split(' ')[0])}</a>${(v.late.length+v.risk.length)&&!moving?`<button class="btn" data-move="${d.id}" data-k="move">Move stops</button>`:''}${d.handled?`<button class="btn" data-unhandle="${d.id}" data-k="hand">Put back in the list</button>`:v.flag?`<button class="btn" data-handle="${d.id}" data-k="hand">I\u2019m on it</button>`:''}</div>
+  ${moving?moveHtml(v):''}
+  <dl class="facts"><dt>Stops done</dt><dd>${v.done.length} of ${d.stops.length}</dd><dt>Failed</dt><dd>${v.failed.length}</dd><dt>${v.out?'Finished':'Expected finish'}</dt><dd>${hm(v.finish)}</dd>${v.last?`<dt>Last stop</dt><dd>${hm(v.last.act)}, ${esc(v.last.addr)}</dd>`:''}</dl>
+  ${v.todo.length?`<h3>Still to do, with promised time</h3><ol class="stops" style="margin-bottom:22px">${v.todo.map(li).join('')}</ol>`:''}
+  ${v.done.length?`<h3>Done, latest first</h3><ol class="stops">${[...v.done].reverse().map(li).join('')}</ol>`:''}`);
+  el.children[1].scrollTop=top;
+}
+const narrow=matchMedia('(max-width:720px)');
+function openDrawer(id,mv){
+  const el=$('#drawer');if(!el.classList.contains('open'))returnTo=document.activeElement&&document.activeElement.dataset.k?{row:document.activeElement.closest('[data-row]')?.id,k:document.activeElement.dataset.k}:null;
+  if(!mv)moving=null;openId=id;el.innerHTML='';el.classList.add('open');renderDrawer();renderBoard();
+  if(narrow.matches){el.setAttribute('aria-modal','true');$('main').inert=$('header').inert=true;document.body.style.overflow='hidden'}
+  const f=mv?el.querySelector('[data-pick],[data-domove]'):el.querySelector('[data-close]');if(f)f.focus({preventScroll:true});
+}
+function closeDrawer(){
+  const id=openId;openId=null;moving=null;$('#drawer').classList.remove('open');$('#drawer').removeAttribute('aria-modal');$('main').inert=$('header').inert=false;document.body.style.overflow='';renderBoard();
+  const r=returnTo,f=r&&((r.row?document.getElementById(r.row):document).querySelector?.(`[data-k="${CSS.escape(r.k)}"]`))||document.querySelector(`#row${id} .who`);if(f)f.focus({preventScroll:true});
+}
+
+/* ---------- actions ---------- */
+let undoFn=null,toastTimer;
+function toast(msg,undo){undoFn=undo;$('#toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-undo>Undo</button>':''}`;$('#toast').hidden=false;armToast()}
+function armToast(){clearTimeout(toastTimer);toastTimer=setTimeout(()=>{if($('#toast').matches(':hover,:focus-within'))armToast();else $('#toast').hidden=true},9000)}
+const stopById=id=>{for(const d of drivers){const s=d.stops.find(s=>s.id===id);if(s)return s}};
+function mark(ids,key,val,msg){ids.forEach(id=>{const s=stopById(id);if(s)s[key]=val});tick(true);toast(msg,()=>ids.forEach(id=>{const s=stopById(id);if(s)s[key]=key==='texted'?null:false}))}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a,[data-row]');if(!b)return;const x=b.dataset;
+  if(b.disabled||b.tagName==='A')return;
+  if('open'in x)openDrawer(+x.open);
+  else if('row'in x){if(!String(getSelection()))openDrawer(+x.row)}
+  else if('move'in x)startMove(+x.move);
+  else if('handle'in x){const d=drivers[x.handle],v=V[d.id],w=d.worse;d.handled={at:T,score:v.score};d.worse=false;tick(true);toast(`${d.name} is with you. They come back up the list if it gets worse.`,()=>{d.handled=null;d.worse=w})}
+  else if('unhandle'in x){const d=drivers[x.unhandle];d.handled=null;tick(true)}
+  else if('tab'in x){tab=x.tab;renderLate();$('#late').scrollTop=0}
+  else if('text'in x)mark([x.text],'texted',T,'Marked as texted with the new time.');
+  else if('rebook'in x)mark([x.rebook],'rebooked',true,'Rebooked for tomorrow.');
+  else if('bulk'in x){const L=entries(tab).map(e=>e.s);if(tab==='failed'){const i=L.filter(s=>!s.rebooked).map(s=>s.id);mark(i,'rebooked',true,`${pl(i.length,'delivery','deliveries')} rebooked for tomorrow.`)}else{const i=L.filter(s=>!s.texted).map(s=>s.id);mark(i,'texted',T,`${pl(i.length,'customer')} marked as texted.`)}}
+  else if('more'in x){$('.side').classList.toggle('all');renderLate()}
+  else if('seen'in x){seen=$('#since')._now;tick(true)}
+  else if('clear'in x){ui.q=ui.area='';$('#q').value='';$('#area').value='';renderBoard(true);$('#q').focus()}
+  else if('close'in x)closeDrawer();
+  else if('cancelmove'in x){moving=null;renderDrawer();$('#drawer [data-k="move"]')?.focus()}
+  else if('domove'in x)doMove();
+  else if('undo'in x){const f=undoFn;undoFn=null;$('#toast').hidden=true;if(f){f();tick(true)}}
+});
+document.addEventListener('change',e=>{const x=e.target.dataset;if('pick'in x){e.target.checked?moving.ids.add(x.pick):moving.ids.delete(x.pick);renderDrawer()}else if('to'in x){moving.to=+x.to;renderDrawer()}});
+$('#q').addEventListener('input',e=>{ui.q=e.target.value;renderBoard(true)});
+$('#area').innerHTML+=AREAS.map((a,i)=>`<option value="${i}">${a}</option>`).join('');
+$('#area').addEventListener('change',e=>{ui.area=e.target.value;renderBoard(true)});
+$('#sort').addEventListener('change',e=>{ui.sort=e.target.value;renderBoard(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&openId!==null){e.preventDefault();closeDrawer()}
+  if(narrow.matches&&openId!==null&&e.key==='Tab'){const f=[...$('#drawer').querySelectorAll('button:not(:disabled),a,input')],a=document.activeElement;if(e.shiftKey&&a===f[0]){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f[f.length-1]){e.preventDefault();f[0].focus()}}});
+['pointermove','pointerdown','keydown'].forEach(n=>$('#board').addEventListener(n,()=>lastTouch=Date.now(),{passive:true}));
+addEventListener('pointerdown',()=>pointerDown=true,true);['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>setTimeout(()=>pointerDown=false,0),true));
+$('#chart').addEventListener('pointermove',e=>{if(!series)return;const r=$('#chart').getBoundingClientRect(),f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),m=A0+f*(series.X1-A0),i=Math.round((m-A0)/series.step),mm=A0+i*series.step;
+  const fut=mm>T,tip=$('#tip');tip.textContent=`${hm(mm)}: ${fut?series.fc[i]+' expected':series.ac[i]+' done'}, ${series.pc[i]} planned`;tip.hidden=false;const w=tip.offsetWidth/2;tip.style.left=Math.max(w,Math.min(r.width-w,f*r.width))+'px';$('#cross')?.setAttribute('d',`M${f*480} 0V106`)});
+$('#chart').addEventListener('pointerleave',()=>{$('#tip').hidden=true;$('#cross')?.setAttribute('d','')});
+
+/* ---------- loop ---------- */
+function tick(force){
+  if(pointerDown&&!force)return;
+  const c=clock();if(c.day!==day){build(c.day);seen=null;announced=null;order=[];if(openId!==null)closeDrawer()}
+  T=c.t;$('#clock').textContent=hm(T);$('#clock').dateTime=hm(T);
+  V=drivers.map(d=>view(d,T));
+  for(const v of V){const h=v.d.handled;if(h&&v.flag&&v.score>h.score+30){v.d.handled=null;v.d.worse=true}else if(h&&!v.flag&&!v.late.length)v.d.handled=null;if(!v.flag)v.d.worse=false}
+  renderAxis();const E=renderLate();renderTop(E);renderBoard(force);renderDrawer();
+}
+build(clock().day);tick(true);setInterval(tick,2000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+})();
+</script>
+</body>
+</html>

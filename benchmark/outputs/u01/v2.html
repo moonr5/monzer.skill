@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expense approvals</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --sunken: #eef1f0;
+  --hover: #f4f7f6;
+  --selected: #e3efea;
+  --text: #17211d;
+  --muted: #55625c;
+  --border: #dce2df;
+  --border-strong: #7f8c86;
+  --accent: #0b6349;
+  --accent-hover: #084e39;
+  --accent-press: #063c2c;
+  --on-accent: #ffffff;
+  --warn-bg: #fdf3dc;
+  --warn-text: #7a4a00;
+  --danger: #b3261e;
+  --danger-hover: #931c15;
+  --danger-bg: #fcecea;
+  --paper: #fffefb;
+  --radius: 8px;
+  --control: 40px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 400 0.875rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
+  color: var(--text); background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+svg { flex: none; }
+
+.page { display: grid; grid-template-columns: clamp(340px, 30vw, 440px) minmax(0, 1fr); height: 100dvh; }
+
+/* List */
+.list-pane { display: flex; flex-direction: column; min-height: 0; border-inline-end: 1px solid var(--border); }
+.list-head { padding: 20px 20px 12px; display: grid; gap: 16px; border-bottom: 1px solid var(--border); }
+h1 { font-size: 1.375rem; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--sunken); border-radius: var(--radius); padding: 4px; }
+.tab { border: 0; background: none; height: 32px; border-radius: 4px; color: var(--muted); font-weight: 500; }
+.tab:hover { color: var(--text); }
+.tab[aria-pressed="true"] { background: var(--bg); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgb(23 33 29 / .16); }
+.search { position: relative; }
+.search svg { position: absolute; inset-inline-start: 12px; top: 12px; color: var(--muted); pointer-events: none; }
+.search input { width: 100%; height: var(--control); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 0 12px 0 36px; background: var(--bg); }
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.list-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding: 48px 0 8px; }
+
+.group-head { position: sticky; top: 0; z-index: 1; background: var(--bg); display: flex; align-items: center; min-height: 44px; padding-inline-end: 20px; border-bottom: 1px solid var(--border); }
+.group-head h2 { font-size: 0.8125rem; font-weight: 600; flex: 1; }
+.group-head.plain { padding-inline-start: 20px; }
+.group-head .sum { color: var(--muted); font-size: 0.8125rem; }
+.group-head label.all { flex: 1; display: flex; align-items: center; min-height: 44px; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+.group + .group { margin-top: 16px; border-top: 1px solid var(--border); }
+
+.row { position: relative; display: flex; border-bottom: 1px solid var(--border); }
+.row:hover { background: var(--hover); }
+.row.open { background: var(--selected); }
+.lead { flex: none; width: 48px; display: grid; place-items: center; }
+label.lead { cursor: pointer; }
+.lead.warn { color: var(--warn-text); align-items: start; padding-top: 14px; }
+input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.row-main { flex: 1; min-width: 0; border: 0; background: none; text-align: start; padding: 10px 20px 10px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; }
+.row.plain .row-main { padding-inline-start: 20px; }
+.row-main:focus-visible { outline-offset: -2px; border-radius: 4px; }
+.row-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-amt { font-weight: 600; text-align: end; }
+.row-sub { grid-column: 1 / -1; color: var(--muted); font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-flag { grid-column: 1 / -1; color: var(--warn-text); font-size: 0.8125rem; font-weight: 500; }
+.row-status { grid-column: 1 / -1; font-size: 0.8125rem; display: flex; align-items: center; gap: 4px; color: var(--accent); font-weight: 500; }
+.row-status.rejected { color: var(--danger); }
+
+.list-foot { border-top: 1px solid var(--border); padding: 12px 20px; display: grid; gap: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.list-foot:empty { display: none; }
+.bulk { display: flex; align-items: center; gap: 8px; }
+.bulk p { flex: 1; font-size: 0.8125rem; color: var(--muted); }
+.bulk strong { color: var(--text); display: block; font-size: 0.875rem; font-weight: 600; }
+
+/* Buttons */
+.btn { height: var(--control); padding: 0 16px; border-radius: var(--radius); border: 1px solid transparent; font-weight: 600; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.primary:active { background: var(--accent-press); }
+.btn.secondary { background: var(--bg); border-color: var(--border-strong); }
+.btn.secondary:hover { background: var(--hover); }
+.btn.secondary:active { background: var(--sunken); }
+.btn.danger { background: var(--danger); color: var(--on-accent); }
+.btn.danger:hover { background: var(--danger-hover); }
+.btn.ghost { background: none; color: var(--text); padding: 0 12px; }
+.btn.ghost:hover { background: var(--sunken); }
+.link { border: 0; background: none; padding: 0; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--accent-hover); }
+
+/* Detail */
+.detail-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+.back { display: none; }
+.detail-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); }
+.facts { padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.facts h2 { font-size: 1.125rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.amount { font-size: 2.25rem; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; margin-top: 4px; }
+.desc { font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere; text-wrap: pretty; }
+.facts dl { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px 16px; }
+.facts dt { color: var(--muted); }
+.facts dd { font-weight: 500; }
+.facts a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+.issue { background: var(--warn-bg); color: var(--warn-text); border-radius: var(--radius); padding: 12px 16px; display: flex; gap: 8px; }
+.issue svg { margin-top: 1px; }
+.issue strong { display: block; font-weight: 600; }
+.issue .link { color: inherit; }
+.issues { display: grid; gap: 8px; }
+.decision { border-radius: var(--radius); padding: 12px 16px; background: var(--selected); }
+.decision.rejected { background: var(--danger-bg); }
+.decision strong { font-weight: 600; }
+.decision p + p { margin-top: 4px; overflow-wrap: anywhere; }
+
+.receipt-area { background: var(--sunken); padding: 32px 24px; display: flex; flex-direction: column; align-items: center; }
+.paper { background: var(--paper); width: min(100%, 320px); padding: 28px 24px 32px; box-shadow: 0 1px 2px rgb(23 33 29 / .14), 0 8px 24px rgb(23 33 29 / .08); font: 400 0.8125rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; color: #26231d; }
+.paper .shop { text-align: center; }
+.paper h3 { font-size: 1rem; font-weight: 700; }
+.paper .line { display: flex; justify-content: space-between; gap: 16px; }
+.paper .line span:last-child { white-space: nowrap; }
+.paper .items { border-block: 1px dashed #8d877a; margin-block: 16px; padding-block: 12px; display: grid; gap: 4px; }
+.paper .total { font-size: 1.125rem; font-weight: 700; }
+.paper .total.off span:last-child { background: #ffe19a; box-shadow: 0 0 0 4px #ffe19a; }
+.paper .end { margin-top: 16px; }
+.paper.invoice { width: min(100%, 460px); padding: 40px 36px 56px; font-family: Georgia, "Times New Roman", serif; font-size: 0.875rem; }
+.paper.invoice .shop { text-align: start; }
+.paper.invoice h3 { font-size: 1.25rem; }
+.paper.invoice .items { border-block: 1px solid #bdb7a9; margin-block: 32px 16px; }
+.no-receipt { margin: auto; text-align: center; max-width: 280px; color: var(--muted); padding: 32px 0; }
+.no-receipt svg { display: block; margin: 0 auto 12px; }
+.no-receipt h3 { color: var(--text); font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+
+.actions { border-top: 1px solid var(--border); padding: 16px 32px; padding-bottom: max(16px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 24px; min-height: 73px; }
+.actions:empty { display: none; }
+.actions .btns { display: flex; gap: 12px; margin-inline-start: auto; }
+.actions .btns .btn { min-width: 112px; }
+.actions .btns .primary { min-width: 176px; }
+.notices { min-width: 0; display: grid; gap: 8px; }
+.notices:empty { display: none; }
+.notice { display: flex; align-items: center; gap: 8px; }
+.notice svg { color: var(--accent); }
+.notice span { min-width: 0; overflow-wrap: anywhere; }
+.notice .link { min-height: 32px; padding: 0 4px; }
+.notice.error { color: var(--danger); font-weight: 500; }
+.notice.error svg { color: inherit; }
+.actions.rejecting { display: block; }
+.actions.rejecting .notices { margin-bottom: 16px; }
+.reject { display: grid; gap: 8px; max-width: 720px; margin-inline-start: auto; }
+.reject label { font-weight: 600; }
+.reject textarea { width: 100%; min-height: 76px; resize: vertical; border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 8px 12px; background: var(--bg); }
+.reject textarea[aria-invalid="true"] { border-color: var(--danger); }
+.reject .err { color: var(--danger); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 32px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: 16px; background: var(--bg); font-size: 0.8125rem; font-weight: 500; }
+.chip:hover { background: var(--hover); }
+.reject .btns { margin-top: 8px; justify-content: flex-end; }
+
+/* Empty, error, loading */
+.blank { margin: auto; padding: 32px 24px; text-align: center; max-width: 360px; }
+.blank h2 { font-size: 1.125rem; font-weight: 600; margin-bottom: 4px; }
+.blank p { color: var(--muted); margin-bottom: 16px; text-wrap: pretty; }
+.list-scroll .blank { padding-top: 48px; }
+.sk { background: var(--sunken); border-radius: 4px; height: 12px; }
+.sk-row { padding: 14px 20px; display: grid; gap: 10px; border-bottom: 1px solid var(--border); }
+@media (prefers-reduced-motion: no-preference) {
+  .sk { animation: pulse 1.4s ease-in-out infinite alternate; }
+  .btn, .chip, .tab { transition: background-color .12s, color .12s; }
+}
+@keyframes pulse { to { opacity: .45; } }
+
+@media (min-width: 900px) { .list-foot .notices { display: none; } }
+@media (min-width: 900px) and (max-width: 1150px) {
+  .detail-body { grid-template-columns: minmax(270px, 1fr) minmax(0, 1fr); }
+  .facts { padding-inline: 24px; } .actions { padding-inline: 24px; }
+  .facts dl { grid-template-columns: 80px minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  :root { --control: 44px; }
+  .page { display: block; }
+  .list-pane, .detail-pane { height: 100dvh; }
+  .list-pane { border: 0; }
+  .page.on-detail .list-pane, .page:not(.on-detail) .detail-pane { display: none; }
+  .list-head { padding: 16px 16px 12px; gap: 12px; }
+  .tab { height: 40px; }
+  .search svg { top: 14px; }
+  .search input, .reject textarea { font-size: 1rem; }
+  .group-head, .row-main { padding-inline-end: 16px; }
+  .group-head.plain, .row.plain .row-main { padding-inline-start: 16px; }
+  .list-foot { padding-inline: 16px; }
+  .back { display: flex; align-items: center; border-bottom: 1px solid var(--border); padding: 4px; }
+  .detail-body { display: block; }
+  .facts { padding: 16px 16px 24px; gap: 16px; }
+  .receipt-area { padding: 24px 16px; }
+  .paper.invoice { padding: 28px 24px 40px; }
+  .actions { flex-direction: column; align-items: stretch; gap: 12px; padding: 12px 16px; padding-bottom: max(12px, env(safe-area-inset-bottom)); min-height: 0; }
+  .actions .btns { margin: 0; }
+  .actions .btns .btn { flex: 1; min-width: 0; }
+  .actions .btns .primary { flex: 2; }
+  .notice .link { min-height: 44px; padding: 0 8px; }
+  .chip { height: 40px; border-radius: 20px; }
+  .facts a, .issue .link { display: inline-block; padding-block: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+  <main class="list-pane" aria-labelledby="title">
+    <div class="list-head">
+      <h1 id="title">Expense approvals</h1>
+      <div class="tabs" role="group" aria-label="Show claims">
+        <button class="tab" id="tab-waiting" data-act="tab" data-tab="waiting"></button>
+        <button class="tab" id="tab-decided" data-act="tab" data-tab="decided">Decided</button>
+      </div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+        <input id="search" type="search" placeholder="Search person or description" aria-label="Search person or description" autocomplete="off">
+      </div>
+    </div>
+    <div class="list-scroll" id="list"></div>
+    <div class="list-foot" id="foot"></div>
+  </main>
+  <section class="detail-pane" id="detail" aria-label="Claim"></section>
+</div>
+<div class="sr" id="live" role="status"></div>
+
+<script>
+'use strict';
+
+/* ---------- Data (invented, in memory). Amounts are whole pence. ---------- */
+const pad = n => String(n).padStart(2, '0');
+const day = ago => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ago); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const MEALS = 'Meals', TRAVEL = 'Travel', HOTEL = 'Accommodation', SOFT = 'Software', OFFICE = 'Office supplies', TRAIN = 'Training';
+
+// shop, place, items [name, pence], invoice?
+const rec = (shop, place, items, invoice) => ({ shop, place, items, invoice: !!invoice });
+// id, person, days since purchase, days since submitted, category, pence claimed, description, receipt, decision
+const claim = (id, person, bought, sent, category, amount, description, receipt, decision) =>
+  ({ id: 'EX-' + id, person, date: day(bought), submitted: day(sent), category, amount, description, receipt: receipt || null, status: 'waiting', ...decision });
+const approved = (ago, paidAgo) => ({ status: 'approved', decidedOn: day(ago), paidOn: paidAgo == null ? null : day(paidAgo) });
+const rejected = (ago, reason) => ({ status: 'rejected', decidedOn: day(ago), reason });
+
+const SEED = [
+  claim(1041, 'Tom Whitfield', 12, 9, TRAVEL, 8640, 'Return train to Leeds for the Harlow site survey', rec('Northline Rail', 'Kings Cross, London', [['Anytime day return', 8640]])),
+  claim(1042, 'Priya Nair', 11, 8, MEALS, 6450, 'Dinner with two people from Harlow after the survey', rec('The Copper Pan', 'Wellington St, Leeds', [['3 × main course', 3750], ['3 × soft drink', 900]])),
+  claim(1043, 'Maximiliana Oyelaran-Featherstonehaugh', 10, 8, HOTEL, 28800, 'Two nights in Leeds for the Harlow workshops, booked late because the dates moved. The usual hotel was full, so this one is closer to the client’s office and includes breakfast.', rec('Aire House Hotel', 'Neville St, Leeds', [['2 nights, single room', 25800], ['2 × breakfast', 3000]], true)),
+  claim(1044, 'Bo Li', 9, 7, OFFICE, 2399, 'USB-C dock cable for the meeting room', rec('Cable & Key', 'Tottenham Court Rd, London', [['USB-C cable 2 m', 1899], ['Adapter', 500]])),
+  claim(1045, 'Daniel Osei', 9, 7, TRAVEL, 3420, 'Taxi from the airport, landed after the last train', null),
+  claim(1046, 'Layla Haddad', 8, 6, MEALS, 1875, 'Lunch with a candidate for the design role', rec('Fig & Barley', 'Exmouth Market, London', [['2 × lunch set', 1590], ['Tea', 285]])),
+  claim(1047, 'Tom Whitfield', 8, 6, MEALS, 940, 'Breakfast before the 7:03 train', rec('Platform Bakery', 'Kings Cross, London', [['Breakfast roll', 595], ['Flat white', 345]])),
+  claim(1048, 'Sofia Marques', 7, 5, SOFT, 14400, 'Annual licence for the diagram tool used on the Harlow project', rec('Plotwise Ltd', 'Invoice PW-20817', [['Plotwise Pro, 1 seat, 12 months', 12000], ['VAT 20%', 2400]], true)),
+  claim(1049, 'Priya Nair', 13, 5, TRAVEL, 5280, 'Return train to Reading, supplier meeting', rec('Northline Rail', 'Paddington, London', [['Off-peak return', 5280]])),
+  claim(1050, 'Hannah Becker', 6, 5, OFFICE, 3165, 'Whiteboard pens and flipchart paper for the planning day', rec('Marlow Stationers', 'High Holborn, London', [['Flipchart pad × 2', 2190], ['Whiteboard pens', 975]])),
+  claim(1051, 'Imran Qureshi', 6, 4, TRAIN, 19500, 'One-day accessibility testing course', rec('Clearway Training', 'Invoice 3391', [['Accessibility testing, 1 day', 16250], ['VAT 20%', 3250]], true)),
+  claim(1052, 'Daniel Osei', 5, 4, MEALS, 2230, 'Working lunch, contract review with Finch Legal', rec('Olive Street Kitchen', 'Chancery Lane, London', [['2 × lunch', 1980], ['Water', 250]])),
+  claim(1053, 'Layla Haddad', 5, 3, TRAVEL, 1460, 'Bus and tram for user interviews in Croydon', rec('City Transit', 'East Croydon', [['Day travelcard', 1460]])),
+  claim(1054, 'Hannah Becker', 4, 3, MEALS, 7815, 'Pizza for the team, release evening', rec('Forno Nove', 'Clerkenwell, London', [['5 × pizza', 6225], ['Drinks', 1590]])),
+  claim(1055, 'Bo Li', 4, 2, TRAVEL, 2140, 'Taxi with the demo screens to the Finch office', rec('Metro Cabs', 'London', [['Fare', 2140]])),
+  claim(1056, 'Sofia Marques', 3, 1, MEALS, 1285, 'Lunch at the client’s office, their kitchen was closed', rec('Greenleaf Deli', 'Holborn, London', [['Salad bowl', 895], ['Juice', 390]])),
+  claim(1057, 'Imran Qureshi', 2, 0, OFFICE, 4599, 'Replacement keyboard, the old one lost two keys', rec('Cable & Key', 'Tottenham Court Rd, London', [['Keyboard, UK layout', 4599]])),
+
+  claim(1031, 'Priya Nair', 13, 12, TRAVEL, 5280, 'Train to Reading and back', rec('Northline Rail', 'Paddington, London', [['Off-peak return', 5280]]), approved(10, 6)),
+  claim(1040, 'Hannah Becker', 7, 6, TRAVEL, 1890, 'Taxi to the print shop with the event banners', rec('Metro Cabs', 'London', [['Fare', 1890]]), approved(3)),
+  claim(1039, 'Imran Qureshi', 9, 7, MEALS, 4320, 'Drinks after work', rec('The Lamplighter', 'Farringdon, London', [['Bar tab', 4320]]), rejected(3, 'This isn’t covered by our expense policy.')),
+  claim(1034, 'Tom Whitfield', 14, 12, OFFICE, 1250, 'Notebooks for site visits', rec('Marlow Stationers', 'High Holborn, London', [['Notebook A5 × 5', 1250]]), approved(10, 6)),
+  claim(1033, 'Sofia Marques', 15, 12, TRAVEL, 6710, 'Return train to Bristol, Finch kickoff', rec('Northline Rail', 'Paddington, London', [['Off-peak return', 6710]]), approved(10, 6)),
+];
+
+/* ---------- Stand-in for the server ----------
+   ?demo=slow | load-error | empty | save-error  (save-error: each first save fails, a retry works) */
+const demo = new URLSearchParams(location.search).get('demo');
+let loadTries = 0;
+const failedOnce = new Set();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const api = {
+  async load() {
+    if (demo === 'slow') await wait(4000);
+    if (demo === 'load-error' && loadTries++ === 0) { await wait(300); throw new Error('load'); }
+    return demo === 'empty' ? SEED.filter(c => c.status !== 'waiting') : SEED;
+  },
+  async save(id) {
+    await wait(350);
+    if (demo === 'save-error' && !failedOnce.has(id)) { failedOnce.add(id); throw new Error('save'); }
+  }
+};
+
+/* ---------- State ---------- */
+const S = {
+  phase: 'loading', claims: [], tab: 'waiting', id: null, query: '',
+  selected: new Set(), rejecting: null, rejectError: false, drafts: {},
+  last: null,        // latest decision: { text, changes } for Undo
+  failed: []         // changes that were not saved, for Try again
+};
+const $ = id => document.getElementById(id);
+const narrow = matchMedia('(max-width: 899px)');
+const byId = id => S.claims.find(c => c.id === id);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const gbp = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
+const money = p => gbp.format(p / 100);
+const asDate = iso => new Date(iso + 'T12:00:00');
+const thisYear = new Date().getFullYear();
+const fmtDate = iso => { const d = asDate(iso); return new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', ...(d.getFullYear() !== thisYear && { year: 'numeric' }) }).format(d); };
+const shortDate = iso => new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(asDate(iso));
+const daysAgo = iso => Math.round((asDate(day(0)) - asDate(iso)) / 864e5);
+const relDay = iso => { const n = daysAgo(iso); return n <= 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`; };
+const onDay = iso => daysAgo(iso) <= 1 ? relDay(iso) : 'on ' + fmtDate(iso);
+const count = n => `${n} ${n === 1 ? 'claim' : 'claims'}`;
+const sum = list => list.reduce((t, c) => t + c.amount, 0);
+const first = person => person.split(' ')[0];
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const receiptTotal = c => c.receipt ? c.receipt.items.reduce((t, i) => t + i[1], 0) : null;
+
+/* What makes a claim need a closer look. One place, used by the list, the detail and the reject reasons. */
+function issues(c) {
+  const out = [];
+  if (!c.receipt) {
+    out.push({ short: 'No receipt', title: 'No receipt', text: `${first(c.person)} didn’t attach one.`, chip: 'No receipt',
+      reason: 'There is no receipt. Please attach it and submit the claim again.' });
+  } else if (receiptTotal(c) !== c.amount) {
+    const t = receiptTotal(c), diff = Math.abs(c.amount - t), dir = c.amount > t ? 'more' : 'less';
+    out.push({ short: `Claimed ${money(diff)} ${dir} than the receipt`, title: `Claimed ${money(diff)} ${dir} than the receipt`,
+      text: `The receipt total is ${money(t)}.`, chip: 'Amount doesn’t match',
+      reason: `The receipt shows ${money(t)} but the claim is for ${money(c.amount)}. Please correct the amount and submit it again.` });
+  }
+  const twin = S.claims.find(o => o !== c && o.status !== 'rejected' && o.person === c.person && o.date === c.date && o.amount === c.amount && o.category === c.category);
+  if (twin) {
+    out.push({ short: 'Possible duplicate', title: 'Possible duplicate', twin,
+      text: `Same person, date, category and amount as a claim ${twin.status === 'approved' ? `you approved ${onDay(twin.decidedOn)}` : 'that is also waiting'}.`,
+      chip: 'Duplicate', reason: `This looks like the same expense as ${twin.id}. If it is a separate one, please explain and submit it again.` });
+  }
+  return out;
+}
+
+function visible() {
+  const q = fold(S.query.trim());
+  const hit = S.claims.filter(c => (S.tab === 'waiting') === (c.status === 'waiting') &&
+    (!q || fold(`${c.person} ${c.description} ${c.category} ${c.id}`).includes(q)));
+  if (S.tab === 'decided') return hit.sort((a, b) => b.decidedOn.localeCompare(a.decidedOn) || (b.seq || 0) - (a.seq || 0) || b.id.localeCompare(a.id));
+  hit.sort((a, b) => a.submitted.localeCompare(b.submitted) || a.id.localeCompare(b.id));
+  return [...hit.filter(c => issues(c).length), ...hit.filter(c => !issues(c).length)];
+}
+function current() {
+  const c = S.id && byId(S.id);
+  if (c && (S.tab === 'waiting') === (c.status === 'waiting')) return c;
+  return narrow.matches ? null : visible()[0] || null;
+}
+
+/* ---------- Address: #/waiting, #/decided or #/EX-1042 ---------- */
+function setRoute(push) {
+  const hash = '#/' + (S.id || S.tab);
+  if (location.hash !== hash) history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + location.search + hash);
+}
+function readRoute() {
+  const key = location.hash.slice(2), c = byId(key);
+  S.rejecting = null;
+  if (c) { S.id = c.id; S.tab = c.status === 'waiting' ? 'waiting' : 'decided'; }
+  else { S.id = null; S.tab = key === 'decided' ? 'decided' : 'waiting'; }
+}
+
+/* ---------- Views ---------- */
+const ICON = {
+  warn: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 1.5 13.5h13L8 2Z"/><path d="M8 6.5v3M8 11.6v.1"/></svg>',
+  check: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5"/></svg>',
+  cross: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>',
+  back: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>',
+  file: '<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h18v24l-3-2-3 2-3-2-3 2-3-2-3 2V4Z"/><path d="m13 11 6 6M19 11l-6 6"/></svg>'
+};
+
+function rowHtml(c, openId) {
+  const flags = issues(c), waiting = c.status === 'waiting', on = c.id === openId;
+  const lead = !waiting ? '' : flags.length
+    ? `<span class="lead warn">${ICON.warn}</span>`
+    : `<label class="lead"><input type="checkbox" id="sel-${c.id}" data-act="select" data-id="${c.id}" ${S.selected.has(c.id) ? 'checked' : ''} aria-label="Select ${esc(c.person)}, ${money(c.amount)}"></label>`;
+  return `<li class="row${on ? ' open' : ''}${waiting ? '' : ' plain'}">${lead}
+    <button class="row-main" id="row-${c.id}" data-act="open" data-id="${c.id}" ${on ? 'aria-current="true"' : ''}>
+      <span class="row-name">${esc(c.person)}</span><span class="row-amt num">${money(c.amount)}</span>
+      <span class="row-sub">${shortDate(c.date)} · ${esc(c.category)} · ${esc(c.description)}</span>
+      ${waiting ? flags.map(f => `<span class="row-flag">${esc(f.short)}</span>`).join('')
+        : `<span class="row-status ${c.status}">${c.status === 'approved' ? ICON.check + 'Approved' : ICON.cross + 'Rejected'} ${relDay(c.decidedOn)}</span>`}
+    </button></li>`;
+}
+
+function listHtml(open) {
+  if (S.phase === 'loading') return `<div aria-hidden="true">${'<div class="sk-row"><div class="sk" style="width:55%"></div><div class="sk" style="width:85%"></div></div>'.repeat(9)}</div>`;
+  if (S.phase === 'error') return `<div class="blank"><h2>Claims didn’t load</h2><p>Nothing has been changed. Check your connection and try again.</p><button class="btn secondary" id="reload" data-act="reload">Load claims again</button></div>`;
+  const list = visible(), openId = open && open.id;
+  if (!list.length) {
+    if (S.query.trim()) return `<div class="blank"><h2>No match</h2><p>No ${S.tab} claims match “${esc(S.query.trim())}”.</p><button class="btn secondary" id="clear-search" data-act="clear-search">Clear search</button></div>`;
+    return S.tab === 'waiting'
+      ? `<div class="blank"><h2>Nothing waiting</h2><p>New claims from your team will appear here.</p></div>`
+      : `<div class="blank"><h2>No decisions yet</h2><p>Claims you approve or reject will appear here.</p></div>`;
+  }
+  if (S.tab === 'decided') return `<ul aria-label="Decided claims">${list.map(c => rowHtml(c, openId)).join('')}</ul>`;
+  const look = list.filter(c => issues(c).length), clean = list.filter(c => !issues(c).length);
+  return (look.length ? `<div class="group"><div class="group-head plain"><h2>Look closer (${look.length})</h2><span class="sum num">${money(sum(look))}</span></div><ul>${look.map(c => rowHtml(c, openId)).join('')}</ul></div>` : '') +
+    (clean.length ? `<div class="group"><div class="group-head"><label class="all"><span class="lead"><input type="checkbox" id="sel-all" data-act="select-all" aria-label="Select all ${clean.length} claims where the receipt matches"></span><h2>Receipt matches (${clean.length})</h2></label><span class="sum num">${money(sum(clean))}</span></div><ul>${clean.map(c => rowHtml(c, openId)).join('')}</ul></div>` : '');
+}
+
+function noticesHtml(where) {
+  const err = S.failed.length ? `<div class="notice error">${ICON.warn}<span>${S.failed.length === 1 ? `The change to ${esc(byId(S.failed[0].id).person)}’s claim wasn’t saved.` : `${S.failed.length} changes weren’t saved.`}</span><button class="link" id="retry-${where}" data-act="retry">Try again</button></div>` : '';
+  const ok = S.last && !S.rejecting ? `<div class="notice">${S.last.icon === 'rejected' ? ICON.cross : ICON.check}<span class="num">${esc(S.last.text)}</span><button class="link" id="undo-${where}" data-act="undo">Undo</button></div>` : '';
+  return err || ok ? `<div class="notices">${err}${ok}</div>` : '';
+}
+
+function footHtml() {
+  if (S.phase !== 'ready') return '';
+  const sel = S.claims.filter(c => S.selected.has(c.id)), shown = new Set(visible().map(c => c.id));
+  const hidden = sel.filter(c => !shown.has(c.id)).length;
+  const bulk = sel.length && S.tab === 'waiting' ? `<div class="bulk"><p><strong class="num">${sel.length} selected</strong><span class="num">${money(sum(sel))}${hidden ? ` · ${hidden} not shown` : ''}</span></p>
+    <button class="btn ghost" id="bulk-clear" data-act="clear-selection">Clear</button><button class="btn primary" id="bulk-approve" data-act="approve-selected">Approve ${sel.length}</button></div>` : '';
+  return (narrow.matches ? noticesHtml('list') : '') + bulk;
+}
+
+function receiptHtml(c) {
+  const r = c.receipt;
+  if (!r) return `<div class="no-receipt">${ICON.file}<h3>No receipt</h3><p>${esc(first(c.person))} submitted this claim without one.</p></div>`;
+  const total = receiptTotal(c);
+  return `<article class="paper${r.invoice ? ' invoice' : ''}" aria-label="Receipt from ${esc(r.shop)}">
+    <div class="shop"><h3>${esc(r.shop)}</h3><p>${esc(r.place)}</p><p>${asDate(c.date).toLocaleDateString('en-GB')}</p></div>
+    <div class="items">${r.items.map(([n, p]) => `<div class="line"><span>${esc(n)}</span><span class="num">${money(p)}</span></div>`).join('')}</div>
+    <div class="line total${total !== c.amount ? ' off' : ''}"><span>Total</span><span class="num">${money(total)}</span></div>
+    <p class="end">Paid by card</p></article>`;
+}
+
+function detailHtml(c) {
+  if (S.phase === 'loading') return `<div class="facts" aria-hidden="true"><div class="sk" style="width:180px"></div><div class="sk" style="width:140px;height:36px"></div><div class="sk" style="width:320px"></div><div class="sk" style="width:260px"></div></div>`;
+  if (S.phase === 'error') return '';
+  if (!c) {
+    const done = S.tab === 'waiting' && !S.query.trim();
+    return `<div class="blank">${done ? `<h2 id="claim-title" tabindex="-1">You’re done</h2><p>Every claim has a decision.</p><button class="btn secondary" id="see-decided" data-act="tab" data-tab="decided">See decided claims</button>` : ''}</div>
+      ${noticesHtml('pane') ? `<div class="actions">${noticesHtml('pane')}</div>` : ''}`;
+  }
+  const waiting = c.status === 'waiting', flags = waiting ? issues(c) : [], who = first(c.person);
+  const mail = `mailto:${fold(c.person).replace(/[^a-z]+/g, '.')}@example.com?subject=${encodeURIComponent(`Your expense claim ${c.id}, ${money(c.amount)}`)}`;
+  const decision = waiting ? '' : `<div class="decision ${c.status}"><p><strong>${c.status === 'approved' ? 'Approved' : 'Rejected'} ${onDay(c.decidedOn)}</strong></p>${
+    c.status === 'rejected' ? `<p>${esc(c.reason)}</p>` : `<p>${c.paidOn ? `Paid ${onDay(c.paidOn)}. Ask finance to correct it.` : 'Not paid yet.'}</p>`}</div>`;
+  let bar;
+  if (waiting && S.rejecting === c.id) {
+    const chips = [...flags, { chip: 'Not covered by policy', reason: 'This isn’t covered by our expense policy.' }, { chip: 'Needs more detail', reason: 'Please say what this was for and who was there, then submit it again.' }];
+    bar = `<div class="actions rejecting">${noticesHtml('pane')}<form class="reject" id="reject-form" novalidate>
+      <label for="reason">Why are you rejecting it? ${esc(who)} will see this.</label>
+      <div class="chips">${chips.map((x, i) => `<button type="button" class="chip" id="chip-${i}" data-act="chip" data-reason="${esc(x.reason)}">${esc(x.chip)}</button>`).join('')}</div>
+      <textarea id="reason" rows="3" ${S.rejectError ? 'aria-invalid="true" aria-describedby="reason-err"' : ''}>${esc(S.drafts[c.id] || '')}</textarea>
+      ${S.rejectError ? `<p class="err" id="reason-err">Write a reason so ${esc(who)} knows what to do next.</p>` : ''}
+      <div class="btns"><button type="button" class="btn secondary" id="reject-cancel" data-act="reject-cancel">Cancel</button><button class="btn danger" id="reject-send">Reject claim</button></div></form></div>`;
+  } else if (waiting) {
+    bar = `<div class="actions">${noticesHtml('pane')}<div class="btns"><button class="btn secondary" id="reject" data-act="reject">Reject…</button><button class="btn primary num" id="approve" data-act="approve">Approve ${money(c.amount)}</button></div></div>`;
+  } else {
+    const n = noticesHtml('pane'), b = c.paidOn ? '' : `<div class="btns"><button class="btn secondary" id="reopen" data-act="reopen">Move back to waiting</button></div>`;
+    bar = n || b ? `<div class="actions">${n}${b}</div>` : '';
+  }
+  return `<div class="back"><button class="btn ghost" id="back" data-act="back">${ICON.back}${S.tab === 'waiting' ? 'Waiting' : 'Decided'}</button></div>
+    <div class="detail-body" id="detail-body"><div class="facts">
+      <div><h2 id="claim-title" tabindex="-1">${esc(c.person)}</h2><p class="amount num">${money(c.amount)}</p></div>
+      ${decision}
+      ${flags.length ? `<div class="issues">${flags.map(f => `<div class="issue">${ICON.warn}<div><strong>${esc(f.title)}</strong>${esc(f.text)}${f.twin ? ` <button class="link" id="twin" data-act="open" data-id="${f.twin.id}">See ${f.twin.id}</button>` : ''}</div></div>`).join('')}</div>` : ''}
+      <p class="desc">${esc(c.description)}</p>
+      <dl><dt>Date</dt><dd>${fmtDate(c.date)}</dd><dt>Category</dt><dd>${esc(c.category)}</dd><dt>Submitted</dt><dd>${relDay(c.submitted).replace(/^./, m => m.toUpperCase())}</dd><dt>Claim</dt><dd>${c.id}</dd></dl>
+      ${waiting ? `<p><a id="mail" href="${esc(mail)}">Ask ${esc(who)} a question</a></p>` : ''}
+    </div><div class="receipt-area">${receiptHtml(c)}</div></div>${bar}`;
+}
+
+let shownId, shownAt = 0;
+function render() {
+  const el = document.activeElement, focusId = el && el.id;
+  const caret = el && el.id === 'reason' ? [el.selectionStart, el.selectionEnd] : null;
+  const c = current(), body = $('detail-body'), keep = c && c.id === shownId && body ? body.scrollTop : 0;
+
+  $('page').classList.toggle('on-detail', narrow.matches && !!c);
+  const n = S.claims.filter(x => x.status === 'waiting').length;
+  $('tab-waiting').textContent = S.phase === 'ready' && n ? `Waiting (${n})` : 'Waiting';
+  for (const t of ['waiting', 'decided']) $('tab-' + t).setAttribute('aria-pressed', S.tab === t);
+  $('list').setAttribute('aria-busy', S.phase === 'loading');
+  $('list').innerHTML = listHtml(c);
+  $('foot').innerHTML = footHtml();
+  $('detail').innerHTML = detailHtml(c);
+
+  const all = $('sel-all');
+  if (all) {
+    const clean = visible().filter(x => !issues(x).length), on = clean.filter(x => S.selected.has(x.id)).length;
+    all.checked = on === clean.length; all.indeterminate = on > 0 && on < clean.length;
+  }
+  if ($('detail-body')) $('detail-body').scrollTop = keep;
+  if ((c && c.id) !== shownId) { shownId = c && c.id; shownAt = performance.now(); }
+  if (focusId && $(focusId) && document.activeElement !== $(focusId)) {
+    $(focusId).focus({ preventScroll: true });
+    if (caret) $(focusId).setSelectionRange(...caret);
+  }
+}
+const say = text => { $('live').textContent = text; };
+function focusOn(id) { const e = $(id); if (e) e.focus({ preventScroll: true }); }
+function revealRow() { const c = current(), r = c && $('row-' + c.id); if (r) r.scrollIntoView({ block: 'nearest' }); }
+
+/* ---------- Changing a decision ----------
+   The screen changes at once and the save runs behind it. If a save fails, that claim goes back
+   to how it was and "Try again" repeats it. A newer change to the same claim wins over an older one. */
+const FIELDS = ['status', 'decidedOn', 'reason', 'paidOn', 'seq'];
+const snap = c => Object.fromEntries(FIELDS.map(k => [k, c[k]]));
+let seq = 0;
+function apply(changes) {
+  const undo = changes.map(({ id }) => ({ id, to: snap(byId(id)) }));
+  S.failed = S.failed.filter(f => !changes.some(x => x.id === f.id));
+  changes.forEach(({ id, to }, i) => {
+    const c = byId(id), before = undo[i].to, v = c.version = (c.version || 0) + 1;
+    Object.assign(c, to);
+    S.selected.delete(id);
+    api.save(id, to).catch(() => {
+      if (c.version !== v) return;
+      Object.assign(c, before);
+      S.failed.push({ id, to });
+      if (S.last && S.last.changes.some(x => x.id === id)) {
+        const left = S.last.changes.filter(x => x.id !== id);
+        S.last = left.length ? { icon: 'approved', text: `Approved ${count(left.length)}`, changes: left } : null;
+      }
+      render();
+      say(`The change to ${c.person}’s claim wasn’t saved.`);
+    });
+  });
+  return undo;
+}
+function decide(ids, status, reason) {
+  ids = ids.filter(id => byId(id).status === 'waiting');
+  if (!ids.length) return;
+  const order = visible().map(c => c.id), open = current(), list = ids.map(byId);
+  const undo = apply(ids.map(id => ({ id, to: { status, reason, decidedOn: day(0), paidOn: null, seq: ++seq } })));
+  const verb = status === 'approved' ? 'Approved' : 'Rejected';
+  S.last = { icon: status, changes: undo, text: ids.length === 1 ? `${verb} ${list[0].person}, ${money(list[0].amount)}` : `${verb} ${count(ids.length)}, ${money(sum(list))}` };
+  S.rejecting = null; S.rejectError = false;
+  if (open && ids.includes(open.id)) {           // move on to the next one in the list
+    const left = order.filter(id => byId(id).status === 'waiting'), at = order.indexOf(open.id);
+    S.id = left.find(id => order.indexOf(id) > at) || left[0] || null;
+  }
+  setRoute(false); render(); revealRow();
+  const next = current();
+  if (next || !narrow.matches) focusOn('claim-title'); else focusOn('undo-list');
+  say(`${S.last.text}. ${next ? `Next: ${next.person}, ${money(next.amount)}` : visible().length ? '' : 'Nothing left in this list.'}`);
+}
+
+const ACT = {
+  tab(b) { S.tab = b.dataset.tab; S.id = null; S.rejecting = null; S.last = null; $('list').scrollTop = 0; setRoute(false); render(); focusOn('tab-' + S.tab); },
+  open(b) {
+    const c = byId(b.dataset.id), fromTwin = b.id === 'twin';
+    S.id = c.id; S.tab = c.status === 'waiting' ? 'waiting' : 'decided';
+    if (fromTwin) S.query = $('search').value = '';
+    if (S.rejecting !== c.id) { S.rejecting = null; S.rejectError = false; }
+    setRoute(narrow.matches || fromTwin); render();
+    if (narrow.matches || fromTwin) { revealRow(); focusOn('claim-title'); }
+  },
+  back() {
+    const id = S.id; S.id = null; S.rejecting = null; setRoute(false); render();
+    const r = $('row-' + id); if (r) { r.scrollIntoView({ block: 'nearest' }); r.focus({ preventScroll: true }); }
+  },
+  select(b) { S.selected[b.checked ? 'add' : 'delete'](b.dataset.id); render(); },
+  'select-all'(b) { visible().filter(c => !issues(c).length).forEach(c => S.selected[b.checked ? 'add' : 'delete'](c.id)); render(); },
+  'clear-selection'() { S.selected.clear(); render(); focusOn('sel-all'); },
+  'approve-selected'() { decide([...S.selected], 'approved'); },
+  approve() {
+    if (performance.now() - shownAt < 450) return;   // second half of a double click must not approve the next claim
+    decide([current().id], 'approved');
+  },
+  reject() { const c = current(); S.id = c.id; S.rejecting = c.id; S.rejectError = false; setRoute(false); render(); focusOn('reason'); },
+  'reject-cancel'() { S.rejecting = null; S.rejectError = false; render(); focusOn('reject'); },
+  chip(b) {
+    const t = $('reason'), v = t.value.trim(), canned = [...document.querySelectorAll('.chip')].map(x => x.dataset.reason);
+    t.value = !v || canned.includes(v) ? b.dataset.reason : v.includes(b.dataset.reason) ? v : `${v} ${b.dataset.reason}`;
+    S.drafts[S.rejecting] = t.value; S.rejectError = false; render(); focusOn('reason');
+    $('reason').setSelectionRange(t.value.length, t.value.length);
+  },
+  undo() {
+    const back = S.last.changes; S.last = null;
+    const wasRejected = back.length === 1 && byId(back[0].id).status === 'rejected';
+    apply(back);
+    S.tab = 'waiting'; S.rejectError = false;
+    if (back.length === 1) { S.id = back[0].id; S.rejecting = wasRejected ? S.id : null; }
+    else { S.rejecting = null; if (narrow.matches) S.id = null; back.forEach(x => S.selected.add(x.id)); }
+    setRoute(false); render(); revealRow();
+    focusOn(wasRejected ? 'reason' : back.length > 1 ? 'bulk-approve' : 'claim-title');
+    say(`Undone. ${count(back.length)} back in Waiting.`);
+  },
+  reopen() {
+    const c = current(); if (c.status === 'rejected') S.drafts[c.id] = c.reason;
+    apply([{ id: c.id, to: { status: 'waiting', reason: undefined, decidedOn: undefined, paidOn: null, seq: undefined } }]);
+    S.last = null; S.tab = 'waiting'; S.id = c.id; S.query = $('search').value = '';
+    setRoute(false); render(); revealRow(); focusOn('claim-title'); say(`${c.person}’s claim is back in Waiting.`);
+  },
+  retry() {
+    const again = S.failed, open = current();
+    const undo = apply(again);
+    if (again.every(x => x.to.status !== 'waiting')) {
+      const list = again.map(x => byId(x.id)), verb = list.every(c => c.status === 'approved') ? 'Approved' : list.every(c => c.status === 'rejected') ? 'Rejected' : 'Decided';
+      S.last = { icon: list[0].status, changes: undo, text: list.length === 1 ? `${verb} ${list[0].person}, ${money(list[0].amount)}` : `${verb} ${count(list.length)}, ${money(sum(list))}` };
+    }
+    if (open && again.some(x => x.id === open.id)) S.id = null;
+    if (S.rejecting && byId(S.rejecting).status !== 'waiting') S.rejecting = null;
+    setRoute(false); render(); focusOn('claim-title');
+  },
+  'clear-search'() { S.query = $('search').value = ''; render(); focusOn('search'); },
+  reload() { load(); }
+};
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b && b.type !== 'checkbox') ACT[b.dataset.act](b);
+});
+document.addEventListener('change', e => { if (e.target.type === 'checkbox') ACT[e.target.dataset.act](e.target); });
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const id = S.rejecting, reason = $('reason').value.trim();
+  if (!reason) { S.rejectError = true; render(); focusOn('reason'); return; }
+  S.drafts[id] = reason;
+  decide([id], 'rejected', reason);
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'search') { S.query = e.target.value; $('list').scrollTop = 0; render(); }
+  if (e.target.id === 'reason') {
+    S.drafts[S.rejecting] = e.target.value;
+    if (S.rejectError && e.target.value.trim()) { S.rejectError = false; render(); }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.rejecting && e.target.closest('#reject-form')) { e.preventDefault(); ACT['reject-cancel'](); }
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.target.classList.contains('row-main')) {
+    const rows = [...document.querySelectorAll('.row-main')], next = rows[rows.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1)];
+    if (next) { e.preventDefault(); next.focus(); }
+  }
+});
+addEventListener('popstate', () => { if (S.phase === 'ready') { readRoute(); render(); revealRow(); } });
+narrow.addEventListener('change', () => { render(); });
+
+async function load() {
+  S.phase = 'loading';
+  const slow = setTimeout(render, 200);            // no skeleton flash on a fast load
+  try { S.claims = await api.load(); S.phase = 'ready'; readRoute(); }
+  catch { S.phase = 'error'; }
+  clearTimeout(slow); render(); revealRow();
+  if (S.phase === 'error') say('Claims didn’t load.');
+}
+load();
+</script>
+</body>
+</html>

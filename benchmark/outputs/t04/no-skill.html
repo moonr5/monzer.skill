@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book an appointment | Alder Street Dental</title>
+<meta name="description" content="Book a dental appointment at Alder Street Dental, Leeds.">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1c19" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#fff; --soft:#eef5f2; --open:#d2eee2; --ink:#14332c; --muted:#4d645e; --line:#cddbd6; --edge:#718a83;
+  --mint:#b9f0da; --on-mint:#0c2f27; --act:#14503f; --on-act:#fff; --act-press:#0d3b2e;
+  --err:#b01e1e; --err-bg:#fdefed; --off:#6b7e78;
+  --round:ui-rounded,"SF Pro Rounded","Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1c19; --soft:#182a25; --open:#29493f; --ink:#e6f2ee; --muted:#a5bab3; --line:#2e443d; --edge:#76918a;
+  --mint:#a6e6cd; --on-mint:#0c2f27; --act:#a6e6cd; --on-act:#0c2f27; --act-press:#c4f5e2;
+  --err:#ffaba2; --err-bg:#3a1d1b; --off:#81968f;
+}}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding:16px 0 110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 var(--body);min-height:100dvh;display:flex;flex-direction:column}
+h1,h2,h3,p,dl,dd,ul,table,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+ul{list-style:none}
+h1{font:700 1.75rem/1.2 var(--round);letter-spacing:-.01em;text-wrap:balance}
+h1:focus{outline:none}
+h2{font:700 1.125rem/1.3 var(--round)}
+h3{font:600 .9375rem/1.4 var(--body);color:var(--muted)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+.top,.foot,.wrap{width:100%;max-width:1000px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.0625rem/1.2 var(--round)}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;font-weight:600;text-decoration:none;white-space:nowrap}
+.call:hover{text-decoration:underline}
+
+.wrap{flex:1;padding-bottom:40px}
+.prog{display:flex;align-items:center;gap:4px;min-height:48px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-left:-8px;padding:0 10px 0 4px;background:none;border:0;border-radius:10px;font-weight:600}
+.back:hover{background:var(--soft)}
+.prog p{margin-left:auto;color:var(--muted);font-size:.9375rem}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--act);transition:width .25s ease-out}
+.head{padding:24px 0 20px}
+.head p{margin-top:8px;color:var(--muted);max-width:56ch}
+
+/* running summary: one line on phones, an appointment card beside the form on wide screens */
+.line{padding-top:16px;color:var(--muted);overflow-wrap:anywhere}
+.line b{color:var(--ink);font-weight:600}
+.line + .head{padding-top:4px}
+.side{display:none}
+.card{background:var(--soft);border-radius:16px;padding:6px 18px}
+.card h2{padding-top:12px}
+.row{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0}
+.row + .row{border-top:1px solid var(--line)}
+.row>div{min-width:0;overflow-wrap:anywhere}
+.row dt{font-size:.875rem;color:var(--muted)}
+.row dd{font-weight:600}
+.row dd small{display:block;font-size:.9375rem;font-weight:400;color:var(--muted)}
+.link{min-height:44px;min-width:44px;padding:0 8px;margin:0 -8px 0 0;background:none;border:0;border-radius:8px;font-weight:600;text-decoration:underline;text-underline-offset:3px;flex:none}
+.link:hover{text-decoration-thickness:2px}
+
+/* choice rows */
+.list{border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.opt{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:none;border:0;padding:14px 8px 14px 0;min-height:64px}
+.opt>span:first-child{flex:1;min-width:0}
+.opt b{display:block;font:600 1.0625rem/1.35 var(--round)}
+.opt small{display:block;font-size:.9375rem;line-height:1.45;color:var(--muted)}
+.opt .price{text-align:right;font-weight:600;white-space:nowrap}
+.opt .price small{font-weight:400}
+.opt svg{color:var(--muted)}
+.opt .next{color:var(--ink)}
+@media (hover:hover){.opt:hover{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft)}}
+.opt:active{background:var(--soft)}
+.opt[aria-pressed=true]{background:var(--mint);color:var(--on-mint);box-shadow:-12px 0 0 var(--mint),4px 0 0 var(--mint)}
+.opt[aria-pressed=true] :is(small,svg,.next){color:inherit}
+.help{margin-top:24px;color:var(--muted)}
+.help a{display:inline-block;padding:4px 0;font-weight:600;color:var(--ink)}
+
+/* calendar */
+.cal{max-width:440px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.nav{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none}
+.nav:hover:not(:disabled){background:var(--soft)}
+.nav:disabled{opacity:.35;cursor:default}
+.navs{display:flex;gap:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+th{font:500 .875rem/1 var(--body);color:var(--muted);height:32px}
+td{padding:2px;text-align:center}
+.day{width:100%;height:44px;border:0;border-radius:12px;background:var(--open);font-weight:600;font-variant-numeric:tabular-nums;padding:0}
+.day:hover:not(:disabled){background:var(--line)}
+.day:disabled{background:none;color:var(--off);font-weight:400;cursor:default}
+.day[aria-pressed=true]{background:var(--act)!important;color:var(--on-act)}
+.key{font-size:.875rem;color:var(--muted);margin-top:8px}
+.times{padding-top:24px}
+.times h3{margin:14px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}
+.slot{min-height:48px;border:1px solid var(--edge);border-radius:12px;background:none;font-weight:600;font-variant-numeric:tabular-nums;padding:0 4px}
+.slot:hover{background:var(--soft)}
+.slot[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on-act)}
+
+.dock{position:sticky;bottom:0;margin:24px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;justify-content:space-between}
+.dock p{line-height:1.35;min-width:0}
+.dock b{display:block}
+.dock small{font-size:.9375rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 24px;border-radius:14px;border:1px solid var(--act);background:var(--act);color:var(--on-act);font:600 1.0625rem/1.25 var(--body);text-decoration:none;text-align:center}
+.btn:hover,.btn:active{background:var(--act-press);border-color:var(--act-press)}
+.btn[aria-disabled=true]{cursor:progress;opacity:.8}
+.btn.quiet{background:none;color:var(--ink);border-color:var(--edge)}
+.btn.quiet:hover{background:var(--soft)}
+.btn.danger{background:none;color:var(--err);border-color:var(--err)}
+.btn.danger:hover{background:var(--err-bg)}
+.wide{width:100%}
+.stack{display:grid;gap:12px;margin-top:24px}
+
+/* form */
+form{display:grid;gap:22px;max-width:520px}
+.f label,.f legend,.lab{display:block;font-weight:600;padding:0;margin-bottom:6px}
+.f .hint{display:block;font-weight:400;font-size:.9375rem;color:var(--muted)}
+.f input:not([type=radio]),.f textarea{display:block;width:100%;min-height:50px;padding:11px 14px;font-size:1.0625rem;background:var(--bg);border:1px solid var(--edge);border-radius:12px}
+.f textarea{min-height:104px;resize:vertical}
+.f :is(input,textarea):focus-visible{outline:3px solid var(--act);outline-offset:0}
+.f [aria-invalid=true]:not([type=radio]){border:2px solid var(--err);padding:10px 13px}
+.err{display:flex;gap:6px;margin-top:6px;color:var(--err);font-weight:500;font-size:.9375rem}
+.err svg{margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick{position:relative}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.f .pick span{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border:1px solid var(--edge);border-radius:12px;font-weight:500;line-height:1.25}
+.pick span::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid var(--edge)}
+.pick input:checked + span{background:var(--soft);border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+.pick input:checked + span::before{border:6px solid var(--act)}
+.pick input:focus-visible + span{outline:3px solid var(--act);outline-offset:2px}
+.note{display:flex;gap:10px;margin-bottom:20px;padding:14px 16px;border-radius:12px;background:var(--soft)}
+.note.bad{background:var(--err-bg);color:var(--err);font-weight:500}
+.note svg{margin-top:2px}
+.fine{margin-top:20px;font-size:.9375rem;color:var(--muted);max-width:60ch}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(1turn)}}
+
+/* confirmed */
+.done{padding-top:20px}
+.ticket{background:var(--mint);color:var(--on-mint);border-radius:20px;padding:22px 20px 20px}
+.ticket h1{font-size:1.125rem;line-height:1.3;letter-spacing:0;display:flex;gap:8px;align-items:center}
+.ticket .big{margin:14px 0 2px;font:700 2rem/1.15 var(--round);letter-spacing:-.015em}
+.ticket .big span{display:block}
+.ticket .what{margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--on-mint) 25%,transparent)}
+.ticket .what b{display:block}
+.off .ticket{background:var(--soft);color:var(--ink)}
+.off .ticket .what{border-color:var(--line)}
+.off .big{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.info{margin-top:28px;display:grid;gap:20px}
+.info p{color:var(--muted);max-width:56ch;overflow-wrap:anywhere}
+.info b{color:var(--ink);font-weight:600}
+
+dialog{border:0;border-radius:20px;padding:24px 20px;width:min(400px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(6 20 16/.6)}
+dialog p{margin-top:8px;color:var(--muted)}
+
+.foot{padding-block:20px calc(20px + env(safe-area-inset-bottom));font-size:.9375rem;color:var(--muted)}
+.foot address{font-style:normal}
+
+@media (max-width:359px){.brand svg{display:none}.two{grid-template-columns:1fr}}
+@media (min-width:560px){.pair{display:grid;grid-template-columns:1fr 1fr}}
+@media (min-width:860px){
+  .wrap.split{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:56px;align-content:start}
+  .wrap.solo{max-width:632px}
+  .wrap.split>.progress{grid-column:1/-1}
+  .side{display:block;padding-top:28px}
+  .side .card{position:sticky;top:20px}
+  .split .line{display:none}
+  .split .line + .head{padding-top:24px}
+  h1{font-size:2rem}
+  .dock{margin-inline:0;padding-inline:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.spin{animation-duration:2.4s}}
+@media (forced-colors:active){[aria-pressed=true],.pick input:checked + span{outline:3px solid Highlight}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="26" viewBox="0 0 34 26" fill="currentColor" aria-hidden="true"><g id="arch"></g></svg>
+    <span>Alder Street Dental</span>
+  </div>
+  <a class="call" href="tel:+441134960142" aria-label="Call the clinic on 0113 496 0142">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>Call</a>
+</header>
+<main class="wrap" id="app"><noscript><p>Online booking needs JavaScript. Please call us on 0113 496 0142 to book.</p></noscript></main>
+<footer class="foot"><address>14 Alder Street, Leeds. 0113 496 0142<br>Monday to Friday, 9am to 5pm<br>Saturday, 9am to 1pm</address></footer>
+<div class="sr" role="status" id="say"></div>
+<dialog id="ask" aria-labelledby="askh" aria-describedby="askp">
+  <h2 id="askh">Cancel this appointment?</h2><p id="askp"></p>
+  <div class="stack"><button class="btn" data-do="keep">Keep appointment</button><button class="btn danger" data-do="cancelyes">Cancel appointment</button></div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+/* ---------- Clinic data (invented). Swap for the practice's own. ---------- */
+const CLINIC = {name:'Alder Street Dental', address:'14 Alder Street, Leeds', phone:'0113 496 0142', tel:'+441134960142', tz:'Europe/London'};
+const SERVICES = [
+  {id:'check', name:'Check-up', mins:30, price:'£58', info:'Full examination, with X‑rays if you need them'},
+  {id:'clean', name:'Hygienist clean', mins:30, price:'£64', info:'Scale and polish, and advice on gum care'},
+  {id:'child', name:'Child check-up', mins:30, price:'£32', info:'For under 18s. A parent or guardian must come too'},
+  {id:'urgent', name:'Pain or a broken tooth', mins:30, price:'£75', info:'Urgent visit to find the problem and ease the pain'},
+  {id:'fill', name:'Filling', mins:60, price:'from £115', info:'New filling, or replacing one that has come out'},
+  {id:'crown', name:'Crown fitting', mins:90, price:'from £540', info:'If a dentist has already recommended a crown'},
+  {id:'white', name:'Whitening consultation', mins:30, price:'Free', info:'Find out if whitening suits your teeth, and what it costs'}
+];
+// days: 1 = Monday … 6 = Saturday
+const DENTISTS = [
+  {id:'osei', name:'Dr Amara Osei', role:'Principal dentist', info:'Good with nervous patients', days:[1,2,4,5], does:['check','urgent','fill','crown','white']},
+  {id:'lind', name:'Dr Tomas Lindqvist', role:'Dentist', info:'Crowns and complex fillings', days:[1,3,4,6], does:['check','urgent','fill','crown']},
+  {id:'rahman', name:'Dr Nadia Rahman', role:"Children's dentist", info:'Also speaks Bengali and Urdu', days:[2,3,5,6], does:['check','child','fill','urgent']},
+  {id:'whit', name:'Joe Whitaker', role:'Dental hygienist', info:'Gum care and stain removal', days:[1,2,3,5,6], does:['clean','white']}
+];
+const CLOSED = ['12-25','12-26','01-01'];
+const WINDOW = 90, LEAD = 120, HELD = [690, 930]; // days ahead; minutes' notice; times held for urgent visits
+
+/* ---------- Dates. Everything is clinic wall-clock time, whatever the phone is set to. ---------- */
+const pad = n => String(n).padStart(2,'0');
+const D = k => new Date(k+'T00:00:00Z');
+const key = d => d.toISOString().slice(0,10);
+const add = (k,n) => { const d=D(k); d.setUTCDate(d.getUTCDate()+n); return key(d); };
+const dow = k => D(k).getUTCDay();
+const fmt = (k,o) => new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',...o}).format(D(k)).replace(',','');
+const longDay = k => fmt(k,{weekday:'long',day:'numeric',month:'long'});
+const shortDay = k => fmt(k,{weekday:'short',day:'numeric',month:'short'});
+const clock = m => `${(Math.floor(m/60)+11)%12+1}:${pad(m%60)}${m<720?'am':'pm'}`;
+const wall = d => { const p={}; new Intl.DateTimeFormat('en-GB',{timeZone:CLINIC.tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).forEach(x=>p[x.type]=x.value);
+  return {day:`${p.year}-${p.month}-${p.day}`, min:+p.hour*60 + +p.minute}; };
+const toUTC = (k,m) => { const g=D(k).getTime()+m*6e4, w=wall(new Date(g)); return new Date(g-((D(w.day)-D(k))+(w.min-m)*6e4)); };
+const length = m => m<60?`${m} min`:m%60?`${Math.floor(m/60)} hr ${m%60} min`:`${m/60} hr`;
+
+/* ---------- Availability ---------- */
+const bookings = [];
+const rand = s => { let h=2166136261; for (const c of s) h=Math.imul(h^c.charCodeAt(0),16777619); h=Math.imul(h^h>>>15,2246822507); h=Math.imul(h^h>>>13,3266489909); return ((h^h>>>16)>>>0)/4294967296; };
+const soon = b => toUTC(b.day,b.min)-Date.now() < 864e5; // inside the 24-hour charge window
+const svc = id => SERVICES.find(s=>s.id===id);
+const doc = id => DENTISTS.find(d=>d.id===id);
+// Sundays, holidays, and the weekdays off in lieu when a holiday lands on a weekend
+const closed = k => dow(k)===0 || CLOSED.includes(k.slice(5)) || (['12-27','12-28'].includes(k.slice(5)) && dow(k)<3) || (['01-02','01-03'].includes(k.slice(5)) && dow(k)===1);
+const cellFree = (d,k,m,urgent,ahead) =>
+  !bookings.some(b=>b.doc===d.id && b.day===k && m<b.min+b.mins && m+30>b.min) &&
+  (HELD.includes(m) ? urgent : rand(d.id+k)>.14 && rand(d.id+k+m) > (ahead<14?.62:.4));
+function slotsFor(s, d, k){
+  const now=wall(new Date()), ahead=(D(k)-D(now.day))/864e5;
+  if (ahead<0 || ahead>WINDOW || closed(k) || !d.days.includes(dow(k))) return [];
+  const out=[], sessions = dow(k)===6 ? [[540,780]] : [[540,780],[840,1020]];
+  for (const [a,b] of sessions) for (let m=a; m+s.mins<=b; m+=30){
+    if (ahead===0 && m<now.min+LEAD) continue;
+    let ok=true; for (let c=m; c<m+s.mins; c+=30) ok = ok && cellFree(d,k,c,s.id==='urgent',ahead);
+    if (ok) out.push(m);
+  }
+  return out;
+}
+const team = sid => DENTISTS.filter(d=>d.does.includes(sid));
+function daySlots(sid, did, k){ // [{min, doc}] – with "any", the first free clinician takes each time
+  const seen=new Map();
+  for (const d of did==='any'?team(sid):[doc(did)]) for (const m of slotsFor(svc(sid),d,k)) if(!seen.has(m)) seen.set(m,d.id);
+  return [...seen].sort((a,b)=>a[0]-b[0]).map(([min,doc])=>({day:k,min,doc}));
+}
+function firstSlot(sid,did){ const t=wall(new Date()).day; for(let i=0;i<=WINDOW;i++){ const x=daySlots(sid,did,add(t,i)); if(x.length) return x[0]; } return null; }
+
+/* ---------- State ---------- */
+const STEPS=['service','dentist','time','details','review'];
+const blank=()=>({who:'me',name:'',patient:'',phone:'',email:'',visit:'',notes:''});
+const S={step:'service', service:null, dentist:null, slot:null, day:null, month:null, d:blank(), errs:{}, edit:false, moving:false, booked:null, cancelled:false, notice:'', bad:false, busy:false, tried:false};
+let depth=0, demoTaken=/[?&]demo=taken/.test(location.search); // ?demo=taken shows the "someone got there first" path
+
+const app=document.getElementById('app'), say=document.getElementById('say'), ask=document.getElementById('ask');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=(p,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const I={r:'<path d="m9 5 7 7-7 7"/>',l:'<path d="m15 5-7 7 7 7"/>',tick:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',warn:'<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/>'};
+const callLink=`<a href="tel:${CLINIC.tel}">${CLINIC.phone}</a>`;
+const visitQ=()=>S.d.who==='other'?'Has the patient been here before?':'Have you been here before?';
+const patientName=()=>(S.d.who==='other'?S.d.patient:S.d.name).trim();
+
+/* ---------- Navigation (phone back button works) ---------- */
+function missing(){ if(!S.service) return 'service'; if(!S.dentist) return 'dentist'; if(!S.slot) return 'time'; if(Object.keys(validate()).length) return 'details'; return 'review'; }
+function hist(fn,step){ try{ history[fn]({step,depth},''); }catch(e){} }
+function go(step){ depth++; hist('pushState',step); show(step); }
+function show(step){
+  if (step==='review') S.edit=false;
+  if (step==='time' && !S.day){ const f=S.slot||firstSlot(S.service,S.dentist); if(f){S.day=f.day;S.month=f.day.slice(0,7);} else S.month=wall(new Date()).day.slice(0,7); }
+  S.step=step; render();
+  scrollTo(0,0); const h=app.querySelector('h1'); if(h) h.focus({preventScroll:true});
+  S.notice=''; S.bad=false;
+}
+function advance(from){ go(S.edit||S.moving ? missing() : STEPS[STEPS.indexOf(from)+1]); }
+function back(){ if(depth>0 && history.state) history.back(); else { S.moving=false; show(S.booked?'done':STEPS[Math.max(0,STEPS.indexOf(S.step)-1)]); } }
+addEventListener('popstate',e=>{
+  if(ask.open) ask.close();
+  const st=e.state||{step:'service',depth:0}; depth=st.depth||0;
+  if (S.busy) { depth++; hist('pushState',S.step); return; }
+  if (S.booked && !(S.moving && ['time','review'].includes(st.step))) { S.moving=false; return show('done'); }
+  const order=STEPS.indexOf(st.step), max=STEPS.indexOf(missing());
+  show(order<0||order>max ? STEPS[max] : st.step);
+});
+// Drop a chosen time only if the new service or dentist can't honour it.
+function recheck(){
+  S.day=null; if(!S.slot) return;
+  const same=S.dentist && daySlots(S.service,S.dentist,S.slot.day).find(x=>x.min===S.slot.min);
+  if (same) S.slot=same;
+  else { if(S.dentist) S.notice=`${longDay(S.slot.day)} at ${clock(S.slot.min)} isn't available with this choice. Please pick another time.`; S.slot=null; }
+}
+
+/* ---------- Views ---------- */
+const head=(t,p='')=>`<div class="head"><h1 tabindex="-1">${t}</h1>${p?`<p>${p}</p>`:''}</div>`;
+const note=()=>S.notice?`<div class="note ${S.bad?'bad':''}" role="alert">${ic(I.warn)}<div>${S.notice}</div></div>`:'';
+function progress(){
+  const n=STEPS.indexOf(S.step)+1;
+  const b=n>1||S.moving?`<button class="back" data-do="back">${ic(I.l)}${S.moving&&S.step==='time'?'Keep current time':'Back'}</button>`:'';
+  if (S.moving) return `<div class="progress"><div class="prog">${b}</div></div>`;
+  return `<div class="progress"><div class="prog">${b}<p>Step ${n} of 5</p></div><div class="bar" aria-hidden="true"><i style="width:${n*20}%"></i></div></div>`;
+}
+const docLabel=()=>S.slot?doc(S.slot.doc).name:S.dentist==='any'?'First available':S.dentist?doc(S.dentist).name:'';
+function line(){
+  if(S.step==='service'||S.step==='review'||!S.service) return '';
+  const p=[`<b>${svc(S.service).name}</b>`];
+  if(S.step!=='dentist'&&S.dentist) p.push(S.step==='time'?(S.dentist==='any'?'with the first available clinician':'with '+doc(S.dentist).name):'with '+docLabel());
+  if(S.step==='details'&&S.slot) p.push(`<br>${shortDay(S.slot.day)} at ${clock(S.slot.min)}`);
+  return `<p class="line">${p.join(' ')}</p>`;
+}
+const row=(t,v,sub,edit)=>`<div class="row"><div><dt>${t}</dt><dd>${v}${sub?`<small>${sub}</small>`:''}</dd></div>${edit?`<button class="link" data-edit="${edit}">Change<span class="sr"> ${t.toLowerCase()}</span></button>`:''}</div>`;
+function aside(){
+  const none='<span class="muted" style="font-weight:400">Not chosen yet</span>', s=S.service&&svc(S.service), m=S.moving;
+  return `<aside class="side" aria-label="Your appointment so far"><div class="card"><h2>Your appointment</h2><dl>
+  ${row('Service',s?s.name:none,s?`${length(s.mins)}, ${s.price}`:'',s&&S.step!=='service'&&!m?'service':'')}
+  ${row('With',docLabel()||none,'',S.dentist&&S.step!=='dentist'&&!m?'dentist':'')}
+  ${row('When',S.slot?longDay(S.slot.day):none,S.slot?clock(S.slot.min):'',S.slot&&S.step!=='time'?'time':'')}</dl></div></aside>`;
+}
+const V={
+service(){ return head('What do you need?','You pay at the clinic after your visit, not today.')+note()+
+  `<ul class="list">${SERVICES.map(s=>`<li><button class="opt" data-service="${s.id}" aria-pressed="${S.service===s.id}"><span><b>${s.name}</b><small>${s.info}</small></span><span class="price num">${s.price}<small>${length(s.mins)}</small></span>${ic(S.service===s.id?I.tick:I.r,18)}</button></li>`).join('')}</ul>
+  <p class="help">Not sure which to pick? Choose Check-up, or call ${callLink}.</p>
+  <p class="help">If swelling makes it hard to breathe or swallow, or bleeding won't stop, <a href="tel:999">call 999</a> or go to A&amp;E.</p>`; },
+
+dentist(){
+  const t=team(S.service), opt=(id,name,info)=>{ const f=firstSlot(S.service,id), on=S.dentist===id;
+    return `<li><button class="opt" data-dentist="${id}" aria-pressed="${on}"><span><b>${name}</b><small>${info}</small><small class="next num">${f?`Next free: ${shortDay(f.day)}, ${clock(f.min)}`:'No times in the next 3 months'}</small></span>${ic(on?I.tick:I.r,18)}</button></li>`; };
+  return head('Who would you like to see?')+note()+`<ul class="list">${t.length>1?opt('any','First available','Whoever can see you soonest'):''}${t.map(d=>opt(d.id,d.name,`${d.role}. ${d.info}`)).join('')}</ul>`; },
+
+time(){ return head(S.moving?'Choose a new time':'Pick a day and time',S.moving?`Your appointment stays on ${longDay(S.booked.day)} at ${clock(S.booked.min)} until you confirm a new time.`:'')+note()+
+  `<div id="when">${when()}</div><div id="dock">${dock()}</div>`; },
+
+details(){
+  const d=S.d, e=S.errs, err=k=>`<p class="err" id="e-${k}" ${e[k]?'':'hidden'}>${ic(I.warn,18)}<span>${e[k]||''}</span></p>`;
+  const inp=(k,label,hint,attr,area)=>`<div class="f"><label for="f-${k}">${label}${hint?`<span class="hint" id="h-${k}">${hint}</span>`:''}</label>${area?`<textarea id="f-${k}" name="${k}" ${attr} aria-describedby="e-${k}">${esc(d[k])}</textarea>`:`<input id="f-${k}" name="${k}" ${attr} value="${esc(d[k])}" aria-describedby="e-${k}" ${e[k]?'aria-invalid="true"':''}>`}${err(k)}</div>`;
+  const rad=(k,q,o)=>`<fieldset class="f" id="g-${k}" aria-describedby="e-${k}"><legend id="q-${k}">${q}</legend><div class="two">${o.map(([v,l],i)=>`<label class="pick" style="margin:0"><input type="radio" name="${k}" ${i?'':`id="f-${k}"`} value="${v}" ${d[k]===v?'checked':''}><span>${l}</span></label>`).join('')}</div>${err(k)}</fieldset>`;
+  return head('Your details')+note()+`<form novalidate id="form">
+  ${rad('who','Who is the appointment for?',[['me','Me'],['other','Someone else']])}
+  <div id="pat" ${d.who==='other'?'':'hidden'}>${inp('patient',"Patient's full name",'','autocomplete="off" autocapitalize="words" maxlength="80" aria-required="true"')}</div>
+  ${inp('name','Your full name','','autocomplete="name" autocapitalize="words" maxlength="80" aria-required="true"')}
+  ${inp('phone','Mobile number',"We'll text your confirmation to this number",'type="tel" inputmode="tel" autocomplete="tel" maxlength="24" aria-required="true"')}
+  ${inp('email','Email (optional)','','type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120"')}
+  ${rad('visit',visitQ(),[['no','No, first visit'],['yes','Yes']])}
+  ${inp('notes','Anything we should know? (optional)','For example allergies, medicines, step-free access, or feeling nervous','maxlength="500"',true)}
+  <button class="btn wide" type="submit">Review appointment</button></form>
+  <p class="fine">We use these details only to manage this appointment.</p>`; },
+
+review(){
+  const s=svc(S.service), d=S.d, x=S.slot, m=S.moving;
+  return head(m?'Check the new time':'Check and confirm')+note()+`<div class="card"><dl>
+  ${row('When',`${longDay(x.day)}, ${clock(x.min)}`,m?`Was ${longDay(S.booked.day)}, ${clock(S.booked.min)}`:`Allow ${length(s.mins)}`,'time')}
+  ${row('Service',s.name,`${s.price}${s.price==='Free'?'':', pay at the clinic'}`,m?'':'service')}
+  ${row('With',doc(x.doc).name,doc(x.doc).role,m?'':'dentist')}
+  ${row('Patient',esc(patientName()),d.who==='other'?`Booked by ${esc(d.name.trim())}`:'',m?'':'details')}
+  ${row('Contact',`<span class="num">${esc(d.phone.trim())}</span>`,esc(d.email.trim()),m?'':'details')}
+  ${d.notes.trim()?row('Notes',`<span style="font-weight:400;white-space:pre-line">${esc(d.notes.trim())}</span>`,'',m?'':'details'):''}</dl></div>
+  <p class="fine">${m?(soon(S.booked)?'Your current appointment is less than 24 hours away, so a £25 charge applies to this change.':"There's no charge for this change."):soon(x)?'This appointment is less than 24 hours away, so changing or cancelling it will cost £25.':'Changing or cancelling is free up to 24 hours before. After that we charge £25.'}</p>
+  <div class="stack"><button class="btn wide" data-do="confirm">${m?'Confirm new time':'Confirm appointment'}</button></div>`; },
+
+done(){
+  const b=S.booked, s=svc(b.service), first=b.visit==='no', x=S.cancelled;
+  return `<div class="done ${x?'off':''}"><section class="ticket"><h1 tabindex="-1">${ic(x?'<path d="M6 6l12 12M18 6 6 18"/>':I.tick,22)}${x?'Appointment cancelled':b.moved?'Your new time is confirmed':"You're booked in"}</h1>
+  <p class="big num"><span>${longDay(b.day)}</span><span>${clock(b.min)}</span></p>
+  <div class="what"><b>${s.name} with ${doc(b.doc).name}</b>For ${esc(b.patient)}. Reference <span class="num">${b.ref}</span></div></section>
+  ${x?`<div class="info"><p>We've texted <b class="num">${esc(b.phone)}</b> to confirm the cancellation.</p></div><div class="stack"><button class="btn" data-do="again">Book another appointment</button></div>`:
+  `<div class="stack"><button class="btn" data-do="ics">Add to calendar</button><div class="stack pair" style="margin:0"><button class="btn quiet" data-do="move">Change time</button><button class="btn quiet" data-do="cancel">Cancel appointment</button></div></div>
+  <div class="info"><div><h2>Before you come</h2><p>${first?`Arrive 10 minutes early to fill in a medical form, and bring a list of any medicines ${b.who==='other'?'the patient takes':'you take'}.`:`Arrive 5 minutes early, and tell us if ${b.who==='other'?"the patient's":'your'} health or medicines have changed.`}${b.service==='child'?' A parent or guardian must stay for the visit.':''}</p></div>
+  <div><h2>Finding us</h2><p><b>${CLINIC.address}</b><br><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CLINIC.address)}" target="_blank" rel="noopener">Open in maps</a></p></div>
+  <div><h2>Confirmation</h2><p>We've texted <b class="num">${esc(b.phone)}</b>${b.email?` and emailed <b>${esc(b.email)}</b>`:''}.${soon(b)?'':" You'll get a reminder the day before."}</p></div>
+  <button class="btn quiet" data-do="again">Book another appointment</button></div>`}</div>`; }
+};
+function when(){
+  const today=wall(new Date()).day, last=add(today,WINDOW), mo=S.month, first=mo+'-01', lead=(dow(first)+6)%7;
+  const n=new Date(Date.UTC(+mo.slice(0,4),+mo.slice(5),0)).getUTCDate();
+  const cells=Array(lead).fill('<td></td>'), open=[], info={};
+  for(let i=1;i<=n;i++){ const k=`${mo}-${pad(i)}`, c=k>=today&&k<=last?daySlots(S.service,S.dentist,k).length:0; info[k]=c; if(c) open.push(k); }
+  const tab=open.includes(S.day)?S.day:open[0];
+  for(const k in info){ const c=info[k], why=k<today?'past':k>last?'not open for booking yet':closed(k)?'clinic closed':'no times';
+    cells.push(`<td><button class="day" data-day="${k}" ${c?`aria-pressed="${k===S.day}" tabindex="${k===tab?0:-1}"`:'disabled'} aria-label="${longDay(k)}, ${c?c+(c===1?' time':' times'):why}">${+k.slice(8)}</button></td>`); }
+  while(cells.length%7) cells.push('<td></td>');
+  let rows=''; const skip=mo===today.slice(0,7)?Math.floor((lead+ +today.slice(8)-1)/7)*7:0; // weeks already gone
+  for(let i=skip;i<cells.length;i+=7) rows+=`<tr>${cells.slice(i,i+7).join('')}</tr>`;
+  const wd=[['M','Monday'],['T','Tuesday'],['W','Wednesday'],['T','Thursday'],['F','Friday'],['S','Saturday'],['S','Sunday']];
+  const list=S.day?daySlots(S.service,S.dentist,S.day):[];
+  const grp=(t,a)=>a.length?`<h3 id="t-${t}">${t}</h3><div class="slots" role="group" aria-labelledby="t-${t}">${a.map(x=>`<button class="slot" data-slot="${x.min}" aria-pressed="${!!S.slot&&S.slot.day===x.day&&S.slot.min===x.min}">${clock(x.min)}</button>`).join('')}</div>`:'';
+  return `<div class="cal"><div class="calhead"><h2 id="mon">${fmt(first,{month:'long',year:'numeric'})}</h2><div class="navs"><button class="nav" data-mon="-1" aria-label="Previous month" ${mo<=today.slice(0,7)?'disabled':''}>${ic(I.l)}</button><button class="nav" data-mon="1" aria-label="Next month" ${mo>=last.slice(0,7)?'disabled':''}>${ic(I.r)}</button></div></div>
+  <table aria-labelledby="mon"><thead><tr>${wd.map(w=>`<th scope="col"><span aria-hidden="true">${w[0]}</span><span class="sr">${w[1]}</span></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
+  <p class="key">${open.length?'Days without a shaded box are closed or fully booked.':`No times left this month. Try another month, or call ${callLink}.`}</p></div>
+  ${S.day&&list.length?`<section class="times" id="times"><h2>${longDay(S.day)}</h2>${grp('Morning',list.filter(x=>x.min<720))}${grp('Afternoon',list.filter(x=>x.min>=720))}</section>`:''}`;
+}
+const dock=()=>S.slot?`<p><b class="num">${shortDay(S.slot.day)}, ${clock(S.slot.min)}</b><small>with ${doc(S.slot.doc).name}</small></p><button class="btn" data-do="timeok">Continue</button>`:'';
+function drawWhen(focus){
+  document.getElementById('when').innerHTML=when(); drawDock();
+  if(focus){ const el=app.querySelector(focus)||app.querySelector('.nav:not(:disabled)'); if(el) el.focus({preventScroll:true}); }
+}
+function drawDock(){ const d=document.getElementById('dock'); if(!d) return; d.innerHTML=dock(); d.className=S.slot?'dock':''; const a=app.querySelector('.side'); if(a) a.outerHTML=aside(); }
+function render(){
+  const split=['service','dentist','time','details'].includes(S.step)&&!S.moving;
+  app.className='wrap '+(split?'split':'solo');
+  app.innerHTML=S.step==='done'?V.done():`${progress()}<div>${line()}${V[S.step]()}</div>${split?aside():''}`;
+  if(S.step==='time') drawDock();
+  document.title=(S.step==='done'?(S.cancelled?'Appointment cancelled':'Appointment confirmed'):app.querySelector('h1').textContent)+' | '+CLINIC.name;
+}
+
+/* ---------- Details ---------- */
+function validate(){
+  const d=S.d,e={}, digits=d.phone.replace(/\D/g,'');
+  if(d.who==='other'&&d.patient.trim().length<2) e.patient="Enter the patient's full name";
+  if(d.name.trim().length<2) e.name='Enter your full name';
+  if(!digits) e.phone='Enter a mobile number so we can confirm';
+  else if(/[^\d\s()+.\-]/.test(d.phone)||digits.length<10||digits.length>15) e.phone='Check the number. It should look like 07700 900123';
+  if(d.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) e.email='Check the email. It should look like name@example.com';
+  if(!d.visit) e.visit='Tell us if this is a first visit';
+  return e;
+}
+function paint(k){
+  const p=document.getElementById('e-'+k); if(!p) return; const m=S.errs[k];
+  p.hidden=!m; p.lastElementChild.textContent=m||'';
+  app.querySelectorAll(`[name=${k}]`).forEach(i=>m?i.setAttribute('aria-invalid','true'):i.removeAttribute('aria-invalid'));
+}
+function check(k){ const m=validate()[k]; if(m) S.errs[k]=m; else delete S.errs[k]; paint(k); }
+app.addEventListener('input',e=>{ const k=e.target.name; if(!(k in S.d)) return; S.d[k]=e.target.value;
+  if(k==='who'){ document.getElementById('pat').hidden=S.d.who!=='other'; document.getElementById('q-visit').textContent=visitQ(); if(S.d.who==='me') check('patient'); }
+  if(S.errs[k]) check(k); });
+app.addEventListener('focusout',e=>{ const k=e.target.name; if(k in S.d && e.target.type!=='radio' && S.d[k].trim()) check(k); });
+app.addEventListener('submit',e=>{ e.preventDefault(); S.errs=validate(); const order=['patient','name','phone','email','visit'];
+  order.forEach(paint); const bad=order.filter(k=>S.errs[k]);
+  if(bad.length){ const el=document.getElementById('f-'+bad[0]); el.focus({preventScroll:true}); el.closest('.f').scrollIntoView({block:'center'}); say.textContent=`${bad.length===1?'1 answer needs':bad.length+' answers need'} fixing. ${S.errs[bad[0]]}`; }
+  else go('review'); });
+
+/* ---------- Booking ---------- */
+function submit(){ // stands in for the server call
+  return new Promise((ok,no)=>setTimeout(()=>{
+    if(navigator.onLine===false) return no('offline');
+    if(demoTaken){ demoTaken=false; bookings.push({doc:S.slot.doc,day:S.slot.day,min:S.slot.min,mins:30}); return no('taken'); }
+    if(!slotsFor(svc(S.service),doc(S.slot.doc),S.slot.day).includes(S.slot.min)) return no('taken');
+    ok();
+  },900));
+}
+async function confirm(btn){
+  if(S.busy) return; S.busy=true;
+  btn.setAttribute('aria-disabled','true'); btn.innerHTML='<span class="spin" aria-hidden="true"></span>Booking…'; say.textContent='Booking your appointment';
+  app.querySelectorAll('.link,.back').forEach(b=>b.disabled=true);
+  try{
+    await submit(); S.busy=false; say.textContent='';
+    const old=S.moving&&S.booked, chars='ACDEFHJKMNPRTUVWXY34679';
+    if(old) bookings.splice(bookings.indexOf(old),1);
+    const d=S.d, b={...S.slot, mins:svc(S.service).mins, service:S.service, patient:patientName(), phone:d.phone.trim(), email:d.email.trim(), visit:d.visit, who:d.who, moved:!!old, seq:old?old.seq+1:0,
+      ref:old?old.ref:Array.from({length:6},()=>chars[Math.floor(Math.random()*chars.length)]).join('')};
+    bookings.push(b); S.booked=b; S.moving=false; S.cancelled=false; hist('replaceState','done'); show('done');
+  }catch(why){
+    S.busy=false; say.textContent=''; S.bad=true;
+    if(why==='taken'){ const t=`${clock(S.slot.min)} on ${longDay(S.slot.day)}`; S.slot=null;
+      if(!daySlots(S.service,S.dentist,S.day||'').length) S.day=null;
+      S.notice=`Someone else has just booked ${t}. ${S.moving?'Your original appointment is unchanged.':'Your details are saved.'} Please pick another time.`; S.edit=true; go('time'); }
+    else { S.notice=`${why==='offline'?"You're offline":'Something went wrong'}, so ${S.moving?'your appointment has not been moved':'nothing has been booked'}. Check your connection and try again, or call ${callLink}.`; show('review'); }
+  }
+}
+function ics(){
+  const b=S.booked, z=d=>d.toISOString().replace(/[-:]|\.\d+/g,''), a=toUTC(b.day,b.min), t=s=>s.replace(/([,;\\])/g,'\\$1');
+  const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alder Street Dental//Booking//EN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${b.ref}@alderstreetdental.example`,`SEQUENCE:${b.seq}`,`DTSTAMP:${z(new Date())}`,`DTSTART:${z(a)}`,`DTEND:${z(new Date(+a+b.mins*6e4))}`,
+    `SUMMARY:${t(svc(b.service).name+' at '+CLINIC.name)}`,`LOCATION:${t(CLINIC.address)}`,`DESCRIPTION:${t(`With ${doc(b.doc).name}. Ref ${b.ref}. Call ${CLINIC.phone}`)}`,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Dental appointment','TRIGGER:-PT2H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
+  const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'})), l=document.createElement('a'); l.href=u; l.download='dental-appointment.ics'; document.body.append(l); l.click(); l.remove(); setTimeout(()=>URL.revokeObjectURL(u),3e4);
+  say.textContent='Calendar file downloaded';
+}
+const DO={ back, confirm, ics,
+  timeok(){ // re-check: the page may have been open a while
+    if(!daySlots(S.service,S.dentist,S.slot.day).some(x=>x.min===S.slot.min)){ S.slot=null; S.day=null; S.bad=true; S.notice='That time is no longer available. Please pick another.'; return show('time'); }
+    advance('time'); },
+  move(){ const b=S.booked; Object.assign(S,{moving:true,service:b.service,dentist:b.doc,slot:null,day:null}); go('time'); },
+  cancel(){ const b=S.booked, late=soon(b); document.getElementById('askp').textContent=`${longDay(b.day)} at ${clock(b.min)} with ${doc(b.doc).name}. ${late?'This is less than 24 hours away, so a £25 charge applies.':"There's no charge."}`; ask.showModal(); },
+  keep(){ ask.close(); },
+  cancelyes(){ ask.close(); bookings.splice(bookings.indexOf(S.booked),1); S.cancelled=true; show('done'); },
+  again(){ Object.assign(S,{booked:null,cancelled:false,moving:false,edit:false,service:null,dentist:null,slot:null,day:null,errs:{}}); S.d={...S.d,who:'me',patient:'',visit:'',notes:''}; go('service'); }
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||b.disabled) return; const t=b.dataset;
+  if(t.do) DO[t.do](b);
+  else if(t.edit){ S.edit=true; if(t.edit==='time') S.day=null; go(t.edit); }
+  else if(t.service){
+    S.service=t.service; const tm=team(t.service);
+    if(t.service==='child'&&!S.d.patient) S.d.who='other';
+    if(S.dentist&&S.dentist!=='any'&&!tm.some(d=>d.id===S.dentist)||S.dentist==='any'&&tm.length<2) { S.dentist=null; }
+    recheck(); advance('service'); }
+  else if(t.dentist){ S.dentist=t.dentist; recheck(); advance('dentist'); }
+  else if(t.mon){ const d=D(S.month+'-01'); d.setUTCMonth(d.getUTCMonth()+ +t.mon); S.month=key(d).slice(0,7); drawWhen(`[data-mon="${t.mon}"]:not(:disabled)`); say.textContent=app.querySelector('#mon').textContent; }
+  else if(t.day){ S.day=t.day; if(S.slot&&S.slot.day!==t.day) S.slot=null; drawWhen(`[data-day="${t.day}"]`);
+    const s=document.getElementById('times'); say.textContent=b.getAttribute('aria-label');
+    if(s.getBoundingClientRect().bottom>innerHeight) s.scrollIntoView({block:s.offsetHeight>innerHeight*.6?'start':'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }
+  else if(t.slot){ S.slot=daySlots(S.service,S.dentist,S.day).find(x=>x.min===+t.slot)||null; app.querySelectorAll('.slot').forEach(x=>x.setAttribute('aria-pressed',x===b)); drawDock(); if(S.slot) say.textContent=`${clock(S.slot.min)} selected with ${doc(S.slot.doc).name}`; }
+});
+app.addEventListener('keydown',e=>{ // arrow keys move between bookable days
+  const k=e.target.dataset.day, step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]; if(!k||!step) return; e.preventDefault();
+  for(let d=add(k,step);d.slice(0,7)===S.month;d=add(d,step)){ const b=app.querySelector(`[data-day="${d}"]:not(:disabled)`); if(b){ e.target.tabIndex=-1; b.tabIndex=0; b.focus(); break; } }
+});
+
+document.getElementById('arch').innerHTML=[-78,-52,-26,0,26,52,78].map((a,i)=>{ const w=[7,6,5.4,6.4,5.4,6,7][i]; return `<rect x="${17-w/2}" y="1" width="${w}" height="8.5" rx="2.6" transform="rotate(${a} 17 17.5)"/>`; }).join('');
+hist('replaceState','service'); render();
+})();
+</script>
+</body>
+</html>

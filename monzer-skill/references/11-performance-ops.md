@@ -14,7 +14,7 @@
 - **PRF-10** Test on a mid-range phone and a slow connection.
 - **PRF-11** Third-party scripts each need an owner and a reason.
 - **PRF-12** Set a bundle budget in CI so it cannot creep.
-- **PRF-13** Cancel or ignore out-of-date requests. A slow answer to an old search must never overwrite the newer one.
+- **PRF-13** Cancel or ignore out-of-date requests. A slow answer to an old search must never overwrite the newer one. [detail]
 - **PRF-14** Keep the browser's instant Back working: no `unload` listeners, and refresh time-sensitive data when a page is restored.
 - **PRF-15** Clean up listeners, timers and subscriptions when a view closes.
 - **PRF-16** Batch layout reads before writes, and mark scroll and touch listeners passive.

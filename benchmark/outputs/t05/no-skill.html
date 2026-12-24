@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Team · Settings · Millrace</title>
+<style>
+:root {
+  --page: #f3f6f6;
+  --surface: #ffffff;
+  --sunken: #e6eded;
+  --ink: #13211f;
+  --ink-2: #4c5d5b;
+  --line: #d5dedd;
+  --control: #7d8f8d;
+  --accent: #0c5c60;
+  --accent-hover: #08474a;
+  --on-accent: #ffffff;
+  --danger: #a8261c;
+  --danger-hover: #861a12;
+  --danger-tint: #fbecea;
+  --on-danger: #ffffff;
+  --warn: #835000;
+  --toast: #13211f;
+  --on-toast: #ffffff;
+  --toast-action: #8fdcdb;
+  --scrim: rgb(12 28 27 / .5);
+  --shadow: 0 12px 40px rgb(12 28 27 / .22);
+  --r: 8px;
+  --tap: 40px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0f1716;
+    --surface: #172120;
+    --sunken: #24312f;
+    --ink: #e7efee;
+    --ink-2: #a3b4b2;
+    --line: #2b3937;
+    --control: #708482;
+    --accent: #7fd0cf;
+    --accent-hover: #a3e2e1;
+    --on-accent: #06292b;
+    --danger: #ff9f94;
+    --danger-hover: #ffbdb5;
+    --danger-tint: #3a1f1c;
+    --on-danger: #3d0a05;
+    --warn: #edbb69;
+    --toast: #e7efee;
+    --on-toast: #13211f;
+    --toast-action: #0c5c60;
+    --scrim: rgb(0 0 0 / .62);
+    --shadow: 0 12px 40px rgb(0 0 0 / .5);
+  }
+}
+@media (pointer: coarse) { :root { --tap: 44px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
+html:has(dialog[open]) { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.2; font-weight: 650; letter-spacing: -.015em; }
+h2 { font-size: 1.125rem; line-height: 1.35; font-weight: 650; }
+h1:focus, h2:focus { outline: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.muted { color: var(--ink-2); }
+.small { font-size: .875rem; }
+
+/* Frame */
+.bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.wrap { max-width: 60rem; margin-inline: auto; padding-inline: 1.5rem; }
+.bar .wrap { display: flex; align-items: center; gap: .625rem; min-height: 3.5rem; flex-wrap: wrap; }
+.brand { font-weight: 700; letter-spacing: -.01em; }
+.bar .where { color: var(--ink-2); padding-left: .75rem; border-left: 1px solid var(--line); }
+main { padding-block: 2.5rem 7rem; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem 2rem; }
+.top > .btn { flex: none; }
+.top a { white-space: nowrap; }
+.top p { margin-top: .375rem; color: var(--ink-2); }
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { color: var(--accent-hover); }
+
+/* Controls */
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.btn {
+  min-height: var(--tap); padding: .375rem 1rem; border-radius: var(--r);
+  border: 1px solid var(--control); background: var(--surface); font-weight: 600;
+}
+.btn:hover { background: var(--sunken); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: var(--on-danger); }
+.btn.danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+.quiet {
+  min-height: var(--tap); padding: .25rem .75rem; border: 0; border-radius: var(--r);
+  background: none; color: var(--ink-2); font-weight: 600; font-size: .9375rem; white-space: nowrap;
+}
+.quiet:hover { background: var(--sunken); color: var(--ink); }
+.quiet.remove:hover { background: var(--danger-tint); color: var(--danger); }
+.field {
+  width: 100%; min-height: var(--tap); padding: .375rem .75rem;
+  border: 1px solid var(--control); border-radius: var(--r); background: var(--surface);
+}
+.field::placeholder { color: var(--ink-2); opacity: 1; }
+.pick { position: relative; display: inline-block; }
+.pick select {
+  appearance: none; -webkit-appearance: none; width: 100%; min-height: var(--tap);
+  padding: .25rem 2.125rem .25rem .75rem; border: 1px solid var(--control);
+  border-radius: var(--r); background: var(--surface); cursor: pointer;
+}
+.pick select:hover { background: var(--sunken); }
+.pick option { background: var(--surface); color: var(--ink); }
+.pick::after {
+  content: ""; position: absolute; right: .9rem; top: calc(50% - .32rem); width: .45rem; height: .45rem;
+  border: solid var(--ink-2); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none;
+}
+
+/* Role guide */
+.guide { margin-top: 1.25rem; }
+.guide summary { width: fit-content; cursor: pointer; font-weight: 600; color: var(--accent); padding-block: .375rem; border-radius: 4px; }
+.guide summary:hover { color: var(--accent-hover); }
+.guide dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2rem; padding-block: .625rem .5rem; }
+.guide dt { font-weight: 650; }
+.guide dd { color: var(--ink-2); font-size: .9375rem; }
+
+.tools { display: flex; gap: .75rem; margin-top: 1.25rem; }
+.tools .search { flex: 1; max-width: 24rem; }
+.tools .pick { flex: none; width: 9.5rem; }
+
+/* Lists */
+section { margin-top: 2rem; }
+section > h2 { margin-bottom: .75rem; scroll-margin-top: 1.5rem; }
+.count { color: var(--ink-2); font-weight: 400; margin-left: .25rem; font-variant-numeric: tabular-nums; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { text-align: left; font-size: .875rem; font-weight: 600; color: var(--ink-2); padding: .625rem 1rem; }
+td { padding: .75rem 1rem; border-top: 1px solid var(--line); vertical-align: middle; }
+th:first-child, td:first-child { padding-left: 1.25rem; }
+th:last-child, td:last-child { padding-right: .75rem; }
+.c-role { width: 11.5rem; }
+.c-seen { width: 9.5rem; }
+.c-act { width: 11.5rem; }
+td.act { text-align: right; white-space: nowrap; }
+td.role .pick { width: 8.25rem; }
+td.role .fixed { padding-left: .8125rem; }
+td.role .why { display: block; padding-left: .8125rem; font-size: .8125rem; line-height: 1.35; color: var(--ink-2); }
+td.seen { color: var(--ink-2); font-size: .9375rem; }
+td.seen.expired { color: var(--warn); font-weight: 600; }
+.who { display: flex; align-items: center; gap: .875rem; min-width: 0; }
+.who > div { min-width: 0; }
+.name, .mail { display: block; overflow-wrap: anywhere; }
+.name { font-weight: 600; line-height: 1.35; }
+.mail { color: var(--ink-2); font-size: .9375rem; line-height: 1.4; }
+.you { font-weight: 400; color: var(--ink-2); }
+.face {
+  flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sunken); color: var(--ink); font-size: .875rem; font-weight: 650;
+}
+.face.me { background: var(--accent); color: var(--on-accent); }
+.none { padding: 2.5rem 1.5rem; text-align: center; margin-top: 2rem; }
+.none p { overflow-wrap: anywhere; margin-bottom: 1rem; }
+
+/* Dialogs */
+dialog {
+  width: min(31rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto;
+  padding: 1.5rem; border: 1px solid var(--line); border-radius: 14px;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow); overscroll-behavior: contain;
+}
+dialog::backdrop { background: var(--scrim); }
+dialog h2 { font-size: 1.25rem; overflow-wrap: anywhere; }
+dialog h2 + p { margin-top: .5rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.acts { display: flex; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+.group { margin-top: 1.25rem; }
+.group > label:not(.opt), legend { display: block; font-weight: 600; padding: 0; margin-bottom: .375rem; }
+fieldset { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+textarea.field { display: block; resize: vertical; min-height: 5.5rem; line-height: 1.5; }
+textarea.field[aria-invalid=true] { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+.hint { margin-top: .375rem; font-size: .875rem; color: var(--ink-2); }
+.err { margin: .5rem 0 0; padding: 0; list-style: none; color: var(--danger); font-size: .9375rem; overflow-wrap: anywhere; }
+.err li + li { margin-top: .25rem; }
+.opt { display: flex; gap: .75rem; padding: .625rem .75rem; border: 1px solid var(--line); cursor: pointer; }
+.opt:first-of-type { border-radius: var(--r) var(--r) 0 0; }
+.opt:last-of-type { border-radius: 0 0 var(--r) var(--r); border-top: 0; }
+.opt:hover { background: var(--page); }
+.opt:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.opt input { flex: none; width: 1.125rem; height: 1.125rem; margin: .2rem 0 0; accent-color: var(--accent); outline: none; }
+.opt b { display: block; font-weight: 600; }
+.opt span span { color: var(--ink-2); font-size: .9375rem; }
+
+/* Toast */
+#toast { position: fixed; inset: auto 1rem 1.25rem; display: flex; justify-content: center; pointer-events: none; z-index: 5; }
+#toast > div {
+  pointer-events: auto; display: flex; align-items: center; gap: .25rem; max-width: 34rem; min-height: 3rem;
+  padding: .25rem .5rem .25rem 1rem; border-radius: 10px;
+  background: var(--toast); color: var(--on-toast); box-shadow: var(--shadow);
+}
+#toast span { padding-block: .5rem; margin-right: .5rem; overflow-wrap: anywhere; }
+#toast button { flex: none; min-height: var(--tap); padding: .25rem .625rem; border: 0; border-radius: 6px; background: none; font-weight: 650; color: var(--toast-action); }
+#toast button:hover { text-decoration: underline; text-underline-offset: .2em; }
+#toast button:focus-visible { outline-color: var(--toast-action); outline-offset: -2px; }
+@media (prefers-reduced-motion: no-preference) {
+  #toast > div { animation: rise .18s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+}
+
+@media (max-width: 52rem) {
+  .wrap { padding-inline: 1rem; }
+  main { padding-top: 1.5rem; }
+  .guide dl { grid-template-columns: 1fr; gap: .75rem; }
+  .field, .pick select { font-size: 1rem; }
+  .tools .pick { width: 8.25rem; }
+  .tools .search { max-width: none; min-width: 0; }
+  table, tbody { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: .875rem .5rem .75rem 1rem; border-top: 1px solid var(--line); }
+  tbody tr:first-child { border-top: 0; }
+  td, td:first-child, td:last-child { padding: 0; border: 0; }
+  td.person, td.seen { grid-column: 1 / -1; padding-right: .5rem; }
+  .who { align-items: flex-start; }
+  td.seen, td.role { padding-left: 3.375rem; }
+  td.seen { font-size: .875rem; margin-top: .125rem; }
+  td.role { order: 1; margin-top: .625rem; }
+  td.role .pick { width: 100%; max-width: 8.25rem; }
+  .invites .face { width: 1.75rem; height: 1.75rem; margin-inline: .375rem; }
+  td.act { order: 2; margin-top: .625rem; }
+  td.role .fixed, td.role .why { padding-left: 0; }
+}
+@media (max-width: 30rem) {
+  .top { flex-direction: column; }
+  .top > .btn { width: 100%; }
+  .tools { flex-wrap: wrap; }
+  .tools .search, .tools .pick { flex: 1 0 100%; }
+  .invites tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .invites td.act { padding-left: 2.625rem; text-align: left; }
+}
+@media (forced-colors: active) { .face, #toast > div { border: 1px solid; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <span class="brand">Millrace</span>
+    <span class="where">Harrow &amp; Finch Print</span>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <div class="top">
+    <div>
+      <h1 tabindex="-1" id="title">Team</h1>
+      <p id="lead"></p>
+    </div>
+    <button type="button" class="btn primary" id="invite-open">Invite people</button>
+  </div>
+
+  <details class="guide">
+    <summary>What each role can do</summary>
+    <dl>
+      <div><dt>Member</dt><dd>Create, edit and schedule jobs.</dd></div>
+      <div><dt>Admin</dt><dd>Everything a member can do, plus invite people, change roles and remove admins and members.</dd></div>
+      <div><dt>Owner</dt><dd>Everything an admin can do, plus manage owners, billing and deleting the workspace.</dd></div>
+    </dl>
+  </details>
+
+  <div class="tools" role="search">
+    <div class="search">
+      <label class="sr" for="q">Search by name or email</label>
+      <input class="field" id="q" type="search" placeholder="Search by name or email" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="pick">
+      <label class="sr" for="role-filter">Show role</label>
+      <select id="role-filter">
+        <option value="">All roles</option>
+        <option value="owner">Owners</option>
+        <option value="admin">Admins</option>
+        <option value="member">Members</option>
+      </select>
+    </div>
+  </div>
+  <p class="sr" role="status" id="results"></p>
+
+  <section id="members-section" aria-labelledby="members-h">
+    <h2 id="members-h" tabindex="-1">People<span class="count" id="members-n"></span></h2>
+    <div class="panel">
+      <table role="table" aria-labelledby="members-h">
+        <thead role="rowgroup"><tr role="row">
+          <th role="columnheader" scope="col">Person</th>
+          <th role="columnheader" scope="col" class="c-role">Role</th>
+          <th role="columnheader" scope="col" class="c-seen">Last active</th>
+          <th role="columnheader" scope="col" class="c-act"><span class="sr">Actions</span></th>
+        </tr></thead>
+        <tbody role="rowgroup" id="members"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="invites-section" class="invites" aria-labelledby="invites-h">
+    <h2 id="invites-h" tabindex="-1">Pending invites<span class="count" id="invites-n"></span></h2>
+    <div class="panel">
+      <table role="table" aria-labelledby="invites-h">
+        <thead role="rowgroup"><tr role="row">
+          <th role="columnheader" scope="col">Email</th>
+          <th role="columnheader" scope="col" class="c-role">Role when they join</th>
+          <th role="columnheader" scope="col" class="c-seen">Status</th>
+          <th role="columnheader" scope="col" class="c-act"><span class="sr">Actions</span></th>
+        </tr></thead>
+        <tbody role="rowgroup" id="invites"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="panel none" id="none" hidden>
+    <p id="none-text"></p>
+    <button type="button" class="btn" id="clear">Clear search and filter</button>
+  </div>
+</main>
+
+<dialog id="invite" aria-labelledby="invite-h">
+  <form id="invite-form" novalidate>
+    <h2 id="invite-h">Invite people</h2>
+    <p>They’ll get an email with a link to join. It works for 7 days.</p>
+    <div class="group">
+      <label for="emails">Email addresses</label>
+      <textarea class="field" id="emails" rows="3" inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="emails-err emails-hint"></textarea>
+      <ul class="err" id="emails-err" hidden></ul>
+      <p class="hint" id="emails-hint">Separate several addresses with commas or new lines.</p>
+    </div>
+    <fieldset class="group">
+      <legend>Role</legend>
+      <label class="opt"><input type="radio" name="role" value="member" checked><span><b>Member</b><span>Create, edit and schedule jobs.</span></span></label>
+      <label class="opt"><input type="radio" name="role" value="admin"><span><b>Admin</b><span>Also invite people, change roles and remove people.</span></span></label>
+      <p class="hint" id="owner-hint">You can make someone an owner after they join.</p>
+    </fieldset>
+    <div class="acts">
+      <button type="button" class="btn" data-close>Cancel</button>
+      <button type="submit" class="btn primary" id="invite-send">Send invite</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="confirm" role="alertdialog" aria-labelledby="confirm-h" aria-describedby="confirm-p">
+  <h2 id="confirm-h"></h2>
+  <p id="confirm-p"></p>
+  <div class="acts">
+    <button type="button" class="btn" data-close autofocus>Cancel</button>
+    <button type="button" class="btn" id="confirm-yes"></button>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- Data (in memory; a reload starts over) ---------- */
+const MIN = 6e4, HOUR = 60 * MIN, DAY = 24 * HOUR, INVITE_LIFE = 7 * DAY;
+const ago = ms => Date.now() - ms;
+const WORKSPACE = 'Harrow & Finch Print';
+const LABEL = { owner: 'Owner', admin: 'Admin', member: 'Member' };
+const A = { owner: 'an owner', admin: 'an admin', member: 'a member' };
+const RANK = { owner: 0, admin: 1, member: 2 };
+
+const state = {
+  me: 'm1',
+  members: [
+    ['Maren Okafor', 'maren', 'owner', 0],
+    ['Tomasz Wilk', 'tomasz', 'admin', 24 * MIN],
+    ['Priya Raghunathan', 'priya', 'admin', 3 * HOUR],
+    ['Ada Lindqvist', 'ada', 'member', 6 * MIN],
+    ['Bartholomew Featherstonehaugh-Villanueva', 'bartholomew.featherstonehaugh-villanueva', 'member', 2 * DAY],
+    ['Chiara Bonetti', 'chiara', 'member', 5 * HOUR],
+    ['Dev Malhotra', 'dev', 'member', 1 * DAY],
+    ['Inés Carrasco', 'ines', 'member', 9 * DAY],
+    ['Jun Watanabe', 'jun', 'member', 50 * MIN],
+    ['Leila Haddad', 'leila', 'member', 4 * DAY],
+    ['Owen Pryce', 'owen', 'member', 97 * DAY],
+  ].map(([name, box, role, seen], i) => ({ id: 'm' + (i + 1), name, email: box + '@harrowfinch.example', role, seen: ago(seen) })),
+  invites: [
+    { id: 'i1', email: 'rosalind@harrowfinch.example', role: 'member', sent: ago(DAY) },
+    { id: 'i2', email: 'accounts@pellbookkeeping.example', role: 'admin', sent: ago(10 * DAY) },
+  ],
+  q: '', role: '',
+  keep: new Set(),   // rows that stay visible after a role change, until the filter is next touched
+};
+let nextId = 3;
+
+// Open with ?as=admin or ?as=member to see the page with that role's permissions.
+const as = new URLSearchParams(location.search).get('as');
+if (as === 'admin' || as === 'member') state.me = state.members.find(m => m.role === as).id;
+
+/* ---------- Permissions ---------- */
+const me = () => state.members.find(m => m.id === state.me);
+const owners = () => state.members.filter(m => m.role === 'owner').length;
+const isLastOwner = m => m.role === 'owner' && owners() === 1;
+const canManage = () => me().role !== 'member';
+const canEdit = m => canManage() && !isLastOwner(m) && (me().role === 'owner' || m.role !== 'owner');
+const canRemove = m => m.id === state.me ? !isLastOwner(m) : canEdit(m);
+const rolesFor = () => me().role === 'owner' ? ['owner', 'admin', 'member'] : ['admin', 'member'];
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.filter(k => k != null && k !== false));
+  return el;
+}
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+function when(t) {
+  const d = Date.now() - t;
+  if (d < 2 * MIN) return 'Just now';
+  const s = d < HOUR ? rtf.format(-Math.floor(d / MIN), 'minute')
+    : d < DAY ? rtf.format(-Math.floor(d / HOUR), 'hour')
+    : d < 14 * DAY ? rtf.format(-Math.floor(d / DAY), 'day')
+    : d < 60 * DAY ? rtf.format(-Math.floor(d / (7 * DAY)), 'week')
+    : rtf.format(-Math.floor(d / (30 * DAY)), 'month');
+  return s[0].toUpperCase() + s.slice(1);
+}
+// Lets a long address wrap before the @ instead of mid-word.
+const breakable = e => { const at = e.lastIndexOf('@'); return [e.slice(0, at), h('wbr'), e.slice(at)]; };
+const initials = n => { const p = n.split(/\s+/); return (p[0][0] + (p.length > 1 ? p.at(-1)[0] : '')).toUpperCase(); };
+const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const expired = i => Date.now() - i.sent > INVITE_LIFE;
+
+/* ---------- Render ---------- */
+function matches(x) {
+  if (state.keep.has(x.id)) return true;
+  return (!state.role || x.role === state.role) && fold(`${x.name || ''} ${x.email}`).includes(fold(state.q.trim()));
+}
+
+function rolePicker(x, label, roles, onpick) {
+  const sel = h('select', { 'aria-label': `Role for ${label}`, 'data-key': 'role-' + x.id, onchange: e => onpick(e.target.value) },
+    ...roles.map(r => h('option', { value: r }, LABEL[r])));
+  sel.value = x.role;
+  return h('div', { class: 'pick' }, sel);
+}
+const cell = (cls, ...kids) => h('td', { role: 'cell', class: cls }, ...kids);
+
+function memberRow(m) {
+  const mine = m.id === state.me;
+  const role = canEdit(m)
+    ? [rolePicker(m, m.name, rolesFor(), r => pickRole(m, r))]
+    : [h('span', { class: 'fixed' }, LABEL[m.role]),
+       mine && isLastOwner(m) && h('span', { class: 'why' }, 'Add another owner to change this')];
+  return h('tr', { role: 'row' },
+    cell('person', h('div', { class: 'who' },
+      h('span', { class: 'face' + (mine ? ' me' : ''), 'aria-hidden': 'true' }, initials(m.name)),
+      h('div', {},
+        h('span', { class: 'name' }, m.name, mine && h('span', { class: 'you' }, ' (you)')),
+        h('span', { class: 'mail' }, ...breakable(m.email))))),
+    cell('role', ...role),
+    cell('seen', h('span', { class: 'sr' }, 'Last active: '), when(m.seen)),
+    cell('act', canRemove(m) && h('button', {
+      type: 'button', class: 'quiet remove', 'data-key': 'remove-' + m.id,
+      'aria-label': mine ? 'Leave this team' : `Remove ${m.name}`,
+      onclick: () => mine ? askLeave() : askRemove(m),
+    }, mine ? 'Leave' : 'Remove')));
+}
+
+function inviteRow(i) {
+  const late = expired(i), can = canManage();
+  return h('tr', { role: 'row' },
+    cell('person', h('div', { class: 'who' },
+      h('span', { class: 'face', 'aria-hidden': 'true' }, i.email[0].toUpperCase()),
+      h('div', {}, h('span', { class: 'name' }, ...breakable(i.email))))),
+    cell('role', can ? rolePicker(i, i.email, ['admin', 'member'], r => setInviteRole(i, r)) : h('span', { class: 'fixed' }, LABEL[i.role])),
+    cell('seen' + (late ? ' expired' : ''), late ? 'Expired' : 'Sent ' + when(i.sent).toLowerCase()),
+    cell('act',
+      can && h('button', { type: 'button', class: 'quiet', 'data-key': 'resend-' + i.id, 'aria-label': `Resend invite to ${i.email}`, onclick: () => resend(i) }, 'Resend'),
+      can && h('button', { type: 'button', class: 'quiet remove', 'data-key': 'cancel-' + i.id, 'aria-label': `Cancel invite to ${i.email}`, onclick: () => cancelInvite(i) }, 'Cancel')));
+}
+
+function render() {
+  const key = document.activeElement?.dataset?.key;
+  const mem = state.members.filter(matches), inv = state.invites.filter(matches);
+  const filtering = !!(state.q.trim() || state.role);
+
+  const lead = [`${plural(state.members.length, 'person', 'people')} can work in ${WORKSPACE}.`];
+  if (me().role === 'admin') lead.push(' Only owners can change or remove an owner.');
+  if (me().role === 'member') lead.push(' Ask an owner or admin to invite people or change roles.');
+  $('lead').replaceChildren(...lead);
+  if (state.invites.length && canManage()) {
+    $('lead').append(' ', h('a', { href: '#invites-h', onclick: goInvites }, plural(state.invites.length, 'invite') + ' pending'));
+  }
+
+  $('invite-open').hidden = !canManage();
+  $('owner-hint').hidden = me().role !== 'owner';
+  $('members').replaceChildren(...mem.map(memberRow));
+  $('invites').replaceChildren(...inv.map(inviteRow));
+  $('members-n').textContent = ' ' + (filtering ? `${mem.length} of ${state.members.length}` : mem.length);
+  $('invites-n').textContent = ' ' + (filtering ? `${inv.length} of ${state.invites.length}` : inv.length);
+  $('members-section').hidden = !mem.length;
+  $('invites-section').hidden = !inv.length;
+  $('none').hidden = !!(mem.length || inv.length);
+  const q = state.q.trim(), role = state.role && LABEL[state.role].toLowerCase() + 's';
+  $('none-text').textContent = q && role ? `No ${role} match “${q}”.` : q ? `No one matches “${q}”.` : `There are no ${role}.`;
+
+  if (key && document.activeElement?.dataset?.key !== key) focusKey(key);
+}
+function focusKey(key) {
+  const el = document.querySelector(`[data-key="${key}"]`);
+  if (el) el.focus();
+  return !!el;
+}
+function goInvites(e) {
+  e?.preventDefault();
+  if ($('invites-section').hidden) resetFilter();
+  $('invites-h').scrollIntoView({ block: 'start' });
+  $('invites-h').focus({ preventScroll: true });
+}
+
+/* ---------- Search and filter ---------- */
+let announce;
+function filterChanged() {
+  state.keep.clear();
+  render();
+  clearTimeout(announce);
+  announce = setTimeout(() => {
+    const n = $('members').rows.length, i = $('invites').rows.length;
+    $('results').textContent = n + i ? `${plural(n, 'person', 'people')} and ${plural(i, 'pending invite')} shown` : $('none-text').textContent;
+  }, 500);
+}
+function resetFilter() {
+  state.q = state.role = $('q').value = $('role-filter').value = '';
+  filterChanged();
+}
+$('q').addEventListener('input', e => { state.q = e.target.value; filterChanged(); });
+$('role-filter').addEventListener('change', e => { state.role = e.target.value; filterChanged(); });
+$('clear').addEventListener('click', () => { resetFilter(); $('q').focus(); });
+
+/* ---------- Toast ---------- */
+let toastTimer;
+const hideToast = () => { clearTimeout(toastTimer); $('toast').replaceChildren(); };
+function toast(text, label, action) {
+  clearTimeout(toastTimer);
+  const wait = () => { clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, label ? 10000 : 6000); };
+  const hold = () => clearTimeout(toastTimer);
+  $('toast').replaceChildren(h('div', { onmouseenter: hold, onmouseleave: wait, onfocusin: hold, onfocusout: wait },
+    h('span', {}, text),
+    label && h('button', { type: 'button', onclick: () => { hideToast(); action(); } }, label)));
+  wait();
+}
+
+/* ---------- Dialogs ---------- */
+for (const d of document.querySelectorAll('dialog')) {
+  let downOutside = false;
+  const outside = e => { const r = d.getBoundingClientRect(); return e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+  d.addEventListener('pointerdown', e => { downOutside = outside(e); });
+  d.addEventListener('click', e => { if (e.target.closest('[data-close]') || (downOutside && outside(e))) d.close(); });
+}
+let onYes = null;
+function confirmFirst({ title, body, yes, danger, run }) {
+  $('confirm-h').textContent = title;
+  $('confirm-p').textContent = body;
+  $('confirm-yes').textContent = yes;
+  $('confirm-yes').className = 'btn ' + (danger ? 'danger' : 'primary');
+  onYes = run;
+  $('confirm').showModal();
+}
+$('confirm-yes').addEventListener('click', () => { const run = onYes; onYes = null; $('confirm').close(); run?.(); });
+
+/* ---------- Roles ---------- */
+function pickRole(m, role) {
+  if (role === m.role) return;
+  const mine = m.id === state.me;
+  if (mine || role === 'owner') {
+    render(); // the picker shows the saved role until this is confirmed
+    confirmFirst(mine ? {
+      title: `Change your own role to ${LABEL[role].toLowerCase()}?`,
+      body: role === 'member'
+        ? 'You won’t be able to invite people, change roles or remove anyone. Only an owner or admin can change this back.'
+        : 'You won’t be able to manage owners, billing or delete the workspace. Only an owner can change this back.',
+      yes: `Become ${A[role]}`, run: () => setRole(m, role, false),
+    } : {
+      title: `Make ${m.name} an owner?`,
+      body: 'Owners can manage billing, delete the workspace, and change or remove any other owner, including you.',
+      yes: 'Make owner', run: () => setRole(m, role, false),
+    });
+    return;
+  }
+  setRole(m, role, true);
+}
+function setRole(m, role, undoable) {
+  const before = m.role;
+  m.role = role;
+  state.keep.add(m.id);
+  render();
+  if (!focusKey('role-' + m.id)) $('members-h').focus();
+  const text = `${m.id === state.me ? 'You are' : m.name + ' is'} now ${A[role]}`;
+  if (!undoable) return toast(text);
+  toast(text, 'Undo', () => {
+    m.role = before; render();
+    if (!focusKey('role-' + m.id)) $('members-h').focus();
+    toast(`${m.name} is ${A[before]} again`);
+  });
+}
+
+/* ---------- Remove and leave ---------- */
+// After a row goes, focus lands on the same action in the row that takes its place.
+function dropFrom(list, x, prefix, fallback) {
+  const shown = state[list].filter(matches), at = shown.indexOf(x);
+  const order = [...shown.slice(at + 1), ...shown.slice(0, at).reverse()];
+  state[list].splice(state[list].indexOf(x), 1);
+  render();
+  if (!order.some(o => focusKey(prefix + o.id))) ($(fallback).closest('section').hidden ? $('title') : $(fallback)).focus();
+}
+function askRemove(m) {
+  confirmFirst({
+    title: `Remove ${m.name}?`,
+    body: `They’ll lose access to ${WORKSPACE} right away. Their jobs stay in the workspace. To bring them back, you’ll need to invite them again.`,
+    yes: 'Remove', danger: true,
+    run: () => { dropFrom('members', m, 'remove-', 'members-h'); toast(`${m.name} was removed`); },
+  });
+}
+function askLeave() {
+  confirmFirst({
+    title: `Leave ${WORKSPACE}?`,
+    body: 'You’ll lose access right away. Your jobs stay in the workspace. To come back, an owner or admin will need to invite you again.',
+    yes: 'Leave team', danger: true,
+    run: () => {
+      hideToast(); clearTimeout(announce);
+      document.title = 'You left · Millrace';
+      document.querySelector('.where').hidden = true;
+      const title = h('h1', { tabindex: '-1' }, `You left ${WORKSPACE}`);
+      $('main').replaceChildren(title, h('p', { class: 'muted', style: 'margin-top:.5rem' }, 'If this was a mistake, ask an owner or admin to invite you again.'));
+      title.focus();
+    },
+  });
+}
+
+/* ---------- Invites ---------- */
+function setInviteRole(i, role) {
+  const before = i.role;
+  i.role = role; state.keep.add(i.id); render();
+  toast(`${i.email} will join as ${A[role]}`, 'Undo', () => { i.role = before; render(); focusKey('role-' + i.id); toast(`${i.email} will join as ${A[before]}`); });
+}
+function resend(i) {
+  i.sent = Date.now(); render();
+  toast(`Invite sent again to ${i.email}`);
+}
+function cancelInvite(i) {
+  const at = state.invites.indexOf(i);
+  dropFrom('invites', i, 'cancel-', 'invites-h');
+  toast(`Invite to ${i.email} canceled`, 'Undo', () => { state.invites.splice(at, 0, i); render(); focusKey('cancel-' + i.id); toast(`Invite to ${i.email} restored`); });
+}
+
+const EMAIL = /^[^\s@<>"',;:()[\]\\]+@[^\s@<>"',;:()[\]\\.]+(\.[^\s@<>"',;:()[\]\\.]+)+$/;
+function parseEmails(text) {
+  // Accepts pasted lists, including "Name <name@company.com>".
+  const plain = text.replace(/[^,;\n<>]*<([^<>\n]*)>/g, ' $1 ');
+  return [...new Set(plain.split(/[\s,;]+/).filter(Boolean).map(s => s.toLowerCase()))];
+}
+function problems(list) {
+  if (!list.length) return ['Enter at least one email address.'];
+  return list.flatMap(e =>
+    !EMAIL.test(e) ? [`“${e}” isn’t a full email address, like name@company.com.`]
+    : state.members.some(m => m.email === e) ? [`${e} is already on the team.`]
+    : state.invites.some(i => i.email === e) ? [`${e} already has a pending invite.`] : []);
+}
+function showErrors(list) {
+  const extra = list.length - 4;
+  const lines = extra > 1 ? [...list.slice(0, 4), `And ${extra} more to fix.`] : list;
+  $('emails-err').replaceChildren(...lines.map(t => h('li', {}, t)));
+  $('emails-err').hidden = !list.length;
+  $('emails').setAttribute('aria-invalid', String(!!list.length));
+}
+function labelSend() {
+  const n = parseEmails($('emails').value).length;
+  $('invite-send').textContent = n > 1 ? `Send ${n} invites` : 'Send invite';
+}
+$('invite-open').addEventListener('click', () => { showErrors([]); labelSend(); $('invite').showModal(); $('emails').focus(); });
+$('emails').addEventListener('input', () => {
+  labelSend();
+  // Once errors are showing, update them as they get fixed.
+  if (!$('emails-err').hidden) showErrors(problems(parseEmails($('emails').value)));
+});
+$('emails').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); $('invite-form').requestSubmit(); } });
+$('invite-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const list = parseEmails($('emails').value), bad = problems(list);
+  showErrors(bad);
+  if (bad.length) return $('emails').focus();
+  const role = e.target.elements.role.value;
+  state.invites.unshift(...list.map(email => ({ id: 'i' + nextId++, email, role, sent: Date.now() })));
+  e.target.reset();
+  $('invite').close();
+  resetFilter();
+  $('invite-open').focus();
+  toast(list.length === 1 ? `Invite sent to ${list[0]}` : `${list.length} invites sent`, 'View', goInvites);
+});
+
+/* ---------- Start ---------- */
+state.members.sort((a, b) => RANK[a.role] - RANK[b.role] || a.name.localeCompare(b.name));
+render();
+})();
+</script>
+</body>
+</html>
