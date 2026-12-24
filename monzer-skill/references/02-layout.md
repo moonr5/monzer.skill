@@ -70,7 +70,7 @@ Name by **role**, never by looks: `surface-raised` not `white-box`; `text-muted`
 
 - **LAY-01** Name the layout pattern before coding, and check its small-screen behaviour in the table.
 - **LAY-02** Every gap comes from the scale. A 13px or 18px margin needs a reason you can say out loud.
-- **LAY-03** Space between groups is at least twice the space inside a group. That ratio is what makes grouping visible.
+- **LAY-03** Space between groups is at least twice the space inside a group. That ratio is what makes grouping visible. [detail]
 - **LAY-04** Separate with space first, then background, then a line. Lines around everything is the look of a cheap system.
 - **LAY-05** Few alignment edges. Title, toolbar, table and pagination share the same left edge.
 - **LAY-06** Align the text, not the boxes: a ghost button at the edge needs a negative margin so its label sits on the line.
@@ -90,7 +90,7 @@ Name by **role**, never by looks: `surface-raised` not `white-box`; `text-muted`
 - **LAY-20** Overlays use `overscroll-behavior: contain`, and the page behind does not scroll.
 - **LAY-21** Sticky header needs `scroll-padding-top` of its height, so anchors and focus do not hide beneath it.
 - **LAY-22** Use `100dvh`, not `100vh`, for full-height mobile panes.
-- **LAY-23** `min-width: 0` on flex children and `minmax(0, 1fr)` on grid tracks holding long text.
+- **LAY-23** `min-width: 0` on flex children and `minmax(0, 1fr)` on grid tracks holding long text. [detail]
 - **LAY-24** Prefer container queries for reusable components. The same card lives in a page and a 320px panel.
 - **LAY-25** Break where the content breaks, not at device names.
 - **LAY-26** Use logical properties (`margin-inline-start`) so RTL works by setting `dir`.

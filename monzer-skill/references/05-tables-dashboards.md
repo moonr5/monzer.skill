@@ -24,7 +24,7 @@ Most business software is a table with rules around it. Treat it as the main pro
 - **TAB-04** The first column identifies the record and links to it. Never use a database ID as the identity.
 - **TAB-05** Default to 5–8 columns in decision order. Offer the rest in a column picker.
 - **TAB-06** Light row dividers or space. Not a full grid, and not heavy stripes plus hover plus lines.
-- **TAB-07** Sorting: show direction, expose `aria-sort`, cycle ascending, descending, default, and always add a unique tie-breaker so pages never repeat rows.
+- **TAB-07** Sorting: show direction, expose `aria-sort`, cycle ascending, descending, default, and always add a unique tie-breaker so pages never repeat rows. [detail]
 - **TAB-08** Sort by the real value. Dates as dates, "10" after "9", empties last, status by workflow order.
 - **TAB-09** Search, filters, sort, page and tab live in the URL. Refresh, Back and shared links restore the view.
 - **TAB-10** Active filters show as removable chips, with "Clear all" and the number of results.
@@ -35,14 +35,14 @@ Most business software is a table with rules around it. Treat it as the main pro
 - **TAB-15** Selecting rows opens a bulk bar: count, actions, clear. "Select all" states page or all results.
 - **TAB-16** Selection survives paging and sorting, and is cleared or explained when a filter changes.
 - **TAB-17** Bulk actions report per-row results: "47 sent, 3 failed", with the failures listed and retryable.
-- **TAB-18** Row click opens the record. Checkboxes, links and menus inside the row do not trigger it.
+- **TAB-18** Row click opens the record. Checkboxes, links and menus inside the row do not trigger it. [detail]
 - **TAB-19** Row actions are reachable by keyboard and on touch, not only on hover.
 - **TAB-20** Inline edit: Enter saves, Escape cancels, Tab moves on, failure restores the value and says why.
 - **TAB-21** Totals say what they cover: this page, or all filtered rows. Compute them on the server.
 - **TAB-22** Saved views store filters, columns and sort, privately or shared.
 - **TAB-23** Export respects filters, sort and permissions, uses readable headers, runs in the background when large, and escapes cells starting with `= + - @` against formula injection.
 - **TAB-24** Live updates do not move rows under the cursor. Show "5 new" and let the user load them.
-- **TAB-25** On phones, use cards with the 3–4 fields that matter, or a horizontal scroll with a frozen first column.
+- **TAB-25** On phones, use cards with the 3–4 fields that matter, or a horizontal scroll with a frozen first column. [detail]
 - **TAB-26** Use real `<table>`, `<th scope>` and a caption or label.
 - **TAB-27** Loading more keeps headers and column widths steady.
 - **TAB-28** Rows keep one height even when some have no action button, badge or avatar.
@@ -52,7 +52,7 @@ Most business software is a table with rules around it. Treat it as the main pro
 
 - **DSH-01** Write the 3–5 questions the dashboard answers. Delete each panel that answers none.
 - **DSH-02** Order: is it fine, what changed, why, what to do. KPIs, then trend, then breakdown, then list of items needing action.
-- **DSH-03** 3–5 KPIs. Each has a label, value, unit, comparison, period and a link to the records behind it.
+- **DSH-03** 3–5 KPIs. Each has a label, value, unit, comparison, period and a link to the records behind it. [detail]
 - **DSH-04** Up is not always good. Colour the change by whether it helps: rising refunds are red.
 - **DSH-05** No percentage change from zero. Say "New" or show the absolute change.
 - **DSH-06** One date range control for the page, always visible, with its time zone. Compare like with like: a part-month against the same part.

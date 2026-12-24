@@ -25,6 +25,7 @@ Ten tasks, version 1. Automated code tests: 119 of 119 with and without the skil
 - Six tasks and one run of each: enough to show a direction, not to prove a number.
 - The judges were Claude, not people. Judges and builders may share the same blind spots.
 - Five rules (API-15, API-16, UX-25, UX-26, UX-27) were added after round 2 and have not been tested.
+- The `detail/` and `kit/` folders were added after round 2. Their code is tested, but their effect on Claude's results has not been measured. `kit/` solves problems close to some tasks here (VAT invoices, end of service, imports), so measuring it fairly needs new tasks.
 - Runs with the skill used more tokens, in round 1 about 24% more on code tasks.
 - Nobody has yet measured it on a real customer system.
 

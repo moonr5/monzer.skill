@@ -17,10 +17,10 @@ Every interactive part has more states than the mock-up shows. The unseen states
 
 **States**
 - **CMP-01** Build every state in the matrix that can occur, and write down why the others cannot.
-- **CMP-02** First load uses a skeleton shaped like the real content. Refreshing keeps old data visible with a quiet indicator.
+- **CMP-02** First load uses a skeleton shaped like the real content. Refreshing keeps old data visible with a quiet indicator. [detail]
 - **CMP-03** Wait about 200–300ms before showing a loader, then keep it at least 300–500ms, so it never flashes.
 - **CMP-04** Over 10 seconds, show progress, let the user leave, and notify them when done.
-- **CMP-05** Empty (new) explains the place and gives one action. Empty (filtered) names the filter and offers to clear it. They are different screens.
+- **CMP-05** Empty (new) explains the place and gives one action. Empty (filtered) names the filter and offers to clear it. They are different screens. [detail]
 - **CMP-06** Partial failure shows what loaded and marks what did not, with its own retry.
 - **CMP-07** Error states keep the user's input and offer a way forward.
 - **CMP-08** No permission: explain what is restricted and who can grant it, unless revealing the record exists is itself a leak. Then use not-found.
@@ -28,14 +28,14 @@ Every interactive part has more states than the mock-up shows. The unseen states
 **Buttons**
 - **CMP-09** Levels: primary, secondary, ghost, danger, link. One primary per view or dialog.
 - **CMP-10** Labels are verb + object: "Send invoice". Never "OK", "Yes" or "Submit".
-- **CMP-11** Loading keeps the label and width and blocks a second submit.
+- **CMP-11** Loading keeps the label and width and blocks a second submit. [detail]
 - **CMP-12** Dialog button order is the same everywhere: cancel, then the action at the end edge.
 - **CMP-13** Destructive actions sit apart from safe ones and are never the default Enter action.
 - **CMP-14** `<a>` navigates, `<button>` acts. Links must open in a new tab with middle-click.
 - **CMP-15** More than 3 actions: keep the top 1–2 and move the rest to a menu, with the destructive one last behind a separator.
 
 **Dialogs, sheets and menus**
-- **CMP-16** Focus moves in on open, stays in, and returns to the trigger on close. Escape closes.
+- **CMP-16** Focus moves in on open, stays in, and returns to the trigger on close. Escape closes. [detail]
 - **CMP-17** Closing with unsaved changes asks first. Clicking outside never destroys typed work.
 - **CMP-18** Never stack dialogs. Use a page or a step within the same one.
 - **CMP-19** The title states the question: "Delete invoice INV-1042?", not "Are you sure?".
@@ -45,7 +45,7 @@ Every interactive part has more states than the mock-up shows. The unseen states
 
 **Tooltips, toasts and banners**
 - **CMP-23** Tooltip opens after 300–700ms, then instantly for neighbours. It opens on keyboard focus too and never holds essential information.
-- **CMP-24** Toasts confirm; they last 4–6 seconds, pause on hover, and stay when they hold an error or an action people need.
+- **CMP-24** Toasts confirm; they last 4–6 seconds, pause on hover, and stay when they hold an error or an action people need. [detail]
 - **CMP-25** Show at most 3 toasts, in one fixed corner, clear of primary actions.
 - **CMP-26** Choose by scope: field error inline, form error at the top, page problem as a banner, system-wide notice above the app.
 - **CMP-27** Do not toast what the screen already shows.

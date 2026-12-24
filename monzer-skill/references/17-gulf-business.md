@@ -37,7 +37,7 @@ Invoicing, payroll, HR and privacy for software used in Saudi Arabia and the UAE
 - **GLF-10** Decide the type first: tax invoice (business) or simplified (consumer). In Saudi Arabia they follow different paths, so a wrong type is a wrong process, not a wrong label.
 - **GLF-11** Saudi standard invoices are cleared by ZATCA before they are given to the buyer. Keep "issued" impossible until cleared, with a visible "waiting for clearance" state.
 - **GLF-12** Saudi simplified invoices are given at once with a QR code and reported within 24 hours. Queue them, and raise an alarm well before the limit, for example at 12 hours.
-- **GLF-13** Give the UUID, counter and previous-invoice hash once, in one transaction per issuing unit. Regenerating the XML reuses them.
+- **GLF-13** Give the UUID, counter and previous-invoice hash once, in one transaction per issuing unit. Regenerating the XML reuses them. [detail]
 - **GLF-14** Two tills on one counter need a lock or a unit each. A gap or a fork in the chain cannot be quietly repaired.
 - **GLF-15** Issued invoices are never edited or deleted, by anyone, including support staff in the database. Correct with a credit or debit note that references the original and gives a reason.
 - **GLF-16** The banned functions apply to your system: anonymous use, missing session control, altering invoices or logs, more than one invoice sequence, changing the time, and exporting the stamping key.
@@ -48,11 +48,11 @@ Invoicing, payroll, HR and privacy for software used in Saudi Arabia and the UAE
 - **GLF-21** After a timeout the state is unknown, not failed. Ask or resend with the same UUID, never with a new one.
 - **GLF-22** When the service is down, the shop keeps selling and the queue holds. Show the number waiting and the age of the oldest.
 - **GLF-23** Sign and hash the exact bytes that are sent. Reformatting XML after signing makes it invalid.
-- **GLF-24** The QR code on a printed receipt must scan from the real paper at real size. Test it with a phone.
+- **GLF-24** The QR code on a printed receipt must scan from the real paper at real size. Test it with a phone. [detail]
 - **GLF-25** Validate customer data at entry: VAT number, address parts and name. Rejections at clearance are usually bad customer records.
 - **GLF-26** Check formats offline, then existence with the authority where a service allows. A correct format does not mean the number belongs to that customer.
 - **GLF-27** Calculate tax per line and per rate, and reconcile to the total by the authority's rounding rule. Test an invoice of 30 lines at 0.33 with VAT inside the price.
-- **GLF-28** Zero-rated, exempt and out of scope are three different things, each with a reason code. "0%" alone is not enough.
+- **GLF-28** Zero-rated, exempt and out of scope are three different things, each with a reason code. "0%" alone is not enough. [detail]
 - **GLF-29** Say on screen whether prices include VAT, and store which was entered.
 - **GLF-30** Advance payments, retention, discounts after VAT and partial returns each need a decided tax treatment before coding. Ask the accountant.
 - **GLF-31** In the UAE model invoices travel through an accredited provider in the PINT AE format. Put the provider behind an interface of your own so that it can be changed.
@@ -63,7 +63,7 @@ Invoicing, payroll, HR and privacy for software used in Saudi Arabia and the UAE
 
 - **GLF-34** Split pay into basic, housing, transport and others, each flagged for what it counts toward: overtime, social insurance, end of service, leave pay. One "salary" field makes every later calculation wrong.
 - **GLF-35** The base differs by country: the UAE gratuity uses the last *basic* wage, the Saudi award the last *wage*. Never share one formula.
-- **GLF-36** Calculate the end-of-service award in bands. Saudi example with a wage of 10,000 and 7 years: 5 × 5,000 + 2 × 10,000 = 45,000. On resignation two thirds: 30,000.
+- **GLF-36** Calculate the end-of-service award in bands. Saudi example with a wage of 10,000 and 7 years: 5 × 5,000 + 2 × 10,000 = 45,000. On resignation two thirds: 30,000. [detail]
 - **GLF-37** Boundaries are where the bugs are: test exactly 2, 5 and 10 years, one day before and after. At exactly 5 years a Saudi resignation falls in the one-third band, according to the source found.
 - **GLF-38** The reason for leaving changes the amount. Record it from a fixed list tied to the legal effect, with evidence attached, and require a second approver.
 - **GLF-39** Remove unpaid absence from service where the law says so, and show those days in the calculation.
@@ -73,7 +73,7 @@ Invoicing, payroll, HR and privacy for software used in Saudi Arabia and the UAE
 - **GLF-43** Fix how a part month is calculated (30 days, calendar days or working days) per company, and use the same one for joining, leaving and unpaid leave.
 - **GLF-44** Limit deductions to the legal maximum, carry the rest forward, and record the written basis for each. In the UAE check the 85% line before the file is sent.
 - **GLF-45** Build the bank wage file from the locked payroll only. Any difference between payslip, file and bank transfer blocks sending.
-- **GLF-46** Check every IBAN with the mod-97 test before the file is made: 24 characters for SA, 23 for AE. One wrong account can reject the whole file.
+- **GLF-46** Check every IBAN with the mod-97 test before the file is made: 24 characters for SA, 23 for AE. One wrong account can reject the whole file. [detail]
 - **GLF-47** Track each payment to its end: sent, accepted, paid, returned. A returned salary is an unpaid salary and needs an owner that day.
 - **GLF-48** Show a countdown to the legal pay date, with an alarm early enough to fix a rejected file, not on the day itself.
 - **GLF-49** If payday falls on a weekend or holiday, pay before it. Use the bank's calendar, not only the company's.
@@ -96,10 +96,10 @@ Invoicing, payroll, HR and privacy for software used in Saudi Arabia and the UAE
 
 ## Identity and address
 
-- **GLF-62** Saudi ID numbers have 10 digits: 1 for citizens, 2 for residents. Common validators also apply a Luhn check digit. Use it as a warning first, since sources differ on whether it is official.
+- **GLF-62** Saudi ID numbers have 10 digits: 1 for citizens, 2 for residents. Common validators also apply a Luhn check digit. Use it as a warning first, since sources differ on whether it is official. [detail]
 - **GLF-63** An ID number is never a primary key or a login. A person can move from a resident permit to citizenship, and staff can type it wrongly.
 - **GLF-64** Mask ID, IBAN and salary by default, reveal by permission, and log each reveal.
-- **GLF-65** Store phones in international form. Accept 05…, 5…, 9665…, 009665… and ٠٥…, and show the local form.
+- **GLF-65** Store phones in international form. Accept 05…, 5…, 9665…, 009665… and ٠٥…, and show the local form. [detail]
 - **GLF-66** Many addresses are given as a map pin and a landmark. Keep structured fields for invoices and a pin with notes for drivers.
 - **GLF-67** Use the national sign-in service for proof of identity only when the client is entitled to it. Plan for approval time, and keep another route for people without it.
 
@@ -110,7 +110,7 @@ Invoicing, payroll, HR and privacy for software used in Saudi Arabia and the UAE
 - **GLF-70** Personal data requests get a due date, an owner and an export that covers all tables, including files and messages.
 - **GLF-71** Ask before choosing a hosting region. Transfer outside the country can need safeguards and a risk assessment, and that includes backups, logs, error trackers and AI services.
 - **GLF-72** Marketing consent is separate from terms, is recorded with time and wording, and can be withdrawn as easily as given. Do not use health or other sensitive data for marketing.
-- **GLF-73** WhatsApp allows free-form messages only within 24 hours of the customer's last message; after that, an approved template. Show the time left in the reply box and switch modes by itself.
+- **GLF-73** WhatsApp allows free-form messages only within 24 hours of the customer's last message; after that, an approved template. Show the time left in the reply box and switch modes by itself. [detail]
 - **GLF-74** WhatsApp charges and rules change (in-window replies became chargeable from 1 October 2026, according to several guides). Record the cost per message, and keep the price list as data.
 - **GLF-75** Do not send marketing at prayer time, late at night or during iftar. Make quiet hours a setting.
 - **GLF-76** Cash on delivery needs its own reconciliation: collected, handed over, deposited, matched. The driver's balance is always visible.

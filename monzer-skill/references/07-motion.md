@@ -36,7 +36,7 @@ Motion has three jobs: show where something came from, confirm an action, or hol
 ## Response and feel
 
 - **INT-01** Acknowledge every press within 100ms, even when the result takes longer.
-- **INT-02** Optimistic updates for safe, reversible actions, with rollback and a message on failure. Never for payments or irreversible steps.
+- **INT-02** Optimistic updates for safe, reversible actions, with rollback and a message on failure. Never for payments or irreversible steps. [detail]
 - **INT-03** Prefer undo over confirmation for reversible actions. Confirm only what cannot be undone, affects others or is large.
 - **INT-04** Type-to-confirm for losing an account, workspace or production data.
 - **INT-05** `Cmd/Ctrl+K` search and commands in any product with 10+ destinations.

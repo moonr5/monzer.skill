@@ -8,7 +8,7 @@ Target WCAG 2.2 AA. Legal duties vary by country; this is an engineering baselin
 - **A11Y-02** The whole main task works by keyboard, in a sensible order, with no trap.
 - **A11Y-03** Focus is always visible: 2px ring, 3:1 contrast, offset from the control. Never removed without a replacement.
 - **A11Y-04** Focus is never hidden under sticky bars.
-- **A11Y-05** Every control has a name, role and state a screen reader can read, and the name includes the visible text.
+- **A11Y-05** Every control has a name, role and state a screen reader can read, and the name includes the visible text. [detail]
 - **A11Y-06** One `h1`, ordered headings, landmarks, and a skip link before repeated navigation.
 - **A11Y-07** Announce changes that do not move focus: results count, saved, errors. Use polite, except for emergencies.
 - **A11Y-08** On client-side navigation, update the title and move focus to the new heading or main area.

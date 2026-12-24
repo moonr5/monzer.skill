@@ -49,6 +49,24 @@ Read by size of job, because reading everything for a small fix wastes the atten
 - **Feature**: the screen set, plus 08, 09, 10.
 - **Whole system or "make it premium"**: 01 to 15, one area at a time, starting with 14 and 09. Add 16 for any Arabic, and 17 for Saudi or UAE business.
 
+**Rules marked `[detail]`** are the ones that go wrong most expensively. Each has exact values, a wrong and a right version, and a check that proves it. Open only those the job touches:
+
+```bash
+python3 <skill-folder>/scripts/rule.py LOG-47 SEC-02
+```
+
+**Tested code in [kit/](kit/)** covers calculations that are easy to get slightly wrong. When the job needs one, use it instead of writing it again; copy only the functions used, keep the project's own library if it has one, and port the tests when the project is not JavaScript.
+
+| File | For |
+|---|---|
+| `money.mjs` | Exact rounding, currencies with 0, 2 or 3 decimals, VAT invoices that add up, splitting an amount |
+| `dates.mjs` | Month ends, working days, "today" in the business's time zone, clashes |
+| `arabic.mjs` | Arabic digits, pasted amounts, search that forgives spelling |
+| `gulf.mjs` | Saudi and UAE phones, IBAN, ID and VAT numbers, end-of-service award, basic e-invoice QR |
+| `csv.mjs` | Reading and writing files for Excel, with Arabic and formula protection |
+| `flow.mjs` | Status tables, balances with reservations, one result per request |
+| `ui.mjs` | Double-click guard, newest search wins, loaders, undo, drafts, new day |
+
 **Two searchable collections** back up the modules when a task needs a specific framework, cloud, tool or specialism. Skip them for ordinary screens and small fixes.
 
 ```bash

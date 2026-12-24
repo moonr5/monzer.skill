@@ -4,13 +4,13 @@
 
 - **API-01** Contract first: typed request, response and errors, shared with the front end.
 - **API-02** Plural nouns, HTTP verbs for actions, one casing style.
-- **API-03** One error shape everywhere: machine code, human message, field details, request ID.
+- **API-03** One error shape everywhere: machine code, human message, field details, request ID. [detail]
 - **API-04** Correct status: 400 malformed, 401 not signed in, 403 not allowed, 404, 409 conflict, 422 invalid, 429 slow down, 5xx ours.
-- **API-05** A list that can grow without limit is paginated, and the response body itself says there is more. If the given contract has no paging, return everything and mention the limit in the report: a list that silently stops at 100 is a wrong answer.
+- **API-05** A list that can grow without limit is paginated, and the response body itself says there is more. If the given contract has no paging, return everything and mention the limit in the report: a list that silently stops at 100 is a wrong answer. [detail]
 - **API-06** Filter and sort fields come from an allow-list.
 - **API-07** Changes are additive. Removing or retyping a field needs a version or a deprecation period.
-- **API-08** Webhooks out: signed, timestamped, retried with backoff, replayable, with a delivery log. Webhooks in: verify the signature, dedupe by event ID, reply fast, process later.
-- **API-09** Every outside call has a timeout, limited retries with backoff and jitter, and a plan for failure.
+- **API-08** Webhooks out: signed, timestamped, retried with backoff, replayable, with a delivery log. Webhooks in: verify the signature, dedupe by event ID, reply fast, process later. [detail]
+- **API-09** Every outside call has a timeout, limited retries with backoff and jitter, and a plan for failure. [detail]
 - **API-10** Third-party responses are untrusted input. Validate them.
 - **API-11** Reserve 401 for a missing or expired session. A wrong current password is 400: clients answer 401 by signing the person out.
 - **API-12** Every handler that changes data commits, and never returns ok from inside a swallowed exception. Test by ending the session after the write and reading again. A test that shares one database session hides a missing commit.
@@ -23,10 +23,10 @@
 
 - **DAT-01** Every table: primary key, created/updated time, tenant where relevant, proper types and constraints.
 - **DAT-02** Public IDs do not reveal volume or allow guessing. Even so, access checks are what protect the record.
-- **DAT-03** Index for real queries: equality columns first, then range or sort. Confirm with the query plan.
+- **DAT-03** Index for real queries: equality columns first, then range or sort. Confirm with the query plan. [detail]
 - **DAT-04** No query per row. Fetch relations together.
-- **DAT-05** Migrations are expand, backfill, switch, contract, so old and new code both work during release.
-- **DAT-06** Create indexes without blocking writes on live tables. Backfill in batches.
+- **DAT-05** Migrations are expand, backfill, switch, contract, so old and new code both work during release. [detail]
+- **DAT-06** Create indexes without blocking writes on live tables. Backfill in batches. [detail]
 - **DAT-07** Never edit a migration that has shipped.
 - **DAT-08** Backups are automatic, stored apart, and restored on a schedule to prove they work.
 - **DAT-09** Pool connections and size for all instances together.
@@ -47,24 +47,24 @@
 ## Security
 
 - **SEC-01** Ask what is worth stealing, who might, and through which input, before building.
-- **SEC-02** Check on every request that this user may touch this record. Changing an ID in a URL is the most common break-in.
+- **SEC-02** Check on every request that this user may touch this record. Changing an ID in a URL is the most common break-in. [detail]
 - **SEC-03** Validate all input at the boundary with a schema, and accept only listed fields. No mass assignment of `role` or `tenant_id`.
 - **SEC-04** Parameterised queries only.
 - **SEC-05** Let the framework escape output. Sanitise any user HTML against an allow-list.
 - **SEC-06** Hash passwords with Argon2id, scrypt or bcrypt. Never design your own.
-- **SEC-07** Sessions in `HttpOnly`, `Secure`, `SameSite` cookies. New session ID on login; real invalidation on logout and password change.
+- **SEC-07** Sessions in `HttpOnly`, `Secure`, `SameSite` cookies. New session ID on login; real invalidation on logout and password change. [detail]
 - **SEC-08** CSRF protection for cookie-based changes.
 - **SEC-09** Offer passkeys or two-factor with recovery codes, required for admins.
-- **SEC-10** Rate-limit login, reset, codes, sign-up and expensive endpoints, in a shared store.
+- **SEC-10** Rate-limit login, reset, codes, sign-up and expensive endpoints, in a shared store. [detail]
 - **SEC-11** Login and reset replies do not reveal whether an account exists.
-- **SEC-12** Reset links are single-use, short-lived and stored hashed.
-- **SEC-13** Uploads: check real content, limit size, generate the name, store privately, serve from another origin or as attachment with short signed links.
-- **SEC-14** Fetching user-supplied URLs: allow-list or block private addresses, and re-check redirects.
+- **SEC-12** Reset links are single-use, short-lived and stored hashed. [detail]
+- **SEC-13** Uploads: check real content, limit size, generate the name, store privately, serve from another origin or as attachment with short signed links. [detail]
+- **SEC-14** Fetching user-supplied URLs: allow-list or block private addresses, and re-check redirects. [detail]
 - **SEC-15** Headers: HTTPS with HSTS, CSP, `nosniff`, frame limits, referrer policy. CORS lists exact origins.
 - **SEC-16** Secrets never enter the repository, the browser bundle, logs or error pages. If leaked, rotate first.
 - **SEC-17** Logs never hold passwords, tokens, card numbers or full personal data.
 - **SEC-18** Lock dependencies, audit them, and look at who maintains a package before adding it.
-- **SEC-19** Leave card data to the payment provider's hosted fields. Trust their signed webhook, not the browser's return page.
+- **SEC-19** Leave card data to the payment provider's hosted fields. Trust their signed webhook, not the browser's return page. [detail]
 - **SEC-20** Collect the least personal data, with a purpose and an end date.
 - **SEC-21** Admin pages are protected on the server, not merely hidden from the menu.
 - **SEC-22** Sensitive actions (email change, payout details, key creation) ask for sign-in again and notify the owner.

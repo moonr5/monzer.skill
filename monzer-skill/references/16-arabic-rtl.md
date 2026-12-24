@@ -7,13 +7,13 @@ Read with 13, which holds the basics (I18N-01 to 13). Rules marked **[tested]** 
 - **ARB-01** Set direction with the `dir` attribute, never with CSS `direction`. It is meaning, not style, and must survive without the stylesheet. [W3C]
 - **ARB-02** `lang="ar"` does not set direction. Always write both `lang` and `dir`. [W3C]
 - **ARB-03** Wrap every opposite-direction value tightly: the element holds the whole value and nothing else. Loose wrapping leaves punctuation on the wrong side. [W3C]
-- **ARB-04** Names from a database go in `<bdi>` when followed by a number, as in "مطعم Pizza Hut - 5 تقييمات". Without it the number jumps to the other side of the name. [W3C]
+- **ARB-04** Names from a database go in `<bdi>` when followed by a number, as in "مطعم Pizza Hut - 5 تقييمات". Without it the number jumps to the other side of the name. [W3C] [detail]
 - **ARB-05** `dir="auto"` follows the first strong letter only. "iPhone أحمد جديد" is laid out left to right. Where the language is known, set `dir` instead of guessing. [tested]
 - **ARB-06** An empty `dir="auto"` field is left to right even on an Arabic page, so its placeholder and caret start on the wrong side. Give it `dir="rtl"` while empty, then switch to auto. [tested]
 - **ARB-07** A value of digits only under `dir="auto"` is laid out left to right and so aligns left. Align such cells by column, not by content. [tested]
 - **ARB-08** Email and URL inputs inherit right to left on an Arabic page; only `tel` becomes left to right by itself. Set `dir="ltr"` on email, URL, IBAN, code and password fields yourself. [tested]
 - **ARB-09** An LTR field on an Arabic page still aligns with its label: `dir="ltr"` with `text-align: right`, or the form edge looks broken.
-- **ARB-10** Codes with separators (INV-2026-001, +966 50 123 4567, 10:30–11:00) are isolated as LTR, or their parts reorder.
+- **ARB-10** Codes with separators (INV-2026-001, +966 50 123 4567, 10:30–11:00) are isolated as LTR, or their parts reorder. [detail]
 - **ARB-11** In plain text such as SMS, push, CSV and page titles there is no markup. Use the isolate characters U+2066–U+2069, or a right-to-left mark (U+200F) when an Arabic title begins with a Latin word. [W3C]
 - **ARB-12** Strip invisible direction characters from names, codes and search input before saving or comparing. Pasted values carry them and then "do not match".
 - **ARB-13** Never build a sentence by joining pieces. Use one translatable message with named placeholders, each isolated.
@@ -22,7 +22,7 @@ Read with 13, which holds the basics (I18N-01 to 13). Rules marked **[tested]** 
 
 ## What CSS does not mirror for you
 
-- **ARB-16** `transform: translateX()` does not flip. Drawers and slides need a direction factor (`calc(100% * var(--dir))`) or they enter from the wrong side. [tested]
+- **ARB-16** `transform: translateX()` does not flip. Drawers and slides need a direction factor (`calc(100% * var(--dir))`) or they enter from the wrong side. [tested] [detail]
 - **ARB-17** `box-shadow` offsets, `background-position: left` and gradient angles do not flip. Set them for each direction. [tested for shadow and position]
 - **ARB-18** `scrollLeft` starts at 0 and goes negative in RTL. Carousels, sticky-column shadows and "scroll to end" must not assume positive values. [tested]
 - **ARB-19** Pointer coordinates stay physical. Sliders, resizers, drag handles and charts convert them using the direction.
@@ -55,16 +55,16 @@ Read with 13, which holds the basics (I18N-01 to 13). Rules marked **[tested]** 
 
 ## Digits, dates and currency
 
-- **ARB-43** Do not trust the default digits of a locale. `ar` and `ar-AE` give 123, while `ar-SA`, `ar-EG`, `ar-KW` and `ar-SD` give ١٢٣. Set `numberingSystem` explicitly. [tested]
+- **ARB-43** Do not trust the default digits of a locale. `ar` and `ar-AE` give 123, while `ar-SA`, `ar-EG`, `ar-KW` and `ar-SD` give ١٢٣. Set `numberingSystem` explicitly. [tested] [detail]
 - **ARB-44** Use one digit system per screen. Arabic-Indic totals beside Latin inputs look like an error.
 - **ARB-45** `Number("١٢٣")` is `NaN` and `\d` does not match Arabic digits. Convert to Latin digits before parsing or validating, on the server too. [tested]
 - **ARB-46** `<input type="number">` drops Arabic-Indic digits without a message. Use `type="text"` with `inputmode="decimal"` and convert. [tested]
-- **ARB-47** Accept the Arabic decimal ٫ and thousands ٬ separators, and remember that `ar-MA` writes 1.234.567,5 while `ar-AE` writes 1,234,567.5. Parse by locale, never by guess. [tested]
+- **ARB-47** Accept the Arabic decimal ٫ and thousands ٬ separators, and remember that `ar-MA` writes 1.234.567,5 while `ar-AE` writes 1,234,567.5. Parse by locale, never by guess. [tested] [detail]
 - **ARB-48** Formatted Arabic numbers and money contain invisible marks. Compare and test raw values, not formatted strings. [tested]
 - **ARB-49** Currency decimals differ: SAR, AED and EGP have 2, while KWD, BHD, OMR, JOD and TND have 3. ICU shows IQD with 0. Read them from the currency, never fix them at 2. [tested]
 - **ARB-50** The Saudi riyal sign is U+20C1 (Unicode 17) and the UAE dirham sign is U+20C3 (Unicode 18, September 2026). Many devices still lack them. Ship a font or SVG with an accessible name, and fall back to "SAR" or "ر.س", never an empty box.
 - **ARB-51** Do not use U+FDFC (﷼) for the Saudi riyal. It is the Iranian rial sign.
-- **ARB-52** For Saudi Hijri dates name the calendar: `islamic-umalqura`. On 24 December 2026 it gives 15 Rajab 1448, while `islamic-civil` gives the 14th. [tested]
+- **ARB-52** For Saudi Hijri dates name the calendar: `islamic-umalqura`. On 24 December 2026 it gives 15 Rajab 1448, while `islamic-civil` gives the 14th. [tested] [detail]
 - **ARB-53** Store the Gregorian date as the record and derive Hijri for display. If a document was issued with a Hijri date, store that text as well.
 - **ARB-54** A Hijri year has 354 or 355 days. Expiry and age computed in one calendar drift about 11 days a year from the other. State which calendar a contract or ID uses. [tested]
 - **ARB-55** One Gregorian year can hold two Ramadans: 2030 has one starting 5 January and one 26 December. Do not key Ramadan rules by Gregorian year. [tested]
@@ -75,12 +75,12 @@ Read with 13, which holds the basics (I18N-01 to 13). Rules marked **[tested]** 
 
 - **ARB-58** Store the Arabic and Latin names as separate fields, both as written on the official document. Never overwrite one with an automatic transliteration.
 - **ARB-59** Do not force first and last name. Official Arabic names often have four parts (own, father, grandfather, family); keep the full name plus parts where a government form needs them.
-- **ARB-60** Search on a normalised copy: remove marks and tatweel, unify أ إ آ ا, ى ي and ة ه, and convert digits. Show and store the original.
+- **ARB-60** Search on a normalised copy: remove marks and tatweel, unify أ إ آ ا, ى ي and ة ه, and convert digits. Show and store the original. [detail]
 - **ARB-61** Do not use that normalised form to decide that two people are the same, or for unique constraints. It joins different names. Use it to suggest matches.
 - **ARB-62** Let search handle the attached prefixes ال، و، ب، ل: "الفاتورة" should find "فاتورة".
 - **ARB-63** Match Latin spellings of one name (Mohammed, Muhammad, Mohamed) as suggestions, not as equals.
 - **ARB-64** Sort with `Intl.Collator("ar")` or the matching database collation. Byte order puts آ, أ and ا far apart. [tested]
-- **ARB-65** Supply all six plural forms and test 0, 1, 2, 3, 11 and 100. Arabic returns zero, one, two, few, many and other for them. [tested]
+- **ARB-65** Supply all six plural forms and test 0, 1, 2, 3, 11 and 100. Arabic returns zero, one, two, few, many and other for them. [tested] [detail]
 - **ARB-66** Buttons use one grammatical form throughout: verbal noun (حفظ، حذف، إرسال) is the neutral choice, and avoids addressing the user as male or female.
 - **ARB-67** Avoid gendered guesses: "تم حفظ الطلب" rather than "لقد قمتَ بحفظ".
 - **ARB-68** Keep a glossary with one Arabic term per concept, agreed with the client's staff. Do not mix فاتورة, بيان and كشف for one thing.

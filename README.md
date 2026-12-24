@@ -31,8 +31,10 @@ Start at [`skills/README.md`](skills/README.md) for counts, search and how to in
 
 | Path | What it is |
 |---|---|
-| `monzer-skill/SKILL.md` | How Claude works: what to read, build order, what to add unasked, when to ask |
+| `monzer-skill/SKILL.md` | How Claude works: what to read, build order, what to leave out, when to ask |
 | `monzer-skill/references/01–17` | 791 numbered rules in 17 modules, including Arabic/RTL and Saudi/UAE business |
+| `monzer-skill/detail/` | 68 of those rules in depth: exact values, wrong and right, and how to prove it. Open with `scripts/rule.py` |
+| `monzer-skill/kit/` | Tested, dependency-free code for money, VAT, dates, Arabic input, Gulf numbers, Excel files, statuses and screens |
 | `monzer-skill/rules/` | 18,552 more rules collected from 63 open-source checkers, with source and licence. Search with `scripts/rules.py` |
 | `monzer-skill/library/` | All 1,000 collected skills: 875 in full with 4,103 of their extra files, 125 as summaries because their licence does not allow a copy. Claude opens the author's full text for those when it needs it (`library.py online ID`, needs internet) |
 | `monzer-skill/references/source-catalogue.tsv` | Index of the library, with licence and source link |
