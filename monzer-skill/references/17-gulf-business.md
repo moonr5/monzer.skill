@@ -84,6 +84,7 @@ Invoicing, payroll, HR and privacy for software used in Saudi Arabia and the UAE
 - **GLF-51** Count leave by the rule of its type: calendar days or working days, with public holidays inside it handled as the law and policy say. Show the count before the request is sent.
 - **GLF-52** Move entitlement on the anniversary, not on 1 January: 21 to 30 days in the middle of a year must be pro-rated correctly.
 - **GLF-53** Sick leave tiers run over a rolling or yearly window. Show how much of each tier is left, and connect it to payroll.
+- **GLF-77** A Saudi leave screen is expected to offer annual, sick, Hajj, marriage, bereavement, newborn, exam and unpaid leave, with maternity leave for women. Leaving out Hajj looks like a mistake. Fixed-length types fill in the full entitlement. Hajj leave is paid, taken once with the same employer, and needs two years' service (Labour Law Article 114; from general knowledge, confirm the length and conditions with HR).
 - **GLF-54** Ramadan hours are a dated schedule switched on by an administrator, since the start is announced. Check that it does not create false lateness or lost overtime.
 - **GLF-55** Religion is sensitive data. If reduced hours depend on it, limit who can see it, or apply the shorter hours to everyone.
 - **GLF-56** Night shifts cross midnight. Attach the shift to the day it starts, and test a shift on the night the month ends.

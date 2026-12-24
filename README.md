@@ -2,6 +2,10 @@
 
 One skill that makes Claude build and review software with every detail decided: icon sizes, layout names, spacing, states, forms, tables, business logic, security, Arabic and RTL, and checking its own work.
 
+## Does it work?
+
+In a blind test on six tasks it had never seen, results made with the skill averaged 34.1 out of 40, against 32.2 without it. It helps most with pages and screens; on small coding tasks plain Claude scored slightly higher. It is a small test, judged by Claude rather than people. [Scores, outputs and limits](benchmark/README.md)
+
 ## Install
 
 **Claude app (web or desktop):** download [`monzer.skill`](monzer.skill) and upload it where you manage your skills.
@@ -28,13 +32,14 @@ Start at [`skills/README.md`](skills/README.md) for counts, search and how to in
 | Path | What it is |
 |---|---|
 | `monzer-skill/SKILL.md` | How Claude works: what to read, build order, what to add unasked, when to ask |
-| `monzer-skill/references/01–17` | 768 numbered rules in 17 modules, including Arabic/RTL and Saudi/UAE business |
+| `monzer-skill/references/01–17` | 791 numbered rules in 17 modules, including Arabic/RTL and Saudi/UAE business |
 | `monzer-skill/rules/` | 18,552 more rules collected from 63 open-source checkers, with source and licence. Search with `scripts/rules.py` |
 | `monzer-skill/library/` | All 1,000 collected skills: 875 in full with 4,103 of their extra files, 125 as summaries because their licence does not allow a copy. Claude opens the author's full text for those when it needs it (`library.py online ID`, needs internet) |
 | `monzer-skill/references/source-catalogue.tsv` | Index of the library, with licence and source link |
 | `monzer-skill/scripts/audit_ui.py` | Finds common detail mistakes in front-end code |
 | `monzer-skill/scripts/library.py` | Searches the library and opens one skill at a time |
 | `monzer-skill/scripts/ledger.py` | Checklist that fails until every rule is answered |
+| `benchmark/` | Blind test with and without the skill: tasks, every score, every output, and the limits |
 | `examples/` | The same screen before and after |
 | `skills/` | The collected skills as separate, installable folders, and `clone_skills.py`, which fetches all 1,000 in full. See [`skills/README.md`](skills/README.md) |
 

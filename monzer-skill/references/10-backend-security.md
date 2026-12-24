@@ -6,7 +6,7 @@
 - **API-02** Plural nouns, HTTP verbs for actions, one casing style.
 - **API-03** One error shape everywhere: machine code, human message, field details, request ID.
 - **API-04** Correct status: 400 malformed, 401 not signed in, 403 not allowed, 404, 409 conflict, 422 invalid, 429 slow down, 5xx ours.
-- **API-05** Every list is paginated with a maximum. Prefer cursors for large or changing data.
+- **API-05** A list that can grow without limit is paginated, and the response body itself says there is more. If the given contract has no paging, return everything and mention the limit in the report: a list that silently stops at 100 is a wrong answer.
 - **API-06** Filter and sort fields come from an allow-list.
 - **API-07** Changes are additive. Removing or retyping a field needs a version or a deprecation period.
 - **API-08** Webhooks out: signed, timestamped, retried with backoff, replayable, with a delivery log. Webhooks in: verify the signature, dedupe by event ID, reply fast, process later.
@@ -14,6 +14,10 @@
 - **API-10** Third-party responses are untrusted input. Validate them.
 - **API-11** Reserve 401 for a missing or expired session. A wrong current password is 400: clients answer 401 by signing the person out.
 - **API-12** Every handler that changes data commits, and never returns ok from inside a swallowed exception. Test by ending the session after the write and reading again. A test that shares one database session hides a missing commit.
+- **API-13** Accept harmless extra fields and common spellings of valid input; refuse only what is unsafe or ambiguous, and say which. Tolerance never invents: when two readings are possible, refuse instead of guessing.
+- **API-14** An exact name always beats an alias. When a file has both `phone` and `mobile`, `phone` is the phone.
+- **API-15** A status or refusal carries what the caller needs to act: how much more to spend, which period is taken, every invalid field at once. A bare word such as "expired" leaves the screen nothing to say.
+- **API-16** Values computed by ordinary code are valid input: `0.1 + 0.2` as a price, `+0200` as an offset. Round to the currency's decimals first, then judge, and return the cleaned value.
 
 ## Data
 

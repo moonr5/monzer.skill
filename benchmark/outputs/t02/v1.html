@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12191c" media="(prefers-color-scheme: dark)">
+<title>طلب إجازة · شركة نماء</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5a70'/%3E%3Cpath d='M9 22V13a7 7 0 0 1 14 0v9' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* Tokens: components below use roles only */
+:root{
+  --bg:#eef2f3; --surface:#fff; --sunken:#f3f6f7;
+  --text:#152227; --muted:#51626a; --border:#d5dee1; --border-control:#7b8c94;
+  --accent:#0f5a70; --accent-hover:#0b4a5d; --accent-press:#083a49; --accent-soft:#e2eff3; --on-accent:#fff;
+  --danger:#b3261e; --danger-soft:#fdeeec;
+  --warn:#7a4b00; --warn-soft:#fdf3dd;
+  --success:#1b6b3f; --success-soft:#e4f4ea;
+  --used:#8a9aa1; --free:#fff; --free-line:#8fb3bf;
+  --scrim:rgb(10 20 24 / .5);
+  --shadow-bar:0 -1px 0 var(--border),0 -8px 24px rgb(20 40 48 / .06);
+  --shadow-dialog:0 2px 6px rgb(10 25 30 / .12),0 20px 48px rgb(10 25 30 / .22);
+  --r-s:6px; --r-m:10px; --r-l:16px;
+  --t-title:1.5rem; --t-section:1.125rem; --t-body:1rem; --t-small:.875rem; --t-tiny:.75rem;
+  --ease:cubic-bezier(.2,0,0,1);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0c1214; --surface:#12191c; --sunken:#1a2327;
+  --text:#e6edef; --muted:#a3b3ba; --border:#2b383d; --border-control:#73858d;
+  --accent:#79c3d8; --accent-hover:#93d0e2; --accent-press:#abdcea; --accent-soft:#17343d; --on-accent:#06222b;
+  --danger:#ffb0a8; --danger-soft:#3b1a18;
+  --warn:#f1c877; --warn-soft:#352811;
+  --success:#8bd5a8; --success-soft:#163022;
+  --used:#66787f; --free:#1a2327; --free-line:#4c7481;
+  --scrim:rgb(0 0 0 / .62);
+  --shadow-bar:0 -1px 0 var(--border);
+  --shadow-dialog:0 0 0 1px var(--border),0 20px 48px rgb(0 0 0 / .5);
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-block:24px 150px}
+body{margin:0;background:var(--surface);color:var(--text);
+  font:400 var(--t-body)/1.65 system-ui,-apple-system,"SF Arabic","Segoe UI","Noto Sans Arabic","IBM Plex Sans Arabic",Roboto,"DejaVu Sans",sans-serif;
+  letter-spacing:normal;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0} legend{padding:0}
+ol,ul{list-style:none}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+h1,h2{text-wrap:balance} p{text-wrap:pretty}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
+
+/* Shell */
+.topbar{border-block-end:1px solid var(--border);background:var(--surface);padding-top:env(safe-area-inset-top)}
+.topbar-in{max-width:1040px;margin-inline:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.who{font-size:var(--t-small);line-height:1.5;text-align:end;min-width:0;overflow-wrap:anywhere}
+.who span{display:block;color:var(--muted);font-size:var(--t-tiny)}
+main{max-width:1040px;margin-inline:auto;padding:20px 16px 0}
+.page-header{margin-block-end:20px}
+h1{font-size:var(--t-title);line-height:1.4;font-weight:700}
+.page-header p{color:var(--muted);font-size:var(--t-small)}
+
+/* Form */
+form{display:grid;gap:28px}
+.fields{display:grid;gap:28px;min-width:0}
+.label{display:block;font-weight:700;font-size:var(--t-body);margin-block-end:8px}
+.label small{font-weight:400;font-size:var(--t-small);color:var(--muted)}
+.hint{color:var(--muted);font-size:var(--t-small);line-height:1.6}
+.hint-after{margin-block-start:6px}
+.error{display:flex;gap:6px;align-items:flex-start;color:var(--danger);font-size:var(--t-small);line-height:1.6;margin-block-start:6px}
+.error .icon{width:16px;height:16px;margin-block-start:3px}
+.link{background:none;border:0;padding:10px 0;color:var(--accent);font-weight:700;font-size:var(--t-small);text-decoration:underline;text-underline-offset:5px;text-align:start}
+
+/* Leave types */
+.types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.choice{position:relative;display:flex;gap:8px;align-items:flex-start;min-height:64px;padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--r-m);background:var(--surface);cursor:pointer;transition:background-color .12s ease-out,border-color .12s ease-out}
+.choice input{appearance:none;-webkit-appearance:none;margin:4px 0 0;width:18px;height:18px;flex:none;border:2px solid var(--border-control);border-radius:50%;background:var(--surface)}
+.choice input:checked{border:6px solid var(--accent)}
+.choice input:focus-visible{outline:none}
+.choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.choice:has(input:checked){border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.choice b{display:block;font-weight:700;line-height:1.6}
+.choice span span{display:block;font-size:var(--t-tiny);line-height:1.6;color:var(--muted)}
+.choice>span{min-width:0}
+.relation{margin-block-start:20px}
+.relation .choice{min-height:48px}
+
+/* Balance */
+.balance{background:var(--sunken);border-radius:var(--r-l);padding:16px}
+.balance-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.balance h2{font-size:var(--t-small);font-weight:400;color:var(--muted);line-height:1.5}
+.figure{font-size:1.75rem;font-weight:700;line-height:1.35}
+.figure small{font-size:var(--t-body);font-weight:400}
+.after{text-align:end;font-size:var(--t-small);color:var(--muted);line-height:1.5}
+.after b{display:block;color:var(--accent);font-size:var(--t-section);line-height:2.1}
+.after.over b{color:var(--danger)}
+.pips{display:flex;gap:3px;margin-block:14px 12px}
+.pip{flex:1 1 0;max-width:36px;height:22px;border-radius:3px;border:1px solid var(--free-line);background:var(--free)}
+.pip.used,.key.used{background:var(--used);border-color:var(--used)}
+.pip.held,.key.held{border-color:var(--used);background:repeating-linear-gradient(135deg,var(--used) 0 2px,transparent 2px 5px)}
+.pip.req,.key.req{background:var(--accent);border-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--t-tiny);color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:6px}
+.key{width:12px;height:12px;border-radius:3px;border:1px solid var(--free-line);background:var(--free);flex:none}
+.tiers{display:grid;gap:10px;margin-block-start:14px}
+.tier{font-size:var(--t-small);line-height:1.5}
+.tier div{display:flex;justify-content:space-between;gap:12px}
+.meter{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--free);box-shadow:inset 0 0 0 1px var(--free-line);margin-block-start:4px}
+.meter i{display:block;background:var(--used)} .meter i.req{background:var(--accent)}
+.balance-note{margin-block-start:12px;font-size:var(--t-small);line-height:1.6;color:var(--muted)}
+.balance-note.strong{color:var(--text)}
+.balance>.balance-note:first-of-type:last-child{margin-block-start:4px}
+
+/* Dates */
+.range{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border-control);border-radius:var(--r-m);background:var(--surface)}
+.range button{display:block;text-align:start;background:none;border:0;padding:8px 12px 10px;min-height:64px;border-radius:var(--r-m);min-width:0}
+.range button+button{border-inline-start:1px solid var(--border);border-start-start-radius:0;border-end-start-radius:0}
+.range .cap{display:block;font-size:var(--t-tiny);color:var(--muted)}
+.range .val{display:block;font-weight:700;line-height:1.5}
+.range .val.empty{font-weight:400;color:var(--muted)}
+.range .hij{display:block;font-size:var(--t-tiny);color:var(--muted)}
+.range.invalid,.drop.invalid,textarea[aria-invalid=true]{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;margin-block-start:12px;font-size:var(--t-small)}
+.facts dt{color:var(--muted)} .facts dd{font-weight:700}
+.facts dd small{display:block;font-weight:400;font-size:var(--t-tiny);color:var(--muted)}
+
+/* Note */
+textarea{display:block;width:100%;min-height:96px;resize:vertical;padding:10px 12px;border:1px solid var(--border-control);border-radius:var(--r-m);background:var(--surface);line-height:1.65;field-sizing:content;max-height:280px}
+textarea::placeholder{color:var(--muted);opacity:1}
+.note-foot{display:flex;justify-content:space-between;gap:12px;margin-block-start:6px}
+
+/* Attachment */
+.drop{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 12px;border:1px dashed var(--border-control);border-radius:var(--r-m);cursor:pointer;color:var(--accent);transition:background-color .12s ease-out}
+.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.drop:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.drop b{display:block;line-height:1.5}
+.drop .hint{display:block;font-size:var(--t-tiny)}
+.drop.over{background:var(--accent-soft)}
+.files{display:grid;gap:8px} .files:not(:empty){margin-block-end:8px}
+.file{display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--border);border-radius:var(--r-m)}
+.thumb{width:44px;height:44px;border-radius:var(--r-s);background:var(--sunken);display:grid;place-items:center;flex:none;object-fit:cover;color:var(--muted)}
+.file-name{flex:1;min-width:0;font-size:var(--t-small);line-height:1.5}
+.file-name>bdi{display:block;text-align:right;font-weight:700;overflow-wrap:anywhere}
+.file-name>span{display:block;color:var(--muted);font-size:var(--t-tiny)}
+.icon-btn{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:var(--r-m);background:none;color:var(--muted)}
+
+/* Submit bar */
+.bar{position:sticky;bottom:0;z-index:10;background:var(--surface);box-shadow:var(--shadow-bar);margin-inline:-16px;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar-line{display:flex;justify-content:space-between;gap:12px;font-size:var(--t-small);margin-block-end:8px;line-height:1.5}
+.bar-line b{font-weight:700} .bar-line .bad{color:var(--danger);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 24px;border:1px solid transparent;border-radius:var(--r-m);font-weight:700;transition:background-color .12s ease-out,transform .12s ease-out}
+.btn:active{transform:scale(.98)}
+.primary{background:var(--accent);color:var(--on-accent)} .primary:active{background:var(--accent-press)}
+.secondary{background:var(--surface);border-color:var(--border-control);color:var(--text)}
+.block{width:100%}
+.btn[aria-disabled=true]{cursor:progress;transform:none}
+.spin{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-inline-end-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Banner */
+.banner{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:var(--r-m);font-size:var(--t-small);line-height:1.6;margin-block-end:20px}
+.banner .icon{margin-block-start:1px} .banner b{display:block}
+.banner>div{flex:1;min-width:0}
+.banner.danger{background:var(--danger-soft);color:var(--danger)}
+.banner.info{background:var(--accent-soft)}
+.banner.success{background:var(--success-soft);color:var(--success)}
+.banner .link{padding-block:8px 4px;color:inherit}
+
+/* Calendar */
+dialog{border:0;padding:0;color:var(--text);background:var(--surface);width:100%;max-width:none;margin:auto 0 0;border-radius:var(--r-l) var(--r-l) 0 0;max-height:calc(100dvh - 24px);box-shadow:var(--shadow-dialog);overscroll-behavior:contain}
+dialog[open]{display:flex;flex-direction:column;animation:sheet .28s var(--ease)}
+dialog::backdrop{background:var(--scrim);animation:fade .2s ease-out}
+@keyframes sheet{from{transform:translateY(100%)}}
+@keyframes pop{from{transform:scale(.97);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 4px}
+.cal-head h2{font-size:var(--t-section);font-weight:700;line-height:1.5}
+.cal-body{overflow:auto;padding:0 12px 4px;min-height:0}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-block-end:4px}
+.cal-nav p{text-align:center;font-weight:700;line-height:1.45}
+.cal-nav p span{display:block;font-weight:400;font-size:var(--t-tiny);color:var(--muted)}
+.cal-nav .icon-btn{color:var(--text)} .icon-btn[disabled]{opacity:.35;cursor:not-allowed}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 2px}
+th{font-size:var(--t-tiny);font-weight:400;color:var(--muted);padding:4px 0}
+td{padding:0;text-align:center}
+.pad td{height:44px}
+.day{position:relative;scroll-margin-block:8px 80px;display:grid;place-items:center;width:100%;height:44px;border:0;background:none;padding:0;border-radius:var(--r-m);font-weight:400}
+.day.we{color:var(--muted)}
+.day.today{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.day[aria-disabled=true]{color:var(--muted);opacity:.5;cursor:not-allowed}
+.day.busy{opacity:1;background:repeating-linear-gradient(135deg,var(--border) 0 2px,transparent 2px 6px)}
+.day.hol::after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--warn)}
+td.in{background:var(--accent-soft)}
+td.first{border-start-start-radius:var(--r-m);border-end-start-radius:var(--r-m)}
+td.last{border-start-end-radius:var(--r-m);border-end-end-radius:var(--r-m)}
+td.first .day,td.last .day{background:var(--accent);color:var(--on-accent);font-weight:700}
+td.first .day.hol::after,td.last .day.hol::after{background:currentColor}
+.day:focus-visible{outline-offset:-3px} td.first .day:focus-visible,td.last .day:focus-visible{outline-color:var(--on-accent);outline-offset:-4px}
+.cal-key{display:grid;gap:2px;font-size:var(--t-tiny);color:var(--muted);padding:4px 4px 8px;min-height:28px}
+.cal-key li{display:flex;gap:6px;align-items:center}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--warn);flex:none;margin-inline:3px}
+.cal-foot{border-block-start:1px solid var(--border);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+.cal-foot p{font-size:var(--t-small);margin-block-end:8px;min-height:1.65em}
+.cal-foot p.bad{color:var(--danger)}
+
+/* Result */
+.result{max-width:640px;margin-inline:auto;padding-block-end:32px}
+.result-head{display:flex;gap:12px;align-items:flex-start;margin-block-end:20px}
+.tick{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--success-soft);color:var(--success);flex:none}
+.tick .icon{width:24px;height:24px}
+.result-head p{color:var(--muted);font-size:var(--t-small)}
+.record{display:grid;gap:0;border-block:1px solid var(--border)}
+.record>div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;padding:10px 0}
+.record>div+div{border-block-start:1px solid var(--border)}
+.record dt{color:var(--muted);font-size:var(--t-small);line-height:1.9} .record dd{overflow-wrap:anywhere;white-space:pre-line}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:1px 10px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-size:var(--t-small);font-weight:700}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.result h2{font-size:var(--t-section);margin-block:24px 8px;line-height:1.5}
+.steps li{position:relative;padding-inline-start:28px;padding-block-end:14px;line-height:1.6}
+.steps li::before{content:"";position:absolute;inset-inline-start:3px;top:7px;width:13px;height:13px;border-radius:50%;border:2px solid var(--border-control);background:var(--surface);z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:9px;top:14px;bottom:-6px;width:1px;background:var(--border-control)}
+.steps .done::before{background:var(--success);border-color:var(--success)}
+.steps .now::before{border-color:var(--warn);border-width:4px}
+.steps b{display:block} .steps span{color:var(--muted);font-size:var(--t-small)}
+.actions{display:grid;gap:8px;margin-block-start:12px}
+footer{max-width:1040px;margin-inline:auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom));font-size:var(--t-tiny);color:var(--muted)}
+
+@media (hover:hover){
+  .choice:hover{background:var(--sunken)} .choice:has(input:checked):hover{background:var(--accent-soft)}
+  .primary:hover{background:var(--accent-hover)} .secondary:hover,.icon-btn:not([disabled]):hover,.range button:hover,.drop:hover{background:var(--sunken)}
+  .day:not([aria-disabled=true]):hover{background:var(--accent-soft)}
+  td.first .day:hover,td.last .day:hover{background:var(--accent-hover)}
+}
+@media (max-width:359px){
+  .choice{padding-inline:8px;gap:6px}
+  .range button{padding-inline:8px} .range .val{font-size:var(--t-small)}
+}
+/* Low screens (landscape phones, high zoom): the bar must not eat the form */
+@media (max-height:480px){dialog[open]{display:block;overflow:auto;max-height:calc(100dvh - 8px)}
+  .cal-foot{position:sticky;bottom:0;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px} .cal-foot p{margin:0} .cal-foot .btn{width:auto;flex:none}
+  .bar{position:static;box-shadow:none}html{scroll-padding-block:16px}}
+@media (min-width:600px){
+  .types{grid-template-columns:repeat(3,minmax(0,1fr))} .relation .types{grid-template-columns:1fr 1fr}
+  dialog{width:392px;margin:auto;border-radius:var(--r-l)} dialog[open]{animation:pop .18s var(--ease)}
+  .actions{display:flex}
+}
+@media (min-width:900px){
+  body{background:var(--bg)}
+  .topbar-in{padding-inline:24px}
+  main{padding:32px 24px 0} footer{padding-inline:24px}
+  form{grid-template-columns:minmax(0,1fr) 340px;column-gap:24px;row-gap:0;align-items:start}
+  form>.pick,form>.fields,form>.bar{grid-column:1;background:var(--surface);padding-inline:24px;margin:0}
+  form>.pick{grid-row:1;padding-block:24px 28px;border-radius:var(--r-l) var(--r-l) 0 0}
+  form>.fields{grid-row:2}
+  form>.bar{grid-row:3;position:static;box-shadow:none;padding-block:28px 24px;border-radius:0 0 var(--r-l) var(--r-l);display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .bar-line{margin:0;flex-direction:column;gap:0} .bar .btn{width:auto;min-width:200px}
+  form>.balance{grid-column:2;grid-row:1/4;position:sticky;top:24px;background:var(--surface);padding:20px}
+  html{scroll-padding-block:24px}
+  .result{background:var(--surface);border-radius:var(--r-l);padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+  dialog[open]{animation:fade .12s} .btn:active{transform:none} .spin{animation-duration:2.4s}
+}
+@media (forced-colors:active){
+  .pip.used,.pip.req,.key.used,.key.req,.meter i,td.first .day,td.last .day,.choice input:checked{forced-color-adjust:none}
+}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m20 11.5-8.2 8.2a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.7v.1"/></symbol>
+</svg>
+
+<header class="topbar"><div class="topbar-in">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M9 22V13a7 7 0 0 1 14 0v9" fill="none" stroke="var(--on-accent)" stroke-width="3.5" stroke-linecap="round"/></svg>
+    شركة نماء
+  </div>
+  <div class="who" id="who"></div>
+</div></header>
+
+<main>
+  <div id="form-view">
+    <div class="page-header">
+      <h1 id="form-title" tabindex="-1">طلب إجازة</h1>
+      <p id="approver-line"></p>
+    </div>
+    <div id="banner"></div>
+
+    <form id="form" novalidate aria-labelledby="form-title">
+      <div class="pick">
+        <fieldset>
+          <legend class="label">نوع الإجازة</legend>
+          <div class="types" id="types"></div>
+        </fieldset>
+        <fieldset class="relation" id="relation" aria-describedby="relation-err" hidden>
+          <legend class="label">صلة القرابة</legend>
+          <div class="types" id="relations"></div>
+          <div id="relation-err"></div>
+        </fieldset>
+      </div>
+
+      <section class="balance" id="balance" aria-label="الرصيد"></section>
+
+      <div class="fields">
+        <div role="group" aria-labelledby="dates-label" aria-describedby="dates-err">
+          <span class="label" id="dates-label">تواريخ الإجازة</span>
+          <div class="range" id="range">
+            <button type="button" id="from" aria-haspopup="dialog"></button>
+            <button type="button" id="to" aria-haspopup="dialog"></button>
+          </div>
+          <div id="dates-err"></div>
+          <dl class="facts" id="facts" hidden></dl>
+        </div>
+
+        <div>
+          <label class="label" for="note"><span id="note-label"></span></label>
+          <textarea id="note" dir="rtl" rows="3" maxlength="500" enterkeyhint="enter" autocapitalize="sentences" aria-describedby="note-hint note-err"></textarea>
+          <div class="note-foot"><p class="hint" id="note-hint"></p><span class="hint nw" id="note-count" hidden></span></div>
+          <div id="note-err"></div>
+        </div>
+
+        <div>
+          <span class="label" id="file-label"></span>
+          <ul class="files" id="files"></ul>
+          <div class="drop" id="drop">
+            <svg class="icon" aria-hidden="true"><use href="#i-clip"/></svg>
+            <span><b id="drop-text"></b><span class="hint" id="file-hint">PDF أو صورة، حتى 5&nbsp;ميغابايت للملف</span></span>
+            <input type="file" id="file" multiple accept=".pdf,application/pdf,image/jpeg,image/png,image/heic,image/heif" aria-labelledby="file-label drop-text" aria-describedby="file-hint file-help file-err">
+          </div>
+          <p class="hint hint-after" id="file-help"></p>
+          <div id="file-err"></div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <div class="bar-line" id="bar-line"></div>
+        <button class="btn primary block" id="submit" type="submit"><span id="submit-icon" hidden class="spin"></span><span>إرسال الطلب</span></button>
+      </div>
+    </form>
+  </div>
+  <div id="result-view" class="result" hidden></div>
+</main>
+<footer id="foot">بيانات الموظف والأرصدة في هذه الصفحة تجريبية. مواعيد العيدين تقديرية حسب تقويم أم القرى.</footer>
+
+<dialog id="cal" aria-labelledby="cal-title">
+  <div class="cal-head"><h2 id="cal-title"></h2>
+    <button type="button" class="icon-btn" id="cal-close" aria-label="إغلاق دون حفظ التواريخ"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="cal-body">
+    <div class="cal-nav">
+      <button type="button" class="icon-btn" id="cal-prev" aria-label="الشهر السابق"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <p id="cal-month" aria-live="polite"></p>
+      <button type="button" class="icon-btn" id="cal-next" aria-label="الشهر التالي"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+    </div>
+    <table role="grid" aria-labelledby="cal-month"><thead><tr id="cal-week"></tr></thead><tbody id="cal-days"></tbody></table>
+    <ul class="cal-key" id="cal-key"></ul>
+  </div>
+  <div class="cal-foot"><p id="cal-sum" role="status"></p><button type="button" class="btn primary block" id="cal-ok">اعتماد التواريخ</button></div>
+</dialog>
+<div class="sr" role="status" id="live"></div>
+
+<script>
+'use strict';
+/* Preview hard states: index.html?demo=fail (first send fails) · ?demo=zero (annual balance used up) */
+const demo = new URLSearchParams(location.search).get('demo');
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+/* ── Dates: a date is a whole number of days (plain date, no time zone) ── */
+const DAY = 864e5, js = d => new Date(d * DAY);
+const ymd = (y, m, d) => Date.UTC(y, m, d) / DAY;
+const today = (() => { // the company's today, wherever the phone is
+  const [y, m, d] = new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Riyadh', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date()).split('-').map(Number);
+  return ymd(y, m - 1, d);
+})();
+const fmt = (o, cal = 'gregory') => { const f = new Intl.DateTimeFormat(`ar-SA-u-ca-${cal}-nu-latn`, {timeZone:'UTC', ...o}); return d => f.format(js(d)).replace(/\u200f/g, ''); };
+const fWeekday = fmt({weekday:'long'}), fMonth = fmt({month:'long'}), fHijriMonth = fmt({month:'long'}, 'islamic-umalqura');
+const fShort = d => `${js(d).getUTCDate()}\u00a0${fMonth(d)}`;
+const fDate = d => `${fShort(d)} ${js(d).getUTCFullYear()}`;
+const fFull = d => `${fWeekday(d)} ${fDate(d)}`;
+const hijriFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', {timeZone:'UTC', year:'numeric', month:'numeric', day:'numeric'});
+const hijriCache = new Map();
+function hijri(d) {
+  if (!hijriCache.has(d)) { const p = {}; hijriFmt.formatToParts(js(d)).forEach(x => p[x.type] = parseInt(x.value, 10)); hijriCache.set(d, p); }
+  return hijriCache.get(d);
+}
+const fHijri = d => `${hijri(d).day}\u00a0${fHijriMonth(d)} ${hijri(d).year}`;
+const isWeekend = d => [5, 6].includes(js(d).getUTCDay());
+function holiday(d) { // official paid holidays; Eid dates are a forecast until announced
+  const g = js(d), m = g.getUTCMonth() + 1, day = g.getUTCDate();
+  if (m === 2 && day === 22) return 'يوم التأسيس';
+  if (m === 9 && day === 23) return 'اليوم الوطني';
+  const h = hijri(d);
+  if (h.month === 9 && h.day === 30) return 'عيد الفطر';
+  if (h.month === 10 && h.day <= 4 && !(h.day === 4 && hijri(d - 4).day === 30)) return 'عيد الفطر';
+  if (h.month === 12 && h.day >= 9 && h.day <= 12) return 'عيد الأضحى';
+  return null;
+}
+const eachDay = (a, b) => Array.from({length: Math.max(0, b - a + 1)}, (_, i) => a + i);
+
+/* ── Words ── */
+function days(n, oblique) { // Arabic number agreement
+  if (n === 0) return 'لا أيام';
+  if (n === 1) return 'يوم واحد';
+  if (n === 2) return oblique ? 'يومين' : 'يومان';
+  const r = n % 100;
+  return `${n}\u00a0${r >= 3 && r <= 10 ? 'أيام' : r >= 11 ? 'يومًا' : 'يوم'}`;
+}
+const unit = n => days(n).includes('\u00a0') ? days(n).split('\u00a0')[1] : 'يوم';
+
+/* ── Data (sample, in memory). Limits are policy data, not logic. ── */
+const employee = {name:'عبدالله بن سعد القحطاني', id:'20418', manager:'فهد الدوسري'};
+const renewal = today + 84; // service-year anniversary: annual balance renews
+const TYPES = {
+  annual:  {name:'سنوية', full:'إجازة سنوية', total:30, used: demo === 'zero' ? 27 : 9, past:0, skipHolidays:true, file:'optional'},
+  sick:    {name:'مرضية', full:'إجازة مرضية', past:30, used:4, file:'required', fileName:'التقرير الطبي',
+            tiers:[{n:30, label:'بأجر كامل'}, {n:60, label:'بثلاثة أرباع الأجر'}, {n:30, label:'بدون أجر'}],
+            fileHelp:'التقرير مطلوب لاعتماد الإجازة المرضية.', noteHint:'لا حاجة إلى ذكر التشخيص. الملاحظة تظهر للمدير المباشر.'},
+  marriage:{name:'زواج', full:'إجازة زواج', perEvent:5, past:30, file:'required', fileName:'عقد الزواج', fileHelp:'صورة واضحة من عقد الزواج.'},
+  newborn: {name:'مولود', full:'إجازة مولود', perEvent:3, past:7, file:'optional', fileHelp:'تبليغ الولادة أو شهادة الميلاد إن توفرت، وقد تطلبها الموارد البشرية لاحقًا.', info:'تؤخذ خلال 7 أيام من تاريخ الولادة، ولا تُخصم من الرصيد السنوي.'},
+  death:   {name:'وفاة', full:'إجازة وفاة', perEvent:5, past:30, file:'optional', fileHelp:'شهادة الوفاة إن توفرت، وقد تطلبها الموارد البشرية لاحقًا.', info:'عظّم الله أجركم. لا تُخصم هذه الأيام من الرصيد السنوي.'},
+  unpaid:  {name:'بدون راتب', full:'إجازة بدون راتب', past:0, noteRequired:true, file:'optional'}
+};
+const RELATIONS = {first:{label:'زوج أو والدان أو أجداد أو أبناء', short:'قريب من الدرجة الأولى', n:5}, sibling:{label:'أخ أو أخت', short:'أخ أو أخت', n:3}};
+const nextSunday = today + 30 + (7 - js(today + 30).getUTCDay()) % 7;
+const requests = [{no:'1031', type:'annual', start:nextSunday, end:nextSunday + 2, status:'pending'}];
+const MAX_AHEAD = 365, MAX_FILES = 3, MAX_SIZE = 5 * 1024 * 1024, NOTE_MAX = 500;
+
+/* ── Rules: one place, used by the preview, the calendar and the send step ── */
+const limitOf = s => s.type === 'death' && s.relation ? RELATIONS[s.relation].n : TYPES[s.type].perEvent;
+const counted = (type, a, b) => eachDay(a, b).filter(d => !(TYPES[type].skipHolidays && holiday(d)));
+function held(type, from = -Infinity, to = Infinity) {
+  return requests.filter(r => r.type === type && r.status === 'pending')
+    .reduce((n, r) => n + counted(type, r.start, r.end).filter(d => d >= from && d < to).length, 0);
+}
+function account(s) { // what this request does to the balance
+  const t = TYPES[s.type], list = s.start == null ? [] : counted(s.type, s.start, s.end), n = list.length;
+  if (s.type === 'annual') {
+    const now = list.filter(d => d < renewal).length, later = n - now;
+    const h = held('annual', -Infinity, renewal), avail = t.total - t.used - h, nextAvail = t.total - held('annual', renewal);
+    return {n, now, later, held:h, avail, nextAvail, left:avail - now, nextLeft:nextAvail - later, over: now > avail || later > nextAvail};
+  }
+  if (t.tiers) {
+    const total = t.tiers.reduce((a, x) => a + x.n, 0), h = held(s.type), taken = t.used + h, avail = total - taken;
+    let base = 0;
+    const tiers = t.tiers.map(x => { const lo = base; base += x.n; const cut = v => Math.min(Math.max(v - lo, 0), x.n);
+      return {...x, taken:cut(taken), req:cut(taken + n) - cut(taken)}; });
+    return {n, avail, left:avail - n, held:h, tiers, over:n > avail};
+  }
+  if (t.perEvent) { const avail = limitOf(s); return {n, avail, left:avail - n, over:n > avail}; }
+  return {n, avail:null, left:null, over:false};
+}
+const clash = (a, b) => requests.find(r => r.status !== 'withdrawn' && r.start <= b && r.end >= a);
+const minDay = s => today - TYPES[s.type].past, maxDay = () => today + MAX_AHEAD;
+function dateProblem(s) {
+  if (s.start == null) return null;
+  const t = TYPES[s.type], a = account(s), c = clash(s.start, s.end);
+  if (s.start < minDay(s)) return {msg: t.past ? `أقدم تاريخ مسموح لهذا النوع هو ${fFull(minDay(s))}.` : `لا تبدأ ${t.full === 'إجازة سنوية' ? 'الإجازة السنوية' : 'الإجازة بدون راتب'} قبل اليوم، ${fShort(today)}.`};
+  if (c) return {msg:`التواريخ تتداخل مع ${TYPES[c.type].full} بانتظار الموافقة (${span(c.start, c.end)}).`};
+  if (a.n === 0) return {msg:'كل الأيام المختارة إجازات رسمية، ولا حاجة إلى طلب إجازة فيها.'};
+  if (a.over) {
+    if (s.type === 'annual' && a.now > a.avail) return a.avail <= 0
+      ? {msg:`لا يوجد رصيد متاح قبل تجديده في ${fDate(renewal)}. يمكن اختيار تواريخ بعد ذلك أو إجازة بدون راتب.`}
+      : {msg:`الطلب يحتاج ${days(a.now, 1)} من رصيد هذه السنة، والمتاح ${days(a.avail)}.`, fix:shorten(s)};
+    const avail = s.type === 'annual' ? a.nextAvail : a.avail;
+    return {msg:`مدة الطلب ${days(a.n)}، والحد المتاح ${days(avail)}.`, fix:shorten(s)};
+  }
+  return null;
+}
+function shorten(s) {
+  for (let e = s.end - 1; e >= s.start; e--) { const x = {...s, end:e}; const a = account(x); if (!a.over && a.n) return {end:e, n:a.n}; }
+  return null;
+}
+function validate(s) {
+  const t = TYPES[s.type], e = {};
+  if (s.type === 'death' && !s.relation) e.relation = {msg:'صلة القرابة مطلوبة لأنها تحدد عدد الأيام.'};
+  e.dates = s.start == null ? {msg:'تاريخ بداية الإجازة ونهايتها مطلوبان.'} : dateProblem(s);
+  if (t.noteRequired && !s.note.trim()) e.note = {msg:'سبب الطلب مطلوب للإجازة بدون راتب.'};
+  if (t.file === 'required' && !s.files.length) e.file = {msg:`${t.fileName} مطلوب لإرسال هذا الطلب.`};
+  Object.keys(e).forEach(k => e[k] || delete e[k]);
+  return e;
+}
+function returnDay(end) { let d = end + 1; while (isWeekend(d) || holiday(d) || requests.some(r => r.status !== 'withdrawn' && d >= r.start && d <= r.end)) d++; return d; }
+const span = (a, b) => a === b ? fShort(a) : js(a).getUTCMonth() === js(b).getUTCMonth() && b - a < 31 ? `${js(a).getUTCDate()} إلى ${fShort(b)}` : `${fShort(a)} إلى ${fShort(b)}`;
+
+/* ── State ── */
+const blank = () => ({type:'annual', relation:null, start:null, end:null, note:'', files:[]});
+let state = blank(), tried = {}, fileProblems = [], sending = false, intentKey = null, failedOnce = false;
+const DRAFT = 'leave-draft';
+function saveDraft() {
+  try {
+    const {files, ...d} = state;
+    if (d.start == null && !d.note && !files.length && d.type === 'annual') sessionStorage.removeItem(DRAFT);
+    else sessionStorage.setItem(DRAFT, JSON.stringify({...d, hadFiles:files.length > 0}));
+  } catch (e) { /* private mode: the form still works, only the draft is not kept */ }
+}
+function clearDraft() { try { sessionStorage.removeItem(DRAFT); } catch (e) { /* nothing was stored */ } }
+
+/* ── Rendering ── */
+const cardText = k => { const a = account({...blank(), type:k}), t = TYPES[k];
+  if (k === 'annual') return a.avail > 0 ? `المتاح ${days(a.avail)}` : 'لا رصيد متاح';
+  if (k === 'sick') { const x = a.tiers.find(x => x.n > x.taken); return x ? `${days(x.n - x.taken)} ${x.label}` : 'لا رصيد متاح'; }
+  return t.perEvent ? (k === 'death' ? 'حتى ' + days(5) : days(t.perEvent)) + ' بأجر' : 'بموافقة المدير'; };
+function renderTypes() {
+  $('types').innerHTML = Object.entries(TYPES).map(([k, t]) => `<label class="choice"><input type="radio" name="type" value="${k}" ${k === state.type ? 'checked' : ''}><span><b>${t.name}</b><span>${cardText(k)}</span></span></label>`).join('');
+  $('relations').innerHTML = Object.entries(RELATIONS).map(([k, r]) => `<label class="choice"><input type="radio" name="relation" value="${k}" ${k === state.relation ? 'checked' : ''}><span><b>${r.label}</b><span>${days(r.n)}</span></span></label>`).join('');
+}
+const errorHTML = p => p ? `<div class="error">${icon('alert')}<span>${p.msg}</span></div>${p.fix ? `<button type="button" class="link" data-end="${p.fix.end}">تقصير الإجازة إلى ${days(p.fix.n, 1)}، حتى ${fShort(p.fix.end)}</button>` : ''}` : '';
+
+function renderBalance() {
+  const s = state, t = TYPES[s.type], a = account(s), box = $('balance');
+  const head = (title, n) => `<div class="balance-head"><div><h2>${title}</h2><p class="figure">${n} <small>${unit(n)}</small></p></div>${a.n ? `<p class="after ${a.over ? 'over' : ''}">${a.over ? `أكثر من المتاح بـ<b>${days(s.type === 'annual' ? Math.max(a.now - a.avail, 0) + Math.max(a.later - a.nextAvail, 0) : a.n - a.avail, 1)}</b>` : `يتبقى بعد هذا الطلب<b>${a.left ? days(a.left) : 'لا شيء'}</b>`}</p>` : ''}</div>`;
+  const pips = (total, used, h, req) => { let o = ''; for (let i = 0; i < total; i++) o += `<span class="pip ${i < used ? 'used' : i < used + h ? 'held' : i < used + h + req ? 'req' : ''}"></span>`; return `<div class="pips" aria-hidden="true">${o}</div>`; };
+  const key = (c, l, n) => n ? `<li><span class="key ${c}"></span>${l} ${n}</li>` : '';
+  let html;
+  if (s.type === 'annual') {
+    html = head('رصيد الإجازة السنوية المتاح', a.avail) + pips(t.total, t.used, a.held, a.now)
+      + `<ul class="legend">${key('used', 'مستخدم', t.used)}${key('held', 'محجوز بانتظار الموافقة', a.held)}${key('req', 'هذا الطلب', a.now)}${key('', 'متبقٍ', Math.max(a.left, 0))}</ul>`
+      + (a.later ? `<p class="balance-note strong">${a.now ? `منها ${days(a.later)} بعد تجديد الرصيد` : 'التواريخ بعد تجديد الرصيد'} في ${fDate(renewal)}، وتُخصم من رصيد السنة القادمة (${days(a.nextAvail)}).</p>`
+        : `<p class="balance-note">من أصل ${days(t.total, 1)}. يتجدد الرصيد في ${fDate(renewal)}.</p>`);
+  } else if (t.tiers) {
+    html = head('رصيد الإجازة المرضية المتاح', a.avail) + `<div class="tiers">${a.tiers.map(x => `<div class="tier"><div><span>${x.label}</span><span>${x.req ? `هذا الطلب ${x.req} · ` : ''}متبقٍ ${x.n - x.taken - x.req} من ${x.n}</span></div><div class="meter" aria-hidden="true"><i style="width:${x.taken / x.n * 100}%"></i><i class="req" style="width:${x.req / x.n * 100}%"></i></div></div>`).join('')}</div>`;
+    if (a.tiers.slice(1).some(x => x.req)) html += '<p class="balance-note strong">جزء من هذه الإجازة بأجر مخفّض أو بدون أجر، كما هو موضح أعلاه.</p>';
+  } else if (t.perEvent) {
+    html = s.type === 'death' && !s.relation
+      ? `<h2>إجازة الوفاة</h2><p class="figure">3 أو 5 <small>أيام</small></p><p class="balance-note">${t.info} تتحدد المدة حسب صلة القرابة.</p>`
+      : head(`مدة ${t.full} بأجر كامل`, a.avail) + pips(a.avail, 0, 0, a.n) + `<p class="balance-note">${t.info || 'لا تُخصم هذه الأيام من الرصيد السنوي.'}</p>`;
+  } else {
+    html = `<h2>إجازة بدون راتب</h2><p class="figure">${a.n ? `${a.n} <small>${unit(a.n)} بدون أجر</small>` : 'لا تُخصم من الرصيد'}</p><p class="balance-note">${account({...blank()}).avail > 0 ? `رصيد الإجازة السنوية المتاح ${days(account(blank()).avail)}، ويبقى كما هو.` : 'لا يوجد رصيد سنوي متاح حاليًا.'}</p>`
+      + (a.n > 20 ? '<p class="balance-note strong">إذا زادت المدة على 20 يومًا يُعدّ عقد العمل موقوفًا خلال الزيادة، ما لم يُتفق على غير ذلك.</p>' : '');
+  }
+  box.innerHTML = html;
+}
+function renderDates() {
+  const s = state, p = dateProblem(s) || (tried.dates && s.start == null ? validate(s).dates : null);
+  const half = (cap, d) => `<span class="cap">${cap}</span>` + (d == null ? '<span class="val empty">اختيار التاريخ</span>' : `<span class="val">${fWeekday(d)}<br>${fDate(d)}</span><span class="hij">${fHijri(d)} هـ</span>`);
+  $('from').innerHTML = half('من', s.start); $('to').innerHTML = half('إلى (آخر يوم)', s.end);
+  $('range').classList.toggle('invalid', !!p); $('dates-err').innerHTML = errorHTML(p);
+  const f = $('facts'); f.hidden = s.start == null || !!p;
+  if (!f.hidden) {
+    const all = eachDay(s.start, s.end), n = counted(s.type, s.start, s.end).length, we = all.filter(isWeekend).length, off = all.length - n;
+    const parts = []; if (we) parts.push(`تشمل ${we === 1 ? 'يومًا واحدًا' : days(we, 1)} من نهاية الأسبوع`); if (off) parts.push(`لا تُحسب منها ${off === 1 ? 'إجازة رسمية ليوم واحد' : 'إجازات رسمية: ' + days(off)}`);
+    f.innerHTML = `<dt>المدة</dt><dd>${days(n)}${parts.length ? `<small>${parts.join('، و')}</small>` : ''}</dd><dt>العودة إلى العمل</dt><dd>${fFull(returnDay(s.end))}</dd>`;
+  }
+}
+function renderRest() {
+  const s = state, t = TYPES[s.type], e = validate(s), a = account(s);
+  $('relation').hidden = s.type !== 'death';
+  $('relation-err').innerHTML = tried.relation ? errorHTML(e.relation) : '';
+  $('note-label').innerHTML = t.noteRequired ? 'سبب الطلب' : 'ملاحظة <small>(اختياري)</small>';
+  $('note-hint').textContent = t.noteHint || 'تظهر للمدير المباشر مع الطلب.';
+  const ne = tried.note && e.note; $('note-err').innerHTML = ne ? errorHTML(ne) : ''; $('note').setAttribute('aria-invalid', !!ne); $('note').required = !!t.noteRequired;
+  $('note-count').hidden = s.note.length < NOTE_MAX - 100; $('note-count').textContent = `${s.note.length} من ${NOTE_MAX}`;
+  $('file-label').innerHTML = t.file === 'required' ? t.fileName : 'مرفقات <small>(اختياري)</small>';
+  $('file-help').textContent = t.fileHelp || ''; $('file-help').hidden = !t.fileHelp;
+  $('drop').hidden = s.files.length >= MAX_FILES; $('drop-text').textContent = s.files.length ? 'إضافة ملف آخر' : 'إرفاق ملف أو صورة';
+  $('files').innerHTML = s.files.map((f, i) => `<li class="file">${f.url ? `<img class="thumb" src="${f.url}" alt="" width="44" height="44">` : `<span class="thumb">${icon('file')}</span>`}<span class="file-name"><bdi>${esc(middle(base(f.name)))}</bdi><span>${ext(f.name) ? `<bdi>${ext(f.name)}</bdi> · ` : ''}${size(f.size)}</span></span><button type="button" class="icon-btn" data-remove="${i}" aria-label="حذف المرفق ${esc(f.name)}">${icon('x')}</button></li>`).join('');
+  const fe = tried.file && e.file; $('drop').classList.toggle('invalid', !!fe); $('file').setAttribute('aria-invalid', !!fe);
+  $('file-err').innerHTML = fileProblems.map(m => errorHTML({msg:m})).join('') + (fe ? errorHTML(fe) : '');
+  const p = dateProblem(s);
+  $('bar-line').innerHTML = s.start == null ? `<span>${t.full}</span><span class="hint">التواريخ غير محددة</span>`
+    : `<span>${t.full}: <b class="nw">${days(a.n)}</b></span>` + (p ? '<span class="bad">تحتاج التواريخ إلى تعديل</span>' : a.avail == null ? '<span>بدون أجر</span>' : s.type === 'death' && !s.relation ? '<span class="hint">صلة القرابة غير محددة</span>' : a.now === 0 && a.later ? '<span>من رصيد السنة القادمة</span>' : `<span>يتبقى <b class="nw">${a.left ? days(a.left) : 'لا شيء'}</b></span>`);
+}
+function render() { renderBalance(); renderDates(); renderRest(); }
+function change(patch) { Object.assign(state, patch); intentKey = null; $('banner').innerHTML = ''; render(); saveDraft(); }
+const size = b => b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))}\u00a0كيلوبايت` : `${(b / 1048576).toFixed(1)}\u00a0ميغابايت`;
+const base = n => n.replace(/\.[^.]{1,5}$/, ''), ext = n => (n.match(/\.([^.]{1,5})$/) || ['', ''])[1].toUpperCase();
+const middle = n => n.length > 38 ? n.slice(0, 22) + '…' + n.slice(-13) : n;
+const say = m => { $('live').textContent = ''; setTimeout(() => $('live').textContent = m, 60); };
+
+/* ── Fields ── */
+$('form').addEventListener('change', e => {
+  if (e.target.name === 'type') {
+    tried = {}; fileProblems = [];
+    change({type:e.target.value, relation: e.target.value === 'death' ? state.relation : null});
+    if (state.type !== 'death') document.querySelectorAll('[name=relation]').forEach(r => r.checked = false);
+    const a = account(state); say(a.avail == null ? 'لا تُخصم من الرصيد' : `المتاح ${days(a.avail)}`);
+  } else if (e.target.name === 'relation') change({relation:e.target.value});
+});
+$('note').addEventListener('input', e => { e.target.dir = e.target.value ? 'auto' : 'rtl'; change({note:e.target.value}); });
+$('note').addEventListener('blur', () => { if (state.note) tried.note = true; });
+$('note').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('form').requestSubmit(); });
+$('dates-err').addEventListener('click', e => { const b = e.target.closest('[data-end]'); if (b) { change({end:+b.dataset.end}); $('to').focus(); say(`المدة ${days(account(state).n)}`); } });
+
+async function realType(f) { // the content decides, not the extension
+  const b = new Uint8Array(await f.slice(0, 12).arrayBuffer()), t = String.fromCharCode(...b);
+  if (t.startsWith('%PDF')) return 'pdf';
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image';
+  if (t.slice(1, 4) === 'PNG') return 'image';
+  if (t.slice(4, 8) === 'ftyp' && /hei|hev|mif|msf/.test(t.slice(8))) return 'heic';
+  return null;
+}
+async function addFiles(list) {
+  const problems = [], added = [];
+  for (const f of list) {
+    const n = `<bdi>${esc(middle(f.name))}</bdi>`;
+    if (state.files.length + added.length >= MAX_FILES) { problems.push(`الحد الأعلى ${MAX_FILES} ملفات. لم يُضف ${n}.`); continue; }
+    if ([...state.files, ...added].some(x => x.name === f.name && x.size === f.size)) { problems.push(`${n} مرفق من قبل.`); continue; }
+    if (!f.size) { problems.push(`${n} ملف فارغ. يلزم اختيار ملف آخر.`); continue; }
+    if (f.size > MAX_SIZE) { problems.push(`حجم ${n} هو ${size(f.size)}، والحد 5\u00a0ميغابايت. يمكن تصغيره أو إرفاق صورة منه.`); continue; }
+    let k; try { k = await realType(f); } catch (err) { problems.push(`تعذّرت قراءة ${n}. يمكن اختياره مرة أخرى.`); continue; }
+    if (!k) { problems.push(`نوع ${n} غير مدعوم. الأنواع المقبولة: PDF وJPG وPNG وHEIC.`); continue; }
+    added.push({name:f.name, size:f.size, raw:f, url:k === 'image' ? URL.createObjectURL(f) : null});
+  }
+  fileProblems = problems; change({files:[...state.files, ...added]});
+  say(problems.length ? $('file-err').textContent : `أُرفق ${added.map(f => f.name).join('، ')}`);
+}
+$('file').addEventListener('change', async e => { const l = [...e.target.files]; e.target.value = ''; if (l.length) await addFiles(l); });
+['dragover', 'dragleave', 'drop'].forEach(t => $('drop').addEventListener(t, e => { e.preventDefault(); $('drop').classList.toggle('over', t === 'dragover'); if (t === 'drop' && e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]); }));
+$('files').addEventListener('click', e => {
+  const b = e.target.closest('[data-remove]'); if (!b) return;
+  const f = state.files[+b.dataset.remove]; if (f.url) URL.revokeObjectURL(f.url);
+  fileProblems = []; change({files:state.files.filter(x => x !== f)}); $('file').focus(); say(`حُذف المرفق ${f.name}`);
+});
+
+/* ── Calendar ── */
+let cal = null; // {start, end, picking:'start'|'end', focus, y, m, opener}
+const WEEK = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+const WEEK_FULL = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+$('cal-week').innerHTML = WEEK.map((w, i) => `<th scope="col" abbr="${WEEK_FULL[i]}">${w}</th>`).join('');
+function openCal(picking, opener) {
+  if (sending) return;
+  if (state.start == null) picking = 'start';
+  const f = (picking === 'end' ? state.end : state.start) ?? today;
+  cal = {start:state.start, end:state.end, picking, opener, msg:null}; focusDay(f, false);
+  $('cal').showModal(); document.documentElement.style.overflow = 'hidden'; drawCal(true);
+}
+function focusDay(d, draw = true) {
+  d = Math.min(Math.max(d, minDay(state)), maxDay()); cal.focus = d; cal.y = js(d).getUTCFullYear(); cal.m = js(d).getUTCMonth();
+  if (draw) drawCal(true);
+}
+function dayBlock(d) {
+  if (d < minDay(state)) return TYPES[state.type].past ? `أقدم تاريخ مسموح ${fShort(minDay(state))}` : 'يوم سابق';
+  if (d > maxDay()) return 'أبعد من سنة';
+  const c = clash(d, d); return c ? `محجوز: ${TYPES[c.type].full} بانتظار الموافقة` : null;
+}
+function drawCal(focus) {
+  const first = ymd(cal.y, cal.m, 1), last = ymd(cal.y, cal.m + 1, 0), lead = js(first).getUTCDay();
+  $('cal-title').textContent = cal.picking === 'start' ? 'أول يوم في الإجازة' : 'آخر يوم في الإجازة';
+  const h1 = fHijriMonth(first), h2 = fHijriMonth(last);
+  $('cal-month').innerHTML = `${fMonth(first)} ${cal.y}<span>${h1 === h2 ? h1 : h1 + ' – ' + h2} ${hijri(last).year} هـ</span>`;
+  $('cal-prev').disabled = first <= minDay(state); $('cal-next').disabled = last >= maxDay();
+  let cells = '<td></td>'.repeat(lead), rows = '', col = lead; const hol = new Map(); let busy = false;
+  for (let d = first; d <= last; d++) {
+    const b = dayBlock(d), h = holiday(d), c = clash(d, d), inR = cal.start != null && d >= cal.start && d <= cal.end;
+    if (h) hol.set(h, [...(hol.get(h) || []), d]); if (c) busy = true;
+    const cls = [inR && 'in', inR && d === cal.start && 'first', inR && d === cal.end && 'last'].filter(Boolean).join(' ');
+    const dc = ['day', isWeekend(d) && 'we', d === today && 'today', h && 'hol', c && 'busy'].filter(Boolean).join(' ');
+    cells += `<td class="${cls}" aria-selected="${inR}"><button type="button" class="${dc}" data-d="${d}" tabindex="${d === cal.focus ? 0 : -1}" ${b ? 'aria-disabled="true"' : ''} ${d === today ? 'aria-current="date"' : ''} aria-label="${fFull(d)}${h ? '، ' + h : ''}${b ? '، ' + b : ''}">${js(d).getUTCDate()}</button></td>`;
+    if (++col === 7) { rows += `<tr>${cells}</tr>`; cells = ''; col = 0; }
+  }
+  if (cells) rows += `<tr>${cells}${'<td></td>'.repeat(7 - col)}</tr>`;
+  for (let n = rows.split('<tr>').length; n <= 6; n++) rows += '<tr class="pad" aria-hidden="true"><td colspan="7"></td></tr>'; // always six weeks, so the buttons never move
+  $('cal-days').innerHTML = rows;
+  $('cal-key').innerHTML = [...hol].map(([n, ds]) => `<li><span class="dot"></span>${n}: ${span(ds[0], ds[ds.length - 1])}${TYPES[state.type].skipHolidays ? '، لا يُخصم من الرصيد' : ''}</li>`).join('') + (busy ? '<li><span class="key held"></span>أيام محجوزة في طلب سابق</li>' : '');
+  const sum = $('cal-sum'), x = {...state, start:cal.start, end:cal.end}, p = cal.start == null ? null : dateProblem(x), a = account(x);
+  sum.classList.toggle('bad', !!(cal.msg || p));
+  sum.textContent = cal.msg || (p ? p.msg : cal.start == null ? 'يُختار أول يوم ثم آخر يوم.' : `${span(cal.start, cal.end)}: ${days(a.n)}` + (a.avail == null ? '' : a.later ? '، جزء منها من رصيد السنة القادمة' : `، يتبقى ${a.left ? days(a.left) : 'لا شيء'}`));
+  if (focus) $('cal-days').querySelector('[tabindex="0"]')?.focus();
+}
+function pickDay(d) {
+  const b = dayBlock(d); cal.focus = d;
+  if (b) { cal.msg = `${fShort(d)}: ${b}.`; return drawCal(true); }
+  cal.msg = null;
+  if (cal.picking === 'end' && d >= cal.start) { cal.end = d; }
+  else {
+    cal.start = d; cal.end = d; cal.picking = 'end';
+    const lim = limitOf(state); // fixed-length leave: suggest the whole entitlement, still adjustable
+    if (lim && (state.type !== 'death' || state.relation)) { const e = d + lim - 1; if (!clash(d, e)) cal.end = e; }
+  }
+  drawCal(true);
+}
+$('cal-days').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) pickDay(+b.dataset.d); });
+$('cal-days').addEventListener('keydown', e => {
+  const w = js(cal.focus).getUTCDay(), step = {ArrowRight:-1, ArrowLeft:1, ArrowUp:-7, ArrowDown:7, Home:-w, End:6 - w}[e.key];
+  if (step !== undefined) { e.preventDefault(); cal.msg = null; focusDay(cal.focus + step); }
+  else if (e.key === 'PageUp' || e.key === 'PageDown') { e.preventDefault(); shiftMonth(e.key === 'PageUp' ? -1 : 1, true); }
+});
+function shiftMonth(n, focus) {
+  const day = Math.min(js(cal.focus).getUTCDate(), js(ymd(cal.y, cal.m + n + 1, 0)).getUTCDate());
+  cal.msg = null; focusDay(ymd(cal.y, cal.m + n, day), false); drawCal(focus);
+}
+$('cal-prev').onclick = () => shiftMonth(-1); $('cal-next').onclick = () => shiftMonth(1);
+$('from').onclick = () => openCal('start', 'from'); $('to').onclick = () => openCal('end', 'to');
+$('cal-close').onclick = () => $('cal').close();
+$('cal').addEventListener('click', e => { if (e.target === $('cal')) { const r = $('cal').getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) $('cal').close(); } });
+$('cal').addEventListener('close', () => { document.documentElement.style.overflow = ''; $(cal.opener).focus({preventScroll:true}); });
+$('cal-ok').onclick = () => {
+  if (cal.start == null) { cal.msg = 'لم يُحدد أول يوم بعد.'; return drawCal(true); }
+  change({start:cal.start, end:cal.end}); $('cal').close();
+  const p = dateProblem(state); say(p ? p.msg : `المدة ${days(account(state).n)}`);
+};
+
+/* ── Send (stands in for the server: same rules, one record per key) ── */
+const received = new Map();
+function server(payload, key) {
+  return new Promise((ok, no) => setTimeout(() => {
+    if (demo === 'fail' && !failedOnce) { failedOnce = true; return no(new Error('unavailable')); }
+    if (received.has(key)) return ok(received.get(key));
+    if (Object.keys(validate(payload)).length) return no(new Error('invalid'));
+    const r = {...payload, no:String(1032 + received.size), status:'pending', at:new Date()};
+    received.set(key, r); requests.push(r); ok(r);
+  }, 900));
+}
+function setSending(v) {
+  sending = v; $('submit').setAttribute('aria-disabled', v); $('submit-icon').hidden = !v; $('form').setAttribute('aria-busy', v);
+  document.querySelectorAll('.pick,.fields').forEach(x => x.inert = v);
+}
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); if (sending) return;
+  tried = {relation:true, dates:true, note:true, file:true}; fileProblems = []; render();
+  const err = validate(state), firstKey = ['relation', 'dates', 'note', 'file'].find(k => err[k]);
+  if (firstKey) {
+    const el = {relation:document.querySelector('[name=relation]'), dates:$('from'), note:$('note'), file:$('file')}[firstKey];
+    el.focus({preventScroll:true}); el.closest('.choice,.range,.drop,textarea').scrollIntoView({block:'center'});
+    return say(Object.values(err).map(x => x.msg).join(' '));
+  }
+  $('banner').innerHTML = ''; intentKey ||= String(Date.now()) + Math.random().toString(36).slice(2);
+  setSending(true); say('جارٍ إرسال الطلب');
+  try { const before = {...state}; const r = await server({...state, note:state.note.trim()}, intentKey); setSending(false); clearDraft(); showResult(r, before); }
+  catch (x) {
+    setSending(false);
+    $('banner').innerHTML = `<div class="banner danger" role="alert" tabindex="-1" id="fail">${icon('alert')}<div><b>لم يصل الطلب</b>تعذّر الاتصال بالخادم. كل ما أُدخل محفوظ في الصفحة، ويمكن الإرسال مرة أخرى دون تكرار الطلب.<br><button type="button" class="link" id="retry">إعادة الإرسال</button></div></div>`;
+    $('retry').onclick = () => $('form').requestSubmit(); $('fail').scrollIntoView({block:'center'}); $('fail').focus({preventScroll:true});
+  }
+});
+
+function showResult(r, before) {
+  const t = TYPES[r.type], n = counted(r.type, r.start, r.end).length, a = account(blank());
+  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  $('result-view').innerHTML = `
+    <div class="result-head"><span class="tick">${icon('check')}</span><div><h1 tabindex="-1" id="result-title">أُرسل طلب الإجازة إلى ${employee.manager}</h1><p>رقم الطلب <bdi>${r.no}</bdi></p></div></div>
+    <dl class="record">
+      ${row('الحالة', '<span class="badge">بانتظار الموافقة</span>')}
+      ${row('النوع', t.full + (r.relation ? ` (${RELATIONS[r.relation].short})` : ''))}
+      ${row('التواريخ', r.start === r.end ? fFull(r.start) : `${fFull(r.start)}<br>إلى ${fFull(r.end)}`)}
+      ${row('المدة', days(n))}
+      ${row('العودة للعمل', fFull(returnDay(r.end)))}
+      ${r.type === 'annual' ? row('الرصيد المتاح', `${a.avail ? days(a.avail) : 'لا أيام متبقية'}<br><span class="hint">أيام هذا الطلب محجوزة، وتعود إلى الرصيد إذا رُفض.</span>`) : ''}
+      ${r.note ? row(t.noteRequired ? 'السبب' : 'الملاحظة', `<span dir="auto">${esc(r.note)}</span>`) : ''}
+      ${r.files.length ? row('المرفقات', r.files.map(f => `<bdi>${esc(middle(base(f.name)))}</bdi>`).join('\n')) : ''}
+    </dl>
+    <h2>الخطوات التالية</h2>
+    <ol class="steps">
+      <li class="done"><b>أُرسل الطلب</b><span>${fFull(today)}</span></li>
+      <li class="now" aria-current="step"><b>موافقة المدير المباشر</b><span>${employee.manager}</span></li>
+      <li><b>اعتماد الموارد البشرية</b><span>بعدها تصبح الإجازة مؤكدة</span></li>
+    </ol>
+    <div class="actions"><button type="button" class="btn primary" id="again">طلب إجازة جديد</button><button type="button" class="btn secondary" id="withdraw">سحب الطلب وتعديله</button></div>`;
+  $('form-view').hidden = true; $('result-view').hidden = false; document.title = `أُرسل الطلب ${r.no} · شركة نماء`;
+  scrollTo(0, 0); $('result-title').focus({preventScroll:true});
+  $('again').onclick = () => { r.files.forEach(f => f.url && URL.revokeObjectURL(f.url)); showForm(blank()); };
+  $('withdraw').onclick = () => { // reversible: days return and everything stays filled in, so no confirmation
+    r.status = 'withdrawn'; showForm(before);
+    $('banner').innerHTML = `<div class="banner success">${icon('check')}<div><b>سُحب الطلب ${r.no}</b>${r.type === 'annual' ? 'عادت أيامه إلى الرصيد. ' : ''}البيانات باقية للتعديل والإرسال من جديد.</div></div>`;
+    say(`سُحب الطلب ${r.no}`);
+  };
+}
+function showForm(s) {
+  state = s; tried = {}; fileProblems = []; intentKey = null;
+  $('note').value = s.note; $('note').dir = s.note ? 'auto' : 'rtl'; $('banner').innerHTML = '';
+  renderTypes(); render(); saveDraft();
+  $('result-view').hidden = true; $('form-view').hidden = false; document.title = 'طلب إجازة · شركة نماء';
+  scrollTo(0, 0); $('form-title').focus({preventScroll:true});
+}
+
+/* ── Start ── */
+$('who').innerHTML = `${employee.name}<span>الرقم الوظيفي <bdi>${employee.id}</bdi></span>`;
+$('approver-line').textContent = `يصل الطلب إلى المدير المباشر، ${employee.manager}.`;
+let draft = null; try { draft = JSON.parse(sessionStorage.getItem(DRAFT)); } catch (e) { /* unreadable draft: start clean */ }
+if (draft && TYPES[draft.type]) {
+  state = {...blank(), type:draft.type, relation:RELATIONS[draft.relation] ? draft.relation : null, note:String(draft.note || '').slice(0, NOTE_MAX),
+    start:Number.isInteger(draft.start) ? draft.start : null, end:Number.isInteger(draft.end) ? draft.end : null};
+  if (state.end == null || state.end < state.start) state.start = state.end = null;
+  $('note').value = state.note; if (state.note) $('note').dir = 'auto';
+  $('banner').innerHTML = `<div class="banner info">${icon('info')}<div>استُعيدت بيانات الطلب غير المُرسل.${draft.hadFiles ? ' يلزم إرفاق الملفات من جديد.' : ''}<br><button type="button" class="link" id="discard">البدء من جديد</button></div></div>`;
+  $('discard').onclick = () => showForm(blank());
+}
+renderTypes(); render();
+</script>
+</body>
+</html>

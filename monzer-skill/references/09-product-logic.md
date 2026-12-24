@@ -90,6 +90,10 @@ State table format:
 - **LOG-57** A control that looks real must do what it says. Trace every button, toggle, filter and label to a stored change or a changed result. If nothing is behind it, connect it, or remove it and say so. "Coming soon" buttons and settings that only change local state count as broken.
 - **LOG-58** Saved is not sent. When a message is stored but delivery failed or has no route, say it was not delivered, and keep the text.
 - **LOG-59** An optional step never fails finished work. If decoration, analytics or enrichment breaks after the main result is ready, keep the result, undo only the optional part, and say what was skipped.
+- **LOG-60** After an action succeeds, clear or re-read what led to it. A page that checks a booked slot against its own booking tells the customer their valid booking failed.
+- **LOG-61** Messages written for the user (reminders, emails) are checked against the record's real state. Never "was due" about a date still to come.
+- **LOG-62** A manager, approver or owner may be outside the list you were given. Nothing may get stuck waiting for someone who cannot act.
+- **LOG-63** Appointments, cut-offs and "today" use the business's time zone, not the visitor's phone. Closed days come from a dated list that includes substitute and one-off holidays.
 
 ## Edge-case sweep
 

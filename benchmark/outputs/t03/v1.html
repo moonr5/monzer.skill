@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Today · Tidewell Couriers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f5c63'/%3E%3Cpath d='M7 12h18M7 20h11' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='20' r='2.4' fill='white'/%3E%3C/svg%3E">
+<script>
+/* Theme is applied before first paint so there is no flash. */
+(function(){try{var t=localStorage.getItem('tw-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){/* storage blocked: follow the system */}})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#edf1f1; --surface:#ffffff; --sunken:#f4f7f7; --hover:#eef4f4;
+  --text:#142224; --muted:#4c5d60; --border:#d9e0e1; --border-strong:#7f9094;
+  --accent:#0f5c63; --accent-hover:#0b484e; --on-accent:#ffffff; --accent-subtle:#dcecec;
+  --danger:#b3261e; --danger-bg:#fbe9e7; --warn:#8a5300; --warn-bg:#fdf0d8; --warn-mark:#c97a00;
+  --info-bg:#e6eced;
+  --done:#6fa3a7; --todo:#b9c5c7; --expected:#cfdfe0;
+  --scrim:rgb(12 24 26 / .48);
+  --shadow:0 1px 2px rgb(16 38 41 / .08),0 8px 24px rgb(16 38 41 / .14),0 24px 56px rgb(16 38 41 / .14);
+  --z-sticky:10; --z-drop:20; --z-toast:50;
+  --font:"Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  color-scheme:dark;
+  --bg:#0f1618; --surface:#182124; --sunken:#131b1e; --hover:#202c2f;
+  --text:#e6eeee; --muted:#a3b4b6; --border:#2b383b; --border-strong:#6f8488;
+  --accent:#7cc4c8; --accent-hover:#98d4d7; --on-accent:#0c2225; --accent-subtle:#1d3a3d;
+  --danger:#ff9d92; --danger-bg:#43211f; --warn:#f0bd6a; --warn-bg:#3b2d14; --warn-mark:#e0a03c;
+  --info-bg:#263437;
+  --done:#4b8d92; --todo:#4a5b5f; --expected:#2c474a;
+  --scrim:rgb(0 0 0 / .6);
+  --shadow:0 0 0 1px #334245,0 16px 48px rgb(0 0 0 / .5);
+}}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --bg:#0f1618; --surface:#182124; --sunken:#131b1e; --hover:#202c2f;
+  --text:#e6eeee; --muted:#a3b4b6; --border:#2b383b; --border-strong:#6f8488;
+  --accent:#7cc4c8; --accent-hover:#98d4d7; --on-accent:#0c2225; --accent-subtle:#1d3a3d;
+  --danger:#ff9d92; --danger-bg:#43211f; --warn:#f0bd6a; --warn-bg:#3b2d14; --warn-mark:#e0a03c;
+  --info-bg:#263437;
+  --done:#4b8d92; --todo:#4a5b5f; --expected:#2c474a;
+  --scrim:rgb(0 0 0 / .6);
+  --shadow:0 0 0 1px #334245,0 16px 48px rgb(0 0 0 / .5);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:72px;scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .875rem/1.45 var(--font);font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1{font-size:1.5rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.125rem;line-height:1.35;font-weight:600}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--muted)}
+.cap{text-wrap:pretty;font-size:.8125rem;color:var(--muted)}
+.nowrap{white-space:nowrap}
+.skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:var(--z-toast);background:var(--accent);color:var(--on-accent);padding:8px 16px;border-radius:6px}
+.skip:focus{top:8px}
+
+/* Buttons: one component, four intents */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);font-weight:500;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--hover)} .btn:active{background:var(--accent-subtle)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.ghost{background:none;border-color:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--hover)}
+.btn.icon{width:32px;padding:0}
+.btn:disabled{background:var(--sunken);border-color:var(--border);color:var(--muted);cursor:not-allowed}
+.link{background:none;border:0;padding:2px 0;margin:0;font-weight:600;text-align:start;color:inherit;border-radius:4px;overflow-wrap:anywhere}
+.link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:var(--z-sticky);background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{display:flex;align-items:center;gap:16px;min-height:56px;padding:8px 32px;max-width:1760px;margin:auto}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.brand svg{width:28px;height:28px;flex:none}
+.brand .mk{fill:var(--accent)} .brand .ln{stroke:var(--on-accent);fill:none;stroke-width:3.5;stroke-linecap:round}
+.search{position:relative;flex:0 1 420px;margin-inline-start:16px}
+.search svg{position:absolute;inset-inline-start:10px;top:8px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:32px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);padding:0 10px 0 34px}
+.search input::placeholder{color:var(--muted);opacity:1}
+.results{position:absolute;inset-inline:0;top:38px;z-index:var(--z-drop);background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:4px;max-height:min(420px,70vh);overflow:auto;overscroll-behavior:contain}
+.results li{padding:8px;border-radius:6px;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+.results li>span:first-child{min-width:0}
+.results li[aria-selected=true]{background:var(--accent-subtle)}
+.results .none{cursor:default;color:var(--muted)}
+.top-end{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.live{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-inline-end:8px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.live.stale{color:var(--danger);font-weight:600}.live.stale i{background:none;border:2px solid var(--danger);border-radius:2px}
+.menu-wrap{position:relative}
+.menu{position:absolute;inset-inline-end:0;top:38px;z-index:var(--z-drop);width:300px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:16px}
+.menu[hidden]{display:none}
+.menu fieldset{border:0;padding:0;margin:16px 0 0}
+.menu legend{font-weight:600;padding:0;margin-bottom:4px}
+.menu label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
+input[type=radio],input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--accent);flex:none}
+
+/* Page */
+main{max-width:1760px;margin:auto;padding:24px 32px 48px}
+.verdict{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:16px}
+.verdict p{margin-top:4px;color:var(--muted);max-width:75ch;text-wrap:pretty}
+.verdict .day{text-align:end;white-space:nowrap}
+.verdict .clock{font-size:1.5rem;line-height:1.25;font-weight:600}
+.banner{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 16px;border-radius:10px;margin-bottom:16px;background:var(--info-bg)}
+.banner.bad{background:var(--danger-bg);color:var(--danger)}
+.banner p{flex:1}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;min-width:0}
+
+.kpis{display:grid;grid-template-columns:1.7fr repeat(4,1fr);margin-bottom:24px}
+.kpi{position:relative;display:flex;flex-direction:column;background:none;border:0;border-inline-start:1px solid var(--border);padding:12px 20px 14px;text-align:start;min-width:0}
+.kpi:first-child{border-inline-start:0;border-start-start-radius:9px;border-end-start-radius:9px}
+.kpi:last-child{border-start-end-radius:9px;border-end-end-radius:9px}
+.kpi:hover{background:var(--hover)} .kpi:focus-visible{outline-offset:-2px}
+.kpi .lab{font-weight:500;color:var(--muted);display:flex;align-items:center;gap:6px}
+.kpi .val{font-size:2.25rem;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:2px 0}
+.kpi .val small{font-size:1.125rem;font-weight:400;color:var(--muted);letter-spacing:0}
+.kpi .val.bad,.bad-t{color:var(--danger)} .warn-t{color:var(--warn)}
+.kpi .row{display:flex;gap:20px;align-items:center}
+.meter{position:relative;flex:1;height:10px;border-radius:5px;background:var(--expected);min-width:60px}
+.meter b{position:absolute;inset-block:0;inset-inline-start:0;border-radius:5px;background:var(--accent)}
+.meter u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--text);box-shadow:0 0 0 2px var(--surface)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px;align-items:start;margin-bottom:24px}
+.cols.why{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;padding:16px 20px 12px}
+.count{color:var(--muted);font-weight:400}
+
+.item{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 12px;padding:12px 20px;border-top:1px solid var(--border)}
+.item:hover{background:var(--hover)}
+.item>.i{margin-top:4px}
+.item .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.item .why{font-weight:500}
+.item .acts{display:flex;gap:8px;align-items:center;align-self:center}
+.s1{color:var(--danger)} .s2{color:var(--warn)} .s3{color:var(--muted)}
+.tag{display:inline-block;font-size:.75rem;line-height:1.4;font-weight:600;background:var(--accent);color:var(--on-accent);border-radius:4px;padding:1px 6px}
+.group{padding:8px 20px;border-top:1px solid var(--border);background:var(--sunken);font-weight:500;color:var(--muted)}
+.empty{padding:32px 20px;border-top:1px solid var(--border);text-align:center}
+.empty b{display:block;font-weight:600;margin-bottom:4px}
+.empty .btn{margin-top:12px}
+.more{border-top:1px solid var(--border);padding:8px 12px}
+
+.seg{display:inline-flex;background:var(--info-bg);border-radius:8px;padding:2px;max-width:100%}
+.seg button{border:0;background:none;border-radius:6px;min-height:28px;padding:4px 10px;font-weight:500;color:var(--muted);white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgb(16 38 41 / .2);outline:1px solid transparent}
+.seg button:focus-visible{outline:2px solid var(--accent)}
+.told{display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--muted);cursor:pointer;white-space:nowrap}
+.del{grid-template-columns:104px minmax(0,1fr) auto}
+.del .lateby{font-weight:600;line-height:1.45;padding-top:2px}
+
+/* Pace chart */
+#pace{display:flex;flex-direction:column}
+.pace{flex:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px 12px;padding:8px 20px 16px;text-align:center}
+.pc{display:flex;flex-direction:column;min-width:0}
+.pc .plot{position:relative;flex:1;min-height:148px;border-bottom:1px solid var(--border-strong)}
+.pc .bar,.pc .exp{position:absolute;inset-inline:12%;bottom:0;background:var(--done)}
+.pc .exp{background:var(--expected)}
+.pc .plan{position:absolute;inset-inline:0;height:2px;background:var(--text)}
+.pc .n{position:absolute;inset-inline:-6px;font-weight:600;font-size:.8125rem;line-height:1.2}
+.pc.fut .n{font-weight:400;color:var(--muted)}
+.pc .h{font-size:.8125rem;color:var(--muted);padding-top:4px}
+.pc.cur .h{color:var(--text);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8125rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;flex:none}
+.legend i.t{width:3px;border-radius:0}
+
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;color:var(--muted);text-align:start;font-size:.8125rem}
+.areas th,.areas td{padding:9px 8px;border-top:1px solid var(--border)}
+.areas thead th{border-top:0;padding-block:4px 8px}
+.areas th:first-child{padding-inline-start:20px}.areas td:last-child,.areas th:last-child{padding-inline-end:20px}
+.areas tbody th{color:var(--text);font-size:.875rem}
+.num{text-align:end!important}
+.num .link{text-align:end}
+
+.areas .link{white-space:nowrap}
+.fleet{margin-bottom:24px}
+.fleet .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select{height:32px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);padding:0 8px;max-width:100%}
+.fleet table{table-layout:fixed}
+.fleet td{border-top:1px solid var(--border);padding:0 10px;height:40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fleet thead th{position:sticky;top:56px;z-index:1;background:var(--surface);padding:6px 10px;box-shadow:inset 0 -1px var(--border-strong);vertical-align:bottom}
+.fleet th:first-child,.fleet td:first-child{padding-inline-start:20px}.fleet th:last-child,.fleet td:last-child{padding-inline-end:20px}
+.fleet tbody tr:hover{background:var(--hover)}
+.fleet tfoot td{font-weight:600;background:var(--sunken)}
+.fleet tfoot tr td:first-child{border-end-start-radius:9px}.fleet tfoot tr td:last-child{border-end-end-radius:9px}
+.sort{border:0;background:none;padding:2px 0;font-weight:500;color:inherit;display:inline-flex;gap:4px;align-items:center;border-radius:4px;min-height:24px}
+.sort:hover{color:var(--text)} .sort svg{width:12px;height:12px;visibility:hidden}
+th[aria-sort] .sort{color:var(--text)} th[aria-sort] .sort svg{visibility:visible} th[aria-sort=descending] .sort svg{transform:rotate(180deg)}
+.num .sort{flex-direction:row-reverse}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;line-height:1.4;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--info-bg);color:var(--text);white-space:nowrap}
+.badge svg.i{width:12px;height:12px}
+.badge.b1{background:var(--danger-bg);color:var(--danger)} .badge.b2{background:var(--warn-bg);color:var(--warn)}
+.badge.plain{background:none;padding-inline:0;color:var(--muted)}
+.strip{display:block;width:100%;height:26px;overflow:visible}
+.strip .now{stroke:var(--text);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.f-done{fill:var(--done)}.f-dl{fill:var(--warn-mark)}.f-todo{fill:var(--todo)}.f-risk{fill:var(--warn-mark)}.f-late{fill:var(--danger)}.f-fail{fill:var(--text)}
+.axis{position:relative;height:16px;font-weight:400}
+.axis span{position:absolute;transform:translateX(-50%)}
+.axis span:first-child{transform:none}
+
+.foot{color:var(--muted);font-size:.8125rem}
+.foot summary{cursor:pointer;font-weight:500;font-size:.875rem;color:var(--text);width:max-content;border-radius:4px;min-height:24px}
+.foot dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 32px;margin-top:12px}
+.foot dt{font-weight:600;color:var(--text)} .foot dd{max-width:60ch}
+
+/* Side sheet */
+dialog{border:0;padding:0;color:inherit;background:var(--surface)}
+dialog::backdrop{background:var(--scrim)}
+.sheet{position:fixed;inset:0 0 0 auto;margin:0;width:min(560px,100%);max-width:none;height:100dvh;max-height:none;box-shadow:var(--shadow)}
+.sheet[open]{display:flex;flex-direction:column;animation:in .18s ease-out}
+@keyframes in{from{transform:translateX(24px);opacity:0}}
+.sheet header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;gap:12px;align-items:flex-start}
+.sheet h2:focus{outline:none}
+.sheet header>div{flex:1;min-width:0}
+.sheet .body{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 24px 24px}
+.sheet footer{border-top:1px solid var(--border);padding:12px 24px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.sheet footer .cap{flex:1 1 160px}
+#sheet-in{display:flex;flex-direction:column;height:100%;min-height:0}
+.alertbox{display:flex;gap:12px;padding:12px;border-radius:8px;background:var(--info-bg);margin-bottom:16px}
+.alertbox.b1{background:var(--danger-bg)}.alertbox.b2{background:var(--warn-bg)}
+.alertbox .i{margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.facts dt{font-size:.8125rem;color:var(--muted)} .facts dd{font-size:1.125rem;font-weight:600}
+.stops{margin-top:8px}
+.stop{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:0 12px;padding:8px;margin-inline:-8px;border-top:1px solid var(--border)}
+.stop .t{font-weight:500}.stop.past .t,.stop.past .c{color:var(--muted);font-weight:400}
+.stop .c{font-weight:500}
+.stop.hit{background:var(--accent-subtle);border-radius:6px}
+.stop .st{text-align:end}
+.pick{grid-template-columns:16px minmax(0,1fr) auto;align-items:start;cursor:pointer}
+.pick input{margin-top:2px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:16px}
+.field label{font-weight:500}
+.outcome{padding:12px;border-radius:8px;background:var(--accent-subtle);margin-bottom:16px}
+.outcome b{font-size:1rem;font-weight:600}
+
+.toast{position:fixed;inset:auto auto 24px 50%;transform:translateX(-50%);margin:0;border:0;background:var(--text);color:var(--surface);border-radius:8px;box-shadow:var(--shadow);padding:8px 8px 8px 16px;max-width:calc(100vw - 32px)}
+.toast:popover-open{display:flex;gap:12px;align-items:center}
+.toast button{border:0;background:none;color:inherit;font-weight:600;min-height:32px;padding:4px 10px;border-radius:6px;text-decoration:underline;text-underline-offset:3px}
+.toast :focus-visible{outline-color:currentColor}
+
+@media (max-width:1279px){
+  .fleet .c-next{display:none}
+}
+@media (max-width:1100px){
+  .cols,.cols.why{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .kpi:first-child{grid-column:1/-1;border-bottom:1px solid var(--border);border-end-start-radius:0;border-start-end-radius:9px}
+  .kpi:nth-child(2){border-inline-start:0}
+  .fleet .c-area{display:none}
+  .fleet thead th:nth-child(1){width:17%!important}.fleet thead th:nth-child(3){width:158px!important}.fleet thead th:nth-child(5){width:96px!important}.fleet thead th:nth-child(6){width:88px!important}
+  .topbar-in,main{padding-inline:24px}
+}
+@media (max-width:767px){
+  html{scroll-padding-top:16px;scrollbar-gutter:auto}
+  #demo-btn{padding-inline:8px}
+  .topbar{position:static}
+  .topbar-in{flex-wrap:wrap;gap:8px;padding:8px 16px}
+  .search{order:3;flex:1 0 100%;margin:0}
+  .search input,select{font-size:1rem;height:44px}.search svg{top:14px}.results{top:50px}
+  .live{margin:0}.topbar .long{display:none}
+  main{padding:16px 16px 40px}
+  .btn{min-height:40px}.btn.icon{width:40px}
+  .verdict{display:block}.verdict .day{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi{padding:12px 16px}
+  .kpi:nth-child(4){border-inline-start:0}.kpi:nth-child(n+4){border-top:1px solid var(--border)}
+  .kpi:nth-child(4){border-end-start-radius:9px}.kpi:nth-child(3){border-radius:0}
+  .head{padding-inline:16px}
+  .item{padding-inline:16px;grid-template-columns:20px minmax(0,1fr)}
+  .item .acts{grid-column:2;justify-self:start;margin-top:8px}
+  .del{grid-template-columns:88px minmax(0,1fr)}
+  .seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg button{min-height:40px}
+  .told{min-height:40px}
+  .areas th,.areas td{padding-inline:6px}.areas th:first-child{padding-inline-start:16px}
+  .pace{gap:4px;padding-inline:12px}.top-end{gap:6px}.pc .n{font-size:.75rem}.pc .h{font-size:.75rem}.pc .h span{display:none}
+  .fleet .tools{width:100%}.fleet .tools select{flex:1;min-width:0}
+  .fleet table,.fleet tbody,.fleet tfoot{display:block}
+  .fleet thead{display:none}
+  .fleet tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px;border-top:1px solid var(--border)}
+  .fleet tbody td{display:block;border:0;padding:0!important;height:auto;text-align:start!important}
+  .fleet .c-status{text-align:end!important}
+  .fleet .c-strip{grid-column:1/-1;margin:6px 0 2px}
+  .fleet .c-done,.fleet .c-late,.fleet .c-end{font-size:.8125rem;color:var(--muted)}
+  .fleet td[data-l]::before{content:attr(data-l) " ";color:var(--muted)}
+  .fleet .c-late{text-align:end!important}
+  .fleet .c-end{display:none}
+  .fleet tfoot{padding:12px 16px;background:var(--sunken);border-top:1px solid var(--border);border-radius:0 0 9px 9px}
+  .fleet tfoot tr{display:flex;flex-wrap:wrap;gap:4px 12px}.fleet tfoot td{border:0;padding:0!important;height:auto}
+  .fleet tfoot td:empty{display:none}
+  .sheet header,.sheet .body,.sheet footer{padding-inline:16px}
+  .facts{grid-template-columns:1fr 1fr}
+  .menu{position:fixed;inset:60px 16px auto;width:auto;max-height:calc(100dvh - 76px);overflow:auto}
+  .menu label{min-height:40px}
+}
+@media (max-width:359px){.areas th:nth-child(3),.areas td:nth-child(3){display:none}.pc .n{font-size:.6875rem}.search{margin:0}.seg button{padding-inline:4px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (forced-colors:active){.f-done,.f-todo{fill:GrayText}.f-late,.f-fail{fill:CanvasText}.f-risk,.f-dl{fill:Highlight}.pc .bar,.meter b{forced-color-adjust:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to today’s status</a>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect class="mk" width="32" height="32" rx="7"/><path class="ln" d="M7 12h18M7 20h11M24 20h.01"/></svg>Tidewell Couriers</div>
+  <div class="search" role="search">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="text" role="combobox" aria-label="Find a driver, customer or order" aria-expanded="false" aria-controls="results" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Find a driver, customer or order">
+    <ul id="results" class="results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+  <div class="top-end">
+    <span id="live" class="live"></span>
+    <div class="menu-wrap">
+      <button class="btn" id="demo-btn" aria-expanded="false" aria-controls="demo">Sample<span class="long"> data</span></button>
+      <div class="menu" id="demo" hidden>
+        <p class="cap">Drivers, customers and times are invented. Use this to see the dashboard at other moments of the day.</p>
+        <fieldset id="demo-time"><legend>Time of day</legend></fieldset>
+        <fieldset><legend>Clock speed</legend>
+          <label><input type="radio" name="speed" value="1" checked>Real time</label>
+          <label><input type="radio" name="speed" value="60">One minute per second</label></fieldset>
+        <fieldset><legend>Connection</legend>
+          <label><input type="checkbox" id="demo-stale">Live updates lost</label></fieldset>
+      </div>
+    </div>
+    <button class="btn icon" id="theme"></button>
+  </div>
+</div></header>
+
+<main id="main" tabindex="-1">
+  <div id="banners"></div>
+  <section class="verdict" id="verdict" aria-label="Today at a glance"></section>
+  <section class="panel kpis" id="kpis" aria-label="Key figures"></section>
+  <div class="cols">
+    <section class="panel" id="attention" aria-labelledby="h-att" tabindex="-1"></section>
+    <section class="panel" id="deliveries" aria-labelledby="h-del" tabindex="-1"></section>
+  </div>
+  <div class="cols why">
+    <section class="panel" id="pace" aria-labelledby="h-pace"></section>
+    <section class="panel" id="areas" aria-labelledby="h-areas"></section>
+  </div>
+  <section class="panel fleet" id="fleet" aria-labelledby="h-fleet" tabindex="-1"></section>
+  <details class="foot"><summary>How these figures are counted</summary><dl id="defs"></dl></details>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="h-sheet"><div id="sheet-in"></div></dialog>
+<div class="toast" id="toast" popover="manual" role="status"></div>
+<div class="sr" id="say" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ───────── 1. Rules. Every threshold lives here once. Times are minutes after midnight. ───────── */
+const R = {
+  dayStart:480, dayEnd:1320, shiftEnd:1080,
+  onTimeTarget:95, failTarget:3,
+  signalLost:15,     // minutes without a signal
+  stopped:25,        // minutes parked with deliveries left
+  startLate:20,      // minutes after the planned start
+  manyLate:3,        // deliveries late or going to be late
+  manyFailed:3,      // failed attempts today
+  overrun:45,        // minutes past the end of the shift
+  handover:20, detour:12, detourFar:20   // cost of moving a delivery to another van
+};
+const AREAS = ['Northside','Harbour','Old Town','Eastfield','Airport','Southgate'];
+const NEAR = {Northside:['Old Town','Airport'],Harbour:['Old Town','Southgate'],'Old Town':['Northside','Harbour','Eastfield'],Eastfield:['Old Town','Southgate'],Airport:['Northside'],Southgate:['Harbour','Eastfield']};
+
+/* ───────── 2. Sample day: 40 routes, stop by stop, from a fixed seed ───────── */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const NAMES=['Amara Okafor','Ben Whitlock','Priya Nair','Tomasz Zielinski','Grace Adeyemi','Omar Haddad','Lena Fischer','Callum Reid','Yusuf Demir','Sofia Marques','Jack Pemberton','Mei Tan','Daniel Osei','Hannah Clarke','Ivan Petrov','Aisha Rahman','Luke Barrett','Chidi Eze','Rosa Delgado','Finn O’Sullivan','Nadia Karim','Peter Holloway','Kwame Mensah','Ella Thornton','Marek Novak','Zainab Yusuf','Sam Li','Oliver Grant','Fatima Zahra El-Amrani','George Pappas','Ines Costa','Ryan Doyle','Samira Hosseini','Matteo Ricci','Kofi Boateng','Alice Brennan','Harpreet Gill','Dylan Hughes','Natalia Sokolova','Joe Ward'];
+const SHOPS=['Bellweather Dental','Corner House Café','Marlow & Finch Solicitors','Greenhithe Pharmacy','Studio Ostler','Kestrel Cycles','Pinder’s Hardware','St Anne’s Primary School','The Lamp Workshop','Northgate Veterinary Practice','Fathom Books','Quayside Physio','Oakes Upholstery','Larch Lane Nursery','Vale Print Works','Hartwell Opticians'];
+const PEOPLE=['R. Campbell','J. Ahmed','S. Lindqvist','M. Oduya','T. Brookes','A. Kowalska','D. Fraser','K. Yamada','L. Beaumont','N. Shah','E. Vaughan','C. Rossi','H. Nguyen','P. Aldridge','W. Teague','B. Marsh','V. Ivanova','G. Stone','F. Lacey','Z. Hart'];
+const ROADS=['Mill Road','Station Road','Albert Street','Quay Street','Beech Avenue','Foundry Lane','Priory Close','Canal Walk','Victoria Terrace','Orchard Way','Tanner Street','Bridge Road','Chapel Hill','Meadow Drive','Castle Street','Cooper’s Yard'];
+const FAILS=['Nobody home','Nobody home','Nobody home','Address not found','Refused by customer','No access to building'];
+/* What goes wrong today. `end` is known only to the sample, never shown as a prediction. */
+const HOLDS={5:{type:'breakdown',at:592,end:765},13:{type:'noshow',at:470,end:662},20:{type:'signal',at:611,end:690},
+  30:{type:'idle',at:618,end:671},8:{type:'signal',at:851,end:905},17:{type:'breakdown',at:838,end:940},35:{type:'idle',at:841,end:880}};
+const SLOW={2:[9,56],24:[7.5,48],33:[7,40]}, CLUMSY={10:1};   // minutes lost per stop, and the most they lose
+
+function buildDay(seed,calm){
+  const r=rng(seed), pick=a=>a[Math.floor(r()*a.length)];
+  let order=48210; const stops=[];
+  const drivers=NAMES.map((name,i)=>{
+    const d={id:'D'+String(i+1).padStart(2,'0'),name,first:name.split(' ')[0],van:'Van '+(i+1),area:AREAS[i%6],
+      phone:'+44 7700 900'+String(100+i*7),hold:calm?null:HOLDS[i]||null};
+    const n=18+Math.floor(r()*7), gap=(520-r()*30)/n;
+    let p=490+Math.floor(r()*16), drift=0; d.start=p-10;
+    for(let k=0;k<n;k++){
+      if(k) p+=gap*(.75+r()*.5);
+      if(p>745&&!d.lunch){p+=30;d.lunch=1}
+      drift=drift*.8+(r()-.53)*15+(r()<.03?24:0);   // ordinary variation, plus the odd traffic jam
+      const slip=!calm&&SLOW[i]?Math.min(SLOW[i][1],k*SLOW[i][0]):0;
+      const prev=k?stops[stops.length-1].base:0;
+      const base=Math.max(prev+4,p+drift+slip), end=Math.ceil((p+30)/30)*30;
+      const failed=!calm&&CLUMSY[i]?(k<6?k%2===1||k===4:r()<.06):r()<.027;
+      stops.push({id:'TW-'+(order+=1+Math.floor(r()*3)),driver:d.id,customer:r()<.4?pick(SHOPS):pick(PEOPLE),
+        address:(1+Math.floor(r()*140))+' '+pick(ROADS),area:d.area,parcels:1+Math.floor(r()*r()*5),
+        plan:p,base,slip,from:end-120,end,fail:failed?pick(FAILS):null,phone:'+44 1632 960'+String(100+Math.floor(r()*899))});
+    }
+    return d;
+  });
+  return {drivers,stops,byId:new Map(drivers.map(d=>[d.id,d]))};
+}
+const day=buildDay(20,false), lastWeek=buildDay(77,true);
+
+/* ───────── 3. Model: everything on screen is computed from the stops and one moment in time ───────── */
+function shift(d,base,now){const h=d.hold;return !h||base<=h.at||now<=h.at?0:Math.min(now,h.end)-h.at}
+/* Stopped for certain, so any arrival time is only "if they set off now". */
+function isStuck(d,now){const h=d.hold;return !!h&&now>=h.at&&now<h.end&&(h.type==='breakdown'||h.type==='idle'&&now-h.at>=R.stopped||h.type==='noshow'&&now>=d.start+R.startLate)}
+function snapshot(data,now){
+  const byDriver=new Map(data.drivers.map(d=>[d.id,[]])), all=[];
+  /* Forecasts use only what is known now: time a driver has already lost, not time they are about to lose. */
+  const real=s=>s.base+shift(data.byId.get(s.driver),s.base,now), lost=new Map();
+  for(const s of data.stops) if(real(s)<=now) lost.set(s.driver,Math.max(lost.get(s.driver)||0,s.slip));
+  for(const s of data.stops){
+    let t=real(s), state;
+    if(t>now) t=Math.max(now+1,t-Math.max(0,s.slip-(lost.get(s.driver)||0)));
+    if(t<=now) state=s.fail?'failed':t>s.end?'doneLate':'done';
+    else state=now>s.end?'late':t>s.end?'risk':'todo';
+    const v={s,t,state,stuck:t>now&&isStuck(data.byId.get(s.driver),now)}; all.push(v); byDriver.get(s.driver).push(v);
+  }
+  const drivers=data.drivers.map(d=>{
+    const list=byDriver.get(d.id).sort((a,b)=>a.t-b.t), c=k=>list.filter(v=>v.state===k).length;
+    const left=list.filter(v=>v.t>now), past=list.filter(v=>v.t<=now);
+    const x={d,list,left,past,done:c('done')+c('doneLate'),late:c('late'),risk:c('risk'),failed:c('failed'),
+      next:left[0]||null,last:past[past.length-1]||null,finish:list.length?list[list.length-1].t:null};
+    x.reasons=reasons(x,now); x.sev=x.reasons.length?x.reasons[0].sev:9;
+    x.status=x.reasons.length?x.reasons[0].status:!left.length?'Finished':now<d.start?'Not due yet':'On track';
+    return x;
+  });
+  const n=k=>all.filter(v=>v.state===k).length, delivered=n('done')+n('doneLate');
+  return {now,all,drivers,total:all.length,delivered,doneLate:n('doneLate'),late:n('late'),risk:n('risk'),failed:n('failed'),
+    plan:data.stops.filter(s=>s.plan<=now).length, onTime:delivered+n('late')?n('done')/(delivered+n('late'))*100:null,
+    find:id=>all.find(v=>v.s.id===id), driver:id=>drivers.find(x=>x.d.id===id)};
+}
+function reasons(x,now){
+  const h=x.d.hold, out=[], add=(key,sev,status,text,more)=>out.push({key,sev,status,text,more}); 
+  if(!x.left.length) return out;
+  const active=h&&now>=h.at&&now<h.end, place=x.last?`${x.last.s.address}, ${x.last.s.area}`:'the depot';
+  if(active){
+    const m=now-h.at;
+    if(h.type==='breakdown') add('breakdown',1,'Broken down',`Van broken down since ${hm(h.at)}`,`Near ${place}`);
+    if(h.type==='signal'&&m>=R.signalLost) add('signal',1,'No signal',`No signal for ${dur(m)}`,`Last seen at ${place}`);
+    if(h.type==='noshow'&&now>=x.d.start+R.startLate) add('noshow',1,'Not started',`Route not started, due at ${hm(x.d.start)}`,'Parcels still at the depot');
+    if(h.type==='idle'&&m>=R.stopped) add('idle',2,'Stopped',`Stopped for ${dur(m)}`,`At ${place}`);
+  }
+  const trouble=x.late+x.risk;
+  if(trouble>=R.manyLate) add('behind',2,'Running behind',`${trouble} deliveries late or going to be late`,'');
+  if(x.failed>=R.manyFailed){
+    const c={}; x.list.forEach(v=>{if(v.state==='failed')c[v.s.fail]=(c[v.s.fail]||0)+1});
+    const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+    add('failed',3,'Failed attempts',`${x.failed} failed attempts today`,`Mostly “${top[0].toLowerCase()}”`);
+  }
+  if(x.finish>R.shiftEnd+R.overrun) add('overrun',3,'Long shift',`Last delivery expected at ${hm(x.finish)}, shift ends at ${hm(R.shiftEnd)}`,'');
+  return out.sort((a,b)=>a.sev-b.sev);
+}
+
+/* Moving deliveries: try every slot of every suitable van, count what it does to their own customers too. */
+function suitable(sn,area,fromId){
+  return sn.drivers.filter(x=>x.d.id!==fromId&&x.sev>1&&x.sev!==2&&x.left.length&&(x.d.area===area||NEAR[area].includes(x.d.area))&&sn.now>=x.d.start-30);
+}
+function planMove(sn,ids,fromId,only){
+  const from=sn.driver(fromId).d, ready=sn.now+R.handover;
+  const vans=suitable(sn,from.area,fromId).filter(x=>!only||x.d.id===only)
+    .map(x=>({d:x.d,far:x.d.area!==from.area,route:x.left.map(v=>({s:v.s,t:v.t,own:true,was:v.t}))}));
+  const moves=[], none=[];
+  const wanted=ids.map(sn.find).filter(v=>v&&v.t>sn.now&&v.s.driver===fromId).sort((a,b)=>a.s.end-b.s.end);
+  for(const v of wanted){
+    let best=null;
+    for(const van of vans){
+      const add=van.far?R.detourFar:R.detour;
+      for(let k=0;k<=van.route.length;k++){
+        const prev=k?van.route[k-1].t:sn.now;
+        if(k<van.route.length&&van.route[k].t<ready) continue;
+        const t=Math.max(prev,ready)+add;
+        const next=van.route[k], push=next?Math.max(0,t+8-next.t):0;
+        let hurt=0; for(let j=k;j<van.route.length;j++){const o=van.route[j]; if(o.t<=o.s.end&&o.t+push>o.s.end) hurt++}
+        const endT=van.route.length?van.route[van.route.length-1].t+push:t;
+        const cost=Math.max(0,t-v.s.end)*2+(t>v.s.end?40:0)+Math.max(0,v.s.from-t)+hurt*90+push*.6+Math.max(0,endT-R.shiftEnd)*.5;
+        if(!best||cost<best.cost) best={cost,van,k,t,push};
+      }
+    }
+    if(!best){none.push(v);continue}
+    for(let j=best.k;j<best.van.route.length;j++) best.van.route[j].t+=best.push;
+    const e={s:v.s,t:best.t,own:false}; best.van.route.splice(best.k,0,e); moves.push({v,to:best.van.d,e});
+  }
+  let hurt=0; const used=vans.filter(x=>x.route.some(e=>!e.own));
+  used.forEach(x=>x.route.forEach(e=>{if(e.own&&e.was<=e.s.end&&e.t>e.s.end)hurt++}));
+  return {moves,none,used,hurt,inTime:moves.filter(m=>m.e.t<=m.v.s.end).length,
+    before:wanted.filter(v=>v.t<=v.s.end).length};
+}
+function applyMove(sn,p,fromId){
+  const undo=day.stops.map(s=>[s,s.driver,s.base,s.slip]), now=sn.now, src=sn.driver(fromId), moved=new Set(p.moves.map(m=>m.v.s.id));
+  for(const van of p.used) for(const e of van.route){
+    e.s.driver=van.d.id; const h=van.d.hold; e.s.base=e.t-(h&&now>h.at?Math.min(now,h.end)-h.at:0); e.s.slip=0;
+  }
+  /* The old route closes up by most of each freed gap, but nothing can happen in the past. */
+  let gain=0, prev=now;
+  for(const v of src.left){
+    if(moved.has(v.s.id)) gain+=Math.min(18,(v.t-prev)*.7);
+    else{const cut=Math.max(0,Math.min(gain,v.t-now-5)); v.s.base-=cut}
+    prev=v.t;
+  }
+  return ()=>undo.forEach(([s,d,b,l])=>{s.driver=d;s.base=b;s.slip=l});
+}
+
+/* ───────── 4. Formatting and small helpers ───────── */
+const NB='\u00a0', $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hm(m){m=Math.floor(m);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+function dur(m){m=Math.max(1,Math.floor(m));const h=Math.floor(m/60);return h?h+NB+'h'+(m%60?NB+m%60+NB+'min':''):m+NB+'min'}
+const PR=new Intl.PluralRules('en-GB'), nf=new Intl.NumberFormat('en-GB');
+const pl=(n,one,many)=>nf.format(n)+' '+(PR.select(n)==='one'?one:many);
+const pct=v=>v==null?'—':v.toFixed(1)+'%';
+const listAnd=a=>new Intl.ListFormat('en-GB').format(a);
+const today=new Date(), weekday=today.toLocaleDateString('en-GB',{weekday:'long'}), dateText=today.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+const P={alert:'<path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.500v-7Z"/><path d="M12 8v4.500M12 16h.01"/>',tri:'<path d="M12 4 2.800 20h18.400Z"/><path d="M12 10v4M12 17h.01"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12.500 2.700 2.700L16 9.500"/>',phone:'<path d="M5 4h4l1.500 5-2.300 1.600a12 12 0 0 0 5.200 5.200L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.600 1.500A16 16 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4Z"/>',
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>',up:'<path d="m6 14 6-6 6 6"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/>',
+  moon:'<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500Z"/>',auto:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'};
+const icon=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const sevIcon=s=>icon(s===1?'alert':s===2?'tri':'info','s'+s);
+
+/* Update the page in place, so focus, scroll and the pointer are never disturbed. */
+function morph(a,b){
+  if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return}
+  if(a.nodeType!==1)return;
+  for(const t of [...a.attributes])if(!b.hasAttribute(t.name))a.removeAttribute(t.name);
+  for(const t of b.attributes)if(a.getAttribute(t.name)!==t.value)a.setAttribute(t.name,t.value);
+  if(a.type==='checkbox')a.checked=b.hasAttribute('checked');
+  kids(a,b);
+  if(a.nodeName==='SELECT'){const o=[...b.options].findIndex(o=>o.hasAttribute('selected'));a.selectedIndex=Math.max(0,o)}
+}
+function kids(a,b){
+  const keyed=new Map(); for(const c of a.children)if(c.dataset.k)keyed.set(c.dataset.k,c);
+  let cur=a.firstChild;
+  for(const n of [...b.childNodes]){
+    const k=n.nodeType===1&&n.dataset.k; let m=null;
+    if(k)m=keyed.get(k)||null; else if(cur&&cur.nodeName===n.nodeName&&!(cur.dataset&&cur.dataset.k))m=cur;
+    if(m&&m.nodeName===n.nodeName){ if(m!==cur)a.insertBefore(m,cur); else cur=cur.nextSibling; morph(m,n); }
+    else a.insertBefore(n,cur);
+  }
+  while(cur){const x=cur.nextSibling;cur.remove();cur=x}
+}
+function put(el,html){const t=document.createElement('template');t.innerHTML=html;kids(el,t.content)}
+
+/* ───────── 5. View state. Filters and the open driver live in the address, so refresh and Back work. ───────── */
+const VIEWS={late:'Late now',risk:'At risk',failed:'Failed',doneLate:'Arrived late'};
+const ui={view:'late',area:'',status:'all',sort:'attention',dir:'asc',driver:null,stop:null,all:false};
+const own={ack:new Map(),told:new Map(),seen:new Map()};
+function readHash(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  ui.view=VIEWS[h.get('late')]?h.get('late'):'late'; ui.area=AREAS.includes(h.get('area'))?h.get('area'):'';
+  ui.status=['attention','ok'].includes(h.get('drivers'))?h.get('drivers'):'all';
+  const [s,d]=(h.get('sort')||'').split('.'); ui.sort=SORTS[s]?s:'attention'; ui.dir=d==='desc'?'desc':'asc';
+  ui.driver=day.byId.has(h.get('driver'))?h.get('driver'):null;
+}
+function writeHash(push){
+  const h=new URLSearchParams(); if(ui.view!=='late')h.set('late',ui.view); if(ui.area)h.set('area',ui.area); if(ui.status!=='all')h.set('drivers',ui.status);
+  if(ui.sort!=='attention')h.set('sort',ui.sort+'.'+ui.dir); if(ui.driver)h.set('driver',ui.driver);
+  const u=location.href.split('#')[0]+(h.size?'#'+h:'');
+  try{history[push?'pushState':'replaceState']({sheet:!!push},'',u)}catch(e){/* some embedded viewers forbid history; the page still works */}
+}
+
+/* Clock. `at` is the moment the figures describe; it stops when updates are lost. */
+const PRESETS=[[460,'Before the vans leave'],[642,'Mid-morning'],[870,'Afternoon'],[1125,'End of the day']];
+const clock={t0:Date.now(),m0:642,speed:1,staleAt:null};
+const clockNow=()=>Math.min(R.dayEnd,clock.m0+(Date.now()-clock.t0)/60000*clock.speed);
+const at=()=>clock.staleAt??clockNow();
+function setClock(m,speed=clock.speed){clock.t0=Date.now();clock.m0=m;clock.speed=speed}
+let sn=snapshot(day,at()), away=null;
+
+/* Keep rows where they are while someone is pointing at or tabbing through a list. */
+const held={};
+function steady(name,ids,keep){
+  const el=$('#'+name), busy=!held[name+'!']&&(el.matches(':hover')&&matchMedia('(hover:hover)').matches||el.querySelector(':focus-visible'));
+  held[name+'!']=false; const old=held[name];
+  if(busy&&old) ids=[...old.filter(i=>ids.includes(i)||keep(i)),...ids.filter(i=>!old.includes(i))];
+  return held[name]=ids;
+}
+const release=()=>{held['attention!']=held['deliveries!']=true};
+
+/* ───────── 6. Rendering ───────── */
+function render(){
+  sn=snapshot(day,at());
+  trackNew(); vBanners(); vVerdict(); vKpis(); vAttention(); vDeliveries(); vPace(); vAreas(); vFleet(); if(ui.driver&&!move)vSheet(); vClock();
+  const n=sn.late; document.title=(n?`(${n} late) `:'')+'Today · Tidewell Couriers';
+}
+function vClock(){
+  const s=clock.staleAt;
+  put($('#live'),s==null?`<i></i><span>Live<span class="long">, updated ${hm(sn.now)}</span></span>`:`<i></i><span>Not live<span class="long">, last update ${hm(s)}</span></span>`);
+  $('#live').className='live'+(s==null?'':' stale');
+  const c=$('#clock'); if(c)c.textContent=hm(clockNow());
+}
+let primed=false;
+function trackNew(){
+  const fresh=[], cur=new Set();
+  for(const x of sn.drivers){ if(!x.reasons.length)continue; cur.add(x.d.id);
+    const key=x.reasons[0].key, old=own.seen.get(x.d.id);
+    if(!old||old.key!==key&&x.sev<old.sev){own.seen.set(x.d.id,{key,sev:x.sev,at:primed?sn.now:-99}); if(primed)fresh.push(`${x.d.name}: ${x.reasons[0].text}`);
+      if(old&&own.ack.has(x.d.id))own.ack.delete(x.d.id)}
+    else {old.key=key;old.sev=x.sev}
+  }
+  for(const id of [...own.seen.keys()])if(!cur.has(id)){own.seen.delete(id);own.ack.delete(id)}
+  primed=true; if(fresh.length)say('New: '+fresh.join('. '));
+}
+function vBanners(){
+  let h='';
+  if(clock.staleAt!=null)h+=`<div class="banner bad" data-k="stale" role="alert">${icon('alert')}<p><b>No updates since ${hm(clock.staleAt)}.</b> Everything below shows that moment. Call drivers before acting on it.</p><button class="btn" data-a="retry">Reconnect</button></div>`;
+  if(away)h+=`<div class="banner" data-k="away"><p><b>Since ${hm(away.at)}, while you were on another tab:</b> ${esc(away.text)}</p><button class="btn ghost icon" data-a="away-x" aria-label="Dismiss summary" title="Dismiss">${icon('x')}</button></div>`;
+  put($('#banners'),h);
+}
+function verdict(){
+  const gap=sn.plan-sn.delivered, left=sn.total-sn.delivered-sn.failed, miss=sn.late+sn.risk;
+  const fin=Math.max(...sn.drivers.map(x=>x.finish||0));
+  if(sn.now<R.dayStart+10)return['The vans leave from '+hm(R.dayStart),`${nf.format(sn.total)} deliveries are planned today across ${sn.drivers.length} drivers. Late deliveries and driver problems appear here as soon as routes start.`];
+  if(!left)return['All routes are finished',`${pl(sn.delivered,'delivery','deliveries')} made, ${pct(sn.onTime)} on time. ${pl(sn.failed,'failed attempt','failed attempts')} to rebook.`];
+  const r=gap/Math.max(20,sn.plan), short=pl(Math.abs(gap),'delivery','deliveries');
+  const t=r<=0?'Ahead of plan':r<.03?'On plan':r<.08?`Slightly behind plan, by ${short}`:`Behind plan, by ${short}`;
+  return[t,`${pl(left,'delivery','deliveries')} left. ${miss?`${nf.format(miss)} ${miss===1?'is':'are'} late already or going to be late`:'All of them are expected in time'}, and the last one is expected at ${hm(fin)}.`];
+}
+function vVerdict(){
+  const [t,s]=verdict();
+  put($('#verdict'),`<div><h1>${t}</h1><p>${s}</p></div><div class="day"><div class="clock" id="clock">${hm(clockNow())}</div><div class="cap">${dateText}</div></div>`);
+}
+function vKpis(){
+  const w=snapshot(lastWeek,sn.now), gap=sn.delivered-sn.plan, tried=sn.delivered+sn.failed, fr=tried?sn.failed/tried*100:0;
+  const lateRows=sn.all.filter(v=>v.state==='late'), worst=lateRows.length?Math.max(...lateRows.map(v=>sn.now-v.s.end)):0;
+  const nextRisk=sn.all.filter(v=>v.state==='risk').sort((a,b)=>a.s.end-b.s.end)[0];
+  const wk='last '+today.toLocaleDateString('en-GB',{weekday:'short'}), k=(a,lab,val,cls,sub)=>`<button class="kpi" data-a="kpi" data-v="${a}"><span class="lab">${lab}</span><span class="val ${cls}">${val}</span><span class="cap">${sub}</span></button>`;
+  put($('#kpis'),`<button class="kpi" data-a="kpi" data-v="fleet"><span class="lab">Delivered</span><span class="row"><span class="val">${nf.format(sn.delivered)} <small>of ${nf.format(sn.total)}</small></span>
+    <span class="meter" aria-hidden="true"><b style="width:${sn.delivered/sn.total*100}%"></b><u style="inset-inline-start:${sn.plan/sn.total*100}%"></u></span></span>
+    <span class="cap">Plan by now ${nf.format(sn.plan)}${gap?` (<span class="${gap<0?'warn-t':''}">${gap<0?'−':'+'}${Math.abs(gap)}</span>)`:''}, ${wk} by now ${nf.format(w.delivered)}</span></button>`
+   +k('doneLate','On time',pct(sn.onTime),'',sn.onTime==null?'Nothing delivered yet':`Target ${R.onTimeTarget}%, ${wk} ${pct(w.onTime)}`)
+   +k('late','Late now',sn.late,sn.late?'bad':'',sn.late?`Longest ${dur(worst)}, ${wk} ${w.late}`:'No delivery is past its window')
+   +k('risk','At risk',sn.risk,'',nextRisk?`Next window closes ${hm(nextRisk.s.end)}`:'All expected inside their window')
+   +k('failed','Failed attempts',sn.failed,'',tried?`${pct(fr)} of attempts, target ${R.failTarget}%`:'No attempts yet'));
+}
+function vAttention(){
+  const need=sn.drivers.filter(x=>x.reasons.length).sort((a,b)=>a.sev-b.sev||(b.late+b.risk)-(a.late+a.risk)||a.d.id.localeCompare(b.d.id));
+  const open=need.filter(x=>!own.ack.has(x.d.id)), acked=need.filter(x=>own.ack.has(x.d.id));
+  const ids=steady('attention',open.map(x=>x.d.id),id=>!own.ack.has(id));
+  const row=(x,ack)=>{
+    const r=x.reasons[0], also=x.reasons.slice(1).find(q=>q.key!=='behind'), isNew=r&&!ack&&sn.now-own.seen.get(x.d.id).at<5, eff=[];
+    if(!r)return`<li class="item" data-k="${x.d.id}">${icon('ok','s3')}<div><div class="who"><button class="link" data-a="driver" data-id="${x.d.id}">${esc(x.d.name)}</button></div><div class="muted">Back on track</div></div><div class="acts"></div></li>`;
+    if(r.more)eff.push(r.more);
+    const miss=x.late+x.risk; eff.push(pl(x.left.length,'delivery','deliveries')+' left'+(miss&&r.key!=='behind'?`, ${miss} late or at risk`:''));
+    const moveFirst=['breakdown','noshow'].includes(r.key);
+    return`<li class="item" data-k="${x.d.id}">${sevIcon(r.sev)}<div><div class="who"><button class="link" data-a="driver" data-id="${x.d.id}">${esc(x.d.name)}</button><span class="cap">${x.d.van}, ${x.d.area}</span>${isNew?'<span class="tag">New</span>':''}</div>
+      <div class="why s${r.sev===3?'0':r.sev}">${esc(r.text)}</div><div class="cap">${esc(eff.join('. '))}${also?`. ${esc(also.text)}`:''}${ack?`. You took this at ${hm(own.ack.get(x.d.id))}`:''}</div></div>
+      <div class="acts">${ack?`<button class="btn ghost" data-a="unack" data-id="${x.d.id}" aria-label="Put back ${esc(x.d.name)}">Put back</button>`:
+        (moveFirst?`<button class="btn" data-a="move" data-id="${x.d.id}" aria-label="Move deliveries from ${esc(x.d.name)}">Move deliveries</button>`:`<a class="btn" href="tel:${x.d.phone.replace(/ /g,'')}" aria-label="Call ${esc(x.d.name)}" title="${x.d.phone}">${icon('phone')}Call</a>`)+
+        `<button class="btn ghost" data-a="ack" data-id="${x.d.id}" aria-label="On it: ${esc(x.d.name)}" title="Mark as being handled by you">On it</button>`}</div></li>`};
+  put($('#attention'),`<div class="head"><h2 id="h-att">Drivers who need attention <span class="count">${open.length}</span></h2></div>`+
+    (ids.length?`<ul data-k="list">${ids.map(i=>row(sn.driver(i))).join('')}</ul>`:`<div class="empty" data-k="none"><b>${acked.length?'Everything here is being handled':'No driver needs you right now'}</b><span class="muted">${sn.now<R.dayStart+10?'Routes have not started yet.':'You will see a driver here if they stop, lose signal, fall behind or have repeated failed attempts.'}</span></div>`)+
+    (acked.length?`<h3 class="group" data-k="g">Being handled <span class="count">${acked.length}</span></h3><ul data-k="acked">${acked.map(x=>row(x,true)).join('')}</ul>`:''));
+}
+function lateText(v){
+  const n=sn.now, exp=v.stuck?`${hm(v.t)} if they set off now`:`expected ${hm(v.t)}`;
+  return v.state==='late'?[`${dur(n-v.s.end)} late`,'bad-t',`Due by ${hm(v.s.end)}, ${v.stuck?'':'now '}${exp}`]:
+    v.state==='risk'?[`${dur(v.t-v.s.end)} over`,'warn-t',`Due by ${hm(v.s.end)}, ${exp}`]:
+    v.state==='failed'?[hm(v.t),'',v.s.fail]:
+    v.state==='doneLate'?[`${dur(v.t-v.s.end)} late`,'',`Due by ${hm(v.s.end)}, delivered ${hm(v.t)}`]:
+    v.state==='done'?['Delivered','',`At ${hm(v.t)}, due by ${hm(v.s.end)}`]:['In time','',`Due by ${hm(v.s.end)}, expected ${hm(v.t)}`];
+}
+function vDeliveries(){
+  const by={late:(a,b)=>a.s.end-b.s.end,risk:(a,b)=>a.s.end-b.s.end||b.t-a.t,failed:(a,b)=>b.t-a.t,doneLate:(a,b)=>(b.t-b.s.end)-(a.t-a.s.end)}[ui.view];
+  const rows=sn.all.filter(v=>v.state===ui.view).sort((a,b)=>by(a,b)||a.s.id.localeCompare(b.s.id));
+  const ids=steady('deliveries',rows.map(v=>v.s.id),()=>true), shown=ui.all?ids:ids.slice(0,9), max=Math.min(9,ids.length);
+  const n={late:sn.late,risk:sn.risk,failed:sn.failed,doneLate:sn.doneLate};
+  const none={late:['Nothing is late','Every open delivery is still inside its window.'],risk:['Nothing at risk','Every open delivery is expected inside its window.'],failed:['No failed attempts','Attempts that could not be completed will be listed here.'],doneLate:['None arrived late','Every delivery made so far was inside its window.']}[ui.view];
+  put($('#deliveries'),`<div class="head"><h2 id="h-del">Late deliveries</h2><div class="seg" role="group" aria-label="Which deliveries">${Object.entries(VIEWS).map(([k,l])=>`<button data-a="view" data-v="${k}" aria-pressed="${ui.view===k}">${l} ${n[k]}</button>`).join('')}</div></div>`+
+   (ids.length?`<ul data-k="list">${shown.map(i=>{const v=sn.find(i),[a,c,b]=lateText(v),d=day.byId.get(v.s.driver),open=v.t>sn.now;
+     return`<li class="item del" data-k="${i}"><div class="lateby ${c}">${a}</div><div><div class="who"><button class="link" data-a="driver" data-id="${d.id}" data-stop="${i}">${esc(v.s.customer)}</button><span class="cap">${esc(v.s.address)}, ${v.s.area}</span></div><div class="cap">${esc(b)}. ${esc(d.name)}</div></div>
+     <div class="acts">${v.state==='done'||v.state==='doneLate'?'':`<label class="told" title="Tick when the customer has been called"><input type="checkbox" data-c="told" data-id="${i}" ${own.told.has(i)?'checked':''} aria-label="${esc(v.s.customer)} has been called">Called</label>`}${open?`<button class="btn" data-a="move" data-id="${d.id}" data-stop="${i}" aria-label="Move delivery for ${esc(v.s.customer)}">Move</button>`:''}</div></li>`}).join('')}</ul>`
+     +(ids.length>max?`<div class="more" data-k="more"><button class="btn ghost" data-a="all" aria-expanded="${ui.all}">${ui.all?'Show fewer':`Show all ${ids.length}`}</button></div>`:'')
+   :`<div class="empty" data-k="none"><b>${none[0]}</b><span class="muted">${none[1]}</span></div>`));
+}
+function vPace(){
+  const hrs=[]; for(let h=8;h<20;h++){const a=h*60,b=a+60,inH=t=>t>=a&&t<b||(h===19&&t>=b);
+    hrs.push({h,plan:day.stops.filter(s=>inH(s.plan)).length,done:sn.all.filter(v=>(v.state==='done'||v.state==='doneLate')&&inH(v.t)).length,exp:sn.all.filter(v=>v.t>sn.now&&inH(v.t)).length,cur:sn.now>=a&&sn.now<b,fut:sn.now<a})}
+  const top=Math.max(...hrs.map(x=>Math.max(x.plan,x.done+x.exp)))*1.16||1, y=v=>v/top*100;
+  put($('#pace'),`<div class="head"><h2 id="h-pace">Deliveries per hour</h2><div class="legend"><span><i style="background:var(--done)"></i>Delivered</span><span><i style="background:var(--expected)"></i>Still expected</span><span><i style="background:var(--text);height:2px"></i>Plan</span></div></div>
+  <div class="pace" aria-hidden="true">${hrs.map(x=>{const tot=x.done+x.exp,peak=Math.max(tot,Math.abs(y(x.plan)-y(tot))<11&&x.plan>tot?x.plan:tot);
+    return`<div class="pc ${x.cur?'cur':''} ${x.fut?'fut':''}" title="${x.h}:00, plan ${x.plan}, delivered ${x.done}, still expected ${x.exp}"><div class="plot"><div class="exp" style="height:${y(tot)}%"></div><div class="bar" style="height:${y(x.done)}%"></div>${x.plan?`<div class="plan" style="bottom:${y(x.plan)}%"></div>`:''}<div class="n" style="bottom:calc(${y(peak)}% + 4px)">${x.cur?x.done:tot||''}</div></div><div class="h">${String(x.h).padStart(2,'0')}<span>:00</span></div></div>`}).join('')}</div>
+  <table class="sr"><caption>Deliveries per hour, planned and actual</caption><thead><tr><th scope="col">Hour</th><th scope="col">Plan</th><th scope="col">Delivered</th><th scope="col">Still expected</th></tr></thead><tbody>${hrs.map(x=>`<tr><th scope="row">${x.h}:00</th><td>${x.plan}</td><td>${x.done}</td><td>${x.exp}</td></tr>`).join('')}</tbody></table>`);
+}
+function vAreas(){
+  const rows=AREAS.map(a=>{const l=sn.all.filter(v=>v.s.area===a),c=k=>l.filter(v=>v.state===k).length,done=c('done')+c('doneLate');return{a,total:l.length,done,late:c('late'),risk:c('risk'),ot:done+c('late')?c('done')/(done+c('late'))*100:null}}).sort((x,y)=>y.late-x.late||y.risk-x.risk||x.a.localeCompare(y.a));
+  put($('#areas'),`<div class="head"><h2 id="h-areas">By area</h2></div><table class="areas"><thead><tr><th scope="col">Area</th><th scope="col" class="num">Delivered</th><th scope="col" class="num">On time</th><th scope="col" class="num">Late</th><th scope="col" class="num">At risk</th></tr></thead><tbody>${rows.map(r=>`<tr data-k="${r.a}"><th scope="row"><button class="link" data-a="area" data-v="${r.a}" title="Show drivers in ${r.a}">${r.a}</button></th><td class="num">${r.done}<span class="muted">/${r.total}</span></td><td class="num">${pct(r.ot)}</td><td class="num ${r.late?'bad-t':''}">${r.late}</td><td class="num">${r.risk}</td></tr>`).join('')}</tbody></table>`);
+}
+const SORTS={attention:(a,b)=>a.sev-b.sev||(b.late+b.risk)-(a.late+a.risk),name:(a,b)=>a.d.name.localeCompare(b.d.name),area:(a,b)=>a.d.area.localeCompare(b.d.area),done:(a,b)=>a.done/(a.list.length||1)-b.done/(b.list.length||1),late:(a,b)=>(a.late+a.risk)-(b.late+b.risk),finish:(a,b)=>(a.finish||0)-(b.finish||0)};
+const X0=480,X1=1200,xp=t=>(Math.min(X1,Math.max(X0,t))-X0)/(X1-X0)*720;
+function strip(x){
+  const S={done:['f-done',9,3],doneLate:['f-dl',9,3],todo:['f-todo',9,2],risk:['f-risk',17,3],late:['f-late',24,4],failed:['f-fail',17,2]};
+  const txt=`${x.done} delivered, ${x.failed} failed, ${x.late} late, ${x.risk} at risk, ${x.left.length-x.late-x.risk} to go in time`;
+  return`<svg class="strip" viewBox="0 0 720 26" preserveAspectRatio="none" role="img" aria-label="${txt}">${x.list.map(v=>{const[c,h,w]=S[v.state];return`<rect class="${c}" x="${(xp(v.t)-w/2).toFixed(1)}" y="${(26-h)/2}" width="${w}" height="${h}"/>`}).join('')}<line class="now" x1="${xp(sn.now).toFixed(1)}" x2="${xp(sn.now).toFixed(1)}" y1="0" y2="26"/></svg>`;
+}
+function statusBadge(x){
+  if(x.reasons.length)return`<span class="badge b${x.sev}">${icon(x.sev===1?'alert':x.sev===2?'tri':'info')}${x.status}</span>`;
+  return`<span class="badge plain">${x.status==='Finished'?icon('ok'):''}${x.status}</span>`;
+}
+function vFleet(){
+  const base=sn.drivers.filter(x=>!ui.area||x.d.area===ui.area), att=base.filter(x=>x.reasons.length).length;
+  let rows=base.filter(x=>ui.status==='all'||(ui.status==='attention')===!!x.reasons.length);
+  rows.sort((a,b)=>(SORTS[ui.sort](a,b)*(ui.dir==='desc'?-1:1))||a.d.id.localeCompare(b.d.id));
+  const ids=steady('fleet',rows.map(x=>x.d.id),()=>false); rows=ids.map(sn.driver);
+  const th=(k,l,c,w)=>`<th scope="col" class="${c}" style="width:${w}" ${ui.sort===k?`aria-sort="${ui.dir==='asc'?'ascending':'descending'}"`:''}><button class="sort" data-a="sort" data-v="${k}">${l}${icon('up')}</button></th>`;
+  const sum=f=>rows.reduce((a,x)=>a+f(x),0), axis=[8,10,12,14,16,18].map(h=>`<span style="left:${(h*60-X0)/7.2}%">${String(h).padStart(2,'0')}</span>`).join('');
+  put($('#fleet'),`<div class="head"><h2 id="h-fleet">All drivers <span class="count">${rows.length===40?40:`${rows.length} of 40`}</span></h2>
+    <div class="tools"><div class="seg" role="group" aria-label="Filter drivers">${[['all','All',base.length],['attention','Need attention',att],['ok','On track',base.length-att]].map(([k,l,n])=>`<button data-a="status" data-v="${k}" aria-pressed="${ui.status===k}">${l} ${n}</button>`).join('')}</div>
+    <select id="area" aria-label="Area"><option value="" ${ui.area?'':'selected'}>All areas</option>${AREAS.map(a=>`<option ${ui.area===a?'selected':''}>${a}</option>`).join('')}</select>${ui.area||ui.status!=='all'?'<button class="btn ghost" data-a="clear">Clear filters</button>':''}</div>
+    <div class="legend" style="width:100%"><span><i class="t" style="background:var(--done);height:9px"></i>Delivered</span><span><i class="t" style="background:var(--warn-mark);height:9px"></i>Arrived late</span><span><i class="t" style="background:var(--text);height:15px;width:2px"></i>Failed</span><span><i class="t" style="background:var(--danger);height:18px;width:4px"></i>Late now</span><span><i class="t" style="background:var(--warn-mark);height:15px"></i>At risk</span><span><i class="t" style="background:var(--todo);height:9px;width:2px"></i>To go</span></div></div>`+
+  (rows.length?`<table role="table" data-k="t" aria-labelledby="h-fleet"><thead role="rowgroup"><tr role="row">${th('name','Driver','','15%')}${th('area','Area','c-area','8%')}${th('attention','Status','','12%')}<th scope="col" class="c-strip"><span class="sr">Route through the day</span><div class="axis" aria-hidden="true">${axis}</div></th>${th('done','Delivered','num','8%')}${th('late','Late or at risk','num','10%')}<th scope="col" class="c-next" style="width:16%">Next stop</th>${th('finish','Last stop','num','8%')}</tr></thead>
+    <tbody role="rowgroup">${rows.map(x=>`<tr role="row" data-k="${x.d.id}" data-row="${x.d.id}"><td role="cell"><button class="link" data-a="driver" data-id="${x.d.id}" title="${esc(x.d.name)}">${esc(x.d.name)}</button></td><td role="cell" class="c-area muted">${x.d.area}</td><td role="cell" class="c-status">${statusBadge(x)}</td><td role="cell" class="c-strip">${strip(x)}</td><td role="cell" class="num c-done" data-l="Delivered">${x.done}<span class="muted">/${x.list.length}</span></td><td role="cell" class="num c-late" data-l="Late or at risk"><span class="${x.late?'bad-t':''}">${x.late+x.risk}</span></td><td role="cell" class="c-next" title="${x.next?esc(x.next.s.customer):''}">${x.next?`<span class="muted">${x.next.stuck?'Waiting':hm(x.next.t)}</span> ${esc(x.next.s.customer)}`:'—'}</td><td role="cell" class="num c-end">${x.finish?hm(x.finish):'—'}</td></tr>`).join('')}</tbody>
+    <tfoot role="rowgroup"><tr role="row"><td role="cell">${pl(rows.length,'driver','drivers')}</td><td role="cell" class="c-area"></td><td role="cell"></td><td role="cell" class="c-strip" style="margin:0"></td><td role="cell" class="num">${sum(x=>x.done)}<span class="muted">/${sum(x=>x.list.length)}</span></td><td role="cell" class="num" data-l="Late or at risk">${sum(x=>x.late+x.risk)}</td><td role="cell" class="c-next"></td><td role="cell"></td></tr></tfoot></table>`
+   :`<div class="empty" data-k="none"><b>No drivers match</b><span class="muted">${ui.status==='attention'?'No driver needs attention':'No driver is on track'}${ui.area?' in '+ui.area:''} right now.</span><br><button class="btn" data-a="clear">Clear filters</button></div>`));
+}
+
+/* ───────── 7. Side sheet: one driver, or moving their deliveries ───────── */
+let move=null, opener=null, closing=false;
+const sheet=$('#sheet'), sheetIn=$('#sheet-in');
+const head=(t,sub,back)=>`<header>${back?`<button class="btn ghost icon" data-a="back" aria-label="Back to driver" title="Back">${icon('back')}</button>`:''}<div><h2 id="h-sheet" tabindex="-1">${t}</h2><p class="cap">${sub}</p></div><button class="btn ghost icon" data-a="close" aria-label="Close" title="Close">${icon('x')}</button></header>`;
+function vSheet(){
+  const x=sn.driver(ui.driver), d=x.d, r=x.reasons[0], ack=own.ack.has(d.id);
+  const lab={done:'Delivered',doneLate:'Arrived late',failed:'Failed',late:'Late',risk:'At risk',todo:'In time'};
+  put(sheetIn,head(esc(d.name),`${d.van}, ${d.area}. ${x.status}`)+`<div class="body" data-k="body">
+   ${r?`<div class="alertbox b${r.sev}">${sevIcon(r.sev)}<div>${x.reasons.map(q=>`<div><b>${esc(q.text)}</b>${q.more?`<br><span>${esc(q.more)}</span>`:''}</div>`).join('')}</div></div>`:''}
+   <dl class="facts"><div><dt>Delivered</dt><dd>${x.done} of ${x.list.length}</dd></div><div><dt>Late or at risk</dt><dd>${x.late+x.risk}</dd></div><div><dt>Failed</dt><dd>${x.failed}</dd></div><div><dt>Last stop</dt><dd>${x.finish?hm(x.finish):'—'}</dd></div></dl>
+   <h3>Route</h3>${x.next&&x.next.stuck?`<p class="cap">Times still to come assume ${esc(d.first)} sets off now.</p>`:''}<ol class="stops">${x.list.map(v=>{const [a,c]=lateText(v),past=v.t<=sn.now;return`<li class="stop ${past?'past':''} ${ui.stop===v.s.id?'hit':''}" data-k="${v.s.id}" ${v===x.next?'data-next':''}><span class="t">${hm(v.t)}</span><div><div class="c">${esc(v.s.customer)}</div><div class="cap">${esc(v.s.address)}. Window ${hm(v.s.from)}–${hm(v.s.end)}. ${pl(v.s.parcels,'parcel','parcels')}, <span class="nowrap">${v.s.id}</span></div>${v.s.fail&&past?`<div class="cap">${v.s.fail}</div>`:''}${ui.stop===v.s.id&&v.state!=='done'?`<a class="cap nowrap" href="tel:${v.s.phone.replace(/ /g,'')}">Call customer, ${v.s.phone}</a>`:''}</div><div class="st ${c}">${lab[v.state]}${v.state==='late'||v.state==='risk'||v.state==='doneLate'?`<div class="cap">${dur(v.state==='late'?sn.now-v.s.end:v.t-v.s.end)}</div>`:v===x.next?'<div class="cap">Next stop</div>':''}</div></li>`}).join('')}</ol></div>
+   <footer>${r?`<button class="btn ghost" data-a="${ack?'unack':'ack'}" data-id="${d.id}">${ack?'Put back on the list':'On it'}</button>`:''}${x.left.length?`<button class="btn" data-a="move" data-id="${d.id}">Move deliveries</button>`:''}<a class="btn primary" href="tel:${d.phone.replace(/ /g,'')}">${icon('phone')}Call ${d.phone}</a></footer>`);
+}
+function openSheet(id,stop){
+  if(!sheet.open){opener=document.activeElement}
+  const push=!ui.driver; ui.driver=id; ui.stop=stop||null; move=null; writeHash(push); sheetIn.replaceChildren(); vSheet(); showSheet();
+  const el=sheetIn.querySelector('.hit')||sheetIn.querySelector('[data-next]');
+  if(el){const b=sheetIn.querySelector('.body');b.scrollTop=stop||el.offsetTop>b.clientHeight?Math.max(0,el.offsetTop-b.offsetTop-150):0}
+}
+function showSheet(){if(!sheet.open)sheet.showModal();$('#h-sheet').focus({preventScroll:true})}
+function closeSheet(){if(sheet.open)sheet.close()}
+sheet.addEventListener('close',()=>{
+  move=null; const had=ui.driver; ui.driver=null; ui.stop=null;
+  if(had&&!closing){ if(history.state&&history.state.sheet)history.back(); else writeHash() }
+  closing=false;
+  const o=opener; opener=null; if(o&&o.isConnected&&o!==document.body)o.focus(); else $('#main').focus({preventScroll:true});
+  release(); render();
+});
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
+function openMove(id,stop){
+  const x=sn.driver(id), stuck=x.sev===1, bad=x.left.filter(v=>v.state==='late'||v.state==='risk');
+  const pickIds=stop?[stop]:(stuck||!bad.length?x.left:bad).map(v=>v.s.id);
+  if(!sheet.open)opener=document.activeElement;
+  move={id,offer:x.left.map(v=>v.s.id),picked:new Set(pickIds),to:'',back:!!ui.driver,busy:false};
+  sheetIn.replaceChildren(); vMove(); showSheet();
+}
+function vMove(){
+  const x=sn.driver(move.id), p=move.plan=planMove(sn,[...move.picked],move.id,move.to), n=p.moves.length, stale=clock.staleAt!=null;
+  const vans=suitable(sn,x.d.area,x.d.id), dest=new Map(p.moves.map(m=>[m.v.s.id,m]));
+  const offer=move.offer.map(sn.find).filter(v=>v.s.driver===move.id&&v.t>sn.now), allOn=offer.length&&offer.every(v=>move.picked.has(v.s.id));
+  const where=x.sev===1&&x.reasons[0].key==='noshow'?'collect the parcels at the depot':`meet ${x.d.first}’s van and collect the parcels`;
+  let out=!move.picked.size?'<b>Choose at least one delivery</b>':!n?'<b>No other driver can take these right now</b><br>Nearby drivers are all stopped, behind or finished. Try again later, or call the customers.':
+    `<b>${p.inTime} of ${n} would arrive in time</b>, compared with ${p.before} if ${x.next&&x.next.stuck?`${x.d.first} set off right now`:'nothing changes'}.<br>${listAnd(p.used.map(u=>`${u.d.name} (${u.route.filter(e=>!e.own).length})`))} would take them. ${p.hurt?`<span class="warn-t"><b>${pl(p.hurt,'delivery','deliveries')} of their own would become late.</b></span>`:'None of their own deliveries would become late.'}`;
+  put(sheetIn,head(`Move deliveries from ${esc(x.d.name)}`,`${esc(x.reasons[0]?x.reasons[0].text:x.status)}. ${pl(offer.length,'delivery','deliveries')} left`,move.back)+`<div class="body" data-k="mbody">
+    <div class="field"><label for="to">Send to</label><select id="to"><option value="">Best driver for each delivery</option>${vans.map(v=>`<option value="${v.d.id}" ${move.to===v.d.id?'selected':''}>${esc(v.d.name)}, ${v.d.area}, ${v.left.length} left</option>`).join('')}</select></div>
+    <div class="outcome" aria-live="polite">${out}</div>
+    <label class="stop pick" style="border:0"><input type="checkbox" data-c="pickall" ${allOn?'checked':''}><b>All ${offer.length} deliveries</b><span></span></label>
+    <ul>${offer.map(v=>{const on=move.picked.has(v.s.id),m=dest.get(v.s.id);return`<li data-k="${v.s.id}"><label class="stop pick"><input type="checkbox" data-c="pick" data-id="${v.s.id}" ${on?'checked':''}><div><div class="c">${esc(v.s.customer)}</div><div class="cap">${esc(v.s.address)}. Due by ${hm(v.s.end)}, ${v.stuck?`${hm(v.t)} if they set off now`:`expected ${hm(v.t)}`}</div></div><div class="st">${on?m?`${esc(m.to.name)}<div class="cap ${m.e.t>v.s.end?'warn-t':''}">${hm(m.e.t)}, ${m.e.t>v.s.end?dur(m.e.t-v.s.end)+' late':'in time'}</div>`:'<span class="cap">No driver free</span>':'<span class="cap">Stays</span>'}</div></label></li>`}).join('')}</ul></div>
+    <footer><span class="cap">${stale?'Moving is off until live updates return.':n?`Includes ${R.handover} minutes to ${where}.`:''}</span><button class="btn" data-a="${move.back?'back':'close'}">Cancel</button><button class="btn primary" data-a="confirm-move" ${!n||stale?'disabled':''}>Move ${pl(n,'delivery','deliveries')}</button></footer>`);
+}
+function confirmMove(){
+  if(!move||move.busy||clock.staleAt!=null)return; move.busy=true;
+  sn=snapshot(day,at()); const id=move.id, p=planMove(sn,[...move.picked],id,move.to); if(!p.moves.length){move.busy=false;vMove();return}
+  const undo=applyMove(sn,p,id), n=p.moves.length, name=day.byId.get(id).name;
+  release(); closeSheet();
+  toast(`${pl(n,'delivery','deliveries')} moved from ${name}`,()=>{undo();release();render();toast(`${pl(n,'delivery','deliveries')} back with ${name}`)});
+}
+
+/* ───────── 8. Toasts and announcements ───────── */
+let toastTimer=0, toastUndo=null; const toastEl=$('#toast');
+function toast(text,undo){
+  clearTimeout(toastTimer); toastUndo=undo||null;
+  toastEl.innerHTML=`<span>${esc(text)}</span>${undo?'<button data-a="undo">Undo</button>':''}<button data-a="toast-x">Dismiss</button>`;
+  if(toastEl.matches(':popover-open'))toastEl.hidePopover(); toastEl.showPopover(); arm();
+}
+function arm(){clearTimeout(toastTimer);toastTimer=setTimeout(()=>{if(toastEl.matches(':hover')||toastEl.contains(document.activeElement))arm();else hideToast()},toastUndo?10000:5000)}
+function hideToast(){clearTimeout(toastTimer);toastUndo=null;const inside=toastEl.contains(document.activeElement);if(toastEl.matches(':popover-open'))toastEl.hidePopover();if(inside)$('#main').focus({preventScroll:true})}
+function say(t){$('#say').textContent=t}
+
+/* ───────── 9. Events ───────── */
+const goTo=s=>{const e=$(s);e.focus({preventScroll:true});e.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const setView=v=>{ui.view=v;ui.all=false;held.deliveries=null;writeHash();render()};
+const reFleet=()=>{held.fleet=null;writeHash();render();say(pl(sn.drivers.filter(x=>(!ui.area||x.d.area===ui.area)&&(ui.status==='all'||(ui.status==='attention')===!!x.reasons.length)).length,'driver','drivers')+' shown')};
+const A={
+  kpi:e=>{const v=e.dataset.v;if(v==='fleet'){ui.area='';ui.status='all';reFleet();goTo('#fleet')}else{setView(v);goTo('#deliveries')}},
+  view:e=>{setView(e.dataset.v);say(`${VIEWS[ui.view]}: ${held.deliveries.length}`)}, all:()=>{ui.all=!ui.all;render()},
+  driver:e=>openSheet(e.dataset.id,e.dataset.stop), move:e=>openMove(e.dataset.id,e.dataset.stop),
+  close:closeSheet, back:()=>{move=null;sheetIn.replaceChildren();vSheet();$('#h-sheet').focus()}, 'confirm-move':confirmMove,
+  ack:e=>{const id=e.dataset.id,n=day.byId.get(id).name;own.ack.set(id,sn.now);afterAck(e);toast(`${n} marked as being handled`,()=>{own.ack.delete(id);release();render()})},
+  unack:e=>{own.ack.delete(e.dataset.id);afterAck(e)},
+  status:e=>{ui.status=e.dataset.v;reFleet()}, clear:()=>{ui.status='all';ui.area='';reFleet();$('#area').focus()},
+  area:e=>{ui.area=e.dataset.v;ui.status='all';reFleet();goTo('#fleet')},
+  sort:e=>{const k=e.dataset.v,first=['late'].includes(k)?'desc':'asc',second=first==='asc'?'desc':'asc';
+    if(ui.sort!==k){ui.sort=k;ui.dir=first}else if(ui.dir===first)ui.dir=second;else{ui.sort='attention';ui.dir='asc'} held.fleet=null;writeHash();render()},
+  retry:()=>{setStale(false);say('Live updates are back')}, 'away-x':()=>{away=null;render();$('#main').focus({preventScroll:true})},
+  undo:()=>{const u=toastUndo;hideToast();if(u)u()}, 'toast-x':hideToast
+};
+function afterAck(e){const inSheet=sheet.contains(e);release();render();if(!inSheet)$('#attention').focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');
+  if(b){if(!b.disabled)A[b.dataset.a](b);return}
+  const row=e.target.closest('[data-row]'); if(row&&!String(getSelection()))openSheet(row.dataset.row);
+  if(!e.target.closest('.menu-wrap'))menu(false); if(!e.target.closest('.search'))closeResults();
+});
+document.addEventListener('change',e=>{
+  const t=e.target, c=t.dataset.c;
+  if(t.id==='area'){ui.area=t.value;reFleet()}
+  else if(t.id==='to'){move.to=t.value;vMove()}
+  else if(c==='told'){t.checked?own.told.set(t.dataset.id,sn.now):own.told.delete(t.dataset.id);render()}
+  else if(c==='pick'){t.checked?move.picked.add(t.dataset.id):move.picked.delete(t.dataset.id);vMove()}
+  else if(c==='pickall'){move.picked=new Set(t.checked?move.offer:[]);vMove()}
+  else if(t.name==='speed')setClock(clockNow(),+t.value);
+  else if(t.name==='time')jump(+t.value);
+  else if(t.id==='demo-stale')setStale(t.checked);
+});
+function setStale(on){clock.staleAt=on?clockNow():null;$('#demo-stale').checked=on;render()}
+function jump(m){setClock(m);clock.staleAt=null;$('#demo-stale').checked=false;own.ack.clear();own.told.clear();own.seen.clear();primed=false;away=null;held.attention=held.deliveries=held.fleet=null;hideToast();render()}
+function menu(open){$('#demo').hidden=!open;$('#demo-btn').setAttribute('aria-expanded',open)}
+$('#demo-btn').addEventListener('click',()=>menu($('#demo').hidden));
+$('.menu-wrap').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))menu(false)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('#demo').hidden){menu(false);$('#demo-btn').focus()}
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!sheet.open&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.nodeName)){e.preventDefault();$('#q').focus()}
+});
+addEventListener('popstate',()=>{const was=ui.driver;readHash();const want=ui.driver;
+  if(was&&!want&&sheet.open){closing=true;ui.driver=null;sheet.close()} else if(want&&!sheet.open){ui.driver=want;render();opener=null;vSheet();showSheet()} else if(want){move=null;sheetIn.replaceChildren();vSheet()} held.deliveries=held.fleet=null;render()});
+
+/* Search across drivers, customers and order numbers */
+const q=$('#q'), res=$('#results'); let hits=[], cur=-1;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/’/g,"'");
+function search(){
+  const t=norm(q.value.trim()); cur=-1; if(!t){closeResults();return}
+  const ds=sn.drivers.filter(x=>norm(x.d.name+' '+x.d.van).includes(t)).slice(0,5).map(x=>({d:x.d.id,a:x.d.name,b:`Driver, ${x.d.van}, ${x.d.area}`,c:x.status}));
+  const ss=sn.all.filter(v=>norm(v.s.customer+' '+v.s.id+' '+v.s.address).includes(t)), rank={late:0,risk:1,todo:2,failed:3,doneLate:4,done:5};
+  const list=ss.sort((a,b)=>rank[a.state]-rank[b.state]||a.t-b.t).slice(0,7).map(v=>({d:v.s.driver,s:v.s.id,a:v.s.customer,b:`${v.s.id}, ${v.s.address}, with ${day.byId.get(v.s.driver).name}`,c:v.t<=sn.now?(v.state==='failed'?'Failed ':'Delivered ')+hm(v.t):'Expected '+hm(v.t)}));
+  hits=[...ds,...list]; if(hits.length)cur=0; drawHits(ss.length-list.length);
+}
+function drawHits(more){
+  if(more!=null)drawHits.more=more;
+  res.innerHTML=hits.length?hits.map((h,i)=>`<li role="option" id="r${i}" aria-selected="${i===cur}" data-i="${i}"><span><b>${esc(h.a)}</b><br><span class="cap">${esc(h.b)}</span></span><span class="cap nowrap">${esc(h.c)}</span></li>`).join('')+(drawHits.more>0?`<li class="none" role="presentation">${pl(drawHits.more,'more delivery matches','more deliveries match')}. Keep typing to narrow it down.</li>`:''):`<li class="none" role="presentation">Nothing matches “${esc(q.value.trim())}”. Try a surname, street or order number.</li>`;
+  res.hidden=false; q.setAttribute('aria-expanded','true'); cur>=0?q.setAttribute('aria-activedescendant','r'+cur):q.removeAttribute('aria-activedescendant');
+  const s=res.querySelector('[aria-selected=true]'); if(s)s.scrollIntoView({block:'nearest'});
+}
+function closeResults(){res.hidden=true;q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
+function choose(i){const h=hits[i];if(!h)return;closeResults();q.value='';hits=[];openSheet(h.d,h.s)}
+q.addEventListener('input',search); q.addEventListener('focus',()=>{if(q.value.trim())search()}); q.addEventListener('blur',()=>setTimeout(closeResults,150));
+q.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!res.hidden)closeResults();else q.value=''}
+  else if(!hits.length||res.hidden)return;
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cur=(cur+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;drawHits()}
+  else if(e.key==='Enter'){e.preventDefault();choose(cur)}
+});
+res.addEventListener('mousedown',e=>{e.preventDefault();const l=e.target.closest('[data-i]');if(l)choose(+l.dataset.i)});
+
+/* Theme: system, light, dark */
+const TH=['system','light','dark'], store={get(){try{return localStorage.getItem('tw-theme')||'system'}catch(e){return'system'}},set(v){try{localStorage.setItem('tw-theme',v)}catch(e){/* not remembered, still applied */}}};
+let theme=store.get();
+function paintTheme(){const b=$('#theme');b.innerHTML=icon({system:'auto',light:'sun',dark:'moon'}[theme]);const next=TH[(TH.indexOf(theme)+1)%3];b.setAttribute('aria-label',`Theme: ${theme}. Switch to ${next}`);b.title=`Theme: ${theme}`;theme==='system'?delete document.documentElement.dataset.theme:document.documentElement.dataset.theme=theme}
+$('#theme').addEventListener('click',()=>{theme=TH[(TH.indexOf(theme)+1)%3];store.set(theme);paintTheme()});
+
+/* What changed while the tab was in the background */
+let left=null;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){left={at:sn.now,late:new Set(sn.all.filter(v=>v.state==='late').map(v=>v.s.id)),need:new Set(sn.drivers.filter(x=>x.reasons.length).map(x=>x.d.id)),done:sn.delivered};return}
+  if(!left)return; const s=snapshot(day,at());
+  if(s.now-left.at>=5){
+    const nl=s.all.filter(v=>v.state==='late'&&!left.late.has(v.s.id)).length, nd=s.drivers.filter(x=>x.reasons.length&&!left.need.has(x.d.id));
+    away={at:left.at,text:[pl(s.delivered-left.done,'delivery made','deliveries made'),pl(nl,'more late','more late')].join(', ')+'.'+(nd.length?` New: ${nd.map(x=>`${x.d.name} (${x.status.toLowerCase()})`).join(', ')}.`:' No new driver problems.')};
+  }
+  left=null; render();
+});
+
+/* ───────── 10. Start ───────── */
+$('#demo-time').insertAdjacentHTML('beforeend',PRESETS.map(([m,l])=>`<label><input type="radio" name="time" value="${m}" ${m===642?'checked':''}>${hm(m)}, ${l.toLowerCase()}</label>`).join(''));
+$('#defs').innerHTML=[['Delivered','Handed over today. Failed attempts are not included. The marker on the bar is where the plan says we should be by now.'],['On time',`Share of deliveries handed over inside their window, out of all those delivered or already late. Target ${R.onTimeTarget}%.`],['Late now','Not delivered, and the window has already closed.'],['At risk','Not delivered, window still open, but expected after it closes. If a driver is stopped, times assume they set off again now.'],['Failed attempts',`The driver was there but could not hand over. Target under ${R.failTarget}% of attempts.`],['Drivers who need attention',`Broken down, ${R.startLate} minutes late starting, no signal for ${R.signalLost} minutes, stopped for ${R.stopped} minutes, ${R.manyLate} or more deliveries late or at risk, ${R.manyFailed} or more failed attempts, or finishing ${R.overrun} minutes past the shift.`]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+readHash(); paintTheme(); render(); if(ui.driver){vSheet();showSheet()}
+let lastTick=0;
+setInterval(()=>{const m=at(); if(Math.floor(m*6)!==lastTick){lastTick=Math.floor(m*6);if(!document.hidden)render()}else vClock()},1000);
+</script>
+</body>
+</html>

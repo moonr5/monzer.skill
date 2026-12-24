@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Invoices – Tarn Valley Refrigeration</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#f1f4f6; --surface:#fff; --hover:#f5f8f9; --picked:#e6f1f1; --ink:#17212b; --muted:#53606d;
+  --line:#dde3e8; --field:#87939e; --accent:#0d5c63; --accent-ink:#fff; --late:#b0261a; --late-bg:#fdecea;
+  --paid:#1d6b41; --mark:#ffe38a; --mark-ink:#17212b;
+  --a0:#e9b54e; --a1:#dc7d33; --a2:#bf432a; --a3:#7a1a1a;
+  --toast:#17212b; --toast-ink:#fff; --toast-act:#8fdcdc;
+  --shadow:0 6px 24px rgb(20 35 50/.18); --bar-h:57px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#11161a; --surface:#192025; --hover:#1f272d; --picked:#1c3437; --ink:#e7ecef; --muted:#a1afb9;
+  --line:#2d3840; --field:#71808c; --accent:#71c7c9; --accent-ink:#07282a; --late:#ff9d90; --late-bg:#3b1f1d;
+  --paid:#7fcf9f; --mark:#6b5716; --mark-ink:#fff;
+  --a0:#7a6531; --a1:#b98033; --a2:#e8854a; --a3:#ff7566;
+  --toast:#e7ecef; --toast-ink:#17212b; --toast-act:#0d5c63; --shadow:0 6px 24px rgb(0 0 0/.55);
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+
+.top{display:flex;align-items:baseline;gap:12px;padding-top:16px;padding-bottom:12px}
+.top h1{font-size:22px;font-weight:650;letter-spacing:-.01em}
+.top p{color:var(--muted)}
+.top .date{margin-left:auto}
+
+/* What is owed */
+.owed{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:end;padding-bottom:16px}
+.owed h2,.side dt{font-size:14px;font-weight:500;color:var(--muted)}
+.big{font-size:32px;line-height:1.15;font-weight:650;letter-spacing:-.02em;color:var(--late)}
+.big.none{color:var(--paid)}
+.owed .sub{color:var(--muted)}
+.bar{display:flex;gap:2px;height:10px;border-radius:3px;overflow:hidden;margin-bottom:6px}
+.bar i{min-width:3px}
+.ages{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 -8px}
+.ages button{text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:4px 8px;line-height:1.35}
+.ages button:hover:not(:disabled){background:var(--surface);border-color:var(--line)}
+.ages button[aria-pressed=true]{background:var(--surface);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ages button:disabled{cursor:default;color:var(--muted)}
+.ages .k{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;white-space:nowrap}
+.ages .k i{width:9px;height:9px;border-radius:2px;flex:none}
+.ages b{font-weight:600}
+.ages small{font-size:13px;color:var(--muted);margin-left:4px;white-space:nowrap}
+.side{display:flex;gap:28px}
+.side dd{font-size:18px;font-weight:600;line-height:1.3}
+.side dd span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+
+/* Finding */
+.tools{position:sticky;top:0;z-index:5;background:var(--surface);border-block:1px solid var(--line)}
+.tools .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search svg{position:absolute;left:10px;top:50%;translate:0 -50%;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:36px;padding:0 36px 0 34px;border:1px solid var(--field);border-radius:6px;background:var(--surface);appearance:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:var(--muted);opacity:1}
+.search button{position:absolute;right:2px;top:2px;bottom:2px;width:32px;border:0;background:none;color:var(--muted);font-size:18px;line-height:1;border-radius:5px}
+.search kbd{position:absolute;right:9px;top:50%;translate:0 -50%;font:12px/18px inherit;font-family:inherit;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--muted);pointer-events:none}
+.search input:focus~kbd{display:none}
+.tabs{display:flex;gap:2px;border:0;padding:0;margin:0;min-width:0}
+.tabs button{height:36px;padding:0 12px;border:0;border-radius:6px;background:none;white-space:nowrap;color:var(--muted)}
+.tabs button span{margin-left:5px}
+.tabs button:hover{background:var(--bg);color:var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.tabs button[aria-pressed=true] span{font-weight:400}
+select,input[type=date]{height:36px;border:1px solid var(--field);border-radius:6px;background:var(--surface);padding:0 8px}
+.picks{display:flex;gap:8px;margin-left:auto}
+.sortpick{display:none}
+
+.found{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-height:40px;color:var(--muted)}
+.found strong{color:var(--ink);font-weight:600}
+.link{border:0;background:none;padding:4px 0;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.chip{border:1px solid var(--accent);background:none;color:var(--accent);border-radius:6px;padding:2px 8px}
+
+/* List */
+main{padding-bottom:110px!important}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px}
+thead th{position:sticky;top:var(--bar-h);z-index:3;background:var(--surface);border-block:1px solid var(--line);text-align:left;font-weight:500;color:var(--muted);padding:0;height:36px}
+thead th button{width:100%;height:35px;border:0;background:none;color:inherit;text-align:inherit;padding:0 12px;white-space:nowrap}
+thead th button:hover{color:var(--ink)}
+thead th[aria-sort] button{color:var(--ink);font-weight:600}
+thead th button:focus-visible{outline-offset:-2px}
+th.num,td.num{text-align:right!important}
+td{height:40px;padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--hover)}
+tbody tr.on{background:var(--picked)}
+.c-pick{width:44px;min-width:44px;padding:0!important}
+.c-pick label{display:grid;place-items:center;height:36px;cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+.c-cust{white-space:normal;width:32%}
+.no{border:0;background:none;padding:4px 0;color:var(--accent);font-weight:500}
+.no:hover{text-decoration:underline;text-underline-offset:2px}
+.c-amt{font-weight:600}
+.st{display:inline-block;font-weight:600;min-width:66px}
+.st.late{color:var(--late);background:var(--late-bg);border-radius:4px;padding:1px 6px;margin-left:-6px;min-width:0;margin-right:6px}
+.st.paid{color:var(--paid);font-weight:500}
+.st+span{color:var(--muted)}
+.late-t{color:var(--late)!important}
+.c-act{text-align:right;width:112px}
+.lab{display:none}
+.btn{height:30px;padding:0 10px;border:1px solid var(--field);border-radius:6px;background:var(--surface);font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.main:hover{color:var(--accent-ink);filter:brightness(1.1)}
+.btn.tall{height:36px;padding:0 14px}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:2px}
+.empty{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:48px 24px;text-align:center}
+.empty h2{font-size:17px;margin-bottom:12px}
+.empty div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+
+/* Bulk bar and toast */
+.dock{position:fixed;inset:auto 0 0;z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px calc(16px + env(safe-area-inset-bottom));pointer-events:none}
+.dock>*{pointer-events:auto}
+.bulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--surface);border:1px solid var(--field);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px 10px 16px}
+.bulk label{display:flex;align-items:center;gap:8px}
+.err{color:var(--late);font-weight:500}
+.bulk .err{width:0;min-width:100%}
+.toast{display:flex;align-items:center;gap:16px;max-width:100%;background:var(--toast);color:var(--toast-ink);border-radius:8px;box-shadow:var(--shadow);padding:6px 8px 6px 16px}
+.toast button{height:36px;min-width:36px;border:0;border-radius:6px;background:none;color:var(--toast-act);font-weight:650;padding:0 10px}
+.toast button:focus-visible{outline-color:var(--toast-act)}
+
+/* One invoice */
+dialog{border:0;padding:0;color:var(--ink);background:var(--surface);width:420px;max-width:100vw;height:100dvh;max-height:none;margin:0 0 0 auto;box-shadow:var(--shadow);overscroll-behavior:contain}
+dialog::backdrop{background:rgb(10 20 28/.4)}
+.d{padding:20px 24px 32px;display:grid;gap:20px}
+.d header{display:flex;align-items:flex-start;gap:12px}
+.d header div{flex:1;min-width:0}
+.d h2{font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.d header p{color:var(--muted)}
+.x{width:44px;height:44px;margin:-10px -12px 0 0;border:0;background:none;font-size:24px;line-height:1;color:var(--muted);border-radius:6px}
+.d .amt{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.2}
+.d .pay{display:grid;gap:10px;padding:14px;background:var(--bg);border-radius:8px}
+.d .pay .row{display:flex;gap:8px;align-items:end}
+.d .pay label{display:grid;gap:4px;color:var(--muted)}
+.d .pay input{color:var(--ink)}
+.d .pay .btn{flex:1}
+.d dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px}
+.d dt{color:var(--muted)}
+.d a{color:var(--accent);overflow-wrap:anywhere}
+.d h3{font-size:14px;font-weight:600;margin-bottom:4px}
+.d ul{list-style:none}
+.d li button{display:flex;gap:12px;width:100%;min-height:40px;align-items:center;border:0;border-bottom:1px solid var(--line);background:none;padding:4px 0;text-align:left}
+.d li button:hover{background:var(--hover)}
+.d li button span:nth-child(2){flex:1;color:var(--muted)}
+.d li button span:first-child{color:var(--accent);font-weight:500}
+
+@media (max-width:1120px){
+  .owed{grid-template-columns:auto 1fr;gap:16px 32px}
+  .bucket{grid-column:1/-1;grid-row:2}
+  .side{justify-self:end}
+  .tools .wrap{flex-wrap:wrap}
+  .search{max-width:none;flex-basis:100%}
+}
+@media (min-width:821px) and (max-width:1000px){
+  .c-iss,thead th:nth-child(4){display:none}
+}
+@media (max-width:820px){
+  .wrap{padding-left:16px;padding-right:16px}
+  .top{padding-top:12px;padding-bottom:8px;gap:8px}
+  .top .date{display:none}
+  .owed{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:12px}
+  .bucket{grid-row:auto}
+  .headline{display:grid;grid-template-columns:1fr auto;align-items:end}
+  .headline h2{grid-column:1/-1}
+  .side{justify-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:10px}
+  .side dd{font-size:16px}
+  .ages{grid-template-columns:1fr 1fr}
+  .ages button{min-height:44px}
+  .tools .wrap{gap:8px;padding-top:8px;padding-bottom:8px}
+  .search input,select,input[type=date]{height:44px;font-size:16px}
+  .search button{width:44px}
+  .search kbd{display:none}
+  .tabs{flex:1 1 100%}
+  .tabs button{flex:1 1 auto;height:44px;padding:0 6px}
+  .picks{display:none}
+  .found .picks{display:flex;flex:1 1 100%;margin:0 0 6px}
+  .found .picks label{flex:1;min-width:0}
+  .found .picks select{width:100%}
+  .sortpick{display:block}
+  .found{padding-top:8px;padding-bottom:4px}
+  .link,.chip{min-height:44px}
+  .btn{height:44px;padding:0 14px}
+  .btn.tall{height:44px}
+
+  table,tbody{display:block}
+  table{border-top:1px solid var(--line);border-radius:8px}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);
+    grid-template-areas:"cust amt" "stat act" "meta act"}
+  tbody tr:last-child{border-bottom:0}
+  td{display:block;height:auto;padding:0;border:0}
+  .c-pick,.c-iss{display:none}
+  .c-cust{grid-area:cust;width:auto;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+  .c-amt{grid-area:amt;font-size:16px}
+  .c-stat{grid-area:stat;margin-top:4px}
+  .c-act{grid-area:act;width:auto;align-self:end}
+  .c-no{grid-area:meta}
+  .c-due{grid-area:meta;margin-left:76px;padding:4px 0;color:var(--muted)}
+  .c-no{width:72px;z-index:1}
+  .lab{display:inline}
+  .st{min-width:0;margin-right:6px}
+  .late-t{color:var(--muted)!important}
+
+  dialog{width:100%;height:auto;max-height:90dvh;margin:auto 0 0;border-radius:14px 14px 0 0}
+  .d{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+  .d li button{min-height:44px}
+  .d dl{align-items:center}
+  .d dd a{display:inline-flex;min-height:44px;align-items:center}
+  .toast{width:100%;justify-content:space-between}
+  .toast button{height:44px}
+}
+@media (max-width:374px){
+  .headline{display:block}
+  .tabs button{font-size:13px;padding:0 3px}
+  .tabs button span{margin-left:3px}
+  .search input{padding-right:8px;padding-left:32px}
+  .search input:not(:placeholder-shown){padding-right:44px}
+  select{padding:0 2px}
+  .found .picks{flex-direction:column}
+  tbody tr{grid-template-areas:"cust amt" "stat stat" "meta meta" "act act"}
+  .c-act .btn{width:100%;margin-top:8px}
+}
+@media (prefers-reduced-motion:no-preference){
+  dialog[open]{animation:in .16s ease-out}
+  @keyframes in{from{opacity:0;transform:translateX(24px)}}
+  @media (max-width:820px){dialog[open]{animation-name:up}}
+  @keyframes up{from{opacity:0;transform:translateY(32px)}}
+}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <h1>Invoices</h1><p>Tarn Valley Refrigeration</p><p class="date" id="today"></p>
+</header>
+
+<section class="wrap owed" aria-label="What is owed">
+  <div class="headline">
+    <h2>Overdue</h2>
+    <p class="big" id="lateSum"></p>
+    <p class="sub" id="lateSub"></p>
+  </div>
+  <div class="bucket">
+    <div class="bar" id="bar" aria-hidden="true"></div>
+    <div class="ages" id="ages" role="group" aria-label="Show overdue invoices by days late"></div>
+  </div>
+  <dl class="side">
+    <div><dt>Due in next 7 days</dt><dd id="soon"></dd></div>
+    <div><dt>Total unpaid</dt><dd id="owedAll"></dd></div>
+  </dl>
+</section>
+
+<div class="tools" id="tools"><div class="wrap" role="search">
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.4 3.4"/></svg>
+    <input id="q" type="search" placeholder="Number, customer or amount" aria-label="Search invoices by number, customer or amount" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <kbd id="slash" aria-hidden="true">/</kbd>
+    <button id="qx" type="button" aria-label="Clear search" hidden>×</button>
+  </div>
+  <div class="tabs" id="tabs" role="group" aria-label="Status"></div>
+  <div class="picks" id="picks">
+    <label><span class="sr">Issue date</span><select id="period">
+      <option value="">Issued any time</option><option value="tm">Issued this month</option><option value="lm">Issued last month</option>
+      <option value="90">Issued last 90 days</option><option value="ty">Issued this year</option><option value="ly">Issued last year</option>
+    </select></label>
+    <label class="sortpick"><span class="sr">Sort by</span><select id="sort">
+      <option value="due:1">Oldest due first</option><option value="due:-1">Latest due first</option><option value="no:-1">Newest first</option>
+      <option value="no:1">Oldest first</option><option value="amt:-1">Largest amount</option><option value="amt:1">Smallest amount</option>
+      <option value="cust:1">Customer A–Z</option><option value="cust:-1">Customer Z–A</option>
+      <option value="stat:1" hidden>Status</option><option value="stat:-1" hidden>Status, paid first</option>
+      <option value="iss:1" hidden>Issued, oldest first</option><option value="iss:-1" hidden>Issued, newest first</option>
+    </select></label>
+  </div>
+</div></div>
+
+<main class="wrap">
+  <h2 class="sr">Invoice list</h2>
+  <div class="found" id="found"><span id="count" role="status"></span><button class="chip" id="chip" type="button" hidden></button><button class="link" id="clear" type="button" hidden>Clear filters</button><span id="kept" hidden></span></div>
+  <table id="table" role="table" aria-label="Invoices">
+    <thead role="rowgroup"><tr role="row" id="head"></tr></thead>
+    <tbody role="rowgroup" id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden></div>
+</main>
+
+<div class="dock">
+  <div class="toast" id="toast" hidden><span id="toastText" role="status"></span><span><button id="undo" type="button">Undo</button><button id="toastX" type="button" aria-label="Dismiss">×</button></span></div>
+  <form class="bulk" id="bulk" aria-label="Selected invoices" novalidate hidden>
+    <span id="bulkText"></span>
+    <label>Paid on <input type="date" id="bulkDate" aria-describedby="bulkErr"></label>
+    <button class="btn main tall" id="bulkGo"></button>
+    <button class="link" type="button" id="bulkClear">Clear selection</button>
+    <span class="err" id="bulkErr" role="alert" hidden></span>
+  </form>
+</div>
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+
+/* ---------- Dates are whole day numbers, so no time-zone drift ---------- */
+const DAY = 864e5;
+const dayOf = (y, m, d) => Math.round(Date.UTC(y, m, d) / DAY);
+const localToday = () => { const n = new Date(); return dayOf(n.getFullYear(), n.getMonth(), n.getDate()); };
+const iso = d => new Date(d * DAY).toISOString().slice(0, 10);
+const fromIso = s => /^\d{4}-\d\d-\d\d$/.test(s) ? Math.round(Date.parse(s + 'T00:00:00Z') / DAY) : NaN;
+const fmtD = new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
+const fmtS = new Intl.DateTimeFormat('en-US', {month:'short', day:'numeric', timeZone:'UTC'});
+const date = d => fmtD.format(d * DAY), short = d => fmtS.format(d * DAY);
+const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
+const money = cents => usd.format(cents / 100);
+const pl = (n, w) => `${n.toLocaleString('en-US')} ${w}${n === 1 ? '' : 's'}`;
+let today = localToday();
+
+/* ---------- Invented data: same every time, dated relative to today ---------- */
+const invoices = (() => {
+  let s = 20417;
+  const r = () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  // name, contact, terms in days, how slowly they pay (0–1), typical bill
+  const C = [
+    ['Alder Street Grocery','Priya Nair',30,.15,620],['Baxter & Sons Butchers','Tom Baxter',14,.1,480],['Bluewater Fish Market','Renata Silva',30,.55,1450],
+    ['Café Lindqvist','Maja Lindqvist',14,.2,310],['Cedar Hollow School District','Accounts Payable',45,.3,3900],['Copper Kettle Diner','Dale Ruiz',30,.75,540],
+    ['Dunmore Dairy Cooperative','Fiona Walsh',30,.1,5200],['Eastgate Community Hospital','Accounts Payable',60,.35,7400],['Fennel & Rye','Omar Haddad',14,.25,390],
+    ['Glasshouse Florists','Ines Carvalho',30,.2,460],['Harbor Point Hotel','Grace Okafor',30,.6,4100],['Ironwood Brewing','Sam Petrov',30,.4,2300],
+    ['Juniper Catering','Lena Hoffmann',14,.3,880],['Kestrel Cold Storage','Victor Lang',45,.2,9800],['Lakeside Ice Arena','Marcus Bell',30,.45,6100],
+    ['Marlow Convenience Stores','Anita Desai',30,.5,1250],['Northfork Vineyards','Claire Dubois',30,.15,2700],['O’Rourke’s Pub','Niall O’Rourke',14,.7,420],
+    ['Pinecrest Assisted Living','Accounts Payable',45,.2,1900],['Quarry Road Bakery','Hana Suzuki',14,.1,350],['Riverbend Farm Shop','Peter Moss',30,.25,730],
+    ['Saltmarsh Oyster Bar','Julien Roy',30,.65,960],['Tolliver Pharmacy Group','Ruth Tolliver',30,.1,2150],['Whitfield Meats Wholesale Distribution','Carl Whitfield',30,.35,3300]
+  ].map(([name, contact, terms, slow, size], i) => ({name, contact, terms, slow, size,
+      phone: `(555) 555-01${String(i + 10)}`, email: `${contact[0] === 'A' && contact.includes('Payable') ? 'ap' : contact.split(' ')[0].toLowerCase()}@${name.toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').trim().split(/ +/).slice(0, 2).join('')}.example`}));
+  const N = 204, issued = Array.from({length: N}, (_, i) => today - Math.round((N - 1 - i) * 1.05 + r() * 1.9));
+  issued.sort((a, b) => a - b);
+  return issued.map((iss, i) => {
+    const c = C[Math.floor(r() * C.length)], due = iss + c.terms;
+    const amt = Math.round(c.size * Math.exp((r() + r() - 1) * .9) * 20) * 5;   // cents
+    let paid = due + Math.round((r() - .7) * 18 + (r() < c.slow ? 12 + r() * 170 * c.slow : 0));
+    if (r() < c.slow * .2) paid = today + 1;            // a few never got paid
+    paid = Math.max(iss + 1, paid);
+    return {id: 'i' + i, no: 'INV-' + (3118 + i), c, iss, due, amt, paid: paid <= today ? paid : null};
+  });
+})();
+const byId = new Map(invoices.map(v => [v.id, v]));
+
+/* ---------- State ---------- */
+const VIEWS = {unpaid:'Unpaid', overdue:'Overdue', paid:'Paid', all:'All'};
+const AGES = [[1, 30, '1–30 days'], [31, 60, '31–60 days'], [61, 90, '61–90 days'], [91, 1e9, 'Over 90 days']];
+const COLS = [['no','Number',-1],['cust','Customer',1],['iss','Issued',-1],['due','Due',1],['amt','Amount',-1],['stat','Status',1]];
+const blank = {view:'unpaid', q:'', period:'', age:'', sort:''};
+const st = {...blank};
+const picked = new Set();     // ticked invoices; survives searching, so several can be gathered
+const kept = new Set();       // just changed: stay in place until the list is asked for again
+let lastPick = null, shown = [], undoState = null;
+
+const late = v => v.paid === null ? today - v.due : 0;
+const isLate = v => late(v) > 0;
+const sum = a => a.reduce((t, v) => t + v.amt, 0);
+const sortOf = () => { const [k, d] = (st.sort || (st.view === 'unpaid' || st.view === 'overdue' ? 'due:1' : 'no:-1')).split(':'); return [k, +d]; };
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const k in blank) st[k] = p.get(k) ?? blank[k];
+  if (!VIEWS[st.view]) st.view = 'unpaid';
+  if (!AGES[st.age] || st.view !== 'overdue') st.age = '';
+  if (![...$('sort').options].some(o => o.value === st.sort)) st.sort = '';
+  if (![...$('period').options].some(o => o.value === st.period)) st.period = '';
+}
+function writeHash() {
+  const p = new URLSearchParams();
+  for (const k in blank) if (st[k] !== blank[k]) p.set(k, st[k]);
+  try { history.replaceState(null, '', '#' + p); } catch {}
+}
+
+/* ---------- Finding ---------- */
+const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const words = () => fold(st.q).split(/\s+/).filter(Boolean);
+function hit(v, ws) {
+  return ws.every(w => {
+    if (fold(v.no).includes(w) || fold(v.c.name).includes(w)) return true;
+    const n = w.replace(/[$,]/g, '');
+    return /^\d+(\.\d{0,2})?$/.test(n) && (v.amt / 100).toFixed(2).startsWith(n);
+  });
+}
+function inPeriod(v) {
+  if (!st.period) return true;
+  const n = new Date(today * DAY), y = n.getUTCFullYear(), m = n.getUTCMonth();
+  const [a, b] = {tm:[dayOf(y, m, 1), today], lm:[dayOf(y, m - 1, 1), dayOf(y, m, 1) - 1], 90:[today - 90, today], ty:[dayOf(y, 0, 1), today], ly:[dayOf(y - 1, 0, 1), dayOf(y, 0, 1) - 1]}[st.period];
+  return v.iss >= a && v.iss <= b;
+}
+const inView = (v, view) => view === 'all' || (view === 'paid' ? v.paid !== null : view === 'overdue' ? isLate(v) : v.paid === null);
+const inAge = (v, i) => late(v) >= AGES[i][0] && late(v) <= AGES[i][1];
+
+/* Highlight on the original text: fold one character at a time so positions line up */
+function hl(text, ws) {
+  if (!ws.length) return esc(text);
+  let f = ''; const at = [];
+  [...text].forEach((ch, i) => { for (const x of fold(ch)) { f += x; at.push(i); } });
+  const on = new Set();
+  for (const w of ws) for (let p = f.indexOf(w); p > -1; p = f.indexOf(w, p + 1)) for (let j = 0; j < w.length; j++) on.add(at[p + j]);
+  return [...text].map((ch, i) => (on.has(i) && !on.has(i - 1) ? '<mark>' : '') + esc(ch) + (on.has(i) && !on.has(i + 1) ? '</mark>' : '')).join('');
+}
+
+/* ---------- Drawing ---------- */
+function statusHtml(v) {
+  if (v.paid !== null) return `<span class="st paid">Paid</span><span>${short(v.paid)}${new Date(v.paid * DAY).getUTCFullYear() !== new Date(today * DAY).getUTCFullYear() ? ', ' + new Date(v.paid * DAY).getUTCFullYear() : ''}</span>`;
+  const n = late(v);
+  if (n > 0) return `<span class="st late">Overdue</span><span class="late-n">${pl(n, 'day')} late</span>`;
+  return `<span class="st">Unpaid</span><span>${n === 0 ? 'due today' : n === -1 ? 'due tomorrow' : `due in ${-n} days`}</span>`;
+}
+function rowHtml(v, ws) {
+  const open = v.paid === null, on = open && picked.has(v.id);
+  const act = open ? `<button type="button" class="btn" data-pay="${v.id}" data-f="a${v.id}" aria-label="Mark ${v.no} paid">Mark paid</button>`
+    : kept.has(v.id) ? `<button type="button" class="btn" data-unpay="${v.id}" data-f="a${v.id}" aria-label="Undo, set ${v.no} back to unpaid">Undo</button>` : '';
+  return `<tr role="row" data-id="${v.id}"${on ? ' class="on"' : ''}>
+<td role="cell" class="c-pick">${open ? `<label><input type="checkbox" data-pick="${v.id}" data-f="p${v.id}" aria-label="Select ${v.no}"${on ? ' checked' : ''}></label>` : ''}</td>
+<td role="cell" class="c-no"><button type="button" class="no" data-open="${v.id}" data-f="o${v.id}">${hl(v.no, ws)}</button></td>
+<td role="cell" class="c-cust">${hl(v.c.name, ws)}</td>
+<td role="cell" class="c-iss">${date(v.iss)}</td>
+<td role="cell" class="c-due${isLate(v) ? ' late-t' : ''}"><span class="lab">due </span>${date(v.due)}</td>
+<td role="cell" class="c-amt num">${money(v.amt)}</td>
+<td role="cell" class="c-stat">${statusHtml(v)}</td>
+<td role="cell" class="c-act">${act}</td></tr>`;
+}
+
+function drawOwed() {
+  const od = invoices.filter(isLate), un = invoices.filter(v => v.paid === null), wk = un.filter(v => late(v) <= 0 && late(v) >= -7);
+  $('today').textContent = 'Today, ' + date(today);
+  $('lateSum').textContent = od.length ? money(sum(od)) : 'Nothing overdue';
+  $('lateSum').classList.toggle('none', !od.length);
+  $('lateSub').textContent = od.length ? `${pl(od.length, 'invoice')}, ${pl(new Set(od.map(v => v.c)).size, 'customer')}` : 'Everyone is up to date';
+  const g = AGES.map((_, i) => od.filter(v => inAge(v, i)));
+  $('bar').innerHTML = g.map((a, i) => a.length ? `<i style="flex:${sum(a)} 0 0;background:var(--a${i})"></i>` : '').join('') || '<i style="flex:1;background:var(--line)"></i>';
+  $('ages').innerHTML = g.map((a, i) => `<button type="button" data-age="${i}" data-f="g${i}" aria-pressed="${st.age === String(i)}"${a.length || st.age === String(i) ? '' : ' disabled'}><span class="k"><i style="background:var(--a${i})"></i>${AGES[i][2]} late</span><b>${money(sum(a))}</b> <small>${a.length}<span class="sr"> invoice${a.length === 1 ? '' : 's'}</span></small></button>`).join('');
+  const put = (id, a) => $(id).innerHTML = `${money(sum(a))}<span>${pl(a.length, 'invoice')}</span>`;
+  put('soon', wk); put('owedAll', un);
+}
+
+function draw() {
+  const act = document.activeElement, f = act && act.dataset && act.dataset.f;
+  const ws = words(), base = invoices.filter(v => inPeriod(v) && hit(v, ws));
+  const match = v => inView(v, st.view) && (st.age === '' || inAge(v, st.age));
+  const real = base.filter(match);
+  shown = base.filter(v => match(v) || kept.has(v.id));
+  const [k, dir] = sortOf();
+  const key = {no: v => +v.no.slice(4), cust: v => fold(v.c.name), iss: v => v.iss, due: v => v.due, amt: v => v.amt,
+    stat: v => v.paid !== null ? 1e6 - v.paid : -late(v)}[k];
+  shown.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * dir || a.due - b.due || a.iss - b.iss; });
+
+  drawOwed();
+  $('tabs').innerHTML = Object.entries(VIEWS).map(([id, n]) => `<button type="button" data-view="${id}" data-f="v${id}" aria-pressed="${st.view === id}">${n}<span>${base.filter(v => inView(v, id)).length}</span></button>`).join('');
+  $('head').innerHTML = `<th role="columnheader" scope="col" class="c-pick"><label><input type="checkbox" id="allBox" data-f="all" aria-label="Select all unpaid invoices in this list"></label></th>` +
+    COLS.map(([id, n]) => `<th role="columnheader" scope="col"${id === 'amt' ? ' class="num"' : ''}${k === id ? ` aria-sort="${dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-sort="${id}" data-f="s${id}">${n}<span aria-hidden="true">${k === id ? (dir > 0 ? ' ↑' : ' ↓') : ''}</span></button></th>`).join('') + '<th role="columnheader" scope="col"><span class="sr">Action</span></th>';
+  $('rows').innerHTML = shown.map(v => rowHtml(v, ws)).join('');
+
+  $('count').innerHTML = `<strong>${pl(real.length, 'invoice')}</strong>, ${money(sum(real))}`;
+  $('chip').hidden = st.age === '';
+  if (st.age !== '') $('chip').innerHTML = `${AGES[st.age][2]} late <span aria-hidden="true">×</span><span class="sr">, remove filter</span>`;
+  $('clear').hidden = !(st.q || st.period);
+  const extra = shown.length - real.length;
+  $('kept').hidden = !extra;
+  $('kept').innerHTML = `${extra} just changed, still shown. <button type="button" class="link" id="tidy" data-f="tidy">Tidy list</button>`;
+
+  $('q').value !== st.q && ($('q').value = st.q);
+  $('qx').hidden = !st.q; $('slash').hidden = !!st.q;
+  $('period').value = st.period; $('sort').value = k + ':' + dir;
+  $('table').hidden = !shown.length; $('empty').hidden = !!shown.length;
+  if (!shown.length) {
+    const other = st.view !== 'all' ? invoices.filter(v => inPeriod(v) && hit(v, ws)).length : 0;
+    const what = st.view === 'all' ? 'invoices' : VIEWS[st.view].toLowerCase() + ' invoices';
+    const filtered = st.q || st.period || st.age !== '';
+    $('empty').innerHTML = `<h2>${st.q ? `No ${what} match “${esc(st.q)}”` : `No ${what}${filtered ? ' for these filters' : ''}`}</h2><div>${other ? `<button type="button" class="btn tall main" data-view="all">Show ${other} in all invoices</button>` : ''}${filtered ? '<button type="button" class="btn tall" data-reset>Clear filters</button>' : ''}</div>`;
+  }
+  drawPicked(); writeHash();
+  if (f && !document.contains(act)) { const el = document.querySelector(`[data-f="${f}"]`); el && el.focus({preventScroll: true}); }
+}
+
+function drawPicked() {
+  const sel = [...picked].map(id => byId.get(id)), can = shown.filter(v => v.paid === null), here = can.filter(v => picked.has(v.id)).length;
+  const box = $('allBox');
+  if (box) { box.checked = can.length > 0 && here === can.length; box.indeterminate = here > 0 && here < can.length; box.disabled = !can.length; }
+  document.querySelectorAll('[data-pick]').forEach(b => { b.checked = picked.has(b.dataset.pick); b.closest('tr').classList.toggle('on', b.checked); });
+  const was = $('bulk').hidden;
+  $('bulk').hidden = !sel.length;
+  if (!sel.length) return;
+  if (was) { $('bulkDate').value = iso(today); $('bulkErr').hidden = true; }
+  $('bulkDate').max = iso(today);
+  $('bulkText').innerHTML = `<strong>${sel.length} selected</strong>, ${money(sum(sel))}${sel.length > here ? ` (${sel.length - here} not in this list)` : ''}`;
+  $('bulkGo').textContent = `Mark ${sel.length} paid`;
+}
+
+/* Any change to what is being looked at goes through here */
+function look(change, toTop = true) {
+  Object.assign(st, change); kept.clear(); lastPick = null; draw();
+  if (toTop) { const y = document.querySelector('.owed').getBoundingClientRect().bottom + scrollY; if (scrollY > y) scrollTo(0, y); }
+}
+
+/* ---------- Paying ---------- */
+function setPaid(ids, day, msg) {
+  undoState = ids.map(id => [id, byId.get(id).paid]);
+  ids.forEach(id => { byId.get(id).paid = day; picked.delete(id); kept.add(id); });
+  draw(); toast(msg, true);
+}
+const pay = (ids, day) => {
+  const one = ids.length === 1 && byId.get(ids[0]), when = day === today ? 'paid today' : 'paid ' + date(day);
+  setPaid(ids, day, one ? `${one.no} marked ${when}` : `${ids.length} invoices marked ${when}, ${money(sum(ids.map(i => byId.get(i))))}`);
+};
+const unpay = id => setPaid([id], null, `${byId.get(id).no} is unpaid again`);
+function undo() {
+  if (!undoState) return;
+  const ids = undoState.map(([id, p]) => { byId.get(id).paid = p; kept.add(id); if (p !== null) picked.delete(id); return id; });
+  undoState = null; draw();
+  toast(ids.length === 1 ? `Undone. ${byId.get(ids[0]).no} is ${byId.get(ids[0]).paid === null ? 'unpaid' : 'paid'}` : `Undone for ${ids.length} invoices`, false);
+}
+function badDate(day, list) {
+  if (Number.isNaN(day)) return 'Enter the date the payment arrived.';
+  if (day > today) return 'The payment date can’t be in the future.';
+  const v = list.find(v => v.iss > day);
+  return v ? `${v.no} was issued ${date(v.iss)}, after this payment date.` : '';
+}
+let tt;
+function toast(msg, canUndo) {
+  $('toastText').textContent = msg; $('undo').hidden = !canUndo; $('toast').hidden = false; arm();
+}
+function arm() { clearTimeout(tt); tt = setTimeout(hideToast, 10000); }
+function hideToast() {
+  const had = $('toast').contains(document.activeElement);
+  clearTimeout(tt); $('toast').hidden = true;
+  if (had) $('q').focus({preventScroll: true});
+}
+$('toast').addEventListener('pointerenter', () => clearTimeout(tt));
+$('toast').addEventListener('pointerleave', arm);
+$('toast').addEventListener('focusin', () => clearTimeout(tt));
+$('toast').addEventListener('focusout', arm);
+
+/* ---------- One invoice ---------- */
+const dlg = $('dlg');
+let dId = null;
+function openInv(id) {
+  const v = byId.get(id), more = invoices.filter(x => x.c === v.c && x.paid === null && x !== v).sort((a, b) => a.due - b.due);
+  dId = id;
+  dlg.innerHTML = `<div class="d"><header><div><h2 id="dTitle" tabindex="-1">${v.no}</h2><p>${esc(v.c.name)}</p></div><button type="button" class="x" data-close aria-label="Close">×</button></header>
+<div><p class="amt">${money(v.amt)}</p><p>${statusHtml(v)}</p></div>
+${v.paid === null ? `<form class="pay" id="payForm" novalidate><div class="row"><label>Paid on<input type="date" id="payDate" value="${iso(today)}" min="${iso(v.iss)}" max="${iso(today)}" aria-describedby="payErr"></label><button class="btn main tall">Mark paid</button></div><p class="err" id="payErr" role="alert" hidden></p></form>`
+  : `<div class="pay"><p>Paid on ${date(v.paid)}${v.paid > v.due ? `, ${pl(v.paid - v.due, 'day')} late` : ''}.</p><button type="button" class="btn tall" data-dunpay>Set back to unpaid</button></div>`}
+<dl><dt>Issued</dt><dd>${date(v.iss)}</dd><dt>Due</dt><dd>${date(v.due)} (${v.c.terms}-day terms)</dd><dt>Contact</dt><dd>${esc(v.c.contact)}</dd>
+<dt>Phone</dt><dd><a href="tel:${v.c.phone.replace(/\D/g, '')}">${v.c.phone}</a></dd><dt>Email</dt><dd><a href="mailto:${v.c.email}?subject=${encodeURIComponent('Invoice ' + v.no)}">${v.c.email}</a></dd></dl>
+<section><h3>${more.length ? `Also unpaid by this customer, ${money(sum(more))}` : 'Nothing else unpaid by this customer'}</h3>
+${more.length ? `<ul>${more.map(x => `<li><button type="button" data-go="${x.id}"><span>${x.no}</span><span>${isLate(x) ? pl(late(x), 'day') + ' late' : 'due ' + short(x.due)}</span><span>${money(x.amt)}</span></button></li>`).join('')}</ul>` : ''}
+<p><button type="button" class="link" data-cust>See all invoices for this customer</button></p></section></div>`;
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0; $('dTitle').focus({preventScroll: true}); $('dTitle').style.outline = 'none';
+}
+dlg.addEventListener('close', () => {
+  const el = document.querySelector(`[data-open="${dId}"]`); (el || $('q')).focus({preventScroll: true});
+});
+dlg.addEventListener('click', e => {
+  if (e.target === dlg) return dlg.close();
+  const b = e.target.closest('button'); if (!b) return;
+  if ('close' in b.dataset) dlg.close();
+  else if (b.dataset.go) openInv(b.dataset.go);
+  else if ('dunpay' in b.dataset) { dlg.close(); unpay(dId); }
+  else if ('cust' in b.dataset) { dlg.close(); look({...blank, view: 'all', q: byId.get(dId).c.name}); }
+});
+dlg.addEventListener('submit', e => {
+  e.preventDefault();
+  const day = fromIso($('payDate').value), bad = badDate(day, [byId.get(dId)]);
+  $('payErr').hidden = !bad; $('payErr').textContent = bad;
+  if (bad) { $('payDate').setAttribute('aria-invalid', 'true'); return $('payDate').focus(); }
+  dlg.close(); pay([dId], day);
+});
+
+/* ---------- Events ---------- */
+$('q').addEventListener('input', e => look({q: e.target.value}));
+$('q').addEventListener('keydown', e => { if (e.key === 'Escape' && st.q) { e.preventDefault(); look({q: ''}); } });
+$('qx').addEventListener('click', () => { look({q: ''}); $('q').focus(); });
+$('period').addEventListener('change', e => look({period: e.target.value}));
+$('sort').addEventListener('change', e => look({sort: e.target.value}));
+$('chip').addEventListener('click', () => { look({age: ''}); document.querySelector('[data-view=overdue]').focus({preventScroll: true}); });
+$('clear').addEventListener('click', () => { look({q: '', period: '', age: ''}); $('q').focus({preventScroll: true}); });
+$('undo').addEventListener('click', undo);
+$('toastX').addEventListener('click', hideToast);
+$('ages').addEventListener('click', e => { const b = e.target.closest('[data-age]'); if (b) look(st.age === b.dataset.age ? {age: ''} : {view: 'overdue', age: b.dataset.age, q: '', period: '', sort: ''}); });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-view],[data-reset],[data-sort],#tidy'); if (!b) return;
+  if (b.dataset.view) look({view: b.dataset.view, age: '', sort: ''});
+  else if ('reset' in b.dataset) { look({q: '', period: '', age: ''}); $('q').focus({preventScroll: true}); }
+  else if (b.dataset.sort) { const [k, d] = sortOf(), c = COLS.find(c => c[0] === b.dataset.sort); look({sort: c[0] + ':' + (k === c[0] ? -d : c[2])}); }
+  else { look({}, false); document.querySelector(`[data-view=${st.view}]`).focus({preventScroll: true}); }
+});
+$('head').addEventListener('change', e => { shown.forEach(v => v.paid === null && (e.target.checked ? picked.add(v.id) : picked.delete(v.id))); drawPicked(); });
+$('rows').addEventListener('click', e => {
+  const t = e.target, b = t.closest('button');
+  if (b) return b.dataset.pay ? pay([b.dataset.pay], today) : b.dataset.unpay ? unpay(b.dataset.unpay) : openInv(b.dataset.open);
+  if (t.dataset.pick) {
+    const id = t.dataset.pick, ids = shown.map(v => v.id), a = ids.indexOf(lastPick), z = ids.indexOf(id);
+    const range = e.shiftKey && a > -1 ? shown.slice(Math.min(a, z), Math.max(a, z) + 1) : [byId.get(id)];
+    range.forEach(v => v.paid === null && (t.checked ? picked.add(v.id) : picked.delete(v.id)));
+    lastPick = id; return drawPicked();
+  }
+  if (t.closest('.c-pick') || String(getSelection())) return;    // allow copying text out of a row
+  const tr = t.closest('tr'); if (tr) openInv(tr.dataset.id);
+});
+$('bulk').addEventListener('submit', e => {
+  e.preventDefault();
+  const ids = [...picked], day = fromIso($('bulkDate').value), bad = badDate(day, ids.map(i => byId.get(i)));
+  $('bulkErr').hidden = !bad; $('bulkErr').textContent = bad;
+  if (bad) return $('bulkDate').focus();
+  pay(ids, day); $('undo').focus();
+});
+$('bulkClear').addEventListener('click', () => { picked.clear(); drawPicked(); $('q').focus({preventScroll: true}); });
+document.addEventListener('keydown', e => {
+  if (dlg.open) return;
+  const typing = e.target.matches('input:not([type=checkbox]),select');
+  if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) { e.preventDefault(); $('q').focus(); $('q').select(); }
+  if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !typing && undoState) { e.preventDefault(); undo(); }
+});
+addEventListener('hashchange', () => { readHash(); look({}); });
+
+/* Left open overnight: move "today" on */
+const tick = () => { const n = localToday(); if (n !== today) { today = n; draw(); } };
+setInterval(tick, 60000); document.addEventListener('visibilitychange', tick);
+
+/* Column headings stick just below the toolbar; on phones the pickers sit with the list instead */
+new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', $('tools').offsetHeight - 1 + 'px')).observe($('tools'));
+const phone = matchMedia('(max-width:820px)'), home = $('picks').parentNode;
+const place = () => phone.matches ? $('found').prepend($('picks')) : home.append($('picks'));
+phone.addEventListener('change', place); place();
+
+readHash(); draw();
+})();
+</script>
+</body>
+</html>

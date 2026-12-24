@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en-AE" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout · Tamra Coffee</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface-sunken: #f2f4fa;
+  --text: #171a2b;
+  --text-muted: #555b73;
+  --border: #dde1ec;
+  --border-strong: #7e859c;
+  --accent: #2340c8;
+  --accent-hover: #1c34a6;
+  --accent-pressed: #162a88;
+  --accent-subtle: #eef1fd;
+  --on-accent: #ffffff;
+  --danger: #b3211b;
+  --danger-subtle: #fdf0ef;
+  --success: #12683f;
+  --radius: 8px;
+  --radius-card: 12px;
+  --control: 48px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-block: 24px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Arabic", sans-serif;
+}
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+ul { list-style: none; }
+h1 { font-size: 1.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; text-wrap: balance; }
+h2, legend { font-size: 1.1875rem; line-height: 1.35; font-weight: 700; padding: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.muted { color: var(--text-muted); }
+.small { font-size: .875rem; line-height: 1.45; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Shell */
+.topbar { border-bottom: 1px solid var(--border); }
+.topbar div { max-width: 1040px; margin-inline: auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.wordmark { font-weight: 800; font-size: 1.1875rem; letter-spacing: -.03em; color: var(--accent); }
+.page { max-width: 1040px; margin-inline: auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+
+/* Basket */
+.basket { background: var(--surface-sunken); margin-inline: -16px; }
+.basket-toggle {
+  width: 100%; min-height: 72px; padding: 8px 16px; border: 0; background: none; text-align: start;
+  display: flex; align-items: center; gap: 12px;
+}
+.basket-toggle:focus-visible { outline-offset: -4px; }
+.basket-toggle .thumbs { display: flex; flex: none; }
+.basket-toggle .thumbs svg { width: 36px; height: 48px; }
+.basket-toggle .thumbs svg + svg { margin-inline-start: -2px; }
+.basket-toggle .label { flex: 1; min-width: 0; line-height: 1.35; }
+.basket-toggle .label b { display: block; font-weight: 600; }
+.basket-toggle .label span { color: var(--accent); font-size: .875rem; font-weight: 500; }
+.basket-toggle .total { font-weight: 700; }
+.basket-toggle .chev { flex: none; transition: transform .16s ease-out; }
+.basket-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.basket-title { display: none; }
+.basket-panel { padding: 0 16px 16px; }
+.basket.is-collapsed .basket-panel { display: none; }
+.basket-panel .totals { display: none; }
+.item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; column-gap: 12px; padding-block: 16px; border-top: 1px solid var(--border); }
+.item > svg { width: 56px; height: 75px; }
+.item h3 { font-size: 1rem; line-height: 1.35; font-weight: 600; }
+.item .price { font-weight: 600; text-align: end; }
+.item .controls { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.item .note { margin-top: 4px; }
+.item.is-soldout > svg { opacity: .4; }
+.stepper { display: inline-flex; align-items: center; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.stepper button { width: 44px; height: 42px; border: 0; background: none; display: grid; place-items: center; border-radius: 7px; }
+.stepper button[aria-disabled="true"] { color: #9aa0b4; cursor: default; }
+.stepper output { min-width: 24px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.link-btn { min-height: 44px; padding: 0 8px; margin-inline: -8px; border: 0; background: none; color: var(--accent); font-weight: 500; border-radius: var(--radius); }
+.item .link-btn { margin-inline: 0; }
+.removed { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px; border-top: 1px solid var(--border); }
+
+/* Form */
+.checkout { padding-top: 24px; max-width: 560px; }
+.checkout section, .checkout fieldset.pay { margin-top: 32px; min-width: 0; }
+.fields { display: grid; gap: 16px; margin-top: 16px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.field label, .label-like { display: block; font-size: .875rem; line-height: 1.4; font-weight: 600; margin-bottom: 6px; }
+.field label i { font-style: normal; font-weight: 400; color: var(--text-muted); }
+.input {
+  display: block; width: 100%; height: var(--control); padding: 0 12px; background: var(--bg);
+  border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: 1rem;
+}
+.input::placeholder { color: #6b7188; opacity: 1; }
+.input:hover { border-color: var(--text); }
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.input[aria-invalid="true"] { border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+select.input {
+  appearance: none; padding-inline-end: 40px; background-repeat: no-repeat; background-position: right 12px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23555b73' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+}
+[dir="rtl"] select.input { background-position: left 12px center; }
+.help { margin-top: 6px; font-size: .875rem; line-height: 1.45; color: var(--text-muted); }
+.error { margin-top: 6px; font-size: .875rem; line-height: 1.45; color: var(--danger); font-weight: 500; }
+.with-affix { position: relative; }
+.with-affix .prefix { position: absolute; inset-block: 1px; left: 1px; width: 60px; display: grid; place-items: center; border-right: 1px solid var(--border); color: var(--text-muted); pointer-events: none; }
+.with-affix.phone .input { padding-left: 72px; }
+.with-affix .brand { position: absolute; inset-block: 0; right: 12px; display: grid; place-items: center; font-size: .875rem; font-weight: 600; color: var(--text-muted); pointer-events: none; }
+.with-affix.card .input { padding-right: 104px; }
+.arrival { display: flex; gap: 12px; padding: 12px; background: var(--surface-sunken); border-radius: var(--radius); }
+.arrival svg { flex: none; margin-top: 2px; }
+.arrival b { font-weight: 600; }
+
+/* Payment choice */
+.methods { margin-top: 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-card); }
+.method + .method { border-top: 1px solid var(--border); }
+.method > label { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; cursor: pointer; font-weight: 600; }
+.method > label .extra { margin-inline-start: auto; font-weight: 400; color: var(--text-muted); font-size: .875rem; }
+.method input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
+.method .body { padding: 4px 16px 16px; }
+.method .fields { margin-top: 0; }
+
+/* Discount, totals, pay */
+.discount { margin-top: 16px; }
+.discount-row { display: flex; gap: 8px; }
+.discount-row .input { flex: 1; min-width: 0; text-transform: uppercase; }
+.btn-secondary { height: var(--control); padding: 0 20px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--bg); font-weight: 600; }
+.btn-secondary:hover { background: var(--surface-sunken); }
+.applied { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.totals { display: grid; gap: 8px; }
+.totals > div { display: flex; justify-content: space-between; gap: 16px; }
+.totals dt span { display: block; }
+.totals dd { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.totals .grand { padding-top: 12px; margin-top: 4px; border-top: 1px solid var(--border); font-weight: 700; font-size: 1.1875rem; }
+.totals .off { color: var(--success); }
+.review { margin-top: 24px; }
+.btn-primary {
+  width: 100%; min-height: 56px; margin-top: 20px; padding: 12px 20px; border: 1px solid transparent; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1.0625rem; font-variant-numeric: tabular-nums;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:active { background: var(--accent-pressed); }
+.btn-primary[aria-disabled="true"] { cursor: progress; background: var(--accent-pressed); }
+.spinner { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+.problem { margin-top: 20px; padding: 12px 16px; background: var(--danger-subtle); border: 1px solid #e9b5b2; border-radius: var(--radius); }
+.problem b { color: var(--danger); display: block; }
+.problem .link-btn { text-align: start; }
+.after-pay { margin-top: 12px; }
+form[data-busy] .lockable { opacity: .6; }
+
+/* Empty and confirmed */
+.message { max-width: 560px; padding-top: 32px; }
+.message h1 { font-size: 1.75rem; line-height: 1.2; }
+.message h1 + p { margin-top: 8px; }
+.message .btn-primary { max-width: 320px; }
+.tick { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--success); color: #fff; margin-bottom: 16px; }
+.facts { margin-top: 24px; border-top: 1px solid var(--border); }
+.facts > div { padding-block: 12px; border-bottom: 1px solid var(--border); }
+.facts dt { font-size: .875rem; color: var(--text-muted); }
+.facts dd { font-weight: 600; overflow-wrap: anywhere; }
+.facts .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.facts p { font-weight: 400; }
+.ordered { margin-top: 32px; }
+.ordered li { display: flex; gap: 12px; align-items: center; padding-block: 8px; }
+.ordered li svg { width: 36px; height: 48px; flex: none; }
+.ordered li div { flex: 1; min-width: 0; }
+.ordered ul { margin-block: 8px 12px; }
+
+@media (max-width: 359px) {
+  .basket-toggle .thumbs svg:nth-child(n+2) { display: none; }
+}
+@media (min-width: 880px) {
+  .page { padding-inline: 32px; }
+  .topbar div { padding: 16px 32px; }
+  .page.has-basket { display: grid; grid-template-columns: minmax(0, 560px) minmax(320px, 360px); justify-content: space-between; gap: 48px; align-items: start; }
+  .checkout { padding-top: 40px; }
+  .basket { margin: 40px 0 0; border-radius: var(--radius-card); position: sticky; top: 24px; max-height: calc(100dvh - 48px); overflow: auto; overscroll-behavior: contain; }
+  .basket-toggle { display: none; }
+  .basket-title { display: block; padding: 20px 20px 16px; }
+  .basket-panel, .basket.is-collapsed .basket-panel { display: block; padding: 0 20px 20px; }
+  .basket-panel .totals { display: grid; padding-top: 16px; border-top: 1px solid var(--border); }
+  .review .totals { display: none; }
+  .message { padding-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .basket-toggle .chev { transition: none; }
+  .spinner { animation-duration: 2.4s; }
+}
+@media (forced-colors: active) { .spinner { border-color: CanvasText; border-top-color: Canvas; } }
+</style>
+</head>
+<body>
+<header class="topbar"><div><span class="wordmark">Tamra Coffee</span><span class="small muted">Delivery across the UAE</span></div></header>
+
+<main class="page has-basket" id="page">
+  <aside class="basket is-collapsed" id="basket" aria-label="Your basket">
+    <button type="button" class="basket-toggle" id="basketToggle" aria-expanded="false" aria-controls="basketPanel"></button>
+    <h2 class="basket-title" id="basketTitle"></h2>
+    <div class="basket-panel" id="basketPanel">
+      <ul id="items"></ul>
+      <dl class="totals" data-totals></dl>
+    </div>
+  </aside>
+
+  <form class="checkout" id="form" novalidate>
+    <h1>Checkout</h1>
+
+    <section class="lockable" aria-labelledby="h-delivery">
+      <h2 id="h-delivery">Where should we deliver?</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input class="input" id="name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" dir="auto" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="phone">UAE mobile number</label>
+          <div class="with-affix phone" dir="ltr">
+            <span class="prefix" aria-hidden="true">+971</span>
+            <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="50 123 4567" aria-describedby="phone-help">
+          </div>
+          <p class="help" id="phone-help">The driver calls this number. Your receipt comes here by SMS.</p>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="emirate">Emirate</label>
+            <select class="input" id="emirate" name="emirate" autocomplete="address-level1">
+              <option value="">Choose</option>
+              <option>Abu Dhabi</option><option>Ajman</option><option>Dubai</option><option>Fujairah</option>
+              <option>Ras Al Khaimah</option><option>Sharjah</option><option>Umm Al Quwain</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="area">Area</label>
+            <input class="input" id="area" name="area" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" dir="auto" placeholder="Al Barsha 1" maxlength="80">
+          </div>
+        </div>
+        <div class="field">
+          <label for="street">Street and building or villa</label>
+          <input class="input" id="street" name="street" autocomplete="address-line1" autocapitalize="words" enterkeyhint="next" dir="auto" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="flat">Flat or office number <i>(optional)</i></label>
+          <input class="input" id="flat" name="flat" autocomplete="address-line2" enterkeyhint="next" dir="auto" maxlength="40" style="max-width:200px">
+        </div>
+        <div class="field">
+          <label for="directions">Directions for the driver <i>(optional)</i></label>
+          <input class="input" id="directions" name="directions" autocomplete="off" enterkeyhint="next" dir="auto" placeholder="Next to the mosque, gate 2" maxlength="200">
+        </div>
+        <div class="arrival" id="arrival" role="status"></div>
+      </div>
+    </section>
+
+    <fieldset class="pay lockable">
+      <legend>How would you like to pay?</legend>
+      <div class="methods">
+        <div class="method">
+          <label><input type="radio" name="method" value="card" checked> Card</label>
+          <div class="body" id="cardBody">
+            <div class="fields">
+              <div class="field">
+                <label for="ccnum">Card number</label>
+                <div class="with-affix card" dir="ltr">
+                  <input class="input" id="ccnum" name="ccnum" inputmode="numeric" autocomplete="cc-number" enterkeyhint="next" placeholder="1234 5678 9012 3456">
+                  <span class="brand" id="brand" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="pair">
+                <div class="field">
+                  <label for="ccexp">Expiry date</label>
+                  <input class="input" id="ccexp" name="ccexp" inputmode="numeric" autocomplete="cc-exp" enterkeyhint="next" placeholder="MM / YY" dir="ltr">
+                </div>
+                <div class="field">
+                  <label for="cccvc">Security code</label>
+                  <input class="input" id="cccvc" name="cccvc" inputmode="numeric" autocomplete="cc-csc" enterkeyhint="done" placeholder="CVC" dir="ltr" aria-describedby="cvc-help">
+                  <p class="help" id="cvc-help">3 digits on the back</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="method">
+          <label><input type="radio" name="method" value="cash" aria-describedby="cashFee"> Cash on delivery <span class="extra num" id="cashFee"></span></label>
+          <div class="body" id="cashBody" hidden><p class="small muted" id="cashText"></p></div>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="discount lockable" id="discount"></div>
+
+    <div class="review">
+      <dl class="totals" data-totals></dl>
+      <div class="problem" id="problem" role="alert" tabindex="-1" hidden></div>
+      <button class="btn-primary" id="submit" type="submit"></button>
+      <p class="after-pay small muted" id="afterPay"></p>
+    </div>
+  </form>
+</main>
+<div class="sr" role="status" id="live"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* ---------- Data and rules (money is whole fils, prices include VAT) ---------- */
+const CATALOGUE = [
+  { id: 'guji',  name: 'Ethiopia Guji',  detail: '250 g, whole bean', price: 6800, stock: 6, bag: ['#f6b21b', '#d8930a', '#5a2a00'], art: 'sun' },
+  { id: 'huila', name: 'Colombia Huila', detail: '250 g, whole bean', price: 6200, stock: 3, bag: ['#f08bab', '#d96a8e', '#5c0f2e'], art: 'hills' },
+  { id: 'house', name: 'House Espresso', detail: '500 g, ground for espresso machine', price: 9500, stock: 12, bag: ['#4fb79b', '#36997e', '#063b2e'], art: 'waves' }
+];
+const DELIVERY_FEE = 2000, FREE_FROM = 20000, CASH_FEE = 1000, CUTOFF_HOUR = 16;
+const NEXT_DAY = ['Dubai', 'Sharjah', 'Ajman'];
+const CODES = {
+  TAMRA10: { percent: 10, min: 15000 },
+  EID25: { percent: 25, min: 0, ended: '31 May' }
+};
+/* ?test=slow | offline | soldout | price  forces those replies; card 4000 0000 0000 0002 is declined. */
+const TEST = new URLSearchParams(location.search).get('test');
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fmt = new Intl.NumberFormat('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = f => (f < 0 ? '\u2212' : '') + 'AED\u00a0' + fmt.format(Math.abs(f) / 100);
+const plural = n => n === 1 ? '1 item' : n + ' items';
+const digits = s => String(s)
+  .replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0) - 0x660)
+  .replace(/[\u06f0-\u06f9]/g, c => c.charCodeAt(0) - 0x6f0)
+  .replace(/[\uff10-\uff19]/g, c => c.charCodeAt(0) - 0xff10)
+  .replace(/\D/g, '');
+
+const store = {
+  get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch { return null; } },   // private mode: start fresh
+  set(k, v) { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked: the page still works */ } },
+  del(k) { try { sessionStorage.removeItem(k); } catch { /* as above */ } }
+};
+
+const state = {
+  lines: CATALOGUE.map(p => ({ ...p, qty: 1, removed: false, soldOut: false })),
+  method: 'card', code: '', codeOpen: false, codeError: '', codeDraft: '', busy: false, key: null, keyFor: ''
+};
+const activeLines = () => state.lines.filter(l => !l.removed && !l.soldOut);
+
+function totals() {
+  const lines = activeLines();
+  const count = lines.reduce((n, l) => n + l.qty, 0);
+  const goods = lines.reduce((n, l) => n + l.qty * l.price, 0);
+  const rule = CODES[state.code];
+  const short = rule && goods < rule.min;
+  const discount = rule && !short ? Math.round(goods * rule.percent / 100) : 0;
+  const delivery = goods >= FREE_FROM ? 0 : DELIVERY_FEE;
+  const cash = state.method === 'cash' ? CASH_FEE : 0;
+  const total = goods - discount + delivery + cash;
+  return { count, goods, discount, short, delivery, cash, total, vat: Math.round(total * 5 / 105) };
+}
+
+/* Next-day emirates arrive tomorrow, others the day after. Orders after 4 pm start a day later. No Sunday delivery. */
+function arrivalDate(emirate, now = new Date()) {
+  const dubai = new Date(now.getTime() + 4 * 3600e3);              // UAE is UTC+4 all year
+  const add = (NEXT_DAY.includes(emirate) ? 1 : 2) + (dubai.getUTCHours() >= CUTOFF_HOUR ? 1 : 0);
+  const d = new Date(Date.UTC(dubai.getUTCFullYear(), dubai.getUTCMonth(), dubai.getUTCDate() + add));
+  if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1);
+  return d;
+}
+const dayName = d => new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(d);
+
+/* ---------- Drawings ---------- */
+const icon = (d, size = 20) => `<svg width="${size}" height="${size}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ART = {
+  sun: c => `<circle cx="30" cy="44" r="8" fill="${c}"/><path d="M30 29v4M30 55v4M15 44h4M41 44h4M19.4 33.4l2.8 2.8M37.8 51.8l2.8 2.8M19.4 54.6l2.8-2.8M37.8 36.2l2.8-2.8" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/>`,
+  hills: c => `<path d="M12 57l11-19 8 12 5-7 12 14z" fill="${c}"/><circle cx="40" cy="34" r="4" fill="${c}"/>`,
+  waves: c => `<path d="M14 35q4-5 8 0t8 0 8 0 8 0M14 44q4-5 8 0t8 0 8 0 8 0M14 53q4-5 8 0t8 0 8 0 8 0" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`
+};
+const bag = l => `<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M8 4h44l2 12-1 58q0 3-3 3H10q-3 0-3-3L6 16z" fill="${l.bag[0]}"/><path d="M8 4h44l2 12H6z" fill="${l.bag[1]}"/><path d="M8 10h44" stroke="${l.bag[0]}" stroke-width="1.5"/>${ART[l.art](l.bag[2])}<path d="M20 67h20" stroke="${l.bag[2]}" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+
+/* ---------- Rendering ---------- */
+function totalsHTML(t) {
+  const row = (a, b, cls = '') => `<div class="${cls}"><dt>${a}</dt><dd>${b}</dd></div>`;
+  return row(plural(t.count), money(t.goods)) +
+    (t.discount ? row(`Discount ${esc(state.code || t.code)}`, money(-t.discount), 'off') : '') +
+    row(`Delivery${t.delivery ? `<span class="small muted">Free from ${money(FREE_FROM)}</span>` : ''}`, t.delivery ? money(t.delivery) : 'Free') +
+    (t.cash ? row('Cash on delivery fee', money(t.cash)) : '') +
+    row(`Total<span class="small muted" style="font-weight:400">Includes ${money(t.vat)} VAT</span>`, money(t.total), 'grand');
+}
+
+function itemHTML(l) {
+  if (l.removed) return `<li class="removed"><span>${l.name} removed</span><button type="button" class="link-btn" data-act="undo" data-id="${l.id}">Undo<span class="sr"> removing ${l.name}</span></button></li>`;
+  if (l.soldOut) return `<li class="item is-soldout">${bag(l)}<div><h3>${l.name}</h3><p class="small muted">${l.detail}</p><p class="error">Just sold out. Not in your order.</p></div></li>`;
+  return `<li class="item">${bag(l)}<div>
+    <h3>${l.name}</h3><p class="small muted">${l.detail}</p>
+    <div class="controls"><div class="stepper" role="group" aria-label="Quantity of ${l.name}">
+      <button type="button" data-act="less" data-id="${l.id}" aria-label="One less ${l.name}" aria-disabled="${l.qty === 1}">${icon('<path d="M5 10h10"/>')}</button>
+      <output>${l.qty}</output>
+      <button type="button" data-act="more" data-id="${l.id}" aria-label="One more ${l.name}" aria-disabled="${l.qty >= l.stock}">${icon('<path d="M5 10h10M10 5v10"/>')}</button>
+    </div><button type="button" class="link-btn" data-act="remove" data-id="${l.id}">Remove<span class="sr"> ${l.name}</span></button></div>
+    ${l.qty >= l.stock ? `<p class="small muted note">Only ${l.stock} left</p>` : ''}
+  </div><div class="price num">${money(l.price * l.qty)}</div></li>`;
+}
+
+function renderBasket() {
+  const t = totals(), open = !$('basket').classList.contains('is-collapsed');
+  $('items').innerHTML = state.lines.map(itemHTML).join('');
+  $('basketTitle').textContent = `Your basket (${plural(t.count)})`;
+  $('basketToggle').setAttribute('aria-expanded', open);
+  $('basketToggle').innerHTML = `<span class="thumbs">${activeLines().map(bag).join('')}</span>
+    <span class="label"><b>${plural(t.count)}</b><span>${open ? 'Close basket' : 'View or edit'}</span></span>
+    <span class="total num">${money(t.total)}</span><span class="chev">${icon('<path d="m5 7.5 5 5 5-5"/>')}</span>`;
+}
+
+function renderDiscount() {
+  const t = totals(), box = $('discount');
+  if (state.code) {
+    const rule = CODES[state.code];
+    box.innerHTML = `<div class="applied"><p><b>${esc(state.code)}</b> ${t.short
+      ? `<span class="error">needs ${money(rule.min)} of coffee. Add ${money(rule.min - t.goods)} more to use it.</span>`
+      : `<span class="muted">${rule.percent}% off your coffee</span>`}</p>
+      <button type="button" class="link-btn" id="codeRemove">Remove<span class="sr"> discount code</span></button></div>`;
+  } else if (state.codeOpen) {
+    box.innerHTML = `<div class="field"><label for="code">Discount code</label><div class="discount-row">
+      <input class="input" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" maxlength="24" value="${esc(state.codeDraft)}" ${state.codeError ? 'aria-invalid="true" aria-describedby="code-error"' : ''}>
+      <button type="button" class="btn-secondary" id="codeApply">Apply</button></div>
+      ${state.codeError ? `<p class="error" id="code-error">${state.codeError}</p>` : ''}</div>`;
+  } else {
+    box.innerHTML = '<button type="button" class="link-btn" id="codeOpen">Add a discount code</button>';
+  }
+}
+
+function renderTotals() {
+  const t = totals(), cash = state.method === 'cash';
+  document.querySelectorAll('[data-totals]').forEach(el => { el.innerHTML = totalsHTML(t); });
+  $('cashFee').textContent = '+ ' + money(CASH_FEE);
+  $('cashText').textContent = `Pay the driver ${money(t.total)} in cash when your coffee arrives.`;
+  $('cardBody').hidden = cash;
+  $('cashBody').hidden = !cash;
+  if (!state.busy) $('submit').textContent = cash ? 'Place order' : `Pay ${money(t.total)}`;
+  $('afterPay').textContent = cash ? 'Nothing to pay now.' : 'Your bank may ask you to approve the payment. We do not save your card.';
+}
+
+function renderArrival() {
+  const e = $('emirate').value;
+  const truck = icon('<path d="M1.5 4.5h10v9.5h-10zM11.5 8h4l3 3v3h-7z"/><circle cx="5.5" cy="15" r="1.7" fill="var(--surface-sunken)"/><circle cx="14.5" cy="15" r="1.7" fill="var(--surface-sunken)"/>', 24);
+  $('arrival').innerHTML = truck + (e
+    ? `<p>Arrives <b>${dayName(arrivalDate(e))}</b><span class="small muted" style="display:block">Between 9 am and 9 pm. The driver calls first.</span></p>`
+    : '<p class="muted">Choose your emirate to see the delivery day.</p>');
+}
+
+function save() {
+  const f = {};
+  ['name', 'phone', 'emirate', 'area', 'street', 'flat', 'directions'].forEach(k => { f[k] = $(k).value; });   // never the card
+  store.set('tamra-draft', { f, method: state.method, code: state.code, lines: state.lines.map(({ id, qty, removed }) => ({ id, qty, removed })) });
+}
+function update() {
+  if (!activeLines().length) return showEmpty();
+  renderBasket(); renderDiscount(); renderTotals(); save();
+}
+const say = msg => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = msg; }, 60); };
+
+/* ---------- Basket ---------- */
+$('basketToggle').addEventListener('click', () => { $('basket').classList.toggle('is-collapsed'); renderBasket(); });
+$('items').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  const l = state.lines.find(x => x.id === b.dataset.id), act = b.dataset.act;
+  if (act === 'less') l.qty--;
+  if (act === 'more') l.qty++;
+  if (act === 'remove') l.removed = true;
+  if (act === 'undo') l.removed = false;
+  clearProblem();
+  update();
+  if (!activeLines().length) return;
+  const next = { remove: 'undo', undo: 'remove' }[act] || act;
+  $('items').querySelector(`[data-act="${next}"][data-id="${l.id}"]`)?.focus();
+  say(`${l.name} ${act === 'remove' ? 'removed' : act === 'undo' ? 'put back' : 'quantity ' + l.qty}. Total ${money(totals().total)}`);
+});
+
+function showEmpty() {
+  save();
+  $('page').classList.remove('has-basket');
+  $('form').hidden = $('basket').hidden = true;
+  const canUndo = state.lines.some(l => l.removed && !l.soldOut);
+  const box = document.createElement('div');
+  box.className = 'message'; box.id = 'empty';
+  box.innerHTML = `<h1 tabindex="-1">Your basket is empty</h1><p class="muted">${canUndo
+    ? 'Put your coffee back to carry on. Your delivery details are still here.'
+    : 'Everything you chose has just sold out. You have not been charged.'}</p>
+    ${canUndo ? '<button type="button" class="btn-primary" id="restore">Put my coffee back</button>' : ''}`;
+  $('page').append(box);
+  box.querySelector('h1').focus();
+  if (canUndo) $('restore').addEventListener('click', () => {
+    state.lines.forEach(l => { l.removed = false; });
+    box.remove();
+    $('page').classList.add('has-basket');
+    $('form').hidden = $('basket').hidden = false;
+    update();
+    (desktop.matches ? $('items').querySelector('button') : $('basketToggle')).focus();
+  });
+}
+
+/* ---------- Discount ---------- */
+function applyCode() {
+  const raw = $('code').value.trim().toUpperCase(), rule = CODES[raw], goods = totals().goods;
+  state.codeDraft = raw;
+  state.codeError = !raw ? 'Type the code first.'
+    : !rule ? `We do not know the code ${esc(raw)}. Check the spelling.`
+    : rule.ended ? `${raw} ended on ${rule.ended}.`
+    : goods < rule.min ? `${raw} needs ${money(rule.min)} of coffee. Add ${money(rule.min - goods)} more to use it.` : '';
+  if (!state.codeError) state.code = raw;
+  update();
+  if (state.codeError) { $('code').focus(); return say(state.codeError.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n))); }
+  $('codeRemove').focus();
+  say(`${raw} applied. Total ${money(totals().total)}`);
+}
+$('discount').addEventListener('click', e => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'codeOpen') { state.codeOpen = true; renderDiscount(); $('code').focus(); }
+  if (id === 'codeApply') applyCode();
+  if (id === 'codeRemove') { state.code = state.codeDraft = ''; state.codeOpen = false; update(); $('codeOpen').focus(); }
+});
+$('discount').addEventListener('input', e => { state.codeDraft = e.target.value; });
+$('discount').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'code') { e.preventDefault(); applyCode(); } });
+
+/* ---------- Fields ---------- */
+function normalPhone(v) {
+  let d = digits(v);
+  if (d.startsWith('00971')) d = d.slice(5); else if (d.startsWith('971')) d = d.slice(3);
+  return d.replace(/^0/, '');
+}
+const showPhone = d => d.replace(/^(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3');
+const BRANDS = [['American Express', /^3[47]/, 15, 4], ['Mastercard', /^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/, 16, 3], ['Visa', /^4/, 16, 3]];
+const cardBrand = d => { const b = BRANDS.find(x => x[1].test(d)); return b ? { name: b[0], len: b[2], cvc: b[3] } : { name: '', len: 16, cvc: 3 }; };
+const luhn = d => [...d].reverse().reduce((s, c, i) => { let n = +c; if (i % 2 && (n *= 2) > 9) n -= 9; return s + n; }, 0) % 10 === 0;
+const groupCard = d => cardBrand(d).len === 15 ? [d.slice(0, 4), d.slice(4, 10), d.slice(10, 15)].filter(Boolean).join(' ') : d.slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+function groupExp(raw) {
+  let d = digits(raw);
+  if (/^\s*\d{1,2}\s*\/\s*20\d\d\s*$/.test(raw) && d.length >= 5) d = d.slice(0, -4) + d.slice(-2);    // autofill gives 08/2029
+  if (/^[2-9]/.test(d) || /^\s*\d\s*\//.test(raw)) d = '0' + d;
+  d = d.slice(0, 4);
+  return d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d;
+}
+
+const need = msg => v => v.trim() ? '' : msg;
+const RULES = {
+  name: need('Enter the name for the delivery.'),
+  phone: v => { const d = normalPhone(v); return !d ? 'Enter a mobile number for the driver to call.' : /^5\d{8}$/.test(d) ? '' : 'Enter a UAE mobile number, for example 050 123 4567.'; },
+  emirate: need('Choose an emirate.'),
+  area: need('Enter your area.'),
+  street: need('Enter the street and building or villa.'),
+  ccnum: v => { const d = digits(v), b = cardBrand(d); return !d ? 'Enter your card number.' : !b.name ? 'We take Visa, Mastercard and American Express.' : d.length < b.len ? `This number is too short. ${b.name} has ${b.len} digits.` : luhn(d) ? '' : 'This card number has a wrong digit. Check it against your card.'; },
+  ccexp: v => {
+    const d = digits(v); if (!d) return 'Enter the expiry date.';
+    const m = +d.slice(0, 2), y = 2000 + +d.slice(2), n = new Date();
+    if (d.length < 4 || m < 1 || m > 12) return 'Use month and year, like 08 / 29.';
+    if (y > n.getFullYear() + 20) return 'Check the year on your card.';
+    return y < n.getFullYear() || (y === n.getFullYear() && m < n.getMonth() + 1) ? 'This card has expired. Use another card.' : '';
+  },
+  cccvc: v => { const len = cardBrand(digits($('ccnum').value)).cvc; return digits(v).length === len ? '' : `Enter the ${len}-digit security code.`; }
+};
+const CARD = ['ccnum', 'ccexp', 'cccvc'];
+
+function setError(id, msg) {
+  const el = $(id), field = el.closest('.field'), old = $(id + '-error');
+  const help = field.querySelector('.help');
+  if (!msg) { old?.remove(); el.removeAttribute('aria-invalid'); }
+  else {
+    const p = old || Object.assign(document.createElement('p'), { id: id + '-error', className: 'error' });
+    p.textContent = msg;
+    if (!old) field.append(p);
+    el.setAttribute('aria-invalid', 'true');
+  }
+  if (help) help.hidden = !!msg;                                   // the error repeats what the help says
+  const d = msg ? id + '-error' : help ? help.id : '';
+  d ? el.setAttribute('aria-describedby', d) : el.removeAttribute('aria-describedby');
+}
+const check = id => { const m = RULES[id]($(id).value); setError(id, m); return !m; };
+
+Object.keys(RULES).forEach(id => {
+  const el = $(id);
+  el.addEventListener('blur', () => {
+    if (id === 'phone' && /^5\d{8}$/.test(normalPhone(el.value))) el.value = showPhone(normalPhone(el.value));
+    if (el.value.trim()) check(id);
+  });
+  el.addEventListener('input', () => { if (el.getAttribute('aria-invalid')) check(id); });
+});
+
+function reformat(el, fn) {                                        // regroup digits, keep the caret beside the same digit
+  const atEnd = el.selectionStart === el.value.length;
+  const before = digits(el.value.slice(0, el.selectionStart)).length;
+  const next = fn(el.value);
+  if (next === el.value) return;
+  el.value = next;
+  if (document.activeElement !== el) return;
+  let pos = next.length;
+  if (!atEnd) { pos = 0; for (let n = 0; pos < next.length && n < before; pos++) if (/\d/.test(next[pos])) n++; }
+  el.setSelectionRange(pos, pos);
+}
+$('ccnum').addEventListener('input', e => {
+  reformat(e.target, v => groupCard(digits(v)));
+  const b = cardBrand(digits(e.target.value));
+  if ($('brand').textContent !== b.name) $('brand').textContent = b.name === 'American Express' ? 'Amex' : b.name;
+  $('cvc-help').textContent = b.cvc === 4 ? '4 digits on the front' : '3 digits on the back';
+  if ($('cccvc').getAttribute('aria-invalid')) check('cccvc');
+});
+$('ccexp').addEventListener('input', e => { if (!(e.inputType || '').startsWith('delete')) reformat(e.target, groupExp); });
+$('cccvc').addEventListener('input', e => reformat(e.target, v => digits(v).slice(0, 4)));
+$('emirate').addEventListener('change', () => { renderArrival(); if ($('emirate').value) setError('emirate', ''); });
+$('form').addEventListener('input', save);
+$('form').addEventListener('change', e => {
+  if (e.target.name === 'method') { state.method = e.target.value; clearProblem(); update(); }
+  else save();
+});
+
+/* ---------- Placing the order ---------- */
+const placed = new Map();                                          // stands in for the server: one key, one order
+const wait = ms => new Promise(r => setTimeout(r, ms));
+let tested = false;
+async function server(order, key, cardDigits) {
+  await wait(TEST === 'slow' ? 6000 : 1400);
+  if (TEST && !tested) {
+    if (TEST === 'offline') { tested = true; throw new Error('network'); }
+    const l = state.lines.find(x => x.id === 'huila' && !x.removed);
+    if (l && TEST === 'soldout') { tested = true; return { error: 'soldout', id: l.id }; }
+    if (l && TEST === 'price') { tested = true; return { error: 'price', id: l.id, price: 6600 }; }
+  }
+  if (!navigator.onLine) throw new Error('network');
+  if (placed.has(key)) return { order: placed.get(key) };
+  if (cardDigits === '4000000000000002') return { error: 'declined' };
+  const done = { ...order, number: 'TC-' + (10000 + crypto.getRandomValues(new Uint16Array(1))[0]) };
+  placed.set(key, done);
+  return { order: done };
+}
+
+function clearProblem() { $('problem').hidden = true; $('problem').innerHTML = ''; }
+function showProblem(title, text, action) {
+  $('problem').innerHTML = `<b>${title}</b>${text}${action ? `<br><button type="button" class="link-btn" id="problemAct">${action}</button>` : ''}`;
+  $('problem').hidden = false;
+  $('problem').focus({ preventScroll: true });
+  $('problem').scrollIntoView({ block: 'center' });
+}
+function setBusy(on) {
+  state.busy = on;
+  $('form').toggleAttribute('data-busy', on);
+  document.querySelectorAll('.lockable, #basket').forEach(el => { el.inert = on; });
+  const b = $('submit');
+  if (on) {
+    b.setAttribute('aria-disabled', 'true');
+    b.innerHTML = `<span class="spinner" aria-hidden="true"></span>${state.method === 'cash' ? 'Placing order…' : `Paying ${money(totals().total)}…`}`;
+  } else { b.removeAttribute('aria-disabled'); renderTotals(); }
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (state.busy) return;
+  clearProblem();
+  const ids = Object.keys(RULES).filter(id => state.method === 'card' || !CARD.includes(id));
+  const bad = ids.filter(id => !check(id));
+  if (bad.length) {
+    const el = $(bad[0]);
+    el.focus({ preventScroll: true });
+    el.closest('.field').scrollIntoView({ block: 'center' });
+    return say(bad.length === 1 ? '1 detail needs fixing' : `${bad.length} details need fixing`);
+  }
+  const cardDigits = state.method === 'card' ? digits($('ccnum').value) : '';
+  const val = id => $(id).value.trim();
+  const order = {
+    t: { ...totals(), code: totals().discount ? state.code : '' },
+    lines: activeLines().map(({ id, qty, price }) => ({ id, qty, price })),
+    method: state.method, brand: cardBrand(cardDigits).name, last4: cardDigits.slice(-4),
+    name: val('name'), phone: '+971 ' + showPhone(normalPhone(val('phone'))),
+    address: [val('flat'), val('street'), val('area'), val('emirate')].filter(Boolean).join(', '),
+    directions: val('directions'), arrives: dayName(arrivalDate(val('emirate')))
+  };
+  const same = JSON.stringify(order);                              // retrying the same order reuses its key
+  if (state.keyFor !== same) { state.keyFor = same; state.key = crypto.randomUUID?.() || String(Math.random()); }
+
+  setBusy(true);
+  let reply;
+  try { reply = await server(order, state.key, cardDigits); } catch { reply = { error: 'network' }; }
+  setBusy(false);
+  if (reply.order) return confirmOrder(reply.order);
+
+  const l = state.lines.find(x => x.id === reply.id), cash = state.method === 'cash';
+  if (reply.error === 'soldout') {
+    l.soldOut = true; $('basket').classList.remove('is-collapsed'); update();
+    if (activeLines().length) showProblem(`${l.name} just sold out`, `We took it out of your order. ${cash ? 'Nothing has been ordered yet.' : 'You have not been charged.'} Your new total is ${money(totals().total)}.`);
+  } else if (reply.error === 'price') {
+    const was = l.price; l.price = reply.price; update();
+    showProblem(`${l.name} has a new price`, `It is now ${money(l.price)}, it was ${money(was)}. ${cash ? 'Nothing has been ordered yet.' : 'You have not been charged.'} Your new total is ${money(totals().total)}.`);
+  } else if (reply.error === 'declined') {
+    showProblem('Your bank declined this card', 'You have not been charged. Try another card, or pay the driver in cash.', `Switch to cash (+${money(CASH_FEE)})`);
+    $('problemAct').addEventListener('click', () => {
+      const r = document.querySelector('[name=method][value=cash]');
+      r.checked = true; state.method = 'cash'; clearProblem(); update();
+      $('submit').focus(); say(`Cash on delivery chosen. Total ${money(totals().total)}`);
+    });
+  } else {
+    showProblem('The connection dropped', `Check your internet and press the button again. Your details are still here, and ${cash ? 'you will not get two orders' : 'you will not be charged twice'}.`);
+  }
+});
+
+/* ---------- Confirmation ---------- */
+function confirmOrder(o) {
+  store.set('tamra-order', o); store.del('tamra-draft');
+  history.replaceState(null, '', '#' + o.number);                  // refresh shows this again; Back leaves the checkout
+  showOrder(o);
+}
+function showOrder(o) {
+  document.title = `Order ${o.number} · Tamra Coffee`;
+  const page = $('page');
+  page.classList.remove('has-basket');
+  state.code = o.t.code;
+  const cash = o.method === 'cash';
+  page.innerHTML = `<div class="message">
+    <span class="tick">${icon('<path d="m4.5 10.5 3.7 3.7 7.3-8"/>', 28)}</span>
+    <h1 tabindex="-1">Your coffee arrives ${o.arrives}</h1>
+    <p class="muted">Thank you, <bdi>${esc(o.name)}</bdi>. We are sending the receipt by SMS to <bdi class="num">${esc(o.phone)}</bdi>.</p>
+    <dl class="facts">
+      <div class="row"><div><dt>Order number</dt><dd class="num">${o.number}</dd></div><button type="button" class="btn-secondary" id="copy">Copy</button></div>
+      <div><dt>Payment</dt><dd>${cash ? `Have ${money(o.t.total)} ready in cash for the driver` : `${money(o.t.total)} paid with ${o.brand} ending ${o.last4}`}</dd></div>
+      <div><dt>Delivery, between 9 am and 9 pm</dt><dd><bdi>${esc(o.address)}</bdi>${o.directions ? `<p class="small muted"><bdi>${esc(o.directions)}</bdi></p>` : ''}</dd></div>
+    </dl>
+    <p class="small muted" style="margin-top:12px">Something wrong? Reply to the SMS before the driver sets off.</p>
+    <section class="ordered"><h2>What you ordered</h2><ul>${o.lines.map(x => {
+      const p = CATALOGUE.find(c => c.id === x.id);
+      return `<li>${bag(p)}<div>${x.qty} × ${p.name}<br><span class="small muted">${p.detail}</span></div><span class="num">${money(x.qty * x.price)}</span></li>`;
+    }).join('')}</ul><dl class="totals">${totalsHTML(o.t)}</dl></section></div>`;
+  scrollTo(0, 0);
+  page.querySelector('h1').focus({ preventScroll: true });
+  $('copy').addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(o.number); }
+    catch {                                                        // in-app browsers and http pages block the clipboard API
+      const t = Object.assign(document.createElement('textarea'), { value: o.number, className: 'sr' });
+      document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); $('copy').focus();
+    }
+    $('copy').textContent = ok ? 'Copied' : 'Press and hold to copy';
+    if (ok) say('Order number copied');
+    setTimeout(() => { $('copy').textContent = 'Copy'; }, 2000);
+  });
+}
+
+/* ---------- Start ---------- */
+const desktop = matchMedia('(min-width: 880px)');
+const place = () => { if ($('form')) desktop.matches ? $('form').after($('basket')) : $('form').before($('basket')); };   // tab order follows what is seen
+
+const past = store.get('tamra-order');
+if (past && location.hash === '#' + past.number) showOrder(past);
+else {
+  const d = store.get('tamra-draft');
+  if (d) {
+    Object.entries(d.f).forEach(([k, v]) => { $(k).value = v; });
+    state.method = d.method; state.code = d.code in CODES ? d.code : '';
+    d.lines.forEach(s => { const l = state.lines.find(x => x.id === s.id); if (l) { l.qty = Math.min(s.qty, l.stock); l.removed = s.removed; } });
+  }
+  document.querySelector(`[name=method][value=${state.method}]`).checked = true;
+  place(); desktop.addEventListener('change', place);
+  renderArrival();
+  update();
+}
+})();
+</script>
+</body>
+</html>

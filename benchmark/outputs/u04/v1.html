@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout · Ghaf Coffee</title>
+<meta name="description" content="Check out your Ghaf Coffee beans. Pay by card or cash on delivery, anywhere in the UAE.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101613" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e5a45'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='10' transform='rotate(28 16 16)' fill='%23fff'/%3E%3Cpath d='M19.5 8.5c-5 3-1.5 9-7 15' stroke='%230e5a45' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#fff; --surface-sunken:#f1f5f2; --surface-raised:#fff;
+  --text:#14211b; --text-muted:#52625a;
+  --border:#d9e1dc; --border-strong:#7d8d85;
+  --accent:#0e5a45; --accent-hover:#0b4a39; --accent-pressed:#083b2d; --accent-subtle:#e6f1ec; --on-accent:#fff;
+  --danger:#b3261e; --danger-subtle:#fcedeb; --danger-border:#e9b4af;
+  --success:#0e6b4a;
+  --bar-shadow:0 -1px 0 var(--border), 0 -8px 24px rgb(20 33 27 / .07);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --radius-s:6px; --radius-m:8px; --radius-l:12px;
+  --control:48px;
+  --ease:cubic-bezier(.2,0,0,1);
+  --z-sticky:10; --z-toast:50;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101613; --surface-sunken:#18211c; --surface-raised:#1e2923;
+  --text:#ebf1ed; --text-muted:#a3b3aa;
+  --border:#303d36; --border-strong:#788a80;
+  --accent:#7fcfb0; --accent-hover:#93dabf; --accent-pressed:#a8e4cd; --accent-subtle:#1b332a; --on-accent:#08241a;
+  --danger:#ffaaa2; --danger-subtle:#3a1d1a; --danger-border:#74403a;
+  --success:#7fcfb0;
+  --bar-shadow:0 -1px 0 var(--border);
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block:24px 112px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1rem/1.5 var(--font);-webkit-tap-highlight-color:transparent;overflow-wrap:break-word}
+:lang(ar){--font:"SF Arabic","IBM Plex Sans Arabic","Noto Sans Arabic","Geeza Pro","Segoe UI",Tahoma,system-ui,sans-serif}
+:lang(ar) body{line-height:1.7}
+h1,h2,h3,p,ul,dl,dd,fieldset,figure{margin:0;padding:0;border:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;touch-action:manipulation}
+svg{flex-shrink:0;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;background:var(--accent);color:var(--on-accent);padding:12px 16px;border-radius:var(--radius-m);z-index:var(--z-toast)}
+.skip:focus{top:8px}
+
+/* Page frame */
+.topbar,.page,.footer{width:100%;max-width:1072px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+.topbar{display:flex;align-items:center;justify-content:space-between;min-height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:-.01em}
+:lang(ar) .brand{letter-spacing:normal}
+.brand svg{color:var(--accent)}
+.page{padding-bottom:32px}
+h1{font-size:1.5rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.125rem;line-height:1.35;font-weight:600}
+:lang(ar) h1{letter-spacing:normal;line-height:1.5}
+:lang(ar) h2{line-height:1.6}
+.small{font-size:.875rem;line-height:1.45}
+.muted{color:var(--text-muted)}
+:lang(ar) .small{line-height:1.7}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control);padding:10px 24px;border:1px solid transparent;border-radius:var(--radius-m);font-weight:600;text-align:center;transition:background-color .12s ease-out,transform .12s ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:active{background:var(--accent-pressed)}
+.btn-secondary{background:var(--surface-raised);border-color:var(--border-strong)}
+.btn-text{background:none;border:0;min-height:44px;padding:8px;margin-inline:-8px;color:var(--accent);font-weight:500;font-size:.875rem;border-radius:var(--radius-s);text-align:start;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px}
+@media (hover:hover){
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-secondary:hover{background:var(--surface-sunken)}
+  .btn-text:hover{text-decoration-color:currentColor}
+}
+.btn[aria-busy=true]{cursor:progress}
+.btn[aria-busy=true]:active{transform:none}
+.spinner{width:20px;height:20px;border:2px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* Order summary */
+.checkout{display:grid;gap:24px}
+.summary{background:var(--surface-sunken);border-radius:var(--radius-l);margin-top:16px}
+.summary-toggle{display:flex;align-items:center;gap:12px;width:100%;padding:12px;background:none;border:0;border-radius:var(--radius-l);text-align:start}
+.stack{display:flex}
+.stack .bag{width:32px;height:40px}
+.stack .bag+.bag{margin-inline-start:-14px}
+.stack-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.stack-text b{font-weight:600}
+.chev{transition:transform .2s var(--ease);color:var(--text-muted)}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+.summary-body{display:none;padding:4px 16px 16px}
+.summary.open .summary-body{display:block}
+.summary-title{display:none}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:12px;padding-block:16px;border-top:1px solid var(--border)}
+.line .bag{width:56px;height:70px;grid-row:span 2}
+.line-name{font-weight:600;line-height:1.4}
+.line-price{font-weight:500}
+.line-actions{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.stepper{display:inline-flex;align-items:center;background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--radius-m)}
+.stepper button{display:grid;place-items:center;width:44px;height:44px;background:none;border:0;border-radius:var(--radius-m)}
+.stepper button[aria-disabled=true]{color:var(--text-muted);opacity:.55;cursor:not-allowed}
+.stepper output{min-width:28px;text-align:center;font-weight:600}
+.line-note{grid-column:2/-1;margin-top:4px}
+.undo{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-block:8px}
+.promo{border-top:1px solid var(--border);padding-block:8px}
+.promo-row{display:flex;gap:8px;align-items:flex-start}
+.promo-row .input{flex:1;min-width:0;text-transform:uppercase}
+.promo form{padding-block:8px}
+.promo-on{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.totals{display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--border)}
+.totals>div{display:flex;justify-content:space-between;gap:16px}
+.totals dt{color:var(--text-muted)}
+.totals .grand{border-top:1px solid var(--border);padding-top:12px;margin-top:4px;font-size:1.125rem;font-weight:600;align-items:baseline}
+.totals .grand dt{color:inherit}
+.totals .grand small{display:block;font-size:.875rem;font-weight:400;color:var(--text-muted)}
+
+/* Form */
+.group{display:grid;gap:16px;padding-bottom:32px}
+.group>h2,.group-head{margin-bottom:0}
+.group-head p{margin-top:4px}
+.field{display:grid;gap:6px;align-content:start;min-width:0}
+.field>label,.label{font-size:.875rem;font-weight:500;line-height:1.4}
+.opt{font-weight:400;color:var(--text-muted)}
+.input{width:100%;min-height:var(--control);padding:10px 12px;background:var(--surface-raised);border:1px solid var(--border-strong);border-radius:var(--radius-m);font-size:1rem;line-height:1.5;appearance:none;-webkit-appearance:none;transition:border-color .12s ease-out}
+.input::placeholder{color:var(--text-muted);opacity:1}
+.input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.input[aria-invalid=true]{border-color:var(--danger);outline-color:var(--danger)}
+.input:-webkit-autofill{-webkit-text-fill-color:var(--text);box-shadow:inset 0 0 0 100px var(--accent-subtle)}
+textarea.input{min-height:80px;resize:vertical;field-sizing:content;max-height:200px}
+.ltr{direction:ltr}
+[dir=rtl] .ltr,[dir=rtl] .input[dir=auto]{text-align:right}
+[dir=ltr] .input[dir=auto]{text-align:left}
+[dir=rtl] .eta svg{transform:scaleX(-1)}
+.select{position:relative}
+.select .input{padding-inline-end:40px}
+.select svg{position:absolute;inset-inline-end:12px;top:50%;margin-top:-10px;pointer-events:none;color:var(--text-muted)}
+.phone{display:flex}
+.phone .prefix{display:flex;align-items:center;padding-inline:12px;border:1px solid var(--border-strong);border-inline-end:0;border-start-start-radius:var(--radius-m);border-end-start-radius:var(--radius-m);background:var(--surface-sunken);color:var(--text-muted)}
+.phone .input{border-start-start-radius:0;border-end-start-radius:0;flex:1;min-width:0;text-align:left!important}
+.hint{font-size:.875rem;line-height:1.45;color:var(--text-muted)}
+.err{display:flex;gap:6px;font-size:.875rem;line-height:1.45;color:var(--danger)}
+.err svg{margin-top:2px}
+:lang(ar) .hint,:lang(ar) .err{line-height:1.7}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.eta{display:flex;gap:12px;padding:12px;border-radius:var(--radius-m);background:var(--accent-subtle)}
+.eta svg{color:var(--accent);margin-top:2px}
+.eta b{font-weight:600}
+
+/* Payment choice */
+.options{border:1px solid var(--border-strong);border-radius:var(--radius-l);overflow:clip}
+.option+.option{border-top:1px solid var(--border-strong)}
+.option>label{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;cursor:pointer;min-height:68px}
+.option input[type=radio]{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:2px solid var(--border-strong);border-radius:50%;display:grid;place-items:center;background:var(--surface-raised)}
+.option input[type=radio]:checked{border:6px solid var(--accent)}
+.option>label b{display:block;font-weight:600}
+.option:has(:checked)>label{background:var(--accent-subtle)}
+.option:has(input[type=radio]:disabled)>label{cursor:not-allowed}
+.option:has(input[type=radio]:disabled) b{color:var(--text-muted)}
+.option>label>svg{color:var(--text-muted)}
+.panel{display:grid;gap:16px;padding:16px;border-top:1px solid var(--border)}
+.card-wrap{position:relative}
+.card-wrap .input{padding-right:112px}
+.scheme{position:absolute;right:12px;top:0;height:100%;display:flex;align-items:center;font-size:.875rem;font-weight:600;color:var(--text-muted);pointer-events:none}
+.notice{display:flex;gap:12px;padding:16px;border:1px solid var(--danger-border);background:var(--danger-subtle);border-radius:var(--radius-m)}
+.notice>svg{color:var(--danger);margin-top:2px}
+.notice b{font-weight:600}
+.notice .btn{margin-top:12px;padding-inline:16px}
+.review{padding-bottom:16px}
+
+.pay-bar{position:sticky;bottom:0;z-index:var(--z-sticky);margin-inline:-16px;padding:12px 16px max(12px,env(safe-area-inset-bottom));background:var(--bg);box-shadow:var(--bar-shadow)}
+.pay-row{display:flex;align-items:center;gap:16px}
+.pay-total{line-height:1.3;font-size:.875rem;color:var(--text-muted)}
+.pay-total b{display:block;font-size:1.125rem;font-weight:600;color:var(--text)}
+.pay-row .btn{flex:1;min-width:0}
+.pay-msg{margin-bottom:8px}
+.wait{margin-top:8px}
+.policy{padding-top:16px}
+.policy summary,.demo summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.875rem;font-weight:500;border-radius:var(--radius-s);list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary svg{transform:rotate(180deg)}
+.policy ul{display:grid;gap:8px;padding-block:4px 8px}
+form.busy .group,.busy-aside .summary-body{opacity:.6}
+
+/* Empty and confirmation */
+.empty{max-width:400px;margin:64px auto;text-align:center;display:grid;gap:8px;justify-items:center}
+.empty .bag{width:64px;height:80px;margin-bottom:8px;filter:grayscale(1);opacity:.6}
+.empty .btn{margin-top:16px}
+.done{max-width:640px;margin:24px auto 0;display:grid;gap:24px}
+.done h1:focus{outline:none}
+.done-head{display:grid;gap:8px}
+.done-head>svg{color:var(--success);margin-bottom:4px}
+.next{padding:16px;border-radius:var(--radius-l);background:var(--accent-subtle);display:grid;gap:4px}
+.next b{font-size:1.125rem;font-weight:600}
+.facts{display:grid;gap:16px}
+.facts dt{font-size:.875rem;color:var(--text-muted)}
+.facts dd{white-space:pre-line}
+.receipt .line{grid-template-columns:40px minmax(0,1fr) auto}
+.receipt .line .bag{width:40px;height:50px}
+.done-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+.footer{padding-block:16px max(24px,env(safe-area-inset-bottom))}
+.demo{border-top:1px solid var(--border);padding-top:8px;color:var(--text-muted)}
+.demo-actions{display:flex;flex-wrap:wrap;gap:8px;padding-block:12px}
+.demo-actions .btn{min-height:44px;padding:8px 12px;font-size:.875rem;font-weight:500;color:var(--text)}
+
+@media (min-width:600px){
+  .facts{grid-template-columns:1fr 1fr}
+  .pay-bar{margin-inline:0;padding-inline:0}
+}
+@media (min-width:900px){
+  .topbar{min-height:64px}
+  .topbar,.page,.footer{padding-inline:32px}
+  .page{padding-top:16px}
+  .checkout{grid-template-columns:minmax(0,560px) minmax(0,384px);justify-content:space-between;align-items:start;gap:24px 48px}
+  .checkout>form{grid-column:1;grid-row:1}
+  .summary{grid-column:2;grid-row:1;margin-top:0}
+  .summary-toggle{display:none}
+  .summary-title{display:block;padding-block:16px}
+  .summary-body{display:block;padding:4px 24px 24px}
+  .review{display:none}
+  form>.head{margin-bottom:24px}
+  .head-mobile{display:none}
+  .pay-bar{position:static;box-shadow:none;border-top:1px solid var(--border);padding-block:24px 0}
+  html{scroll-padding-block:24px}
+}
+@media (max-width:899px){.head-desktop{display:none}}
+@media (min-width:900px) and (min-height:640px){.summary{position:sticky;top:24px}}
+@media (max-width:340px){.stack .bag{width:26px;height:33px}.stack .bag+.bag{margin-inline-start:-16px}.summary-toggle{gap:8px}.line{grid-template-columns:44px minmax(0,1fr) auto}.line .bag{width:44px;height:55px}.pay-row{gap:12px}.pay-row .btn{padding-inline:12px}}
+@media (max-height:460px) and (max-width:899px){.pay-bar{position:static;box-shadow:none;border-top:1px solid var(--border)}html{scroll-padding-bottom:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active{transform:none}.spinner{animation-duration:2.4s}}
+@media (forced-colors:active){.option input[type=radio]:checked{border-color:Highlight}.next,.eta,.summary{border:1px solid}}
+@media print{
+  :root{--bg:#fff;--text:#000;--text-muted:#333;--accent-subtle:#fff;--border:#999;--success:#000}
+  .footer,.done-actions,.lang{display:none!important}
+  .next{border:1px solid #999}.line{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to checkout</a>
+<header class="topbar">
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(28 12 12)" fill="currentColor"/><path d="M15.7 3.8c-5.2 4-1.6 9.2-7.4 16.4" stroke="var(--bg)" stroke-width="1.75" fill="none" stroke-linecap="round"/></svg>
+    <span data-i="brand">Ghaf Coffee</span>
+  </div>
+  <button type="button" class="btn-text lang" id="lang" lang="ar">العربية</button>
+</header>
+
+<main class="page" id="main" tabindex="-1">
+  <noscript><p>This checkout needs JavaScript. Please turn it on and reload the page.</p></noscript>
+
+  <div id="view-checkout">
+    <h1 class="head-mobile" data-i="checkout">Checkout</h1>
+    <div class="checkout">
+      <section class="summary" id="summary" aria-labelledby="sum-title">
+        <button type="button" class="summary-toggle" id="sum-toggle" aria-expanded="false" aria-controls="sum-body">
+          <span class="stack" id="stack" aria-hidden="true"></span>
+          <span class="stack-text"><b id="sum-count"></b><span class="small muted" data-i="editBasket">Edit or add a code</span></span>
+          <b class="num" id="sum-total"></b>
+          <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="summary-body" id="sum-body">
+          <h2 class="summary-title" id="sum-title" data-i="basket">Your basket</h2>
+          <ul id="lines"></ul>
+          <div class="undo" id="undo" hidden><span class="small" id="undo-text"></span><button type="button" class="btn-text" id="undo-btn" data-i="undo">Undo</button></div>
+          <div class="promo" id="promo">
+            <button type="button" class="btn-text" id="promo-open" aria-expanded="false" aria-controls="promo-form" data-i="addCode">Add a discount code</button>
+            <form id="promo-form" novalidate hidden>
+              <div class="field">
+                <label for="code" data-i="code">Discount code</label>
+                <div class="promo-row">
+                  <input class="input ltr" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" maxlength="24" aria-describedby="code-err">
+                  <button class="btn btn-secondary" data-i="apply">Apply</button>
+                </div>
+                <p class="err" id="code-err" hidden></p>
+              </div>
+            </form>
+            <div id="promo-on" hidden>
+              <div class="promo-on"><span class="small"><b class="ltr" id="promo-name"></b> <span id="promo-desc"></span></span><button type="button" class="btn-text" id="promo-remove"><span data-i="remove">Remove</span><span class="sr" data-i="removeCodeSr"> discount code</span></button></div>
+            </div>
+          </div>
+          <dl class="totals" data-totals></dl>
+        </div>
+      </section>
+
+      <form id="form" novalidate aria-labelledby="h-desktop">
+        <h1 class="head head-desktop" id="h-desktop" data-i="checkout">Checkout</h1>
+        <section class="group" aria-labelledby="h-contact">
+          <h2 id="h-contact" data-i="contact">Contact</h2>
+          <div class="field" data-field="name">
+            <label for="name" data-i="name">Full name</label>
+            <input class="input" id="name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" maxlength="80" required>
+          </div>
+          <div class="field" data-field="phone">
+            <label for="phone" data-i="phone">UAE mobile number</label>
+            <div class="phone" dir="ltr"><span class="prefix" aria-hidden="true">+971</span><input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="50 123 4567" maxlength="22" required aria-describedby="phone-hint"></div>
+            <p class="hint" id="phone-hint" data-i="phoneHint">The driver calls or messages this number.</p>
+          </div>
+          <div class="field" data-field="email">
+            <label for="email"><span data-i="email">Email for your receipt</span> <span class="opt" data-i="optional">(optional)</span></label>
+            <input class="input ltr" id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" maxlength="120">
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="h-delivery">
+          <h2 id="h-delivery" data-i="delivery">Delivery address</h2>
+          <div class="field" data-field="emirate">
+            <label for="emirate" data-i="emirate">Emirate</label>
+            <div class="select"><select class="input" id="emirate" name="emirate" autocomplete="address-level1" required></select>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+          </div>
+          <div class="field" data-field="area">
+            <label for="area" data-i="area">Area</label>
+            <input class="input" id="area" name="area" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" maxlength="80" required>
+          </div>
+          <div class="field" data-field="building">
+            <label for="building" data-i="building">Building or villa, and street</label>
+            <input class="input" id="building" name="building" autocomplete="address-line1" autocapitalize="words" enterkeyhint="next" maxlength="120" required>
+          </div>
+          <div class="field" data-field="flat">
+            <label for="flat"><span data-i="flat">Flat or office number</span> <span class="opt" data-i="optional">(optional)</span></label>
+            <input class="input" id="flat" name="flat" autocomplete="address-line2" enterkeyhint="next" maxlength="40">
+          </div>
+          <div class="field" data-field="notes">
+            <label for="notes"><span data-i="notes">Landmark or note for the driver</span> <span class="opt" data-i="optional">(optional)</span></label>
+            <textarea class="input" id="notes" name="notes" rows="2" autocomplete="off" maxlength="200"></textarea>
+          </div>
+          <div class="eta" id="eta" role="status">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 17V6H2v11h2.5M14 9h4l4 4v4h-2.5M9.5 17h5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="17" cy="17.5" r="2.5"/></svg>
+            <div class="small"><b id="eta-main"></b><div class="muted" id="eta-sub"></div></div>
+          </div>
+        </section>
+
+        <section class="group" aria-labelledby="h-pay">
+          <h2 id="h-pay" data-i="payment">Payment</h2>
+          <div class="notice" id="notice" role="alert" tabindex="-1" hidden></div>
+          <div class="options" role="radiogroup" aria-labelledby="h-pay">
+            <div class="option">
+              <label><input type="radio" name="pay" value="card" checked><span><b data-i="card">Card</b><span class="small muted" data-i="cardSub">Visa, Mastercard or American Express</span></span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg></label>
+              <div class="panel" id="card-panel">
+                <div class="field" data-field="number">
+                  <label for="number" data-i="cardNumber">Card number</label>
+                  <div class="card-wrap" dir="ltr"><input class="input" id="number" inputmode="numeric" autocomplete="cc-number" enterkeyhint="next" placeholder="1234 1234 1234 1234" maxlength="28" required><span class="scheme" id="scheme"></span></div>
+                </div>
+                <div class="pair">
+                  <div class="field" data-field="expiry">
+                    <label for="expiry" data-i="expiry">Expiry date</label>
+                    <input class="input ltr" id="expiry" inputmode="numeric" autocomplete="cc-exp" enterkeyhint="next" placeholder="MM / YY" maxlength="9" required>
+                  </div>
+                  <div class="field" data-field="cvc">
+                    <label for="cvc" data-i="cvc">Security code</label>
+                    <input class="input ltr" id="cvc" inputmode="numeric" autocomplete="cc-csc" enterkeyhint="go" placeholder="CVC" maxlength="4" required>
+                  </div>
+                </div>
+                <p class="hint" data-i="cardSafe">Your bank may ask you to approve the payment. We never store your card number.</p>
+              </div>
+            </div>
+            <div class="option">
+              <label><input type="radio" name="pay" value="cod" aria-describedby="cod-sub"><span><b data-i="cod">Cash on delivery</b><span class="small muted" id="cod-sub"></span></span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="review" aria-labelledby="h-review">
+          <h2 id="h-review" data-i="total">Order total</h2>
+          <dl class="totals" data-totals style="border:0;padding-top:12px"></dl>
+        </section>
+
+        <div class="pay-bar">
+          <p class="err pay-msg" id="pay-msg" role="alert" hidden></p>
+          <div class="pay-row">
+            <div class="pay-total"><span data-i="totalShort">Total</span><b class="num" id="bar-total"></b></div>
+            <button class="btn btn-primary" id="submit"><span id="submit-icon" class="spinner" hidden></span><span id="submit-label"></span></button>
+          </div>
+          <p class="small muted wait" id="wait" role="status" hidden></p>
+        </div>
+        <details class="policy">
+          <summary><span data-i="policyTitle">Delivery, returns and your data</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <ul class="small muted"><li id="pol-1"></li><li data-i="pol2">Return unopened bags within 14 days for a refund. If a bag arrives damaged, we replace it.</li><li data-i="pol3">We use your name, number and address only to deliver this order.</li></ul>
+        </details>
+      </form>
+    </div>
+  </div>
+
+  <section class="empty" id="view-empty" hidden>
+    <span id="empty-bag"></span>
+    <h1 tabindex="-1" id="empty-h" data-i="emptyTitle">Your basket is empty</h1>
+    <p class="muted" data-i="emptyText">Your delivery details are still here if you want the beans back.</p>
+    <button type="button" class="btn btn-primary" id="restore" data-i="restore">Put my beans back</button>
+  </section>
+
+  <article class="done" id="view-done" hidden></article>
+</main>
+
+<!-- Demo tools: remove this footer when connecting a real shop. -->
+<footer class="footer">
+  <details class="demo small">
+    <summary><span data-i="demoTitle">Demo shop: no order is sent and no card is charged</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <p data-i="demoText">Fill the form with sample details and a test card, then press Pay now. Discount codes to try: INSTA10, BEANS50, EID25.</p>
+    <div class="demo-actions">
+      <button type="button" class="btn btn-secondary" data-demo="4242424242424242" data-i="demoOk">Card that works</button>
+      <button type="button" class="btn btn-secondary" data-demo="4000000000000002" data-i="demoNo">Card that is declined</button>
+      <button type="button" class="btn btn-secondary" data-demo="4000000000000119" data-i="demoLost">Connection drops while paying</button>
+      <button type="button" class="btn btn-secondary" id="reset" data-i="demoReset">Start again</button>
+    </div>
+  </details>
+</footer>
+<div class="sr" id="live" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- Data. Money is always whole fils (AED 1 = 100). ---------- */
+const RULES = { freeFrom: 20000, deliveryFee: 1500, codFee: 1000, codLimit: 100000, vat: 5, cutoffHour: 14 };
+const PRODUCTS = {
+  guji:  { price: 6800,  stock: 8, art: ['#e2562f', '#fbe3b4', 'sun'],
+    en: ['Ethiopia Guji', '250 g, whole beans'], ar: ['إثيوبيا غوجي', '250 غ، حبوب كاملة'] },
+  huila: { price: 6200,  stock: 5, art: ['#2b4fc0', '#cfe0ff', 'hills'],
+    en: ['Colombia Huila', '250 g, ground for V60'], ar: ['كولومبيا ويلا', '250 غ، مطحون لأداة V60'] },
+  night: { price: 16500, stock: 6, art: ['#1f3a33', '#f2b632', 'drum'],
+    en: ['Night Drive espresso blend', '1 kg, whole beans'], ar: ['خلطة إسبريسو نايت درايف', '1 كغ، حبوب كاملة'] }
+};
+const CODES = {
+  INSTA10: { percent: 10 },
+  BEANS50: { off: 5000, min: 40000 },
+  EID25: { expired: true }
+};
+const EMIRATES = {
+  dubai: ['Dubai', 'دبي', 1], abudhabi: ['Abu Dhabi (including Al Ain)', 'أبوظبي (وتشمل العين)', 2], sharjah: ['Sharjah', 'الشارقة', 1],
+  ajman: ['Ajman', 'عجمان', 1], uaq: ['Umm Al Quwain', 'أم القيوين', 2], rak: ['Ras Al Khaimah', 'رأس الخيمة', 2], fujairah: ['Fujairah', 'الفجيرة', 2]
+};
+
+/* ---------- Words ---------- */
+const STR = {
+en: {
+  skip:'Skip to checkout', brand:'Ghaf Coffee', checkout:'Checkout', basket:'Your basket', editBasket:'Edit or add a code', undo:'Undo',
+  addCode:'Add a discount code', code:'Discount code', apply:'Apply', remove:'Remove', removeCodeSr:' discount code',
+  contact:'Contact', name:'Full name', phone:'UAE mobile number', phoneHint:'The driver calls or messages this number.', email:'Email for your receipt', optional:'(optional)',
+  delivery:'Delivery address', emirate:'Emirate', chooseEmirate:'Choose an emirate', area:'Area', building:'Building or villa, and street', flat:'Flat or office number', notes:'Landmark or note for the driver',
+  payment:'Payment', card:'Card', cardSub:'Visa, Mastercard or American Express', cardNumber:'Card number', expiry:'Expiry date', cvc:'Security code',
+  cardSafe:'Your bank may ask you to approve the payment. We never store your card number.', cod:'Cash on delivery',
+  codSub:'Adds a {fee} cash handling fee', codOver:'Available for orders up to {limit}', codSwitched:'Cash on delivery is only for orders up to {limit}, so payment is set back to card.',
+  total:'Order total', totalShort:'Total', subtotal:'Beans', discount:'Discount ({code})', deliveryRow:'Delivery', free:'Free', codRow:'Cash handling fee', vat:'Includes {vat} VAT',
+  payNow:'Pay now', placeOrder:'Place order', paying:'Paying…', placing:'Placing order…', waitCard:'Waiting for your bank. Keep this page open.', waitCheck:'The connection dropped. Checking whether your order went through…',
+  policyTitle:'Delivery, returns and your data', pol1:'Delivery costs {fee}, and is free from {from} of beans. We deliver Monday to Saturday.', pol2:'Return unopened bags within 14 days for a refund. If a bag arrives damaged, we replace it.', pol3:'We use your name, number and address only to deliver this order.',
+  etaNone:'Delivery anywhere in the UAE', etaNoneSub:'Choose an emirate to see your delivery day.', eta:'Arrives {date}', etaBefore:'If you order by 2 pm today, UAE time.', etaAfter:'Orders after 2 pm leave the next working day.',
+  bags_one:'{n} bag', bags_other:'{n} bags', qty:'Quantity', less:'One less: {name}', more:'One more: {name}', removeItem:'Remove {name}', each:'{price} each',
+  stockMax:'That is all we have in stock.', removed:'{name} removed', updated:'{name}: {n}. Total {total}',
+  codeEmpty:'Enter a code first.', codeUnknown:'We do not know this code. Check the spelling.', codeExpired:'This code has expired.', codeMin:'Needs {min} of beans. Add {more} more to use it.', codePct:'{n}% off your beans', codeOff:'{amount} off your beans', codeOn:'Discount added. Total {total}', codeGone:'Discount removed. Total {total}',
+  eName:'Enter your full name.', ePhone:'Enter your mobile number.', ePhoneBad:'Enter a UAE mobile number, such as 050 123 4567.', eEmail:'Check the email. It should look like name@example.com.', eEmirate:'Choose an emirate.', eArea:'Enter your area, such as Al Barsha.', eBuilding:'Enter the building or villa and the street.',
+  eNumber:'Enter your card number.', eNumberBad:'Check the card number. A digit looks wrong or missing.', eScheme:'We take Visa, Mastercard and American Express.', eExpiry:'Enter the expiry date.', eExpiryBad:'Use month and year, such as 08 / 29.', eExpired:'This card has expired. Use another card.', eCvc:'Enter the security code.', eCvcBad:'Enter the {n}-digit code on your card.',
+  fix_one:'Fix {n} field to continue.', fix_other:'Fix {n} fields to continue.',
+  declinedT:'Your bank declined this card', declined:'You have not been charged. Check the details, use another card, or pay in cash.', useCod:'Pay {total} in cash instead',
+  failedT:'We could not place your order', failed:'You have not been charged and your details are still here. Try again.',
+  unknownT:'We could not confirm your order', unknown:'Your connection dropped before we got an answer. Press the button again to check. You will not be charged twice.',
+  emptyTitle:'Your basket is empty', emptyText:'Your delivery details are still here if you want the beans back.', restore:'Put my beans back',
+  doneTitle:'Thank you, {name}. Your order is placed.', orderNo:'Order {id}', doneCard:'Paid by {scheme} ending {last4}', doneCod:'Please have {total} in cash ready for the driver.', doneUpdate:'The driver will contact you on {phone}.',
+  deliverTo:'Delivering to', payWith:'Payment', codDue:'Cash on delivery, {total} due', copy:'Copy order number', copied:'Copied', copyFail:'Order number: {id}', print:'Print receipt', items:'What you ordered', help:'Need to change something? Email {mail} with your order number.', receiptTo:'Receipt goes to', bagsX:'{n} × {price}',
+  title:'Checkout · Ghaf Coffee', titleDone:'Order placed · Ghaf Coffee',
+  demoTitle:'Demo shop: no order is sent and no card is charged', demoText:'Fill the form with sample details and a test card, then press Pay now. Discount codes to try: INSTA10, BEANS50, EID25.', demoOk:'Card that works', demoNo:'Card that is declined', demoLost:'Connection drops while paying', demoReset:'Start again', demoFilled:'Sample details filled in. Press Pay now.'
+},
+ar: {
+  skip:'الانتقال إلى إتمام الطلب', brand:'قهوة غاف', checkout:'إتمام الطلب', basket:'سلة المشتريات', editBasket:'تعديل أو إضافة رمز', undo:'تراجع',
+  addCode:'إضافة رمز خصم', code:'رمز الخصم', apply:'تطبيق', remove:'إزالة', removeCodeSr:' رمز الخصم',
+  contact:'بيانات التواصل', name:'الاسم الكامل', phone:'رقم الجوال في الإمارات', phoneHint:'سيتواصل السائق عبر هذا الرقم.', email:'البريد الإلكتروني لإرسال الإيصال', optional:'(اختياري)',
+  delivery:'عنوان التوصيل', emirate:'الإمارة', chooseEmirate:'اختيار الإمارة', area:'المنطقة', building:'المبنى أو الفيلا، والشارع', flat:'رقم الشقة أو المكتب', notes:'علامة مميزة أو ملاحظة للسائق',
+  payment:'الدفع', card:'بطاقة', cardSub:'فيزا أو ماستركارد أو أمريكان إكسبريس', cardNumber:'رقم البطاقة', expiry:'تاريخ الانتهاء', cvc:'رمز الأمان',
+  cardSafe:'قد يطلب البنك الموافقة على الدفع. لا نحتفظ برقم البطاقة أبدًا.', cod:'الدفع نقدًا عند الاستلام',
+  codSub:'تضاف رسوم تحصيل نقدي {fee}', codOver:'متاح للطلبات حتى {limit}', codSwitched:'الدفع نقدًا متاح للطلبات حتى {limit} فقط، لذلك أعيد الدفع إلى البطاقة.',
+  total:'إجمالي الطلب', totalShort:'الإجمالي', subtotal:'القهوة', discount:'الخصم ({code})', deliveryRow:'التوصيل', free:'مجاني', codRow:'رسوم التحصيل النقدي', vat:'يشمل ضريبة القيمة المضافة {vat}',
+  payNow:'الدفع الآن', placeOrder:'تأكيد الطلب', paying:'جارٍ الدفع…', placing:'جارٍ تأكيد الطلب…', waitCard:'في انتظار رد البنك. يرجى إبقاء هذه الصفحة مفتوحة.', waitCheck:'انقطع الاتصال. جارٍ التحقق من وصول الطلب…',
+  policyTitle:'التوصيل والإرجاع وبياناتك', pol1:'رسوم التوصيل {fee}، والتوصيل مجاني عند شراء قهوة بقيمة {from} أو أكثر. التوصيل من الاثنين إلى السبت.', pol2:'يمكن إرجاع الأكياس غير المفتوحة خلال 14 يومًا واسترداد المبلغ. وإذا وصل كيس تالف نستبدله.', pol3:'نستخدم الاسم والرقم والعنوان لتوصيل هذا الطلب فقط.',
+  etaNone:'التوصيل إلى جميع أنحاء الإمارات', etaNoneSub:'يظهر يوم التوصيل بعد اختيار الإمارة.', eta:'الوصول يوم {date}', etaBefore:'عند الطلب قبل الساعة 2 ظهرًا اليوم بتوقيت الإمارات.', etaAfter:'الطلبات بعد الساعة 2 ظهرًا تُشحن في يوم العمل التالي.',
+  bags_one:'كيس واحد', bags_two:'كيسان', bags_few:'{n} أكياس', bags_many:'{n} كيسًا', bags_other:'{n} كيس', qty:'الكمية', less:'تقليل الكمية: {name}', more:'زيادة الكمية: {name}', removeItem:'إزالة {name}', each:'{price} للكيس',
+  stockMax:'هذه كل الكمية المتوفرة لدينا.', removed:'تمت إزالة {name}', updated:'{name}: {n}. الإجمالي {total}',
+  codeEmpty:'يرجى إدخال الرمز أولًا.', codeUnknown:'هذا الرمز غير معروف. يرجى التحقق من كتابته.', codeExpired:'انتهت صلاحية هذا الرمز.', codeMin:'يتطلب قهوة بقيمة {min}. المتبقي {more}.', codePct:'خصم {n}% على القهوة', codeOff:'خصم {amount} على القهوة', codeOn:'أضيف الخصم. الإجمالي {total}', codeGone:'أزيل الخصم. الإجمالي {total}',
+  eName:'يرجى إدخال الاسم الكامل.', ePhone:'يرجى إدخال رقم الجوال.', ePhoneBad:'يرجى إدخال رقم جوال إماراتي، مثل {ex}.', eEmail:'يرجى التحقق من البريد الإلكتروني، مثل {ex}.', eEmirate:'يرجى اختيار الإمارة.', eArea:'يرجى إدخال المنطقة، مثل البرشاء.', eBuilding:'يرجى إدخال المبنى أو الفيلا والشارع.',
+  eNumber:'يرجى إدخال رقم البطاقة.', eNumberBad:'يرجى التحقق من رقم البطاقة، فهناك رقم خاطئ أو ناقص.', eScheme:'نقبل فيزا وماستركارد وأمريكان إكسبريس.', eExpiry:'يرجى إدخال تاريخ الانتهاء.', eExpiryBad:'يرجى إدخال الشهر والسنة، مثل {ex}.', eExpired:'انتهت صلاحية هذه البطاقة. يرجى استخدام بطاقة أخرى.', eCvc:'يرجى إدخال رمز الأمان.', eCvcBad:'يرجى إدخال الرمز المكوّن من {n} أرقام على البطاقة.',
+  fix_one:'يرجى تصحيح حقل واحد للمتابعة.', fix_two:'يرجى تصحيح حقلين للمتابعة.', fix_few:'يرجى تصحيح {n} حقول للمتابعة.', fix_many:'يرجى تصحيح {n} حقلًا للمتابعة.', fix_other:'يرجى تصحيح {n} حقل للمتابعة.',
+  declinedT:'رفض البنك هذه البطاقة', declined:'لم يُخصم أي مبلغ. يمكن التحقق من البيانات أو استخدام بطاقة أخرى أو الدفع نقدًا.', useCod:'دفع {total} نقدًا بدلًا من ذلك',
+  failedT:'تعذر تأكيد الطلب', failed:'لم يُخصم أي مبلغ وبياناتك محفوظة هنا. يرجى المحاولة مرة أخرى.',
+  unknownT:'تعذر التأكد من الطلب', unknown:'انقطع الاتصال قبل وصول الرد. يرجى الضغط على الزر مرة أخرى للتحقق. لن يُخصم المبلغ مرتين.',
+  emptyTitle:'السلة فارغة', emptyText:'بيانات التوصيل ما زالت محفوظة إذا رغبت في استعادة القهوة.', restore:'استعادة القهوة',
+  doneTitle:'شكرًا {name}. تم تأكيد الطلب.', orderNo:'الطلب {id}', doneCard:'تم الدفع ببطاقة {scheme} المنتهية بالأرقام {last4}', doneCod:'يرجى تجهيز {total} نقدًا للسائق.', doneUpdate:'سيتواصل السائق على الرقم {phone}.',
+  deliverTo:'التوصيل إلى', payWith:'الدفع', codDue:'نقدًا عند الاستلام، المستحق {total}', copy:'نسخ رقم الطلب', copied:'تم النسخ', copyFail:'رقم الطلب: {id}', print:'طباعة الإيصال', items:'محتويات الطلب', help:'لتعديل الطلب، يرجى مراسلة {mail} مع ذكر رقم الطلب.', receiptTo:'يُرسل الإيصال إلى', bagsX:'{n} × {price}',
+  title:'إتمام الطلب · قهوة غاف', titleDone:'تم تأكيد الطلب · قهوة غاف',
+  demoTitle:'متجر تجريبي: لا يُرسل أي طلب ولا يُخصم أي مبلغ', demoText:'يمكن ملء النموذج ببيانات تجريبية ثم الضغط على «الدفع الآن». رموز للتجربة: INSTA10 وBEANS50 وEID25.', demoOk:'بطاقة ناجحة', demoNo:'بطاقة مرفوضة', demoLost:'انقطاع الاتصال أثناء الدفع', demoReset:'البدء من جديد', demoFilled:'تم ملء البيانات التجريبية.'
+}};
+const EXAMPLES = { ePhoneBad:'050 123 4567', eEmail:'name@example.com', eExpiryBad:'08 / 29' };
+const SCHEMES = { visa:['Visa','فيزا'], mc:['Mastercard','ماستركارد'], amex:['Amex','أمريكان إكسبريس'] };
+
+/* ---------- State ---------- */
+const KEY = 'ghaf-checkout-v1';
+const store = {   // Instagram's browser reloads easily, so the draft survives. Card details are never saved.
+  get() { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { return {}; } },
+  set(v) { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch { /* Storage blocked: page still works, only the draft is not kept. */ } },
+  clear() { try { sessionStorage.removeItem(KEY); } catch { /* nothing was stored */ } }
+};
+const START = [{ id:'guji', qty:1 }, { id:'huila', qty:1 }, { id:'night', qty:1 }];
+const FIELDS = ['name','phone','email','emirate','area','building','flat','notes'];
+const CARD = ['number','expiry','cvc'];
+const saved = store.get();
+const S = {
+  lang: saved.lang === 'ar' ? 'ar' : 'en',
+  basket: Array.isArray(saved.basket) ? saved.basket.filter(l => PRODUCTS[l.id]).map(l => ({ id:l.id, qty:clamp(l.qty|0, 1, PRODUCTS[l.id].stock) })) : START.map(l => ({ ...l })),
+  removed: null, code: CODES[saved.code] ? saved.code : '', codeErr: '', errs: {}, busy: '', notice: '', codSwitched: false,
+  order: saved.order || null, key: newKey()
+};
+function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+function newKey() { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+function save() {
+  const draft = {}; FIELDS.forEach(f => draft[f] = $('#' + f).value);
+  store.set({ lang:S.lang, basket:S.basket, code:S.code, draft, pay:pay(), order:S.order });
+}
+const pay = () => $('input[name=pay]:checked').value;
+
+/* ---------- Formatting ---------- */
+const iso = v => S.lang === 'ar' || /[\u0600-\u06ff]/.test(v) ? '\u2068' + v + '\u2069' : String(v);   // keeps mixed directions in order
+function t(key, vars) {
+  let s = STR[S.lang][key];
+  if (s === undefined) throw Error('Missing text: ' + key);
+  return s.replace(/\{(\w+)\}/g, (_, k) => iso(vars[k]));
+}
+const plural = (key, n) => t(key + '_' + new Intl.PluralRules(S.lang).select(n), { n });
+const decimals = new Intl.NumberFormat('en', { minimumFractionDigits:2, maximumFractionDigits:2 });
+function money(fils) {
+  const n = (fils < 0 ? '\u2212' : '') + decimals.format(Math.abs(fils) / 100);
+  return S.lang === 'ar' ? '\u2067\u2066' + n + '\u2069\u00a0د.إ\u2069' : (fils < 0 ? '\u2212' : '') + 'AED\u00a0' + decimals.format(Math.abs(fils) / 100);
+}
+const emirateName = id => EMIRATES[id][S.lang === 'ar' ? 1 : 0].replace(/ \(.*/, '');
+const product = id => ({ name: PRODUCTS[id][S.lang][0], meta: PRODUCTS[id][S.lang][1] });
+const schemeName = s => SCHEMES[s][S.lang === 'ar' ? 1 : 0];
+const longDate = d => new Intl.DateTimeFormat(S.lang === 'ar' ? 'ar-AE' : 'en-GB', { weekday:'long', day:'numeric', month:'long', timeZone:'UTC', numberingSystem:'latn' }).format(new Date(d + 'T00:00Z'));
+const latin = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6f0).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+const digits = s => latin(s).replace(/\D/g, '');
+const phoneLocal = v => digits(v).replace(/^00/, '').replace(/^971/, '').replace(/^0/, '');
+const phoneShow = p => p.replace(/^(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3');
+
+/* ---------- One price function, used by the page and by the pretend server ---------- */
+function quote(basket, code, method) {
+  const sub = basket.reduce((a, l) => a + PRODUCTS[l.id].price * l.qty, 0);
+  const c = CODES[code];
+  const short = c && c.min && sub < c.min ? c.min - sub : 0;
+  const discount = !c || c.expired || short ? 0 : c.percent ? Math.round(sub * c.percent / 100) : Math.min(c.off, sub);
+  const delivery = sub >= RULES.freeFrom ? 0 : RULES.deliveryFee;   // measured before the discount, so a code never costs free delivery
+  const codTotal = sub - discount + delivery + RULES.codFee;
+  const fee = method === 'cod' ? RULES.codFee : 0;
+  const total = sub - discount + delivery + fee;
+  return { sub, discount, delivery, fee, total, short, codTotal, codOk: codTotal <= RULES.codLimit, vat: Math.round(total * RULES.vat / (100 + RULES.vat)) };
+}
+/* Delivery day in UAE time: 2 pm cut-off, no departures or arrivals on Sunday. */
+function arrival(emirate, now = new Date()) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en', { timeZone:'Asia/Dubai', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', hourCycle:'h23' }).formatToParts(now).map(x => [x.type, x.value]));
+  const d = new Date(Date.UTC(p.year, p.month - 1, p.day));
+  const working = () => d.getUTCDay() !== 0;
+  const before = +p.hour < RULES.cutoffHour && working();
+  const step = () => { do d.setUTCDate(d.getUTCDate() + 1); while (!working()); };
+  if (!before) step();
+  for (let i = 0; i < EMIRATES[emirate][2]; i++) step();
+  return { date: d.toISOString().slice(0, 10), before };
+}
+
+/* ---------- Pretend server. Same key twice gives the same order, never a second charge. ---------- */
+const server = (() => {
+  const orders = new Map(); let next = 10482;
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  return {
+    async place(req) {
+      await wait(req.method === 'card' ? 1600 : 900);
+      if (orders.has(req.key)) return { ok:true, order:orders.get(req.key) };
+      const q = quote(req.basket, req.code, req.method);
+      if (q.total !== req.total || (req.method === 'cod' && !q.codOk)) return { ok:false, reason:'failed' };
+      if (req.card === '4000000000000002') return { ok:false, reason:'declined' };
+      const order = { id:'GH-' + next++, basket:req.basket, code:req.code, method:req.method, quote:q, to:req.to, arrives:arrival(req.to.emirate).date, scheme:req.scheme, last4:req.card ? req.card.slice(-4) : '' };
+      orders.set(req.key, order);
+      if (req.card === '4000000000000119') throw Error('connection lost');   // charged, but the reply never arrives
+      return { ok:true, order };
+    },
+    async find(key) { await wait(1600); return orders.get(key) || null; }
+  };
+})();
+
+/* ---------- Drawing ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+function bag(id) {
+  const [c, l, art] = PRODUCTS[id].art;
+  const pic = {
+    sun: `<circle cx="28" cy="43" r="8" fill="${c}"/><path d="M14 56h28" stroke="${c}" stroke-width="2"/>`,
+    hills: `<path d="M13 56l10-17 7 10 5-7 8 14z" fill="${c}"/>`,
+    drum: `<circle cx="28" cy="46" r="10" fill="none" stroke="${c}" stroke-width="3"/><circle cx="28" cy="46" r="3.5" fill="${c}"/>`
+  }[art];
+  return `<svg class="bag" viewBox="0 0 56 70" aria-hidden="true"><path d="M7 3h42l1 9 3 50q0 5-5 5H8q-5 0-5-5l3-50z" fill="${c}" stroke="var(--surface-sunken)" stroke-width="1.5"/><path d="M7 3h42l1 9H6z" fill="#000" opacity=".2"/><circle cx="28" cy="20" r="2" fill="#000" opacity=".3"/><rect x="11" y="28" width="34" height="32" rx="2" fill="${l}"/>${pic}</svg>`;
+}
+const ICON_ERR = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6M12 16.5v.01"/></svg>';
+function totalsHTML(q, code) {
+  const row = (k, v) => `<div><dt>${k}</dt><dd class="num">${v}</dd></div>`;
+  return row(t('subtotal'), money(q.sub)) +
+    (q.discount ? row(t('discount', { code }), money(-q.discount)) : '') +
+    row(t('deliveryRow'), q.delivery ? money(q.delivery) : t('free')) +
+    (q.fee ? row(t('codRow'), money(q.fee)) : '') +
+    `<div class="grand"><dt>${t('totalShort')}<small>${t('vat', { vat:money(q.vat) })}</small></dt><dd class="num">${money(q.total)}</dd></div>`;
+}
+const say = m => { $('#live').textContent = ''; requestAnimationFrame(() => $('#live').textContent = m); };
+
+function render() {
+  const view = S.order ? 'done' : S.basket.length ? 'checkout' : 'empty';
+  ['checkout','empty','done'].forEach(v => $('#view-' + v).hidden = v !== view);
+  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t(S.order ? 'titleDone' : 'title');
+  $('#lang').textContent = S.lang === 'ar' ? 'English' : 'العربية'; $('#lang').lang = S.lang === 'ar' ? 'en' : 'ar';
+  $$('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
+  renderBusy();
+  if (view === 'done') renderDone(); else if (view === 'empty') $('#empty-bag').innerHTML = bag('night'); else renderCheckout();
+}
+function renderCheckout() {
+  let q = quote(S.basket, S.code, pay());
+  if (!q.codOk && pay() === 'cod') { $('input[value=card]').checked = true; S.codSwitched = true; q = quote(S.basket, S.code, 'card'); say(t('codSwitched', { limit:money(RULES.codLimit) })); }
+  if (q.codOk) S.codSwitched = false;
+  const count = S.basket.reduce((a, l) => a + l.qty, 0);
+
+  // Basket. Lines are redrawn, so focus is put back on the same control.
+  const f = document.activeElement?.dataset?.act;
+  $('#stack').innerHTML = S.basket.map(l => bag(l.id)).join('');
+  $('#sum-count').textContent = plural('bags', count);
+  $('#lines').innerHTML = S.basket.map(({ id, qty }) => {
+    const p = product(id), max = PRODUCTS[id].stock;
+    return `<li class="line">${bag(id)}
+      <div><h3 class="line-name" style="font-size:1rem">${p.name}</h3><p class="small muted">${p.meta}</p></div>
+      <div class="line-price num">${money(PRODUCTS[id].price * qty)}</div>
+      <div class="line-actions"><div class="stepper" role="group" aria-label="${esc(t('qty') + ': ' + p.name)}">
+        <button type="button" data-act="less:${id}" aria-label="${esc(t('less', { name:p.name }))}" aria-disabled="${qty === 1}"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <output class="num">${qty}</output>
+        <button type="button" data-act="more:${id}" aria-label="${esc(t('more', { name:p.name }))}" aria-disabled="${qty === max}"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+        <button type="button" class="btn-text" data-act="drop:${id}" aria-label="${esc(t('removeItem', { name:p.name }))}">${t('remove')}</button></div>
+      ${qty === max ? `<p class="line-note small muted">${t('stockMax')}</p>` : qty > 1 ? `<p class="line-note small muted">${t('each', { price:money(PRODUCTS[id].price) })}</p>` : ''}</li>`;
+  }).join('');
+  if (f) $(`[data-act="${f}"]`)?.focus();
+  $('#undo').hidden = !S.removed;
+  if (S.removed) $('#undo-text').textContent = t('removed', { name:product(S.removed.line.id).name });
+
+  // Discount code
+  const c = CODES[S.code];
+  $('#promo-on').hidden = !c; if (c) { $('#promo-open').hidden = true; $('#promo-form').hidden = true; } else $('#promo-open').hidden = !$('#promo-form').hidden;
+  if (c) { $('#promo-name').textContent = S.code; $('#promo-desc').textContent = q.short ? t('codeMin', { min:money(c.min), more:money(q.short) }) : c.percent ? t('codePct', { n:c.percent }) : t('codeOff', { amount:money(c.off) }); }
+  showErr($('#code'), $('#code-err'), S.codeErr && (S.codeErr === 'codeMin' ? t('codeMin', { min:money(CODES.BEANS50.min), more:money(CODES.BEANS50.min - q.sub) }) : t(S.codeErr)));
+
+  // Money
+  $$('[data-totals]').forEach(e => e.innerHTML = totalsHTML(q, S.code));
+  $('#sum-total').textContent = $('#bar-total').textContent = money(q.total);
+  $('#pol-1').textContent = t('pol1', { fee:money(RULES.deliveryFee), from:money(RULES.freeFrom) });
+
+  // Delivery
+  const em = $('#emirate'), chosen = em.value;
+  em.innerHTML = `<option value="">${t('chooseEmirate')}</option>` + Object.keys(EMIRATES).map(k => `<option value="${k}">${EMIRATES[k][S.lang === 'ar' ? 1 : 0]}</option>`).join('');
+  em.value = chosen;
+  renderEta();
+
+  // Payment
+  const cod = $('input[value=cod]'); cod.disabled = !q.codOk;
+  $('#cod-sub').textContent = q.codOk ? t('codSub', { fee:money(RULES.codFee) }) : t(S.codSwitched ? 'codSwitched' : 'codOver', { limit:money(RULES.codLimit) });
+  $('#card-panel').hidden = pay() !== 'card';
+  $$('.field[data-field] .input').forEach(i => { if (S.lang === 'ar' && ['name','area','building','flat','notes'].includes(i.id) && !i.value) i.dir = 'rtl'; else if (['name','area','building','flat','notes'].includes(i.id)) i.dir = i.value ? 'auto' : 'ltr'; });
+  renderErrors(); renderScheme(); renderNotice(q); renderBusy();
+}
+function renderEta() {
+  const v = $('#emirate').value;
+  const a = v && arrival(v);
+  $('#eta-main').textContent = a ? t('eta', { date:longDate(a.date) }) : t('etaNone');
+  $('#eta-sub').textContent = a ? t(a.before ? 'etaBefore' : 'etaAfter') : t('etaNoneSub');
+}
+function renderNotice(q) {
+  const n = $('#notice'); n.hidden = !S.notice;
+  if (!S.notice) { n.innerHTML = ''; return; }
+  n.innerHTML = ICON_ERR.replaceAll('"16"', '"20"') + `<div><b>${t(S.notice + 'T')}</b><p class="small">${t(S.notice)}</p>${S.notice === 'declined' && q.codOk ? `<button type="button" class="btn btn-secondary" id="use-cod">${t('useCod', { total:money(q.codTotal) })}</button>` : ''}</div>`;
+}
+function renderBusy() {
+  const b = !!S.busy, card = pay() === 'card';
+  $('#submit').setAttribute('aria-busy', b); $('#submit-icon').hidden = !b;
+  $('#submit-label').textContent = t(b ? (card ? 'paying' : 'placing') : card ? 'payNow' : 'placeOrder');
+  $('#form').classList.toggle('busy', b); $('.checkout').classList.toggle('busy-aside', b);
+  $$('#form .group').forEach(g => g.inert = b); $('#summary').inert = b; $('#lang').disabled = b; $('.footer').inert = b;
+  $('#wait').hidden = !b || S.busy === 'cod'; $('#wait').textContent = S.busy === 'check' ? t('waitCheck') : S.busy === 'card' ? t('waitCard') : '';
+}
+function renderDone() {
+  const o = S.order, q = o.quote, cod = o.method === 'cod';
+  const place = [[o.to.flat, o.to.building].filter(Boolean).join(S.lang === 'ar' ? '، ' : ', '), o.to.area, emirateName(o.to.emirate)];
+  $('#view-done').innerHTML = `<div class="done-head">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+      <h1 tabindex="-1" id="done-h">${t('doneTitle', { name:esc(o.to.name.split(/\s+/)[0]) })}</h1>
+      <p class="muted">${t('orderNo', { id:`<bdi dir="ltr" class="num">${o.id}</bdi>` })}</p></div>
+    <div class="next"><b>${t('eta', { date:longDate(o.arrives) })}</b><p>${cod ? t('doneCod', { total:money(q.total) }) + ' ' : ''}${t('doneUpdate', { phone:`<bdi dir="ltr" class="num">+971 ${phoneShow(o.to.phone)}</bdi>` })}</p></div>
+    <dl class="facts"><div><dt>${t('deliverTo')}</dt><dd>${[o.to.name, ...place, o.to.notes].filter(Boolean).map(x => `<bdi>${esc(x)}</bdi>`).join('\n')}</dd></div>
+      <div><dt>${t('payWith')}</dt><dd>${cod ? t('codDue', { total:money(q.total) }) : t('doneCard', { scheme:schemeName(o.scheme), last4:o.last4 })}</dd>${o.to.email ? `<dt style="margin-top:16px">${t('receiptTo')}</dt><dd><bdi dir="ltr">${esc(o.to.email)}</bdi></dd>` : ''}</div></dl>
+    <section class="receipt"><h2 style="margin-bottom:12px">${t('items')}</h2><ul>${o.basket.map(l => { const p = product(l.id); return `<li class="line">${bag(l.id)}<div><h3 class="line-name" style="font-size:1rem">${p.name}</h3><p class="small muted">${p.meta}</p><p class="small muted num">${t('bagsX', { n:l.qty, price:money(PRODUCTS[l.id].price) })}</p></div><div class="line-price num">${money(PRODUCTS[l.id].price * l.qty)}</div></li>`; }).join('')}</ul>
+      <dl class="totals">${totalsHTML(q, o.code)}</dl></section>
+    <div class="done-actions"><button type="button" class="btn btn-secondary" id="copy">${t('copy')}</button><button type="button" class="btn btn-secondary" id="print">${t('print')}</button></div>
+    <p class="small muted">${t('help', { mail:'<bdi dir="ltr">help@ghafcoffee.example</bdi>' })}</p>`;
+}
+
+/* ---------- Checks ---------- */
+function scheme(n) { return /^4/.test(n) ? 'visa' : /^(5[1-5]|222[1-9]|22[3-9]|2[3-6]|27[01]|2720)/.test(n) ? 'mc' : /^3[47]/.test(n) ? 'amex' : ''; }
+function luhn(n) { let s = 0; [...n].reverse().forEach((d, i) => { d = +d; if (i % 2) { d *= 2; if (d > 9) d -= 9; } s += d; }); return s % 10 === 0; }
+function parseExpiry(v) {
+  const m = latin(v).trim().match(/^(\d{1,2})\s*[\/\-. ]\s*(\d{2}|20\d{2})$/) || latin(v).match(/^(\d{2})(\d{2})$/);
+  if (!m || +m[1] < 1 || +m[1] > 12) return null;
+  return { m:+m[1], y:2000 + (+m[2] % 100) };
+}
+const need = k => v => v.trim() ? '' : k;
+const CHECK = {
+  name: need('eName'), area: need('eArea'), building: need('eBuilding'), emirate: need('eEmirate'), flat: () => '', notes: () => '',
+  phone: v => !v.trim() ? 'ePhone' : /^5\d{8}$/.test(phoneLocal(v)) ? '' : 'ePhoneBad',
+  email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v.trim()) ? '' : 'eEmail',
+  number: v => { const n = digits(v), s = scheme(n); return !n ? 'eNumber' : !s ? 'eScheme' : (s === 'amex' ? n.length === 15 : s === 'mc' ? n.length === 16 : [13,16,19].includes(n.length)) && luhn(n) ? '' : 'eNumberBad'; },
+  expiry: v => { if (!v.trim()) return 'eExpiry'; const e = parseExpiry(v); if (!e) return 'eExpiryBad'; const now = new Date(); return e.y * 12 + e.m < now.getFullYear() * 12 + now.getMonth() + 1 ? 'eExpired' : e.y > now.getFullYear() + 20 ? 'eExpiryBad' : ''; },
+  cvc: v => { const n = digits(v); return !n ? 'eCvc' : n.length === cvcLen() ? '' : 'eCvcBad'; }
+};
+const cvcLen = () => scheme(digits($('#number').value)) === 'amex' ? 4 : 3;
+const active = () => [...FIELDS, ...(pay() === 'card' ? CARD : [])];
+function showErr(input, box, text) {
+  if (text) { input.setAttribute('aria-invalid', 'true'); box.innerHTML = ICON_ERR + `<span>${esc(text)}</span>`; box.hidden = false; }
+  else { input.removeAttribute('aria-invalid'); box.hidden = true; box.textContent = ''; }
+}
+$$('[data-field]').forEach(w => {   // one error slot per field, linked to its input
+  const id = w.dataset.field, p = document.createElement('p'), i = $('#' + id);
+  p.className = 'err'; p.id = id + '-err'; p.hidden = true; w.append(p);
+  i.setAttribute('aria-describedby', [i.getAttribute('aria-describedby'), p.id].filter(Boolean).join(' '));
+});
+function renderErrors() {
+  [...FIELDS, ...CARD].forEach(f => { const k = S.errs[f]; showErr($('#' + f), $('#' + f + '-err'), k && t(k, { n:cvcLen(), ex:EXAMPLES[k] })); });
+  const n = active().filter(f => S.errs[f]).length, m = $('#pay-msg');
+  if (!n) S.tried = false;
+  const text = S.tried && n ? plural('fix', n) : '';
+  if (m.textContent !== text) m.innerHTML = text ? ICON_ERR + `<span>${text}</span>` : '';
+  m.hidden = !text;
+}
+function check(f) { S.errs[f] = CHECK[f]($('#' + f).value); }
+function renderScheme() { const s = scheme(digits($('#number').value)); $('#scheme').textContent = s ? schemeName(s) : ''; }
+
+/* ---------- Typing help ---------- */
+function reformat(input, fn) {   // keeps the caret beside the same digit
+  const before = digits(input.value.slice(0, input.selectionStart)).length, atEnd = input.selectionStart === input.value.length, out = fn(input.value);
+  if (out === input.value) return;
+  input.value = out;
+  let pos = out.length, seen = 0; if (!atEnd) for (pos = 0; pos < out.length && seen < before; pos++) if (/\d/.test(out[pos])) seen++;
+  if (document.activeElement === input) input.setSelectionRange(pos, pos);
+}
+const fmtCard = v => { const n = digits(v), a = scheme(n) === 'amex'; return a ? [n.slice(0,4), n.slice(4,10), n.slice(10,15)].filter(Boolean).join(' ') : (n.slice(0,19).match(/.{1,4}/g) || []).join(' '); };
+const fmtExp = v => {
+  v = latin(v); const full = v.match(/^\s*(\d{1,2})\s*[\/\-.]\s*20(\d{2})\s*$/); if (full) return full[1].padStart(2, '0') + ' / ' + full[2];
+  if (/^\d{2}\s*[\/\-.]\s*20\d$/.test(v)) return v;   // halfway through a four-digit year
+  if (/^\d\s*[\/\-.]/.test(v)) v = '0' + v;
+  let n = digits(v).slice(0, 4); if (/^[2-9]/.test(n)) n = ('0' + n).slice(0, 4);
+  return n.length > 2 ? n.slice(0, 2) + ' / ' + n.slice(2) : /^\d{2}\s*[\/\-.]/.test(v) ? n + ' / ' : n;
+};
+
+$('#form').addEventListener('input', e => {
+  const i = e.target, f = i.id;
+  if (i.name === 'pay') return;
+  if (f === 'number') { reformat(i, fmtCard); renderScheme(); if (S.errs.cvc) check('cvc'); }
+  if (f === 'expiry' && !(e.inputType || '').startsWith('delete')) reformat(i, fmtExp);
+  if (f === 'cvc') reformat(i, v => digits(v).slice(0, 4));
+  if (i.dir && ['name','area','building','flat','notes'].includes(f)) i.dir = i.value ? 'auto' : document.documentElement.dir;
+  if (f === 'emirate') { check(f); renderEta(); renderErrors(); }
+  else if (S.errs[f]) { check(f); renderErrors(); }
+  if (S.notice && CARD.includes(f)) { S.notice = ''; renderNotice(); }
+  save();
+});
+$('#form').addEventListener('focusout', e => {
+  const f = e.target.id; if (!CHECK[f] || S.busy) return;
+  if (f === 'phone') { const p = phoneLocal(e.target.value); if (/^5\d{8}$/.test(p)) { e.target.value = phoneShow(p); save(); } }
+  if (e.target.value.trim()) { check(f); renderErrors(); }   // an untouched field is not an error yet
+});
+$('#form').addEventListener('change', e => { if (e.target.name === 'pay') { S.notice = ''; S.codSwitched = false; renderCheckout(); save(); } });
+$('#form').addEventListener('keydown', e => {   // the phone keyboard's Next key moves on instead of submitting
+  if (e.key !== 'Enter' || e.target.getAttribute('enterkeyhint') !== 'next' || !matchMedia('(pointer:coarse)').matches) return;
+  e.preventDefault(); const list = active(); $('#' + list[list.indexOf(e.target.id) + 1])?.focus();
+});
+
+/* ---------- Placing the order ---------- */
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (S.busy || S.order) return;
+  active().forEach(check);
+  const bad = active().filter(f => S.errs[f]);
+  if (bad.length) { S.tried = true; renderErrors(); const i = $('#' + bad[0]); i.focus({ preventScroll:true }); i.closest('.field').scrollIntoView({ block:'center' }); return; }
+  const method = pay(), card = method === 'card' ? digits($('#number').value) : '';
+  const v = f => $('#' + f).value.trim();
+  const req = { key:S.key, basket:S.basket.map(l => ({ ...l })), code:S.code, method, total:quote(S.basket, S.code, method).total, card, scheme:scheme(card),
+    to:{ name:v('name'), phone:phoneLocal(v('phone')), email:v('email'), emirate:v('emirate'), area:v('area'), building:v('building'), flat:v('flat'), notes:v('notes') } };
+  S.busy = method; S.notice = ''; renderNotice(); $('#submit').focus({ preventScroll:true }); renderBusy();
+  let res;
+  try { res = await server.place(req); }
+  catch {   // no answer is not a failure: ask what happened before letting anyone pay again
+    S.busy = 'check'; renderBusy();
+    try { const found = await server.find(req.key); res = found ? { ok:true, order:found } : { ok:false, reason:'failed' }; }
+    catch { res = { ok:false, reason:'unknown' }; }
+  }
+  S.busy = '';
+  if (res.ok) {
+    S.order = res.order; CARD.forEach(f => $('#' + f).value = '');
+    save(); render(); scrollTo(0, 0); $('#done-h').focus({ preventScroll:true });
+  } else {
+    if (res.reason === 'declined') S.key = newKey();   // otherwise keep the key, so a retry can never charge twice
+    S.notice = res.reason;
+    renderCheckout(); $('#notice').scrollIntoView({ block:'center' }); $('#notice').focus({ preventScroll:true });
+  }
+});
+
+/* ---------- Basket ---------- */
+$('#sum-toggle').addEventListener('click', e => { const o = $('#summary').classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); });
+$('#lines').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const [act, id] = b.dataset.act.split(':'), at = S.basket.findIndex(l => l.id === id), line = S.basket[at], name = product(id).name;
+  if (act === 'drop') {
+    S.removed = { line, at }; S.basket.splice(at, 1); save();
+    if (!S.basket.length) { render(); $('#empty-h').focus(); return; }
+    renderCheckout(); $('#undo-btn').focus(); say(t('removed', { name })); return;
+  }
+  const qty = clamp(line.qty + (act === 'more' ? 1 : -1), 1, PRODUCTS[id].stock);
+  if (qty === line.qty) { if (act === 'more') say(t('stockMax')); return; }
+  line.qty = qty; S.removed = null; const was = pay(); renderCheckout(); save();
+  if (was === pay()) say(t('updated', { name, n:qty, total:money(quote(S.basket, S.code, pay()).total) }));
+});
+$('#undo-btn').addEventListener('click', () => {
+  const { line, at } = S.removed; S.basket.splice(at, 0, line); S.removed = null; renderCheckout(); save(); $(`[data-act="drop:${line.id}"]`).focus();
+});
+$('#restore').addEventListener('click', () => { S.basket = START.map(l => ({ ...l })); S.removed = null; save(); render(); scrollTo(0, 0); $('#main').focus({ preventScroll:true }); });
+
+/* ---------- Discount code ---------- */
+$('#promo-open').addEventListener('click', e => { $('#promo-form').hidden = false; e.currentTarget.hidden = true; $('#code').focus(); });
+$('#code').addEventListener('input', () => { if (S.codeErr) { S.codeErr = ''; showErr($('#code'), $('#code-err'), ''); } });
+$('#promo-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const code = latin($('#code').value).replace(/\s/g, '').toUpperCase(), c = Object.hasOwn(CODES, code) && CODES[code];
+  S.codeErr = !code ? 'codeEmpty' : !c ? 'codeUnknown' : c.expired ? 'codeExpired' : quote(S.basket, code, pay()).short ? 'codeMin' : '';
+  if (!S.codeErr) { S.code = code; $('#code').value = ''; }
+  renderCheckout(); save();
+  if (S.codeErr) { $('#code').focus(); say($('#code-err').textContent); } else { $('#promo-remove').focus(); say(t('codeOn', { total:$('#bar-total').textContent })); }
+});
+$('#promo-remove').addEventListener('click', () => { S.code = ''; renderCheckout(); save(); $('#promo-open').focus(); say(t('codeGone', { total:$('#bar-total').textContent })); });
+
+/* ---------- Other actions ---------- */
+document.addEventListener('click', async e => {
+  const id = e.target.closest('button')?.id;
+  if (id === 'use-cod') { $('input[value=cod]').checked = true; S.notice = ''; renderCheckout(); save(); $('input[value=cod]').focus(); }
+  if (id === 'print') print();
+  if (id === 'copy') {
+    const b = e.target.closest('button');
+    try { await navigator.clipboard.writeText(S.order.id); b.textContent = t('copied'); say(t('copied')); }
+    catch { b.textContent = t('copyFail', { id:S.order.id }); }
+    setTimeout(() => { if (b.isConnected) b.textContent = t('copy'); }, 2500);
+  }
+});
+$('#lang').addEventListener('click', () => { S.lang = S.lang === 'ar' ? 'en' : 'ar'; render(); save(); });
+
+/* ---------- Demo tools ---------- */
+$$('[data-demo]').forEach(b => b.addEventListener('click', () => {
+  if (S.order) { S.order = null; S.key = newKey(); }
+  if (!S.basket.length) S.basket = START.map(l => ({ ...l }));
+  const ar = S.lang === 'ar';
+  const v = { name:ar ? 'مريم الهاشمي' : 'Mariam Al Hashimi', phone:'50 123 4567', email:'mariam@example.com', emirate:'dubai', area:ar ? 'البرشاء 1' : 'Al Barsha 1', building:ar ? 'برج النخيل، شارع 34' : 'Palm Heights, Street 34', flat:'1204', notes:'',
+    number:fmtCard(b.dataset.demo), expiry:'08 / ' + String(new Date().getFullYear() + 3).slice(2), cvc:'123' };
+  for (const f in v) $('#' + f).value = v[f];
+  $('input[value=card]').checked = true; S.errs = {}; S.notice = ''; render(); save(); say(t('demoFilled'));
+  $('#submit').scrollIntoView({ block:'center' }); $('#submit').focus({ preventScroll:true });
+}));
+$('#reset').addEventListener('click', () => { store.clear(); $('#form').reset(); Object.assign(S, { basket:START.map(l => ({ ...l })), removed:null, code:'', codeErr:'', errs:{}, notice:'', order:null, key:newKey(), codSwitched:false }); render(); scrollTo(0, 0); $('#main').focus({ preventScroll:true }); });
+
+/* ---------- Start ---------- */
+$('#emirate').innerHTML = Object.keys(EMIRATES).map(k => `<option value="${k}">`).join(''); $('#emirate').value = '';
+if (saved.draft) FIELDS.forEach(f => { if (saved.draft[f]) $('#' + f).value = saved.draft[f]; });
+if (saved.pay === 'cod') $('input[value=cod]').checked = true;
+render();
+})();
+</script>
+</body>
+</html>

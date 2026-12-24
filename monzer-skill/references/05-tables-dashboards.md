@@ -63,6 +63,9 @@ Most business software is a table with rules around it. Treat it as the main pro
 - **DSH-11** Tailor by role: an owner sees money, an operator sees today's queue.
 - **DSH-12** Include a "needs attention" list. It turns looking into doing.
 - **DSH-13** Every figure has a written definition: what is counted, over what period, from which source, and what is left out. Two screens showing the same name show the same number.
+- **DSH-14** A headline measures what it names. Failed is not late, and late is not behind plan. If the next hour looks fine but the day does not, say so.
+- **DSH-15** A cause shown for a problem has a time and expires. "Van broke down" after the van is moving again is false.
+- **DSH-16** A screen left open overnight rolls over to the new day by itself.
 
 ## Chart rules
 
