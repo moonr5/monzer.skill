@@ -3,10 +3,11 @@ export function decimals(currency) {
   if (typeof currency !== 'string' || !/^[A-Za-z]{3}$/.test(currency)) throw new Error(`Not a currency code: ${currency}`);
   const code = currency.toUpperCase();
   if (!Intl.supportedValuesOf('currency').includes(code)) throw new Error(`Unknown currency: ${currency}`);
-  // Three decimals in the ISO list; Intl shows some of them with none (IQD).
-  if (['BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND'].includes(code)) return 3;
-  return new Intl.NumberFormat('en', { style: 'currency', currency: code }).resolvedOptions().maximumFractionDigits;
+  return DECIMALS[code] ?? 2;
 }
+// From ISO 4217, for money that is stored. Intl gives the digits people usually show, which is none for IQD, PKR, HUF and others.
+const DECIMALS = Object.fromEntries([[0, 'BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX UYI VND VUV XAF XOF XPF'], [3, 'BHD IQD JOD KWD LYD OMR TND']]
+  .flatMap(([n, codes]) => codes.split(' ').map((c) => [c, n])));
 
 // A finite number as [integer, power of ten], after removing float noise: 0.1 + 0.2 is read as 0.3.
 function exact(value, name) {

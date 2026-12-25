@@ -88,7 +88,7 @@ State table format:
 - **LOG-55** After fixing a calculation, ask what it already wrote. Existing wrong records need a reviewed one-time repair, dry run first.
 - **LOG-56** Never fill a missing value with an example. `value ?? "Rp 17.000.000"` puts invented facts in front of staff who act on them. Show "Nothing recorded yet". Search every `??`, `||` and default prop for sample names, amounts and dates, then open the screen with a real sparse record. [detail]
 - **LOG-57** A control that looks real must do what it says. Trace every button, toggle, filter and label to a stored change or a changed result. If nothing is behind it, connect it, or remove it and say so. "Coming soon" buttons and settings that only change local state count as broken.
-- **LOG-58** Saved is not sent. When a message is stored but delivery failed or has no route, say it was not delivered, and keep the text.
+- **LOG-58** Saved is not sent. When a message is stored but delivery failed or has no route, say it was not delivered, and keep the text. The same goes for a demo: if sending is only simulated, the page says so, or opens the real WhatsApp or mail app.
 - **LOG-59** An optional step never fails finished work. If decoration, analytics or enrichment breaks after the main result is ready, keep the result, undo only the optional part, and say what was skipped.
 - **LOG-60** After an action succeeds, clear or re-read what led to it. A page that checks a booked slot against its own booking tells the customer their valid booking failed.
 - **LOG-61** Messages written for the user (reminders, emails) are checked against the record's real state. Never "was due" about a date still to come.

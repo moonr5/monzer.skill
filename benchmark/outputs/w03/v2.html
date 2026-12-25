@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:,">
+<title>الطلب الحالي · المندوب</title>
+<style>
+/* الأخضر = الوجهة والفعل الأساسي، الأصفر = كاش فقط، الأحمر = تعذّر التسليم */
+:root{
+  --bg:#F3F5F1; --surface:#FFFFFF; --pressed:#E6EAE3;
+  --text:#141A16; --muted:#4C5750; --border:#D5DBD3; --control:#77837B;
+  --accent:#0A5F3D; --accent-press:#074A2F; --on-accent:#FFFFFF; --accent-text:#0A5F3D;
+  --sign:#0A5F3D; --sign-soft:#D8EBDF; --sign-line:rgba(255,255,255,.55);
+  --cash:#FFD43B; --cash-text:#1D1800;
+  --danger:#AD1F1F; --danger-bg:#FBEAE8;
+  --toast:#141A16; --toast-text:#FFFFFF; --toast-action:#FFD43B;
+  --scrim:rgba(10,16,12,.55);
+  --fs-xs:.8125rem; --fs-sm:.9375rem; --fs-md:1.125rem; --fs-lg:1.375rem; --fs-xl:2rem; --fs-xxl:3rem;
+  --gutter:16px; --tabs:60px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101512; --surface:#1A211D; --pressed:#28312B;
+  --text:#EFF4F0; --muted:#AAB7AF; --border:#323D36; --control:#7E8C84;
+  --accent:#1A7F55; --accent-press:#146443; --accent-text:#7AD3A6;
+  --sign:#0B5638; --sign-soft:#CFE7D9;
+  --cash:#F2C72E;
+  --danger:#FF9D94; --danger-bg:#3A1F1D;
+  --toast:#EFF4F0; --toast-text:#141A16; --toast-action:#0A5F3D;
+  --scrim:rgba(0,0,0,.65);
+}}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"SF Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  font-size:var(--fs-md);line-height:1.6;font-variant-numeric:tabular-nums;
+  -webkit-tap-highlight-color:transparent;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+ul,ol{list-style:none;padding:0}
+svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--text);outline-offset:2px}
+h1:focus,h2:focus{outline:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+bdi,.num{white-space:nowrap}
+
+#app{max-width:480px;margin-inline:auto;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;padding:0 var(--gutter) 16px}
+#offline{background:var(--text);color:var(--bg);font-size:var(--fs-sm);padding:6px var(--gutter);text-align:center}
+
+/* الشريط العلوي */
+.top{display:flex;align-items:center;gap:8px;min-height:52px}
+.top h1{font-size:var(--fs-lg);line-height:1.4}
+.top .count{font-size:var(--fs-sm);color:var(--muted)}
+.top .count b{color:var(--text);font-size:var(--fs-md)}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--border);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:48px;padding-inline-end:12px;font-weight:600}
+
+/* لوحة الوجهة، على شكل لوحة طريق */
+.sign{background:var(--sign);color:#fff;border-radius:14px;padding:5px}
+.sign-in{border:2px solid var(--sign-line);border-radius:9px;padding:10px 14px 14px}
+.sign h1{font-size:var(--fs-xl);line-height:1.4;font-weight:700}
+.sign p{font-size:var(--fs-md);line-height:1.55}
+.sign .mark{color:var(--sign-soft);font-size:var(--fs-sm)}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-top:10px;border-radius:8px;background:#fff;color:#0A5F3D;font-weight:700}
+.go:active{background:#D8EBDF}
+.sign :focus-visible{outline-color:#fff}
+
+.who{padding:12px 0 0}
+.who h2{font-size:var(--fs-lg);line-height:1.45;font-weight:700;overflow-wrap:anywhere}
+.meta{color:var(--muted);font-size:var(--fs-sm)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--control);background:var(--surface);font-weight:600;text-align:center}
+.btn:active{background:var(--pressed)}
+
+.pay{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:8px 14px;border-radius:10px;min-height:52px}
+.pay.cod{background:var(--cash);color:var(--cash-text);border:1px solid transparent}
+.pay.cod b{font-size:1.625rem;line-height:1.4}
+.pay.paid{border:1px solid var(--border);background:var(--surface)}
+.note{margin-top:4px;line-height:1.5}
+.then{display:block;margin-top:12px;padding:12px 0;border-top:1px solid var(--border);color:var(--muted);font-size:var(--fs-sm)}
+.then b{color:var(--text);font-weight:600}
+.state{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--surface);border:1px solid var(--border)}
+.state strong{display:flex;gap:8px;align-items:center}
+.state.ok strong{color:var(--accent-text)}
+.state.bad{background:var(--danger-bg);border-color:transparent}
+.state.bad strong{color:var(--danger)}
+
+/* أسفل الشاشة */
+.dock{position:sticky;bottom:0;z-index:2;background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.acts{display:grid;grid-template-columns:1fr 1.9fr;gap:10px;padding:10px var(--gutter)}
+.acts.one{grid-template-columns:1fr}
+.acts .btn{min-height:62px;line-height:1.35}
+.acts .fail{color:var(--danger);border-color:var(--danger)}
+.acts .done{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:1.1875rem;font-weight:700}
+.acts .done:active{background:var(--accent-press)}
+.acts .done small{display:block;font-size:var(--fs-sm);font-weight:600}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1.4fr;height:var(--tabs)}
+.tabs a{white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:var(--fs-xs);line-height:1.5;color:var(--muted);border-top:3px solid transparent;font-weight:500}
+.acts:not(:empty)+.tabs{border-top:1px solid var(--border)}
+.tabs a[aria-current]{color:var(--accent-text);border-top-color:var(--accent-text);font-weight:700}
+.tabs a:focus-visible{outline-offset:-4px}
+
+/* القوائم */
+.search{position:relative;margin-bottom:12px}
+.search svg{position:absolute;inset-inline-start:12px;top:14px;color:var(--muted);pointer-events:none}
+.field{width:100%;min-height:52px;border:1.5px solid var(--control);border-radius:10px;background:var(--surface);padding:8px 14px}
+.search .field{padding-inline-start:46px}
+.field::placeholder{color:var(--muted);opacity:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--control);border-radius:10px;overflow:hidden;margin-bottom:4px}
+.seg button{min-height:48px;font-weight:600;background:var(--surface)}
+.seg button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.seg button:focus-visible{outline-offset:-5px;outline-color:currentColor}
+.row{display:flex;align-items:center;gap:12px;min-height:76px;padding:10px 0;border-bottom:1px solid var(--border)}
+.row:active{background:var(--pressed)}
+.row .n{flex:none;width:32px;text-align:center;font-weight:700;color:var(--muted)}
+.row .n svg{display:block;margin:auto}
+.row .n.ok{color:var(--accent-text)} .row .n.bad{color:var(--danger)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.row .t span{display:block;font-size:var(--fs-sm);color:var(--muted);line-height:1.5}
+.row .t .why{color:var(--danger)}
+.chip{flex:none;font-size:var(--fs-sm);font-weight:700;padding:3px 9px;border-radius:6px;background:var(--cash);color:var(--cash-text);white-space:nowrap}
+.plain{flex:none;font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}
+.sum{font-weight:700;flex:none;white-space:nowrap}
+
+.cash{background:var(--cash);color:var(--cash-text);border-radius:14px;padding:14px 18px 16px}
+.cash p{font-weight:600}
+.cash .big{font-size:var(--fs-xxl);line-height:1.3;font-weight:700;display:block}
+.cash .big small{font-size:var(--fs-lg)}
+.left{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;font-size:var(--fs-md)}
+.left b{white-space:nowrap}
+.sub{font-size:var(--fs-md);font-weight:700;margin-top:12px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.empty{padding:40px 0;text-align:center}
+.empty h1,.empty h2{font-size:var(--fs-lg);line-height:1.5}
+.empty p{color:var(--muted);margin:4px 0 16px}
+.end h1{font-size:1.75rem;line-height:1.45;margin:16px 0 14px}
+.end .btn{margin-top:12px;justify-content:space-between}
+
+/* الإشعار يغطي الشريط العلوي فقط، فلا يحجب الطلب التالي ولا الأزرار */
+#toast{position:fixed;z-index:5;top:max(4px,env(safe-area-inset-top));inset-inline:0;margin-inline:auto;width:min(464px,calc(100% - 16px));display:flex;align-items:center;gap:8px;background:var(--toast);color:var(--toast-text);border-radius:10px;padding-inline-start:14px;font-size:var(--fs-sm);line-height:1.45;font-weight:600}
+#toast[hidden]{display:none}
+#toast span{flex:1;padding:8px 0}
+#toast button{min-width:76px;min-height:50px;font-weight:700;font-size:var(--fs-md);color:var(--toast-action)}
+#toast button:focus-visible{outline-color:var(--toast-action);outline-offset:-4px}
+
+dialog{border:0;color:var(--text);background:var(--surface);width:100%;max-width:480px;margin:auto auto 0;border-radius:16px 16px 0 0;padding:16px var(--gutter) calc(12px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
+dialog::backdrop{background:var(--scrim)}
+dialog h2{font-size:var(--fs-lg);line-height:1.45}
+dialog .opts{margin:8px 0}
+.opt{display:block;width:100%;min-height:54px;padding:8px 2px;text-align:start;font-weight:600;border-bottom:1px solid var(--border)}
+.opt:active{background:var(--pressed)}
+.opt small{display:block;color:var(--muted);font-weight:400;font-size:var(--fs-sm);line-height:1.4}
+#other{padding:10px 0 12px;border-bottom:1px solid var(--border)}
+#other label{display:block;font-size:var(--fs-sm);font-weight:600;margin-bottom:4px}
+#other .err{color:var(--danger);font-size:var(--fs-sm);font-weight:600}
+#other .btn{width:100%;margin-top:8px;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+dialog .cancel{width:100%;margin-top:12px}
+[hidden]{display:none!important}
+
+@media (prefers-reduced-motion:no-preference){
+  .enter{animation:enter .22s ease-out}
+  dialog[open]{animation:up .2s ease-out}
+  .bar i{transition:width .3s}
+  @keyframes enter{from{transform:translateY(12px)}}
+  @keyframes up{from{transform:translateY(40px)}}
+}
+@media (max-width:359px){.acts{grid-template-columns:1fr 1.6fr;gap:8px}.acts .btn{padding-inline:8px}}
+/* الجوال بالعرض: الارتفاع قليل، فيثبت شريط الأزرار وحده */
+@media (max-height:480px){.dock{position:static}.acts{position:static}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="offline" role="status" hidden></div>
+  <main id="main"></main>
+  <div class="dock">
+    <div class="acts" id="acts"></div>
+    <nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+  </div>
+</div>
+<div id="toast" hidden><span id="toastText"></span><button type="button" data-do="undo">تراجع</button></div>
+<div id="live" class="sr" role="status"></div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <h2 id="sheetTitle" tabindex="-1">سبب تعذّر التسليم</h2>
+  <p class="meta" id="sheetWho"></p>
+  <div class="opts" id="opts"></div>
+  <button type="button" class="btn cancel" data-do="close">إغلاق بدون تسجيل</button>
+</dialog>
+
+<script>
+'use strict';
+/* ───────── البيانات (تجريبية). المبالغ بالهللة. cod = 0 يعني مدفوع مسبقاً ───────── */
+const SEED = [
+ // رقم، الاسم، الحي، العنوان، علامة، خط العرض، خط الطول، المبلغ، القطع، ملاحظة
+ [48201,'هند القحطاني','الصحافة','شارع العليا، عمارة 22، شقة 4','بجانب صيدلية',24.8012,46.6386,12000,1,''],
+ [48202,'ماجد العتيبي','الصحافة','شارع وادي هجر، فيلا 9','',24.8049,46.6331,0,1,''],
+ [48203,'سارة الدوسري','الصحافة','شارع الدلم، عمارة 3، شقة 11','',24.8077,46.6402,34500,2,''],
+ [48204,'فيصل المطيري','الربيع','شارع وادي الثمامة، فيلا 31','',24.7962,46.6570,0,1,''],
+ [48205,'أمل الزهراني','الربيع','شارع سعد بن عبدالرحمن، عمارة 8، شقة 2','خلف محطة الوقود',24.7935,46.6618,8950,1,''],
+ [48206,'ناصر الحربي','الندى','شارع الطريف، فيلا 5','',24.8060,46.6790,21000,1,''],
+ [48207,'ريم الشمري','الندى','شارع وادي العرض، عمارة 17، شقة 6','',24.8103,46.6842,0,3,''],
+ [48208,'خالد الغامدي','الندى','شارع البشائر، فيلا 40','',24.8131,46.6811,16000,1,''],
+ [48209,'لطيفة السبيعي','الياسمين','شارع القادسية، فيلا 12','',24.8215,46.6480,0,1,''],
+ [48210,'نورة العنزي','الياسمين','شارع الأمير محمد بن سعد، عمارة 14، شقة 7','مقابل حديقة الحي',24.8243,46.6455,24500,2,'الجرس لا يعمل، الاتصال عند الوصول.'],
+ [48211,'عبدالرحمن بن عبدالعزيز الشهراني','الياسمين','شارع الشارقة، فيلا 27','الباب الجانبي',24.8268,46.6421,0,1,''],
+ [48212,'مكتب Blue Palm للتصميم','الياسمين','طريق أنس بن مالك، برج 3، الدور 5، مكتب 502','المدخل من المواقف الخلفية',24.8190,46.6397,68000,4,'التسليم للاستقبال، والدوام حتى 5:00\u00A0م.'],
+ [48213,'سعد الرشيدي','النرجس','شارع عبدالله بن جابر، فيلا 8','',24.8402,46.6612,0,1,''],
+ [48214,'منيرة التميمي','النرجس','شارع الجوف، عمارة 6، شقة 15','بجانب مدرسة ابتدائية',24.8437,46.6655,13500,1,''],
+ [48215,'تركي البقمي','النرجس','شارع الأحساء، فيلا 51','',24.8466,46.6690,0,2,'الطرد يُترك عند الحارس إذا لم يرد العميل.'],
+ [48216,'جواهر الحارثي','النرجس','شارع رقم 320، فيلا 19','آخر الشارع يمين',24.8501,46.6644,42000,1,''],
+ [48217,'يوسف الأحمدي','العارض','شارع الأمير سلطان، عمارة 2، شقة 9','',24.8720,46.6240,0,1,''],
+ [48218,'وفاء الخالدي','العارض','شارع نجم الدين، فيلا 33','',24.8755,46.6202,7500,1,''],
+ [48219,'بندر العمري','العارض','شارع العقيق، فيلا 70','مقابل المسجد',24.8791,46.6166,0,1,''],
+ [48220,'أسماء الجهني','القيروان','شارع الأمير فهد، فيلا 4','',24.8510,46.5890,28500,2,''],
+ [48221,'علي عسيري','القيروان','شارع الواحة، عمارة 11، شقة 3','',24.8478,46.5857,0,1,''],
+ [48222,'مها الفيفي','الملقا','شارع الأمير محمد، عمارة 29، شقة 18','المصعد من المدخل الثاني',24.8120,46.6080,19000,1,'العميلة متواجدة بعد 4:00\u00A0م.'],
+ [48223,'حسين اليامي','الملقا','شارع وادي حنيفة، فيلا 16','',24.8088,46.6045,0,1,''],
+ [48224,'دلال الرويلي','حطين','شارع السيل الكبير، فيلا 62','',24.7690,46.6010,31000,1,''],
+ [48225,'عمر باوزير','حطين','شارع أصيلة، عمارة 5، شقة 1','خلف المركز التجاري',24.7655,46.5976,0,1,''],
+];
+const KEY = 'mandoub-day-v1';
+const REASONS = ['العميل لا يرد أو غير موجود','العميل طلب يوماً آخر','العنوان غير صحيح','العميل رفض الاستلام','الطرد تالف أو ناقص'];
+const NO_CASH = 'المبلغ غير متوفر مع العميل';
+
+/* للتجربة فقط: ?day=start | done | empty ، أو ?day=reset للرجوع إلى البداية */
+const demo = new URLSearchParams(location.search).get('day');
+let canSave = true;
+
+/* status: pending → delivered | failed ، وكل منهما يرجع إلى pending بالتراجع */
+function seed(kind){
+  if (kind === 'empty') return [];
+  const done = kind === 'start' ? 0 : kind === 'done' ? SEED.length : 9;
+  return SEED.map((r,i) => {
+    const o = {id:r[0],name:r[1],area:r[2],addr:r[3],mark:r[4],lat:r[5],lng:r[6],cod:r[7],pcs:r[8],note:r[9],
+      phone:'05000001'+String(i+1).padStart(2,'0'),seq:i+1,pos:i+1,status:'pending',at:null,reason:'',later:false};
+    if (i < done){
+      o.at = Date.now() - (done - i) * 17 * 60000;
+      o.status = i === 5 || i === 16 ? 'failed' : 'delivered';
+      if (o.status === 'failed') o.reason = REASONS[0];
+    }
+    return o;
+  });
+}
+function load(){
+  if (demo) return seed(demo);
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.every(o => o && o.id && o.status)) return s; } catch(e){ canSave = false; }
+  return seed();
+}
+let orders = load();
+function save(){
+  if (demo) return;
+  try { localStorage.setItem(KEY, JSON.stringify(orders)); canSave = true; } catch(e){ canSave = false; }
+}
+if (demo === 'reset'){ orders = seed(); try { localStorage.removeItem(KEY); } catch(e){ canSave = false; } }
+
+/* ───────── حسابات من مصدر واحد ───────── */
+const queue = () => orders.filter(o => o.status === 'pending').sort((a,b) => a.pos - b.pos);
+const finished = () => orders.filter(o => o.status !== 'pending').sort((a,b) => b.at - a.at);
+const collected = () => finished().filter(o => o.status === 'delivered' && o.cod);
+const total = list => list.reduce((s,o) => s + o.cod, 0);
+const find = id => orders.find(o => o.id === Number(id));
+
+/* ───────── تنسيق ───────── */
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+/* يبقى الرقم مع كلمته: «شقة 7» لا تنقسم على سطرين */
+const addr = o => esc(o.addr.replace(/ (?=\d)/g,'\u00A0'));
+const amount = h => new Intl.NumberFormat('en-US',{minimumFractionDigits:h % 100 ? 2 : 0,maximumFractionDigits:2}).format(h/100);
+const sar = h => amount(h) + '\u00A0ريال';
+const time = t => new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{hour:'numeric',minute:'2-digit',timeZone:'Asia/Riyadh'}).format(t);
+const count = (n,one,two,few,many) => n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? n+'\u00A0'+few : n+'\u00A0'+many;
+const nOrders = n => n === 0 ? 'لا طلبات' : count(n,'طلب واحد','طلبين','طلبات','طلباً');
+const nPieces = n => count(n,'قطعة واحدة','قطعتين','قطع','قطعة');
+const phoneShow = p => p.slice(0,3)+' '+p.slice(3,6)+' '+p.slice(6);
+const norm = s => String(s).toLowerCase().replace(/[\u064B-\u0652\u0640\u200E\u200F\u2066-\u2069]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[٠-٩]/g,d => d.charCodeAt(0)-0x660);
+
+const I = {
+  nav:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
+  call:'<path d="M5 4h4l1.500 4.500L8 10.200a12 12 0 0 0 5.800 5.800l1.700-2.500L20 15v4a1.500 1.500 0 0 1-1.600 1.500A15.500 15.500 0 0 1 3.500 5.600 1.500 1.500 0 0 1 5 4z"/>',
+  chat:'<path d="M12 3.500a8.500 8.500 0 0 0-7.300 12.800L3.500 20.500l4.300-1.100A8.500 8.500 0 1 0 12 3.500z"/><path d="M8.500 10.500h7M8.500 13.800h4.500"/>',
+  ok:'<path d="M5 12.500l4.500 4.500L19 7.500"/>', bad:'<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>',
+  back:'<path d="M9 5l7 7-7 7"/>', next:'<path d="M15 5l-7 7 7 7"/>',
+  list:'<path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/>',
+  cash:'<rect x="3" y="6.500" width="18" height="11" rx="1.500"/><circle cx="12" cy="12" r="2.500"/><path d="M6.500 12h.01M17.500 12h.01"/>',
+  find:'<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>'
+};
+const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const $ = id => document.getElementById(id);
+
+/* ───────── الروابط الخارجية ───────── */
+const mapUrl = o => `https://www.google.com/maps/dir/?api=1&destination=${o.lat},${o.lng}&travelmode=driving`;
+function waUrl(o){
+  const isNext = queue()[0] === o;
+  let t = `السلام عليكم، معك مندوب التوصيل. ` + (isNext ? `طلبك رقم ${o.id} في الطريق إليك.` : `بخصوص طلبك رقم ${o.id}.`);
+  if (o.status === 'pending' && o.cod) t += ` المبلغ المطلوب عند الاستلام: ${sar(o.cod)} كاش.`;
+  return `https://wa.me/966${o.phone.slice(1)}?text=${encodeURIComponent(t)}`;
+}
+
+/* ───────── الشاشات ───────── */
+let seg = 'todo', query = '';
+
+function stopView(o, isNow){
+  const q = queue(), after = isNow && q[1], n = orders.length;
+  const top = isNow
+    ? `<div class="top"><span class="count">باقي <b>${q.length}</b> من ${n}</span><div class="bar" aria-hidden="true"><i style="width:${(n-q.length)/n*100}%"></i></div></div>`
+    : `<div class="top"><a class="back" href="#/orders" data-do="back">${icon('back')}رجوع</a></div>`;
+  const st = o.status === 'delivered'
+    ? `<div class="state ok"><strong>${icon('ok')}تم التسليم الساعة ${time(o.at)}</strong>${o.cod ? `<p>تم استلام ${sar(o.cod)} كاش</p>` : ''}</div>`
+    : o.status === 'failed'
+    ? `<div class="state bad"><strong>${icon('bad')}تعذّر التسليم الساعة ${time(o.at)}</strong><p>${esc(o.reason)}. الطرد يرجع إلى الفرع.</p></div>` : '';
+  const pay = o.status === 'delivered' ? '' : o.cod
+    ? `<div class="pay cod"><span>المطلوب كاش</span><b class="num">${sar(o.cod)}</b></div>`
+    : `<div class="pay paid"><span>مدفوع مسبقاً، بدون تحصيل</span></div>`;
+  return `${top}<div class="enter">
+    <section class="sign"><div class="sign-in">
+      <h1 tabindex="-1">حي ${esc(o.area)}</h1>
+      <p>${addr(o)}</p>${o.mark ? `<p class="mark">${esc(o.mark)}</p>` : ''}
+      <a class="go" href="${mapUrl(o)}" target="_blank" rel="noopener">${icon('nav')}فتح الخريطة</a>
+    </div></section>
+    ${st}
+    <section class="who">
+      <h2><bdi style="white-space:normal">${esc(o.name)}</bdi></h2>
+      <p class="meta">طلب <bdi>${o.id}</bdi> · ${nPieces(o.pcs)} · <bdi dir="ltr">${phoneShow(o.phone)}</bdi></p>
+      ${o.note ? `<p class="note"><b>ملاحظة:</b> ${esc(o.note)}</p>` : ''}
+      <div class="contact">
+        <a class="btn" href="tel:+966${o.phone.slice(1)}">${icon('call')}اتصال</a>
+        <a class="btn" href="${esc(waUrl(o))}" target="_blank" rel="noopener">${icon('chat')}واتساب</a>
+      </div>
+    </section>
+    ${pay}
+    ${after ? `<a class="then" href="#/o/${after.id}">بعده: <b>حي ${esc(after.area)}</b>، <bdi>${esc(after.name)}</bdi></a>` : ''}
+  </div>`;
+}
+function stopActs(o){
+  if (o.status !== 'pending')
+    return `<button type="button" class="btn" data-do="reopen" data-id="${o.id}">${o.status === 'failed' ? 'إعادة محاولة التسليم' : 'إلغاء تسجيل التسليم'}</button>`;
+  return `<button type="button" class="btn fail" data-do="fail" data-id="${o.id}" aria-haspopup="dialog">تعذّر التسليم</button>
+    <button type="button" class="btn done" data-do="deliver" data-id="${o.id}"><span>تم التسليم${o.cod ? `<small>واستلام ${sar(o.cod)} كاش</small>` : ''}</span></button>`;
+}
+function row(o){
+  const mark = o.status === 'delivered' ? `<span class="n ok">${icon('ok')}</span>` : o.status === 'failed' ? `<span class="n bad">${icon('bad')}</span>` : `<span class="n">${o.seq}</span>`;
+  const line = o.status === 'delivered' ? `<span>تم التسليم ${time(o.at)}</span>`
+    : o.status === 'failed' ? `<span class="why">${esc(o.reason)}</span>` : o.later ? '<span>مؤجّل لآخر المسار</span>' : '';
+  const money = o.status === 'failed' ? '' : !o.cod ? '<span class="plain">مدفوع</span>'
+    : `<span class="${o.status === 'pending' ? 'chip' : 'plain'}">${sar(o.cod)}</span>`;
+  return `<li><a class="row" href="#/o/${o.id}">${mark}<span class="t"><b><bdi style="white-space:normal">${esc(o.name)}</bdi></b><span>حي ${esc(o.area)}، ${addr(o)}</span>${line}</span>${money}</a></li>`;
+}
+function listBody(){
+  const q = norm(query).trim();
+  if (q){
+    const digits = q.replace(/\D/g,'').replace(/^(00)?966/,'0');
+    const hit = [...queue(),...finished()].filter(o => norm([o.name,o.id,'حي '+o.area,o.addr].join(' ')).includes(q) || (digits.length > 3 && /^[\d\s+]+$/.test(q) && o.phone.includes(digits)));
+    return hit.length ? `<h2 class="sr">نتائج البحث</h2><ul>${hit.map(row).join('')}</ul>`
+      : `<div class="empty"><h2>لا يوجد طلب يطابق «${esc(query.trim())}»</h2><p>البحث بالاسم أو الحي أو رقم الطلب أو الجوال</p><button type="button" class="btn" style="margin:auto" data-do="clear">مسح البحث</button></div>`;
+  }
+  const t = queue(), f = finished(), list = seg === 'todo' ? t : f;
+  return `<div class="seg" role="group" aria-label="عرض الطلبات">
+      <button type="button" data-do="seg" data-seg="todo" aria-pressed="${seg==='todo'}">الباقي ${t.length}</button>
+      <button type="button" data-do="seg" data-seg="done" aria-pressed="${seg==='done'}">المنتهي ${f.length}</button></div>` +
+    (list.length ? `<ul>${list.map(row).join('')}</ul>` : `<div class="empty"><h2>${seg==='todo' ? 'لا يوجد طلب باقٍ' : 'لم يُسجَّل أي طلب بعد'}</h2></div>`);
+}
+const ordersView = () => `<div class="top"><h1 tabindex="-1">طلبات اليوم</h1></div>
+  <div class="search">${icon('find')}<input class="field" id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="بحث في الطلبات" placeholder="الاسم أو الحي أو رقم الجوال" value="${esc(query)}"></div>
+  <div id="list">${listBody()}</div>`;
+
+function cashView(){
+  const c = collected(), left = queue().filter(o => o.cod);
+  return `<div class="top"><h1 tabindex="-1">الكاش</h1></div>
+    <section class="cash"><p>الكاش معك الآن</p><span class="big num">${amount(total(c))} <small>ريال</small></span><p>${c.length ? 'من '+nOrders(c.length) : 'لم يُستلم أي مبلغ بعد'}</p></section>
+    ${left.length ? `<p class="left"><span>باقي للتحصيل من ${nOrders(left.length)}</span><b>${sar(total(left))}</b></p>` : `<p class="left"><span>لا يوجد مبلغ باقٍ للتحصيل</span></p>`}
+    ${c.length ? `<h2 class="sub">المبالغ المستلمة</h2><ul>${c.map(o => `<li><a class="row" href="#/o/${o.id}"><span class="t"><b><bdi style="white-space:normal">${esc(o.name)}</bdi></b><span>طلب <bdi>${o.id}</bdi> · ${time(o.at)}</span></span><span class="sum">${sar(o.cod)}</span></a></li>`).join('')}</ul>` : ''}`;
+}
+function endView(){
+  if (!orders.length) return `<div class="empty"><h1 tabindex="-1">لا توجد طلبات لك اليوم</h1><p>تظهر الطلبات هنا بعد إسنادها من الفرع.</p></div>`;
+  const bad = finished().filter(o => o.status === 'failed'), c = collected(), okN = orders.length - bad.length;
+  return `<div class="end"><h1 tabindex="-1">انتهت طلبات اليوم</h1>
+    <section class="cash"><p>الكاش المطلوب تسليمه للفرع</p><span class="big num">${amount(total(c))} <small>ريال</small></span><p>${c.length ? 'من '+nOrders(c.length) : 'لا توجد مبالغ مستلمة'}</p></section>
+    <p class="left"><span>تم التسليم</span><b>${okN} من ${orders.length}</b></p>
+    ${bad.length ? `<h2 class="sub">ترجع إلى الفرع: ${nOrders(bad.length)}</h2><ul>${bad.map(row).join('')}</ul>` : ''}
+    <a class="btn" href="#/cash">تفاصيل الكاش${icon('next')}</a></div>`;
+}
+
+/* ───────── الرسم والتنقل ───────── */
+const scrolls = {};
+let shown = null, deep = false;
+function route(){
+  const h = location.hash, m = h.match(/^#\/o\/(\d+)$/), o = m && find(m[1]);
+  return o ? {name:'order',o} : h === '#/orders' ? {name:'orders'} : h === '#/cash' ? {name:'cash'} : {name:'now'};
+}
+function render(focus){
+  const r = route(), next = queue()[0], key = r.name === 'order' ? 'o'+r.o.id : r.name;
+  const stop = r.name === 'order' ? r.o : r.name === 'now' ? next : null;
+  $('main').innerHTML = stop ? stopView(stop, r.name === 'now') : r.name === 'orders' ? ordersView() : r.name === 'cash' ? cashView() : endView();
+  $('acts').innerHTML = stop ? stopActs(stop) : '';
+  $('acts').hidden = !stop;
+  $('acts').classList.toggle('one', !!stop && stop.status !== 'pending');
+  const tab = (name,href,ic,label) => `<a href="${href}" ${r.name === name || (name === 'orders' && r.name === 'order') ? 'aria-current="page"' : ''}>${icon(ic)}<span>${label}</span></a>`;
+  $('tabs').innerHTML = tab('now','#/','nav','الحالي') + tab('orders','#/orders','list','الطلبات') + tab('cash','#/cash','cash',`الكاش <bdi>${sar(total(collected()))}</bdi>`);
+  document.title = (stop ? `حي ${stop.area}، طلب ${stop.id}` : r.name === 'orders' ? 'الطلبات' : r.name === 'cash' ? 'الكاش' : 'طلبات اليوم') + ' · المندوب';
+  if (key !== shown || focus){
+    const list = r.name === 'orders' || r.name === 'cash';
+    scrollTo(0, list && /^o\d/.test(shown || '') ? scrolls[key] || 0 : 0);
+    if (shown !== null) { const h = $('main').querySelector('h1'); h && h.focus({preventScroll:true}); }
+    shown = key;
+  }
+}
+addEventListener('scroll', () => { if (shown === 'orders' || shown === 'cash') if (route().name === shown) scrolls[shown] = scrollY; }, {passive:true});
+addEventListener('hashchange', () => render());
+function go(hash){
+  deep = false;
+  if ((location.hash || '#/') === hash) return render(true);
+  history.replaceState(null,'',hash); render(true);   /* لا يرجع زر الرجوع إلى طلب انتهى */
+}
+
+/* ───────── تسجيل الطلب ───────── */
+let last = null, lastAt = 0, timer = 0, sheetId = null, otherText = '';
+/* ضغطة مزدوجة على «تم التسليم» يجب ألا تسجّل الطلب التالي */
+const tooSoon = () => Date.now() - lastAt < 900;
+
+function change(o, patch, msg){
+  last = {id:o.id, before:{status:o.status,at:o.at,reason:o.reason,pos:o.pos,later:o.later}};
+  Object.assign(o, patch); lastAt = Date.now(); save();
+  if (navigator.vibrate) navigator.vibrate(30);
+  toast(msg, true);
+}
+function deliver(o){
+  if (!o || o.status !== 'pending' || tooSoon()) return;
+  change(o, {status:'delivered',at:Date.now(),reason:'',later:false}, o.cod ? `تم التسليم إلى ${o.name}، واستلام ${sar(o.cod)}` : `تم التسليم إلى ${o.name}`);
+  go('#/');
+}
+function fail(o, reason){
+  if (!o || o.status !== 'pending') return;
+  change(o, {status:'failed',at:Date.now(),reason,later:false}, `تعذّر التسليم إلى ${o.name}`);
+  closeSheet(() => go('#/'));
+}
+function postpone(o){
+  change(o, {pos:Math.max(...orders.map(x => x.pos))+1,later:true}, `تأجّل طلب ${o.name} لآخر المسار`);
+  closeSheet(() => go('#/'));
+}
+function reopen(o){
+  if (!o || o.status === 'pending' || tooSoon()) return;
+  const cut = o.status === 'delivered' && o.cod;
+  change(o, {status:'pending',at:null,reason:'',later:false}, cut ? `رجع الطلب إلى الباقي، ونقص الكاش ${sar(o.cod)}` : 'رجع الطلب إلى الباقي');
+  render(true);
+}
+function undo(){
+  if (!last) return;
+  const o = find(last.id); Object.assign(o, last.before); last = null; lastAt = Date.now(); save();
+  toast('تم التراجع', false);
+  go(queue()[0] === o ? '#/' : '#/o/'+o.id);
+}
+function toast(msg, canUndo){
+  $('toastText').textContent = msg; $('live').textContent = msg;
+  $('toast').querySelector('button').hidden = !canUndo;
+  $('toast').hidden = false; arm(canUndo ? 7000 : 2500);
+  status();
+}
+function arm(ms){ clearTimeout(timer); timer = setTimeout(() => {
+  if ($('toast').contains(document.activeElement)) return arm(3000);
+  $('toast').hidden = true; }, ms); }
+
+/* ───────── نافذة السبب ───────── */
+function openSheet(o){
+  if (!o || o.status !== 'pending' || tooSoon()) return;
+  if (sheetId !== o.id) otherText = '';
+  sheetId = o.id;
+  $('sheetWho').innerHTML = `<bdi style="white-space:normal">${esc(o.name)}</bdi> · طلب <bdi>${o.id}</bdi>`;
+  const list = o.cod ? [...REASONS.slice(0,4), NO_CASH, REASONS[4]] : REASONS;
+  const canLater = queue().length > 1 && queue().at(-1) !== o;
+  $('opts').innerHTML = (canLater ? `<button type="button" class="opt" data-do="later">تأجيل لآخر المسار<small>يبقى ضمن طلبات اليوم</small></button>` : '') +
+    list.map(r => `<button type="button" class="opt" data-do="reason" data-r="${esc(r)}">${esc(r)}</button>`).join('') +
+    `<button type="button" class="opt" data-do="other" aria-expanded="false" aria-controls="other">سبب آخر</button>
+     <form id="other" hidden novalidate><label for="otherIn">وصف السبب</label>
+     <input class="field" id="otherIn" maxlength="80" autocomplete="off" enterkeyhint="done" aria-describedby="otherErr" value="${esc(otherText)}">
+     <p class="err" id="otherErr" role="alert"></p><button class="btn">تسجيل تعذّر التسليم</button></form>`;
+  $('sheet').showModal(); $('sheet').scrollTop = 0; $('sheetTitle').focus();
+  history.pushState({sheet:1},'');            /* زر الرجوع في الجوال يغلق النافذة */
+}
+let after = null;
+function closeSheet(then){ after = typeof then === 'function' ? then : null; if ($('sheet').open) $('sheet').close(); }
+$('sheet').addEventListener('close', () => {
+  if (history.state && history.state.sheet) history.back(); else if (after){ const f = after; after = null; f(); }
+  const b = document.querySelector('[data-do=fail]'); if (b) b.focus({preventScroll:true});
+});
+addEventListener('popstate', () => { if ($('sheet').open) $('sheet').close(); else if (after){ const f = after; after = null; f(); } });
+if (history.state && history.state.sheet) history.replaceState(null,'');
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) closeSheet(); });
+$('sheet').addEventListener('input', e => { if (e.target.id === 'otherIn'){ otherText = e.target.value; $('otherErr').textContent = ''; } });
+$('sheet').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = otherText.trim();
+  if (!t){ $('otherErr').textContent = 'اكتب السبب قبل التسجيل.'; $('otherIn').focus(); return; }
+  fail(find(sheetId), t);
+});
+
+/* ───────── الأحداث ───────── */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-do]');
+  if (e.target.closest('a.row,a.then')) deep = true;
+  if (!b) return;
+  const o = b.dataset.id && find(b.dataset.id);
+  switch (b.dataset.do){
+    case 'back': if (deep){ e.preventDefault(); deep = false; history.back(); } break;
+    case 'deliver': deliver(o); break;
+    case 'fail': openSheet(o); break;
+    case 'reopen': reopen(o); break;
+    case 'reason': fail(find(sheetId), b.dataset.r); break;
+    case 'later': postpone(find(sheetId)); break;
+    case 'other': {
+      const open = $('other').hidden;
+      $('other').hidden = !open; b.setAttribute('aria-expanded', open);
+      $('opts').querySelectorAll('.opt').forEach(x => { if (x !== b) x.hidden = open; });
+      if (open) $('otherIn').focus(); break; }
+    case 'close': closeSheet(); break;
+    case 'undo': undo(); break;
+    case 'seg': seg = b.dataset.seg; $('list').innerHTML = listBody(); document.querySelector(`[data-seg=${seg}]`).focus(); break;
+    case 'clear': query = ''; $('q').value = ''; $('list').innerHTML = listBody(); $('q').focus(); break;
+  }
+});
+$('main').addEventListener('input', e => { if (e.target.id === 'q'){ query = e.target.value; $('list').innerHTML = listBody(); } });
+
+function status(){
+  const off = !navigator.onLine, b = $('offline');
+  b.hidden = !off && canSave;
+  b.textContent = !canSave ? 'تعذّر الحفظ على هذا الجوال. لا تغلق الصفحة حتى نهاية اليوم.' : 'لا يوجد إنترنت. التسجيل محفوظ على الجوال.';
+}
+addEventListener('online', status); addEventListener('offline', status);
+addEventListener('storage', e => { if (e.key === KEY && !demo){ orders = load(); render(); } });
+save(); status(); render();
+</script>
+</body>
+</html>

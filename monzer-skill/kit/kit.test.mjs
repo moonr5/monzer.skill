@@ -4,7 +4,7 @@ import * as M from './money.mjs'; import * as D from './dates.mjs'; import * as 
 const line = (o) => ({ quantity: 1, unitPrice: 100, vatRate: 15, ...o });
 test('money', () => {
   a.equal(M.toMinor(1.005, 'SAR'), 101); a.equal(M.toMinor(0.1 + 0.2, 'SAR'), 30); a.equal(M.toMinor(-1.005, 'SAR'), -101);
-  a.equal(M.toMinor(1.2345, 'KWD'), 1235); a.equal(M.toMinor(1000, 'JPY'), 1000); a.equal(M.toMinor(1, 'IQD'), 1000); a.equal(M.toMinor(0, 'sar'), 0); a.equal(M.toMinor(1e9, 'SAR'), 1e11);
+  a.equal(M.toMinor(1.2345, 'KWD'), 1235); a.equal(M.toMinor(1000, 'JPY'), 1000); a.equal(M.toMinor(1, 'IQD'), 1000); a.equal(M.toMinor(9.95, 'PKR'), 995); a.equal(M.toMinor(9.95, 'HUF'), 995); a.equal(M.toMinor(0, 'sar'), 0); a.equal(M.toMinor(1e9, 'SAR'), 1e11);
   for (const x of [NaN, Infinity, '5', null, 1e20]) a.throws(() => M.toMinor(x, 'SAR')); a.throws(() => M.toMinor(1, 'XYZ'));
   a.deepEqual(M.allocate(100, [1, 1, 1]), [34, 33, 33]); a.deepEqual(M.allocate(-100, [1, 1, 1]), [-34, -33, -33]); a.deepEqual(M.allocate(5, [0, 1]), [0, 5]);
   a.equal(M.percentOf(1000, 33.33), 333); a.equal(M.percentOf(429, 15), 64);
@@ -56,7 +56,7 @@ test('gulf', () => {
 });
 test('csv', () => {
   a.deepEqual(C.parseCsv('\uFEFFname;phone\r\n"Ali; ""Abu""\nx";1\r\n\r\nB;2'), [{ row: 1, cells: ['name', 'phone'] }, { row: 2, cells: ['Ali; "Abu"\nx', '1'] }, { row: 4, cells: ['B', '2'] }]);
-  a.deepEqual(C.parseCsv('sep=;\na;b')[0], { row: 2, cells: ['a', 'b'] }); a.deepEqual(C.parseCsv(''), []); a.deepEqual(C.parseCsv('a,b\n , "x" ,').at(-1).cells, ['', 'x', '']); a.throws(() => C.parseCsv('a\n"b'), /row 2/);
+  a.deepEqual(C.parseCsv('sep=;\na;b')[0], { row: 1, cells: ['a', 'b'] }); a.deepEqual(C.parseCsv(''), []); a.deepEqual(C.parseCsv('a,b\n , "x" ,').at(-1).cells, ['', 'x', '']); a.throws(() => C.parseCsv('a\n"b'), /row 2/);
   const out = C.toCsv(['name', 'n'], [['=HYPERLINK("x")', -5], ['سارة, أ', null]]);
   a.equal(out.charCodeAt(0), 0xFEFF); a.ok(!/(^|[\n,])"?=/.test(out)); a.ok(out.includes(',-5\r\n'));
   a.deepEqual(C.parseCsv(out).slice(1).map((r) => r.cells.map(C.fromSafeCell)), [['=HYPERLINK("x")', '-5'], ['سارة, أ', '']]);

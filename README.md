@@ -4,7 +4,7 @@ One skill that makes Claude build and review software with every detail decided:
 
 ## Does it work?
 
-In a blind test on six tasks it had never seen, results made with the skill averaged 34.1 out of 40, against 32.2 without it. It helps most with pages and screens; on small coding tasks plain Claude scored slightly higher. It is a small test, judged by Claude rather than people. [Scores, outputs and limits](benchmark/README.md)
+In a blind test on six tasks it had never seen, results made with the skill averaged 34.1 out of 40, against 32.2 without it. It helps most with pages and screens; on small coding tasks plain Claude scored slightly higher. The current version, with deeper rules and ready-made code, then tied with the one before it on six more tasks: better on pages (33.2 against 32.0), slightly behind on code (29.3 against 30.5). These are small tests, judged by Claude rather than people. [Scores, outputs and limits](benchmark/README.md)
 
 ## Install
 

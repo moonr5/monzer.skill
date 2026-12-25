@@ -2,7 +2,7 @@
 export function parseCsv(input) {
   let s = input.replace(/^\uFEFF/, ''), line = 1, delimiter;
   const sep = /^"?sep=(.)"?\r?\n/i.exec(s);
-  if (sep) { delimiter = sep[1]; s = s.slice(sep[0].length); line = 2; }
+  if (sep) { delimiter = sep[1]; s = s.slice(sep[0].length); } // Excel hides this line, so the next one is row 1
   if (!delimiter) { // the commonest separator outside quotes in the first line
     const head = s.replace(/"(?:[^"]|"")*"/g, '').split(/\r?\n|\r/).find((l) => l.trim()) ?? '';
     delimiter = [',', ';', '\t'].map((d) => [d, head.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
