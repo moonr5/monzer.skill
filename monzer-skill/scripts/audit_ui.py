@@ -82,7 +82,8 @@ def scan(path):
             if os.path.getsize(f) > MAX_BYTES:
                 print(f"skipped (too large): {f}", file=sys.stderr)
                 continue
-            raw = open(f, encoding="utf-8", errors="replace").read()
+            with open(f, encoding="utf-8", errors="replace") as h:
+                raw = h.read()
         except OSError as e:
             print(f"skipped: {f}: {e}", file=sys.stderr)
             continue
@@ -111,7 +112,7 @@ def scan(path):
                         add(rule, sev, f, i, msg, text)
             if re.search(r"outline\s*:\s*(?:none|0)\b|\boutline-none\b", l):
                 outline.append((f, i, l))
-            if re.search(r"@keyframes|\banimation\s*:|\banimate-(?!none)|<motion\.", l):
+            if "@import" not in l and re.search(r"@keyframes|\banimation\s*:|\banimate-(?!none)|<motion\.", l):
                 motion.append((f, i, l))
             for m in SPACE.finditer(l):
                 for v in re.findall(r"(?<![\w.-])(\d+(?:\.\d+)?)px", m.group(1)):
@@ -165,7 +166,7 @@ def scan(path):
                 if body and not (has("aria-label") or has("aria-labelledby") or has("title")):
                     text = re.sub(r"<svg\b.*?</svg>|<[^>]*>", "", body, flags=re.S).strip()
                     if not text and re.search(r"<(?:svg|i\b|img|[A-Z]\w*)", body) \
-                            and not re.search(r"sr-only|alt=|v-text|\bdata-(?:i18n|t)\b", body):
+                            and not re.search(r"sr-only|alt=|v-text|\{\s*\.\.\.|\bdata-(?:i18n|t)\b", body):
                         add("ICO-17", "HIGH", f, ln, "Icon-only button without an accessible name", src[m.start():m.end()])
             elif tag == "html" and not has("lang"):
                 add("I18N-03", "MEDIUM", f, ln, "html has no lang", m.group(0))
