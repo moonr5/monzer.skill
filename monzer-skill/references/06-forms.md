@@ -28,23 +28,23 @@
 - **FRM-05** Mark the minority: "(optional)" if most are required, or the reverse. Be consistent.
 - **FRM-06** Order from easy to sensitive, and group with headings once past about 7 fields.
 - **FRM-07** Good defaults: last used, most common, today, the user's country. Never pre-tick consent.
-- **FRM-08** Validate on blur after the first entry, and re-check on each keystroke only once an error is showing.
+- **FRM-08** Validate on blur after the first entry, and re-check on each keystroke only once an error is showing. [detail]
 - **FRM-09** Do not disable Submit to signal errors. Let them press it, then move focus to the first problem.
 - **FRM-10** Error text sits under the field, says how to fix it, and links with `aria-describedby` and `aria-invalid`.
 - **FRM-11** Long forms also list errors at the top, each linking to its field.
 - **FRM-12** Never clear input after an error, including on server failure.
 - **FRM-13** Map server errors to their field. "Email already registered" belongs at the email, with a sign-in link, unless account privacy requires a neutral reply.
 - **FRM-14** The same rules run on client and server, from one schema where possible. The server decides.
-- **FRM-15** Accept messy input and clean it: spaces, dashes, Arabic-Indic digits (٠١٢٣) and full-width characters.
+- **FRM-15** Accept messy input and clean it: spaces, dashes, Arabic-Indic digits (٠١٢٣) and full-width characters. [detail]
 - **FRM-16** Enter submits a single-line form, Ctrl/Cmd+Enter submits from a text area.
-- **FRM-17** Guard unsaved work on navigation, close and session expiry. Restore drafts.
+- **FRM-17** Guard unsaved work on navigation, close and session expiry. Restore drafts. [detail]
 - **FRM-18** Choose one saving model per screen: autosave with visible status, or explicit Save with a dirty indicator.
 - **FRM-19** Long edit pages keep a sticky save bar that appears when something changed.
 - **FRM-20** Submitting twice creates one record (see LOG-09).
 - **FRM-21** After success, say what happened and what is next, and offer "Add another" where it is common.
 - **FRM-22** Show dependent fields only when relevant. Hidden fields are neither validated nor submitted.
 - **FRM-23** Multi-step: named steps, free movement back, saved progress, a review step before anything irreversible.
-- **FRM-24** Correct `autocomplete`, `inputmode`, `enterkeyhint` and `autocapitalize` on every field.
+- **FRM-24** Correct `autocomplete`, `inputmode`, `enterkeyhint` and `autocapitalize` on every field. [detail]
 - **FRM-25** Read-only looks like text, not like a broken input.
 - **FRM-26** Explain sensitive questions beside the field: "Used only for payroll".
 - **FRM-27** Autofocus the first field only on focused pages, on desktop.

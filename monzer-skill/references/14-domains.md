@@ -1,6 +1,6 @@
 # 14 What each kind of system must have
 
-When asked for one part of these systems, check the related parts. Users expect them, and their absence is what makes a product feel cheap. Build what falls inside the request, and list the rest.
+When asked for one part of these systems, check the related parts. Users expect them, and their absence is what makes a product feel cheap. Build what falls inside the request, and list the rest. For Saudi Arabia or the UAE, also read [17-gulf-business](17-gulf-business.md).
 
 - **DOM-01 CRM** — Leads to contacts to deals; stages with entry rules; one activity timeline of calls, email, chat and notes; next step with a date on every open deal; duplicate detection and merge; ownership and reassignment; lost reasons; forecast by stage; import. *Often missed:* deals with no next step flagged as stale, several contacts per company, and lead source kept to the end.
 - **DOM-02 ERP and accounting** — Double-entry journal behind every document; quote to order to delivery to invoice to payment; partial delivery and payment; purchase matching; stock by location; period closing; tax; multi-currency with rate date. *Often missed:* closed periods reject back-dating, reversals instead of edits, and reports that tie to the ledger.

@@ -1,0 +1,1001 @@
+id	folder	files	in_repo	licence	repository	commit	path
+0001	01-design-system-foundations/0001-design-system	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/design-system/SKILL.md
+0002	01-design-system-foundations/0002-brand-guidelines	2	all	Apache-2.0	anthropics/skills	719bc4d770751e89b8937629f83a2f87bcdef070	skills/brand-guidelines/SKILL.md
+0003	01-design-system-foundations/0003-theme-factory	13	all	Apache-2.0	anthropics/skills	719bc4d770751e89b8937629f83a2f87bcdef070	skills/theme-factory/SKILL.md
+0004	01-design-system-foundations/0004-figma-create-design-system-rules	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/figma-create-design-system-rules/SKILL.md
+0005	01-design-system-foundations/0005-brand-guidelines-anthropic	2	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/brand-guidelines-anthropic/SKILL.md
+0006	01-design-system-foundations/0006-brand-guidelines-community	2	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/brand-guidelines-community/SKILL.md
+0007	01-design-system-foundations/0007-design-how-build-design-system	13	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/design-how-build-design-system/SKILL.md
+0008	01-design-system-foundations/0008-design-how-design-system-boss	6	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/design-how-design-system-boss/SKILL.md
+0009	01-design-system-foundations/0009-design-how-migrate-design-system	10	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/design-how-migrate-design-system/SKILL.md
+0010	01-design-system-foundations/0010-design-theme-guide	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/design-theme-guide/SKILL.md
+0011	01-design-system-foundations/0011-design-system-patterns	5	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/ui-design/skills/design-system-patterns/SKILL.md
+0012	01-design-system-foundations/0012-design-system-starter	6	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/design-system-starter/SKILL.md
+0013	01-design-system-foundations/0013-ui-design-system	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/creative-design/ui-design-system/SKILL.md
+0014	01-design-system-foundations/0014-stitch-manage-design-system	3	all	Apache-2.0	google-labs-code/stitch-skills	5f0a59a4b58fd4e1eac60b95447bfb8005412902	plugins/stitch-design/skills/manage-design-system/SKILL.md
+0015	01-design-system-foundations/0015-maui-theming	2	all	MIT	dotnet/skills	33c0c744b09ba5c8c0f73b0ec12cbedbc8806412	plugins/dotnet-maui/skills/maui-theming/SKILL.md
+0016	01-design-system-foundations/0016-preline-theme-generator	10	all	MIT	htmlstreamofficial/preline	0dfbc35c10360c2608fd134021bc1dbc18d8c8eb	skills/theme-generator/SKILL.md
+0017	01-design-system-foundations/0017-zotero-night-theme-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/tools/document/zotero-night-theme-guide/SKILL.md
+0018	01-design-system-foundations/0018-design-system-builder	5	all	MIT	zebbern/claude-code-guide	b6f73c1a74cfab34ded25451b2e6caf83f3f4e32	skills/design-system-builder/SKILL.md
+0019	01-design-system-foundations/0019-design-tokens	1	all	MIT	plugin87/ux-ui-agent-skills	d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6	.claude/skills/design-tokens/SKILL.md
+0020	01-design-system-foundations/0020-migrate-design-system	1	all	MIT	plugin87/ux-ui-agent-skills	d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6	.claude/skills/migrate-design-system/SKILL.md
+0021	01-design-system-foundations/0021-windsurf-theme-customization	5	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/windsurf-theme-customization/SKILL.md
+0022	01-design-system-foundations/0022-shadcn-theme-default	4	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/shadcn-theme-default/SKILL.md
+0023	01-design-system-foundations/0023-design-system-extract	1	all	MIT	Trystan-SA/product-engineer-skills	5e0534c97f29b82a5e2077000eb1cb8732f03296	skills/design-system-extract/SKILL.md
+0024	01-design-system-foundations/0024-color-palette-generator	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/color-palette-generator/SKILL.md
+0025	01-design-system-foundations/0025-design-system-validator	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/design-system-validator/SKILL.md
+0026	01-design-system-foundations/0026-design-token-transformer	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/design-token-transformer/SKILL.md
+0027	01-design-system-foundations/0027-apply-design-system	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/devault-design/chatgpt-plugin/skills/apply-design-system/SKILL.md
+0028	01-design-system-foundations/0028-remember-design-system	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/sarveshsea/memi/skills/remember-design-system/SKILL.md
+0029	01-design-system-foundations/0029-theme-craft	6	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/danjdewhurst/story-skills/skills/theme-craft/SKILL.md
+0030	01-design-system-foundations/0030-ui-theme-qa	3	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/NotNull92/hera-agent-godot/skills/ui-theme-qa/SKILL.md
+0031	01-design-system-foundations/0031-design-system-audit	1	all	MIT	mohitagw15856/pm-claude-skills	c7ccf0be4c30c9908065e49ea5b3355b68da323e	skills/design-system-audit/SKILL.md
+0032	01-design-system-foundations/0032-design-system-generate	1	all	MIT	mohitagw15856/pm-claude-skills	c7ccf0be4c30c9908065e49ea5b3355b68da323e	skills/design-system-generate/SKILL.md
+0033	01-design-system-foundations/0033-matlab-apply-theme	5	none	not licensed for copying	matlab/matlab-agentic-toolkit	691c1d0ef1e775c114896b70669569426c241bef	skills-catalog/matlab-app-building/matlab-apply-theme/SKILL.md
+0034	01-design-system-foundations/0034-design-system-lead	8	none	not licensed for copying	borghei/Claude-Skills	8af464db1719d78007b18bb60079f805ab857739	product-team/design-system-lead/SKILL.md
+0035	01-design-system-foundations/0035-design-system-compliance	1	all	Apache-2.0	reticlehq/reticle	990d5d50ce4b15a7dc4a63842c557d730db3f70b	skills/design-system-compliance/SKILL.md
+0036	01-design-system-foundations/0036-color-palette	2	all	MIT	jezweb/claude-skills	1260fa7439b36b18dbf16648ccc7fb44783f6c23	plugins/design-assets/skills/color-palette/SKILL.md
+0037	01-design-system-foundations/0037-tailwind-theme-builder	8	all	MIT	jezweb/claude-skills	1260fa7439b36b18dbf16648ccc7fb44783f6c23	plugins/frontend/skills/tailwind-theme-builder/SKILL.md
+0038	01-design-system-foundations/0038-46-brand-guideline	1	all	MIT	minhnv0807/ai-business-skills	4ef06ff9aa8bf5b6d065da9547e486991acab54d	skills/vi/46-brand-guideline/SKILL.md
+0039	01-design-system-foundations/0039-46-brand-guideline-global	1	all	MIT	minhnv0807/ai-business-skills	4ef06ff9aa8bf5b6d065da9547e486991acab54d	skills/en/46-brand-guideline-global/SKILL.md
+0040	01-design-system-foundations/0040-nw-futuristic-color-typography	1	all	MIT	nWave-ai/nWave	1b94bacdc998051679bfb1b26d44f5298be0b7cf	nWave/skills/nw-futuristic-color-typography/SKILL.md
+0041	01-design-system-foundations/0041-theming-components	37	all	MIT	ancoleman/ai-design-components	76551b7b19ebc667764ec75da14990d0aef8b6e5	skills/theming-components/SKILL.md
+0042	01-design-system-foundations/0042-applying-brand-guidelines	5	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/anthropics/applying-brand-guidelines/SKILL.md
+0043	01-design-system-foundations/0043-ckm-design-system	27	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/nextlevelbuilder/ckm-design-system/SKILL.md
+0044	01-design-system-foundations/0044-extract-design-system	4	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/arvindrk/extract-design-system/SKILL.md
+0045	01-design-system-foundations/0045-obsidian-theme-designer	9	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/xiangyusu611/obsidian-theme-designer/SKILL.md
+0046	01-design-system-foundations/0046-omarchy-theming	3	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/bityoungjae/omarchy-theming/SKILL.md
+0047	01-design-system-foundations/0047-theme-handler	3	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/aayushbaniya2006/theme-handler/SKILL.md
+0048	01-design-system-foundations/0048-claude-design-system-architect	1	all	MIT	OneWave-AI/claude-skills	57e9c62bc97c0e941c79811f2a460bcb109bfa72	claude-design-system-architect/SKILL.md
+0049	01-design-system-foundations/0049-color-palette-extractor	4	all	MIT	OneWave-AI/claude-skills	57e9c62bc97c0e941c79811f2a460bcb109bfa72	color-palette-extractor/SKILL.md
+0050	01-design-system-foundations/0050-design-system-generator	4	all	MIT	OneWave-AI/claude-skills	57e9c62bc97c0e941c79811f2a460bcb109bfa72	design-system-generator/SKILL.md
+0051	02-ui-micro-details/0051-ios-icon-gen	3	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/ios-icon-gen/SKILL.md
+0052	02-ui-micro-details/0052-make-interfaces-feel-better	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/make-interfaces-feel-better/SKILL.md
+0053	02-ui-micro-details/0053-impeccable-design-polish	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/impeccable-design-polish/SKILL.md
+0054	02-ui-micro-details/0054-pixelbin-media	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/pixelbin-media/SKILL.md
+0055	02-ui-micro-details/0055-shortpixel-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/shortpixel-automation/SKILL.md
+0056	02-ui-micro-details/0056-time-svg-creator	3	all	MIT	shanraisshan/claude-code-best-practice	dbe0183e0a6aedd34db44ec1bcd9a458644e6b62	agent-teams/.claude/skills/time-svg-creator/SKILL.md
+0057	02-ui-micro-details/0057-weather-svg-creator	3	all	MIT	shanraisshan/claude-code-best-practice	dbe0183e0a6aedd34db44ec1bcd9a458644e6b62	.claude/skills/weather-svg-creator/SKILL.md
+0058	02-ui-micro-details/0058-svg-inline	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/svg-inline/SKILL.md
+0059	02-ui-micro-details/0059-svg-optimization	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/svg-optimization/SKILL.md
+0060	02-ui-micro-details/0060-neuropixels-analysis	19	all	MIT	K-Dense-AI/scientific-agent-skills	e4e38c16181e688f379e7fbe287a9fae882b447d	skills/neuropixels-analysis/SKILL.md
+0061	02-ui-micro-details/0061-nature-polishing	33	all	Apache-2.0	Yuan1z0825/nature-skills	cf5e7ec8c26565bda71cdc1574b93e9022afc990	skills/nature-polishing/SKILL.md
+0062	02-ui-micro-details/0062-better-ui	9	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/better-ui/SKILL.md
+0063	02-ui-micro-details/0063-code-polish	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/code-polish/SKILL.md
+0064	02-ui-micro-details/0064-cross-border-landed-cost-2026	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/cross-border-landed-cost-2026/SKILL.md
+0065	02-ui-micro-details/0065-ffmpeg-screen-recording-zoom-polish	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ffmpeg-screen-recording-zoom-polish/SKILL.md
+0066	02-ui-micro-details/0066-gltf-skin-inverse-bind-alignment-audit	2	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/gltf-skin-inverse-bind-alignment-audit/SKILL.md
+0067	02-ui-micro-details/0067-inline-svg-fragment-ids	2	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/inline-svg-fragment-ids/SKILL.md
+0068	02-ui-micro-details/0068-detecting-shadow-it-cloud-usage	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/detecting-shadow-it-cloud-usage/SKILL.md
+0069	02-ui-micro-details/0069-hunting-for-shadow-copy-deletion	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/hunting-for-shadow-copy-deletion/SKILL.md
+0070	02-ui-micro-details/0070-safety-alignment-constitutional-ai	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/safety-alignment-constitutional-ai/SKILL.md
+0071	02-ui-micro-details/0071-safety-alignment-llamaguard	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/safety-alignment-llamaguard/SKILL.md
+0072	02-ui-micro-details/0072-readme-polish	8	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/readme-polish/SKILL.md
+0073	02-ui-micro-details/0073-strategic-alignment	3	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	c-level-advisor/skills/strategic-alignment/SKILL.md
+0074	02-ui-micro-details/0074-pixel-art	1	all	MIT	wanshuiyin/Auto-claude-code-research-in-sleep	0676e3dcb4aca51869181e518a7294d13e01d270	skills/skills-codex/pixel-art/SKILL.md
+0075	02-ui-micro-details/0075-slides-polish	1	all	MIT	wanshuiyin/Auto-claude-code-research-in-sleep	0676e3dcb4aca51869181e518a7294d13e01d270	skills/skills-codex/slides-polish/SKILL.md
+0076	02-ui-micro-details/0076-openmotion-light-shadow-product	2	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/skills/openmotion-light-shadow-product/SKILL.md
+0077	02-ui-micro-details/0077-openmotion-pixel-art-explainer	2	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/skills/openmotion-pixel-art-explainer/SKILL.md
+0078	02-ui-micro-details/0078-email-draft-polish	1	none	not licensed for copying	composio-community/awesome-codex-skills	0930e1373789d2eda449039f7ac154b33031de89	email-draft-polish/SKILL.md
+0079	02-ui-micro-details/0079-pixelfx	1	all	MIT	patch-gg/pixelfx	5294518ce7c72e48b6100a744596e0acf57f2826	skills/pixelfx/SKILL.md
+0080	02-ui-micro-details/0080-antislop-pixel	12	all	MIT	miqdadbadjuber/anti-slop	0989b09c5a56062991f3e805f66de25aaa4f2859	skills/antislop-pixel/SKILL.md
+0081	02-ui-micro-details/0081-paper-polish	2	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/67-econfin-workflow-toolkit/paper-polish/SKILL.md
+0082	02-ui-micro-details/0082-paper-polish-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/writing/polish/paper-polish-guide/SKILL.md
+0083	02-ui-micro-details/0083-polish-skills	10	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/writing/polish/SKILL.md
+0084	02-ui-micro-details/0084-ssci-polish	4	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/70-ssci-polish/SKILL.md
+0085	02-ui-micro-details/0085-blog-figure-svg	1	all	MIT-0	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/productivity/publishing-skills/skills/blog-figure-svg/SKILL.md
+0086	02-ui-micro-details/0086-macos-app-icon	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/community/swift-ship/skills/macos-app-icon/SKILL.md
+0087	02-ui-micro-details/0087-svg-icon-generator	1	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/18-visual-content/svg-icon-generator/SKILL.md
+0088	02-ui-micro-details/0088-standards-alignment	2	all	MIT	cbrock84/headcount	1c74e5b8a02c1ecc4e082fa18e04611584893e09	verticals/education/skills/education/standards-alignment/SKILL.md
+0089	02-ui-micro-details/0089-pixelclaws	5	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/pixelclaws/SKILL.md
+0090	02-ui-micro-details/0090-skill-listing-polisher	3	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/skill-listing-polisher/SKILL.md
+0091	02-ui-micro-details/0091-rollenwechsel-und-shadow-ai	1	all	Apache-2.0	Klotzkette/claude-fuer-deutsches-recht	c318cf014e318865c8c01b4daa70d27baa67c78b	ki-verordnung-hochrisiko-pruefer/skills/rollenwechsel-und-shadow-ai/SKILL.md
+0092	02-ui-micro-details/0092-highway-alignment-designer	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/science/civil-engineering/skills/highway-alignment-designer/SKILL.md
+0093	02-ui-micro-details/0093-shadow-techniques	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/game-development/skills/shadow-techniques/SKILL.md
+0094	02-ui-micro-details/0094-standards-alignment-mapping	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/social-sciences-humanities/education/skills/standards-alignment-mapping/SKILL.md
+0095	02-ui-micro-details/0095-svg-optimizer	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/svg-optimizer/SKILL.md
+0096	02-ui-micro-details/0096-alignment	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/perception-and-hierarchy-principles/skills/alignment/SKILL.md
+0097	02-ui-micro-details/0097-alignment-text-and-numerics	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/perception-and-hierarchy-principles/skills/alignment-text-and-numerics/SKILL.md
+0098	02-ui-micro-details/0098-microinteraction-polish	2	all	MIT	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/henriquegpb/microkit/skills/microinteraction-polish/SKILL.md
+0099	02-ui-micro-details/0099-raster-logo-svg	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/Pythoughts-labs/designer-skill/skills/raster-logo-svg/SKILL.md
+0100	02-ui-micro-details/0100-rust-game-polish-release	2	all	MIT	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/LVTD-LLC/skills/skills/rust-game-polish-release/SKILL.md
+0101	03-ux-psychology-and-behavior/0101-ui-ux-pro-max	92	all	MIT	nextlevelbuilder/ui-ux-pro-max-skill	8b5fb8cac306bca82d2842e99231f3ff561955ef	.claude/skills/ui-ux-pro-max/SKILL.md
+0102	03-ux-psychology-and-behavior/0102-deep-think-maximum-cognitive-effort-protocol-mq8kvw92	3	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	plugins/community/deep-think-maximum-cognitive-effort-protocol-mq8kvw92/SKILL.md
+0103	03-ux-psychology-and-behavior/0103-swiss-user-research-video-template	4	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/swiss-user-research-video-template/SKILL.md
+0104	03-ux-psychology-and-behavior/0104-ux	7	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/ux/SKILL.md
+0105	03-ux-psychology-and-behavior/0105-ux-audit	33	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/ux-audit/SKILL.md
+0106	03-ux-psychology-and-behavior/0106-anyapp-to-personalagents	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/anyapp-to-personalagents/SKILL.md
+0107	03-ux-psychology-and-behavior/0107-cinematic-ui-ux	19	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/cinematic-ui-ux/SKILL.md
+0108	03-ux-psychology-and-behavior/0108-design-ux	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/design-ux/SKILL.md
+0109	03-ux-psychology-and-behavior/0109-game-ui-ux	4	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/game-ui-ux/SKILL.md
+0110	03-ux-psychology-and-behavior/0110-personal-tool-builder	3	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/personal-tool-builder/SKILL.md
+0111	03-ux-psychology-and-behavior/0111-ppl-personal-crm	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ppl-personal-crm/SKILL.md
+0112	03-ux-psychology-and-behavior/0112-personal-mode	1	all	MIT	Yeachan-Heo/oh-my-claudecode	6c8b573ac5ce7a338b16363cd9d90245138b3f27	skills/personal-mode/SKILL.md
+0113	03-ux-psychology-and-behavior/0113-ux-researcher-designer	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/creative-design/ux-researcher-designer/SKILL.md
+0114	03-ux-psychology-and-behavior/0114-personalized-email	1	all	Apache-2.0	topoteretes/cognee	ca35e580c182882cccd4e315fb6987117e808bbf	.agents/skills/personalized-email/SKILL.md
+0115	03-ux-psychology-and-behavior/0115-persona-content-creator	1	all	Apache-2.0	googleworkspace/cli	a03c82b813732736e64d62910fd98f48b01a40c7	skills/persona-content-creator/SKILL.md
+0116	03-ux-psychology-and-behavior/0116-persona-customer-support	1	all	Apache-2.0	googleworkspace/cli	a03c82b813732736e64d62910fd98f48b01a40c7	skills/persona-customer-support/SKILL.md
+0117	03-ux-psychology-and-behavior/0117-persona-exec-assistant	1	all	Apache-2.0	googleworkspace/cli	a03c82b813732736e64d62910fd98f48b01a40c7	skills/persona-exec-assistant/SKILL.md
+0118	03-ux-psychology-and-behavior/0118-persona-hr-coordinator	1	all	Apache-2.0	googleworkspace/cli	a03c82b813732736e64d62910fd98f48b01a40c7	skills/persona-hr-coordinator/SKILL.md
+0119	03-ux-psychology-and-behavior/0119-persona-it-admin	1	all	Apache-2.0	googleworkspace/cli	a03c82b813732736e64d62910fd98f48b01a40c7	skills/persona-it-admin/SKILL.md
+0120	03-ux-psychology-and-behavior/0120-persona-project-manager	1	all	Apache-2.0	googleworkspace/cli	a03c82b813732736e64d62910fd98f48b01a40c7	skills/persona-project-manager/SKILL.md
+0121	03-ux-psychology-and-behavior/0121-named-persona-adversarial-review	2	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering-team/skills/named-persona-adversarial-review/SKILL.md
+0122	03-ux-psychology-and-behavior/0122-user-personas	1	all	MIT	phuryn/pm-skills	9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef	pm-market-research/skills/user-personas/SKILL.md
+0123	03-ux-psychology-and-behavior/0123-personalize-with-prosocial	1	none	not licensed for copying	cursor/plugins	48669ee2546d78385e7ef9373fa389050f03b910	third_party/prosocial/skills/personalize-with-prosocial/SKILL.md
+0124	03-ux-psychology-and-behavior/0124-cognitive-doc-design	1	all	Apache-2.0	Gentleman-Programming/gentle-ai	f16046745c032d5a72f47ca55f1e217f1c93a31b	skills/cognitive-doc-design/SKILL.md
+0125	03-ux-psychology-and-behavior/0125-lean-ux-canvas	3	none	not licensed for copying	deanpeters/Product-Manager-Skills	222e27f4101d38146583874a92720593679dd809	skills/lean-ux-canvas/SKILL.md
+0126	03-ux-psychology-and-behavior/0126-proto-persona	4	none	not licensed for copying	deanpeters/Product-Manager-Skills	222e27f4101d38146583874a92720593679dd809	skills/proto-persona/SKILL.md
+0127	03-ux-psychology-and-behavior/0127-oiloil-ui-ux-guide	1	all	MIT	davepoon/buildwithclaude	3f05ccaa0873aa4c2955e493e13118eac03eb4df	plugins/all-skills/skills/oiloil-ui-ux-guide/SKILL.md
+0128	03-ux-psychology-and-behavior/0128-persona-collection	7	all	MIT	davepoon/buildwithclaude	3f05ccaa0873aa4c2955e493e13118eac03eb4df	plugins/all-skills/skills/persona-collection/SKILL.md
+0129	03-ux-psychology-and-behavior/0129-hooked-ux	8	all	MIT	wondelai/skills	a060189f9381540537d899f44761ed08e5e7fa53	hooked-ux/SKILL.md
+0130	03-ux-psychology-and-behavior/0130-lean-ux	7	all	MIT	wondelai/skills	a060189f9381540537d899f44761ed08e5e7fa53	lean-ux/SKILL.md
+0131	03-ux-psychology-and-behavior/0131-ux-heuristics	8	all	MIT	wondelai/skills	a060189f9381540537d899f44761ed08e5e7fa53	ux-heuristics/SKILL.md
+0132	03-ux-psychology-and-behavior/0132-gentle-ai-cognitive-doc-design	1	all	Apache-2.0	Gentleman-Programming/gentle-shell	108b79e8395f42af306ca1448c658a9f66017ce0	skills/cognitive-doc-design/SKILL.md
+0133	03-ux-psychology-and-behavior/0133-ux-writing	1	all	MIT	plugin87/ux-ui-agent-skills	d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6	.claude/skills/ux-writing/SKILL.md
+0134	03-ux-psychology-and-behavior/0134-dynamic-content-personalizer	1	all	Apache-2.0	aaron-he-zhu/aaron-marketing-skills	f4400376bba6c097ea095db0fa4268e326802ef6	email/engage/dynamic-content-personalizer/SKILL.md
+0135	03-ux-psychology-and-behavior/0135-blog-persona	2	all	MIT	AgriciDaniel/claude-blog	c513e548d083446c50807536ca6bdf907c127ce1	skills/blog-persona/SKILL.md
+0136	03-ux-psychology-and-behavior/0136-cli-ux-tester	4	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/testing/cli-ux-tester/skills/cli-ux-tester/SKILL.md
+0137	03-ux-psychology-and-behavior/0137-persona-ci-integration	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/persona-ci-integration/SKILL.md
+0138	03-ux-psychology-and-behavior/0138-persona-common-errors	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/persona-common-errors/SKILL.md
+0139	03-ux-psychology-and-behavior/0139-persona-core-workflow-a	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/persona-core-workflow-a/SKILL.md
+0140	03-ux-psychology-and-behavior/0140-persona-core-workflow-b	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/persona-core-workflow-b/SKILL.md
+0141	03-ux-psychology-and-behavior/0141-persona-cost-tuning	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/persona-cost-tuning/SKILL.md
+0142	03-ux-psychology-and-behavior/0142-ux-product-auditor	3	all	MIT	cbrock84/headcount	1c74e5b8a02c1ecc4e082fa18e04611584893e09	claude-directory/headcount-product-technology/skills/ux-product-auditor/SKILL.md
+0143	03-ux-psychology-and-behavior/0143-afrexai-personal-finance	3	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/afrexai-personal-finance/SKILL.md
+0144	03-ux-psychology-and-behavior/0144-agent-chat-ux	16	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/agent-chat-ux-v1-4-0/SKILL.md
+0145	03-ux-psychology-and-behavior/0145-cognitive-forge	6	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/cognitive-forge/SKILL.md
+0146	03-ux-psychology-and-behavior/0146-cs-ux-researcher	1	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/cs-ux-researcher/SKILL.md
+0147	03-ux-psychology-and-behavior/0147-nova-act-usability	18	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/website-usability-test-nova-act/SKILL.md
+0148	03-ux-psychology-and-behavior/0148-open-persona	10	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/open-persona/SKILL.md
+0149	03-ux-psychology-and-behavior/0149-usability-test-plan	1	all	MIT	Trystan-SA/product-engineer-skills	5e0534c97f29b82a5e2077000eb1cb8732f03296	skills/usability-test-plan/SKILL.md
+0150	03-ux-psychology-and-behavior/0150-user-interviews	1	all	MIT	Trystan-SA/product-engineer-skills	5e0534c97f29b82a5e2077000eb1cb8732f03296	skills/user-interviews/SKILL.md
+0151	04-layout-and-information-architecture/0151-wireframe	7	all	MIT	paperclipai/paperclip	8dfbe4ea0363b570ce333726cf26b1f55cee907b	packages/skills-catalog/catalog/bundled/product/wireframe/SKILL.md
+0152	04-layout-and-information-architecture/0152-html-ppt-zhangzara-cobalt-grid	4	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/html-ppt-zhangzara-cobalt-grid/SKILL.md
+0153	04-layout-and-information-architecture/0153-html-ppt-zhangzara-neo-grid-bold	5	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/html-ppt-zhangzara-neo-grid-bold/SKILL.md
+0154	04-layout-and-information-architecture/0154-html-ppt-zhangzara-raw-grid	4	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/html-ppt-zhangzara-raw-grid/SKILL.md
+0155	04-layout-and-information-architecture/0155-video-template-frame-swiss-grid	10	part	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	plugins/_official/video-templates/frame-swiss-grid/SKILL.md
+0156	04-layout-and-information-architecture/0156-wireframe-annotated	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/wireframe-annotated/SKILL.md
+0157	04-layout-and-information-architecture/0157-wireframe-greybox	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/wireframe-greybox/SKILL.md
+0158	04-layout-and-information-architecture/0158-wireframe-portal-title	7	part	Apache-2.0	heygen-com/hyperframes	01f1e42a20b64bc46abca2d28c327c4b74cbfb26	registry/blocks/wireframe-portal-title/SKILL.md
+0159	04-layout-and-information-architecture/0159-breadcrumb-navigation	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/breadcrumb-navigation/SKILL.md
+0160	04-layout-and-information-architecture/0160-css-grid	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/css-grid/SKILL.md
+0161	04-layout-and-information-architecture/0161-cumulative-layout-shift	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/cumulative-layout-shift/SKILL.md
+0162	04-layout-and-information-architecture/0162-heading-hierarchy	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/heading-hierarchy/SKILL.md
+0163	04-layout-and-information-architecture/0163-navigation-landmark	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/navigation-landmark/SKILL.md
+0164	04-layout-and-information-architecture/0164-noindex-in-sitemap	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/noindex-in-sitemap/SKILL.md
+0165	04-layout-and-information-architecture/0165-fix-layout-shift	2	all	MIT	emilkowalski/skills	82d613b20ae1ef6e8c1951232d8f8edabf784f95	skills/fix-layout-shift/SKILL.md
+0166	04-layout-and-information-architecture/0166-avalonia-layout-zafiro	7	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/avalonia-layout-zafiro/SKILL.md
+0167	04-layout-and-information-architecture/0167-better-layout	5	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/better-layout/SKILL.md
+0168	04-layout-and-information-architecture/0168-boring-marketing-landing-page	4	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/boring-marketing-landing-page/SKILL.md
+0169	04-layout-and-information-architecture/0169-gltf-glb-chunk-layout-audit	2	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/gltf-glb-chunk-layout-audit/SKILL.md
+0170	04-layout-and-information-architecture/0170-gltf-node-hierarchy-scene-audit	2	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/gltf-node-hierarchy-scene-audit/SKILL.md
+0171	04-layout-and-information-architecture/0171-greatpages-landing-page	11	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/greatpages-landing-page/SKILL.md
+0172	04-layout-and-information-architecture/0172-competition-firmware-layout	3	all	MIT	zhaoxuya520/reverse-skill	b972ad0e90f26d8f044828f004da22a4a585da12	CTF-Sandbox-Orchestrator/competition-firmware-layout/SKILL.md
+0173	04-layout-and-information-architecture/0173-landing-page-conversion-audit	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/landing-page-conversion-audit/SKILL.md
+0174	04-layout-and-information-architecture/0174-performing-power-grid-cybersecurity-assessment	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/performing-power-grid-cybersecurity-assessment/SKILL.md
+0175	04-layout-and-information-architecture/0175-huashu-pentagram-grid	4	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/design/templates/huashu-pentagram-grid/SKILL.md
+0176	04-layout-and-information-architecture/0176-openmotion-adaptive-layout	2	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/skills/openmotion-adaptive-layout/SKILL.md
+0177	04-layout-and-information-architecture/0177-openmotion-wireframe-style	2	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/skills/openmotion-wireframe-style/SKILL.md
+0178	04-layout-and-information-architecture/0178-webgl-neon-grid	3	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/design/templates/webgl-neon-grid/SKILL.md
+0179	04-layout-and-information-architecture/0179-antislop-layoutmobile	1	all	MIT	miqdadbadjuber/anti-slop	0989b09c5a56062991f3e805f66de25aaa4f2859	skills/antislop-layoutmobile/SKILL.md
+0180	04-layout-and-information-architecture/0180-layout-library-importer	2	none	not licensed for copying	anbeime/skill	e56e109bf5777b48a83c41783a019c539f4e23c3	skills/handraw-style/handraw-style/skills/layout-library-importer/SKILL.md
+0181	04-layout-and-information-architecture/0181-landing-page-audit	1	none	not licensed for copying	Ryze-AI-Adgent/marketing-engineering-skills	07b47516f77d92e174a1069629e15297bdb07b58	skills/landing-page-audit/SKILL.md
+0182	04-layout-and-information-architecture/0182-maui-shell-navigation	2	all	MIT	dotnet/skills	33c0c744b09ba5c8c0f73b0ec12cbedbc8806412	plugins/dotnet-maui/skills/maui-shell-navigation/SKILL.md
+0183	04-layout-and-information-architecture/0183-html-wireframe	2	all	MIT	plannotator/effective-html	5ce160a3e76dc1c0f9301f8a1903704ec607636a	skills/html-wireframe/SKILL.md
+0184	04-layout-and-information-architecture/0184-sitemap-audit	1	all	MIT	nowork-studio/notfair-plugin	9a489f5120dc3f69cde9d2b2c9e5ce9ed1dc4190	skills/sitemap-audit/SKILL.md
+0185	04-layout-and-information-architecture/0185-golang-project-layout	8	all	MIT	samber/cc-skills-golang	545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf	skills/golang-project-layout/SKILL.md
+0186	04-layout-and-information-architecture/0186-obsidian-layout-adjustment	3	all	MIT	Ar9av/obsidian-wiki	88618a9ee39d5a967d2f41e2fbb909d1cbc8a809	skills/obsidian-layout-adjustment/SKILL.md
+0187	04-layout-and-information-architecture/0187-draft-ia	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/ai-agency/tonone/skills/draft-ia/SKILL.md
+0188	04-layout-and-information-architecture/0188-draft-wireframe	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/ai-agency/tonone/skills/draft-wireframe/SKILL.md
+0189	04-layout-and-information-architecture/0189-keyboard-navigation-tester	1	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/05-frontend-dev/keyboard-navigation-tester/SKILL.md
+0190	04-layout-and-information-architecture/0190-agent-hierarchy	5	all	MIT	cbrock84/headcount	1c74e5b8a02c1ecc4e082fa18e04611584893e09	plugins/executive/skills/agent-hierarchy/SKILL.md
+0191	04-layout-and-information-architecture/0191-landing-page-cro-expert	3	all	MIT	cbrock84/headcount	1c74e5b8a02c1ecc4e082fa18e04611584893e09	claude-directory/headcount-go-to-market/skills/landing-page-cro-expert/SKILL.md
+0192	04-layout-and-information-architecture/0192-aes-landing-page-builder	3	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/aes-landing-page-builder/SKILL.md
+0193	04-layout-and-information-architecture/0193-grief-navigation-basics	2	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/grief-navigation-basics/SKILL.md
+0194	04-layout-and-information-architecture/0194-landing-page-converter	4	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/landing-page-converter/SKILL.md
+0195	04-layout-and-information-architecture/0195-navigation-without-screens	2	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/navigation-without-screens/SKILL.md
+0196	04-layout-and-information-architecture/0196-layout-nachweise-endfassung-bearbeiten	1	all	Apache-2.0	Klotzkette/claude-fuer-deutsches-recht	c318cf014e318865c8c01b4daa70d27baa67c78b	word-legal-ai-plugin-and-skill-for-german-lawyers/skills/layout-nachweise-endfassung-bearbeiten/SKILL.md
+0197	04-layout-and-information-architecture/0197-navigation-uebergabe-bearbeiten	1	all	Apache-2.0	Klotzkette/claude-fuer-deutsches-recht	c318cf014e318865c8c01b4daa70d27baa67c78b	kanzlei-builder-hub/skills/navigation-uebergabe-bearbeiten/SKILL.md
+0198	04-layout-and-information-architecture/0198-Nav2-Navigation-Skill	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/robotics-simulation/skills/nav2-navigation/SKILL.md
+0199	04-layout-and-information-architecture/0199-facility-layout-optimizer	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/science/industrial-engineering/skills/facility-layout-optimizer/SKILL.md
+0200	04-layout-and-information-architecture/0200-research-ethics-irb-navigation	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/social-sciences-humanities/humanities/skills/research-ethics-irb-navigation/SKILL.md
+0201	05-interaction-design/0201-web-prototype	5	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/web-prototype/SKILL.md
+0202	05-interaction-design/0202-web-prototype-taste-brutalist	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/web-prototype-taste-brutalist/SKILL.md
+0203	05-interaction-design/0203-web-prototype-taste-editorial	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/web-prototype-taste-editorial/SKILL.md
+0204	05-interaction-design/0204-web-prototype-taste-soft	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/web-prototype-taste-soft/SKILL.md
+0205	05-interaction-design/0205-design-prototype	5	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/design-prototype/SKILL.md
+0206	05-interaction-design/0206-modal	1	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/modal/SKILL.md
+0207	05-interaction-design/0207-pushover-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/pushover-automation/SKILL.md
+0208	05-interaction-design/0208-accessible-tooltips	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/accessible-tooltips/SKILL.md
+0209	05-interaction-design/0209-aria-dialog-name	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/aria-dialog-name/SKILL.md
+0210	05-interaction-design/0210-aria-tooltip-name	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/aria-tooltip-name/SKILL.md
+0211	05-interaction-design/0211-modal-accessibility	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/modal-accessibility/SKILL.md
+0212	05-interaction-design/0212-gestures	1	all	MIT	emilkowalski/skills	82d613b20ae1ef6e8c1951232d8f8edabf784f95	skills/gestures/SKILL.md
+0213	05-interaction-design/0213-prototype	2	all	MIT	emilkowalski/skills	82d613b20ae1ef6e8c1951232d8f8edabf784f95	skills/prototype/SKILL.md
+0214	05-interaction-design/0214-crossframe-dialogue	14	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/crossframe-dialogue/SKILL.md
+0215	05-interaction-design/0215-dialogue-systems	4	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/dialogue-systems/SKILL.md
+0216	05-interaction-design/0216-emil-ui-prototype	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/emil-ui-prototype/SKILL.md
+0217	05-interaction-design/0217-hig-components-dialogs	7	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/hig-components-dialogs/SKILL.md
+0218	05-interaction-design/0218-html-dialog-confirmation-result	2	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/html-dialog-confirmation-result/SKILL.md
+0219	05-interaction-design/0219-prototype-fast	4	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/prototype-fast/SKILL.md
+0220	05-interaction-design/0220-interaction-design	4	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/ui-design/skills/interaction-design/SKILL.md
+0221	05-interaction-design/0221-infrastructure-modal	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/infrastructure-modal/SKILL.md
+0222	05-interaction-design/0222-multimodal-audiocraft	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/multimodal-audiocraft/SKILL.md
+0223	05-interaction-design/0223-multimodal-blip-2	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/multimodal-blip-2/SKILL.md
+0224	05-interaction-design/0224-multimodal-clip	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/multimodal-clip/SKILL.md
+0225	05-interaction-design/0225-multimodal-llava	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/multimodal-llava/SKILL.md
+0226	05-interaction-design/0226-multimodal-segment-anything	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/multimodal-segment-anything/SKILL.md
+0227	05-interaction-design/0227-serverless-modal	1	all	MIT	wanshuiyin/Auto-claude-code-research-in-sleep	0676e3dcb4aca51869181e518a7294d13e01d270	skills/skills-codex/serverless-modal/SKILL.md
+0228	05-interaction-design/0228-modal-serverless-gpu	3	all	MIT	Orchestra-Research/AI-Research-SKILLs	773a52944ba4747a18bd4ae9ade53fff041adcbc	09-infrastructure/modal/SKILL.md
+0229	05-interaction-design/0229-fastgen-add-modality	20	none	not licensed for copying	NVIDIA/skills	6082b69f5fc93f713e7a5a59f6a54708e34bb82d	skills/fastgen-add-modality/SKILL.md
+0230	05-interaction-design/0230-html-prototype	2	all	MIT	plannotator/effective-html	5ce160a3e76dc1c0f9301f8a1903704ec607636a	skills/html-prototype/SKILL.md
+0231	05-interaction-design/0231-microinteractions	7	all	MIT	wondelai/skills	a060189f9381540537d899f44761ed08e5e7fa53	microinteractions/SKILL.md
+0232	05-interaction-design/0232-deep-dialogue-system	2	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/deep-dialogue-system/SKILL.md
+0233	05-interaction-design/0233-see-luft-bahn-multimodal-bearbeiten	1	all	Apache-2.0	Klotzkette/claude-fuer-deutsches-recht	c318cf014e318865c8c01b4daa70d27baa67c78b	fachanwalt-transport-speditionsrecht/skills/see-luft-bahn-multimodal-bearbeiten/SKILL.md
+0234	05-interaction-design/0234-dialogue-ai	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/game-development/skills/dialogue-ai/SKILL.md
+0235	05-interaction-design/0235-dialogue-crafting	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/social-sciences-humanities/arts-culture/film-tv-production/skills/dialogue-crafting/SKILL.md
+0236	05-interaction-design/0236-file-dialog-abstraction	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/desktop-development/skills/file-dialog-abstraction/SKILL.md
+0237	05-interaction-design/0237-prototype-interaction	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/prototype-interaction/SKILL.md
+0238	05-interaction-design/0238-socratic-dialogue-facilitation	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/social-sciences-humanities/philosophy/skills/socratic-dialogue-facilitation/SKILL.md
+0239	05-interaction-design/0239-ui-component-migrator	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/code-migration-modernization/skills/ui-component-migrator/SKILL.md
+0240	05-interaction-design/0240-ai-socratic-dialogue-designer	1	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/GarethManning/education-agent-skills/skills/ai-socratic-dialogue-designer/SKILL.md
+0241	05-interaction-design/0241-dialogic-teaching-move-generator	1	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/GarethManning/education-agent-skills/skills/dialogic-teaching-move-generator/SKILL.md
+0242	05-interaction-design/0242-edit-dialogue	4	all	MIT	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/synchronicity-labs/skills/skills/edit-dialogue/SKILL.md
+0243	05-interaction-design/0243-figure-ground-overlays-and-modals	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/perception-and-hierarchy-principles/skills/figure-ground-overlays-and-modals/SKILL.md
+0244	05-interaction-design/0244-game-prototype-loop	3	all	MIT	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/LVTD-LLC/skills/skills/game-prototype-loop/SKILL.md
+0245	05-interaction-design/0245-intelligent-tutoring-dialogue-designer	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/GarethManning/education-agent-skills/skills/intelligent-tutoring-dialogue-designer/SKILL.md
+0246	05-interaction-design/0246-figma-prototype-plan	1	all	MIT	mohitagw15856/pm-claude-skills	c7ccf0be4c30c9908065e49ea5b3355b68da323e	skills/figma-prototype-plan/SKILL.md
+0247	05-interaction-design/0247-ai-prototyping	15	none	not licensed for copying	borghei/Claude-Skills	8af464db1719d78007b18bb60079f805ab857739	project-management/discovery/ai-prototyping/SKILL.md
+0248	05-interaction-design/0248-swiftui-gestures	3	none	not licensed for copying	dpearson2699/swift-ios-skills	0f7263c13e8617e9d07bb63887c214120320e8d4	skills/swiftui-gestures/SKILL.md
+0249	05-interaction-design/0249-prototype-pollution	1	all	Apache-2.0	Zyrexnn/Cybermes	657b5b27947cc614cc4b2f3752efa86f58317099	skills/prototype-pollution/SKILL.md
+0250	05-interaction-design/0250-design-tooltips	1	none	not licensed for copying	marckohlbrugge/skills	a9013c9e3feea35406a8465ae00a9028295271c5	skills/design-tooltips/SKILL.md
+0251	06-motion-and-animation/0251-motion-advanced	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/motion-advanced/SKILL.md
+0252	06-motion-and-animation/0252-motion-foundations	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/motion-foundations/SKILL.md
+0253	06-motion-and-animation/0253-motion-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/motion-patterns/SKILL.md
+0254	06-motion-and-animation/0254-remotion-video-creation	32	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/remotion-video-creation/SKILL.md
+0255	06-motion-and-animation/0255-design-motion	12	all	MIT	garrytan/gstack	bc08421d88ec3893fe40090d989327ce57ca2709	design-motion/SKILL.md
+0256	06-motion-and-animation/0256-chat-motion-overlay	30	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/chat-motion-overlay/SKILL.md
+0257	06-motion-and-animation/0257-emilkowalski-motion	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/emilkowalski-motion/SKILL.md
+0258	06-motion-and-animation/0258-gsap-core	3	all	MIT	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/gsap-core/SKILL.md
+0259	06-motion-and-animation/0259-gsap-frameworks	3	all	MIT	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/gsap-frameworks/SKILL.md
+0260	06-motion-and-animation/0260-gsap-performance	3	all	MIT	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/gsap-performance/SKILL.md
+0261	06-motion-and-animation/0261-gsap-plugins	3	all	MIT	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/gsap-plugins/SKILL.md
+0262	06-motion-and-animation/0262-motion-figure	8	all	MIT	rohitg00/ai-engineering-from-scratch	33726353c8f555baa3bc2800ae3e5a920983af5a	skills/motion-figure/SKILL.md
+0263	06-motion-and-animation/0263-animation-performance	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/animation-performance/SKILL.md
+0264	06-motion-and-animation/0264-reduced-motion	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/reduced-motion/SKILL.md
+0265	06-motion-and-animation/0265-view-transitions	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/view-transitions/SKILL.md
+0266	06-motion-and-animation/0266-animation-vocabulary	1	all	MIT	emilkowalski/skills	82d613b20ae1ef6e8c1951232d8f8edabf784f95	skills/animation-vocabulary/SKILL.md
+0267	06-motion-and-animation/0267-find-animation-opportunities	1	all	MIT	emilkowalski/skills	82d613b20ae1ef6e8c1951232d8f8edabf784f95	skills/find-animation-opportunities/SKILL.md
+0268	06-motion-and-animation/0268-improve-animations	3	all	MIT	emilkowalski/skills	82d613b20ae1ef6e8c1951232d8f8edabf784f95	skills/improve-animations/SKILL.md
+0269	06-motion-and-animation/0269-remove-animations	1	all	MIT	emilkowalski/skills	82d613b20ae1ef6e8c1951232d8f8edabf784f95	skills/remove-animations/SKILL.md
+0270	06-motion-and-animation/0270-60fps-animation	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/60fps-animation/SKILL.md
+0271	06-motion-and-animation/0271-accessible-animation	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/accessible-animation/SKILL.md
+0272	06-motion-and-animation/0272-animation-principles	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/animation-principles/SKILL.md
+0273	06-motion-and-animation/0273-animejs-animation	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/animejs-animation/SKILL.md
+0274	06-motion-and-animation/0274-ascii-animation	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ascii-animation/SKILL.md
+0275	06-motion-and-animation/0275-brand-motion-guidelines	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/brand-motion-guidelines/SKILL.md
+0276	06-motion-and-animation/0276-gsap-framer-scroll-animation	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/gsap-framer-scroll-animation/SKILL.md
+0277	06-motion-and-animation/0277-openmotion-felt-stop-motion	2	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/skills/openmotion-felt-stop-motion/SKILL.md
+0278	06-motion-and-animation/0278-openmotion-motion-graphic-placement	2	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/skills/openmotion-motion-graphic-placement/SKILL.md
+0279	06-motion-and-animation/0279-openmotion-paper-stop-motion	2	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/skills/openmotion-paper-stop-motion/SKILL.md
+0280	06-motion-and-animation/0280-openmotion-storyboard-to-motion	2	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	library/skills/openmotion-storyboard-to-motion/SKILL.md
+0281	06-motion-and-animation/0281-character-animation-qa	1	none	not licensed for copying	anbeime/skill	e56e109bf5777b48a83c41783a019c539f4e23c3	skills/openmontage/.agents/skills/character-animation-qa/SKILL.md
+0282	06-motion-and-animation/0282-framer-motion	1	none	not licensed for copying	anbeime/skill	e56e109bf5777b48a83c41783a019c539f4e23c3	skills/openmontage/.claude/skills/framer-motion/SKILL.md
+0283	06-motion-and-animation/0283-hyperframes-animation	98	none	not licensed for copying	anbeime/skill	e56e109bf5777b48a83c41783a019c539f4e23c3	skills/openmontage/.agents/skills/hyperframes-animation/SKILL.md
+0284	06-motion-and-animation/0284-lottie-bodymovin	1	none	not licensed for copying	anbeime/skill	e56e109bf5777b48a83c41783a019c539f4e23c3	skills/openmontage/.claude/skills/lottie-bodymovin/SKILL.md
+0285	06-motion-and-animation/0285-motion-graphics	23	none	not licensed for copying	anbeime/skill	e56e109bf5777b48a83c41783a019c539f4e23c3	skills/openmontage/.agents/skills/motion-graphics/SKILL.md
+0286	06-motion-and-animation/0286-svg-character-animation	1	none	not licensed for copying	anbeime/skill	e56e109bf5777b48a83c41783a019c539f4e23c3	skills/openmontage/.agents/skills/svg-character-animation/SKILL.md
+0287	06-motion-and-animation/0287-figma-implement-motion	7	none	not licensed for copying	Devin-AXIS/iPolloWork	6852f186f5c954f9afa025032d7afc20ba7be1c7	plugins/figma/business/skills/figma-implement-motion/SKILL.md
+0288	06-motion-and-animation/0288-figma-use-motion	3	none	not licensed for copying	Devin-AXIS/iPolloWork	6852f186f5c954f9afa025032d7afc20ba7be1c7	plugins/figma/business/skills/figma-use-motion/SKILL.md
+0289	06-motion-and-animation/0289-melonjs-sprites-and-animation	1	all	MIT	melonjs/melonJS	0fdf42c1f3c4a42471ddd424bf0b55e4d24b9083	packages/melonjs/skills/melonjs-sprites-and-animation/SKILL.md
+0290	06-motion-and-animation/0290-bevy-animation	12	all	MIT	shinyobjectz/raea	731edb8a0b8a770cffb317c9d1743c69a5c5b476	skills/bevy/pack/bevy-animation/SKILL.md
+0291	06-motion-and-animation/0291-sn-motion-html	31	all	MIT	OpenSenseNova/SenseNova-Skills	cc23e0c32bcaccc548d8a8015afcedd5455fc3e8	skills/sn-motion-html/SKILL.md
+0292	06-motion-and-animation/0292-scenario-3dsmax-animation-rigging	8	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/dcc/3dsmax/scenario-3dsmax-animation-rigging/SKILL.md
+0293	06-motion-and-animation/0293-scenario-after-effects-animation	8	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/dcc/after-effects/scenario-after-effects-animation/SKILL.md
+0294	06-motion-and-animation/0294-scenario-after-effects-motion-production	8	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/dcc/after-effects/scenario-after-effects-motion-production/SKILL.md
+0295	06-motion-and-animation/0295-scenario-godot-animation	21	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/game-engines/godot/scenario-godot-animation/SKILL.md
+0296	06-motion-and-animation/0296-scenario-maya-animation	7	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/dcc/maya/scenario-maya-animation/SKILL.md
+0297	06-motion-and-animation/0297-scenario-motion-loops	5	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/scenario-motion-loops/SKILL.md
+0298	06-motion-and-animation/0298-r3f-animation	1	all	MIT	zebbern/claude-code-guide	b6f73c1a74cfab34ded25451b2e6caf83f3f4e32	skills/r3f-animation/SKILL.md
+0299	06-motion-and-animation/0299-create-motion-graphics	2	none	not licensed for copying	0xsline/OpenChatCut	bc6aaaf4f94914d997b1c20452a11bba00301091	src/agent/skills/create-motion-graphics/SKILL.md
+0300	06-motion-and-animation/0300-motion-graphic-placement	1	none	not licensed for copying	0xsline/OpenChatCut	bc6aaaf4f94914d997b1c20452a11bba00301091	src/agent/skills/motion-graphic-placement/SKILL.md
+0301	07-typography-and-readability/0301-font-loading	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/font-loading/SKILL.md
+0302	07-typography-and-readability/0302-font-size	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/font-size/SKILL.md
+0303	07-typography-and-readability/0303-latex-posters	17	all	MIT	K-Dense-AI/scientific-agent-skills	e4e38c16181e688f379e7fbe287a9fae882b447d	skills/latex-posters/SKILL.md
+0304	07-typography-and-readability/0304-better-typography	9	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/better-typography/SKILL.md
+0305	07-typography-and-readability/0305-brutalist-typography	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/design-it/brutalist-typography/SKILL.md
+0306	07-typography-and-readability/0306-design-how-make-font	21	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/design-how-make-font/SKILL.md
+0307	07-typography-and-readability/0307-latex-paper-conversion	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/latex-paper-conversion/SKILL.md
+0308	07-typography-and-readability/0308-makepad-font	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/makepad-font/SKILL.md
+0309	07-typography-and-readability/0309-professional-proofreader	4	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/professional-proofreader/SKILL.md
+0310	07-typography-and-readability/0310-readability-enhancer	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/readability-enhancer/SKILL.md
+0311	07-typography-and-readability/0311-readability-score-calculator	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/readability-score-calculator/SKILL.md
+0312	07-typography-and-readability/0312-tech-writing-proofread	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/tech-writing-proofread/SKILL.md
+0313	07-typography-and-readability/0313-scenario-after-effects-typography	8	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/dcc/after-effects/scenario-after-effects-typography/SKILL.md
+0314	07-typography-and-readability/0314-academic-proofreader	2	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/38-peternka-academic-proofreader/SKILL.md
+0315	07-typography-and-readability/0315-academic-writing-latex	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/writing/latex/academic-writing-latex/SKILL.md
+0316	07-typography-and-readability/0316-arxiv-latex-source	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/literature/fulltext/arxiv-latex-source/SKILL.md
+0317	07-typography-and-readability/0317-compile-latex	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/12-pedrohcgs-claude-code-my-workflow/dot-claude/skills/compile-latex/SKILL.md
+0318	07-typography-and-readability/0318-latex-conference-template-organizer	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/33-Galaxy-Dawn-claude-scholar/skills/latex-conference-template-organizer/SKILL.md
+0319	07-typography-and-readability/0319-latex-document	2	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/08-ndpvt-web-latex-document-skill/SKILL.md
+0320	07-typography-and-readability/0320-latex-drawing-collection	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/writing/latex/latex-drawing-collection/SKILL.md
+0321	07-typography-and-readability/0321-latex-drawing-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/writing/latex/latex-drawing-guide/SKILL.md
+0322	07-typography-and-readability/0322-latex-econ-model	2	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/09-meleantonio-awesome-econ-ai-stuff/_skills/theory/latex-econ-model/SKILL.md
+0323	07-typography-and-readability/0323-latex-ecosystem-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/writing/latex/latex-ecosystem-guide/SKILL.md
+0324	07-typography-and-readability/0324-latex-submission-pipeline	3	all	Apache-2.0	foryourhealth111-pixel/Vibe-Skills	8a99c4e46026c9c61e408b866bf28fd8ba61f722	bundled/skills/latex-submission-pipeline/SKILL.md
+0325	07-typography-and-readability/0325-web-typography	6	all	MIT	wondelai/skills	a060189f9381540537d899f44761ed08e5e7fa53	web-typography/SKILL.md
+0326	07-typography-and-readability/0326-form-brief	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/ai-agency/tonone/skills/form-brief/SKILL.md
+0327	07-typography-and-readability/0327-google-web-fonts	3	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/google-web-fonts/SKILL.md
+0328	07-typography-and-readability/0328-latex-document-compiler	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/science/scientific-discovery/skills/latex-document-compiler/SKILL.md
+0329	07-typography-and-readability/0329-latex-math-formatter	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/science/mathematics/skills/latex-math-formatter/SKILL.md
+0330	07-typography-and-readability/0330-latex-physics-documenter	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/science/physics/skills/latex-physics-documenter/SKILL.md
+0331	07-typography-and-readability/0331-latex-proof-formatter	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/science/computer-science/skills/latex-proof-formatter/SKILL.md
+0332	07-typography-and-readability/0332-typography-calculator	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/typography-calculator/SKILL.md
+0333	07-typography-and-readability/0333-hierarchy-typographic	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/perception-and-hierarchy-principles/skills/hierarchy-typographic/SKILL.md
+0334	07-typography-and-readability/0334-readability-line-length	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/perception-and-hierarchy-principles/skills/readability-line-length/SKILL.md
+0335	07-typography-and-readability/0335-readability-rhythm-and-prose	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/perception-and-hierarchy-principles/skills/readability-rhythm-and-prose/SKILL.md
+0336	07-typography-and-readability/0336-create-kinetic-typography	4	all	MIT	gooseworks-ai/goose-skills	885edb542d6e4e526d4a9ad2844a3771be248810	skills/video/create-kinetic-typography/SKILL.md
+0337	07-typography-and-readability/0337-render-offer-ad	20	all	MIT	gooseworks-ai/goose-skills	885edb542d6e4e526d4a9ad2844a3771be248810	skills/video/render-offer-ad/SKILL.md
+0338	07-typography-and-readability/0338-color-font-skill	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/minimax-ai/color-font-skill/SKILL.md
+0339	07-typography-and-readability/0339-nex-font-grab-ext	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/nexaiguy/nex-font-grab-ext/SKILL.md
+0340	07-typography-and-readability/0340-typeset	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/pbakaus/typeset/SKILL.md
+0341	07-typography-and-readability/0341-editor	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/shubhamsaboo/editor/SKILL.md
+0342	07-typography-and-readability/0342-font-pairing-suggester	1	all	MIT	OneWave-AI/claude-skills	57e9c62bc97c0e941c79811f2a460bcb109bfa72	font-pairing-suggester/SKILL.md
+0343	07-typography-and-readability/0343-typography-scale-builder	1	all	MIT	OneWave-AI/claude-skills	57e9c62bc97c0e941c79811f2a460bcb109bfa72	typography-scale-builder/SKILL.md
+0344	07-typography-and-readability/0344-apply-typography-scale	1	none	not licensed for copying	gnurio/refactoring-ui-plugin	00781eab1dde7fdb720d63f8d6c8148bf5835a31	skills/02-apply-typography-scale/SKILL.md
+0345	07-typography-and-readability/0345-readable-verilog-always	1	all	Apache-2.0	Eriemon/verilog-generator	25bbb7c9e88125371968ad1cc938d71d969414bd	skills/readable-verilog-always/SKILL.md
+0346	07-typography-and-readability/0346-readable-verilog-branch-simplify	1	all	Apache-2.0	Eriemon/verilog-generator	25bbb7c9e88125371968ad1cc938d71d969414bd	skills/readable-verilog-branch-simplify/SKILL.md
+0347	07-typography-and-readability/0347-readable-verilog-bus	189	all	Apache-2.0	Eriemon/verilog-generator	25bbb7c9e88125371968ad1cc938d71d969414bd	skills/readable-verilog-bus/SKILL.md
+0348	07-typography-and-readability/0348-readable-verilog-classify	1	all	Apache-2.0	Eriemon/verilog-generator	25bbb7c9e88125371968ad1cc938d71d969414bd	skills/readable-verilog-classify/SKILL.md
+0349	07-typography-and-readability/0349-readable-verilog-compact	1	all	Apache-2.0	Eriemon/verilog-generator	25bbb7c9e88125371968ad1cc938d71d969414bd	skills/readable-verilog-compact/SKILL.md
+0350	07-typography-and-readability/0350-readable-verilog-debug	3	all	Apache-2.0	Eriemon/verilog-generator	25bbb7c9e88125371968ad1cc938d71d969414bd	skills/readable-verilog-debug/SKILL.md
+0351	08-responsive-and-adaptive-interfaces/0351-dart-flutter-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/dart-flutter-patterns/SKILL.md
+0352	08-responsive-and-adaptive-interfaces/0352-flutter-dart-code-review	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/flutter-dart-code-review/SKILL.md
+0353	08-responsive-and-adaptive-interfaces/0353-react-native-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/react-native-patterns/SKILL.md
+0354	08-responsive-and-adaptive-interfaces/0354-swiftui-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/swiftui-patterns/SKILL.md
+0355	08-responsive-and-adaptive-interfaces/0355-flutter-animating-apps	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/flutter-animating-apps/SKILL.md
+0356	08-responsive-and-adaptive-interfaces/0356-html-ppt-zhangzara-stencil-tablet	5	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/html-ppt-zhangzara-stencil-tablet/SKILL.md
+0357	08-responsive-and-adaptive-interfaces/0357-imagegen-frontend-mobile	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/imagegen-frontend-mobile/SKILL.md
+0358	08-responsive-and-adaptive-interfaces/0358-mobile-app	5	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/mobile-app/SKILL.md
+0359	08-responsive-and-adaptive-interfaces/0359-mobile-onboarding	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/mobile-onboarding/SKILL.md
+0360	08-responsive-and-adaptive-interfaces/0360-swiftui-design	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/swiftui-design/SKILL.md
+0361	08-responsive-and-adaptive-interfaces/0361-flutterwave-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/flutterwave-automation/SKILL.md
+0362	08-responsive-and-adaptive-interfaces/0362-mobile-testing	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/mobile-testing/SKILL.md
+0363	08-responsive-and-adaptive-interfaces/0363-responsive-images	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/responsive-images/SKILL.md
+0364	08-responsive-and-adaptive-interfaces/0364-responsive-size	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/responsive-size/SKILL.md
+0365	08-responsive-and-adaptive-interfaces/0365-responsive-units	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/responsive-units/SKILL.md
+0366	08-responsive-and-adaptive-interfaces/0366-mobile-native	1	all	MIT	emilkowalski/skills	82d613b20ae1ef6e8c1951232d8f8edabf784f95	skills/mobile-native/SKILL.md
+0367	08-responsive-and-adaptive-interfaces/0367-android-jetpack-compose-expert	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/android-jetpack-compose-expert/SKILL.md
+0368	08-responsive-and-adaptive-interfaces/0368-expo-ui-jetpack-compose	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/expo-ui-jetpack-compose/SKILL.md
+0369	08-responsive-and-adaptive-interfaces/0369-flutter-expert	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/flutter-expert/SKILL.md
+0370	08-responsive-and-adaptive-interfaces/0370-mobile-design	16	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/mobile-design/SKILL.md
+0371	08-responsive-and-adaptive-interfaces/0371-mobile-developer	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/mobile-developer/SKILL.md
+0372	08-responsive-and-adaptive-interfaces/0372-mobile-friendly-test	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/mobile-friendly-test/SKILL.md
+0373	08-responsive-and-adaptive-interfaces/0373-mobile-android-design	5	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/ui-design/skills/mobile-android-design/SKILL.md
+0374	08-responsive-and-adaptive-interfaces/0374-mobile-ios-design	4	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/ui-design/skills/mobile-ios-design/SKILL.md
+0375	08-responsive-and-adaptive-interfaces/0375-react-native-design	5	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/ui-design/skills/react-native-design/SKILL.md
+0376	08-responsive-and-adaptive-interfaces/0376-responsive-design	5	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/ui-design/skills/responsive-design/SKILL.md
+0377	08-responsive-and-adaptive-interfaces/0377-mcp-create-adaptive-cards	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/mcp-create-adaptive-cards/SKILL.md
+0378	08-responsive-and-adaptive-interfaces/0378-swiftui	4	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/swiftui/SKILL.md
+0379	08-responsive-and-adaptive-interfaces/0379-implementing-mobile-application-management	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/implementing-mobile-application-management/SKILL.md
+0380	08-responsive-and-adaptive-interfaces/0380-performing-mobile-device-forensics-with-cellebrite	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/performing-mobile-device-forensics-with-cellebrite/SKILL.md
+0381	08-responsive-and-adaptive-interfaces/0381-performing-ransomware-tabletop-exercise	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/performing-ransomware-tabletop-exercise/SKILL.md
+0382	08-responsive-and-adaptive-interfaces/0382-performing-soc-tabletop-exercise	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/performing-soc-tabletop-exercise/SKILL.md
+0383	08-responsive-and-adaptive-interfaces/0383-mobile-release	9	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/mobile-release/SKILL.md
+0384	08-responsive-and-adaptive-interfaces/0384-stitch-react-native	12	all	Apache-2.0	google-labs-code/stitch-skills	5f0a59a4b58fd4e1eac60b95447bfb8005412902	plugins/stitch-build/skills/react-native/SKILL.md
+0385	08-responsive-and-adaptive-interfaces/0385-react-native-expert	6	all	MIT	Jeffallan/claude-skills	2a775921812cc1621a104c29adc2a72d0d243b9d	plugin/skills/react-native-expert/SKILL.md
+0386	08-responsive-and-adaptive-interfaces/0386-figma-swiftui	3	none	not licensed for copying	Devin-AXIS/iPolloWork	6852f186f5c954f9afa025032d7afc20ba7be1c7	plugins/figma/business/skills/figma-swiftui/SKILL.md
+0387	08-responsive-and-adaptive-interfaces/0387-scenario-unity-mobile	27	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/game-engines/unity/scenario-unity-mobile/SKILL.md
+0388	08-responsive-and-adaptive-interfaces/0388-unslop-anything	23	all	MIT	erkamyaman/unslop-anything	7fc2494c100267c7d3b0c7e4e6ce22dc1aa467eb	skills/unslop-anything/SKILL.md
+0389	08-responsive-and-adaptive-interfaces/0389-nemo-relay-plugin-adaptive-tuning	7	none	not licensed for copying	NVIDIA/skills	6082b69f5fc93f713e7a5a59f6a54708e34bb82d	skills/nemo-relay-plugin-adaptive-tuning/SKILL.md
+0390	08-responsive-and-adaptive-interfaces/0390-form-mobile	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/ai-agency/tonone/skills/form-mobile/SKILL.md
+0391	08-responsive-and-adaptive-interfaces/0391-responsive-breakpoint-analyzer	1	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/05-frontend-dev/responsive-breakpoint-analyzer/SKILL.md
+0392	08-responsive-and-adaptive-interfaces/0392-testing-mobile-apps	4	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/testing-mobile-apps/SKILL.md
+0393	08-responsive-and-adaptive-interfaces/0393-mobile-development	1	all	Apache-2.0	rohitg00/awesome-claude-code-toolkit	973bc97dd71d12612e223c73e8976c72261dfcfb	skills/mobile-development/SKILL.md
+0394	08-responsive-and-adaptive-interfaces/0394-adaptive-learning-playbook	4	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/adaptive-learning-playbook/SKILL.md
+0395	08-responsive-and-adaptive-interfaces/0395-fosmvvm-swiftui-view-generator	3	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/fosmvvm-swiftui-view-generator/SKILL.md
+0396	08-responsive-and-adaptive-interfaces/0396-jkvideo-bilibili-react-native	2	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/jkvideo-bilibili-react-native/SKILL.md
+0397	08-responsive-and-adaptive-interfaces/0397-react-native-best-practices	31	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/react-native-best-practices/SKILL.md
+0398	08-responsive-and-adaptive-interfaces/0398-upgrading-react-native	9	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/upgrading-react-native/SKILL.md
+0399	08-responsive-and-adaptive-interfaces/0399-Appium-Mobile-Testing	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/qa-testing-automation/skills/appium-mobile/SKILL.md
+0400	08-responsive-and-adaptive-interfaces/0400-Fastlane-Mobile-CI-CD	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/mobile-development/skills/fastlane-cicd/SKILL.md
+0401	09-accessibility-and-inclusive-design/0401-accessibility	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/accessibility/SKILL.md
+0402	09-accessibility-and-inclusive-design/0402-frontend-a11y	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/frontend-a11y/SKILL.md
+0403	09-accessibility-and-inclusive-design/0403-accessibility-engineering	3	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/accessibility-engineering/SKILL.md
+0404	09-accessibility-and-inclusive-design/0404-accessibility-testing	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/accessibility-testing/SKILL.md
+0405	09-accessibility-and-inclusive-design/0405-accessible-notifications	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/accessible-notifications/SKILL.md
+0406	09-accessibility-and-inclusive-design/0406-accessible-tables	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/accessible-tables/SKILL.md
+0407	09-accessibility-and-inclusive-design/0407-accordion-accessibility	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/accordion-accessibility/SKILL.md
+0408	09-accessibility-and-inclusive-design/0408-aria-allowed-attr	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/aria-allowed-attr/SKILL.md
+0409	09-accessibility-and-inclusive-design/0409-aria-command-name	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/aria-command-name/SKILL.md
+0410	09-accessibility-and-inclusive-design/0410-accessibility-compliance-accessibility-audit	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/accessibility-compliance-accessibility-audit/SKILL.md
+0411	09-accessibility-and-inclusive-design/0411-accessible-list-reordering	2	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/accessible-list-reordering/SKILL.md
+0412	09-accessibility-and-inclusive-design/0412-aria	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-squad/aria/SKILL.md
+0413	09-accessibility-and-inclusive-design/0413-better-accessibility	9	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/better-accessibility/SKILL.md
+0414	09-accessibility-and-inclusive-design/0414-design-token-contrast	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/design-token-contrast/SKILL.md
+0415	09-accessibility-and-inclusive-design/0415-epub-accessibility-audit	2	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/epub-accessibility-audit/SKILL.md
+0416	09-accessibility-and-inclusive-design/0416-accessibility-compliance	5	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/ui-design/skills/accessibility-compliance/SKILL.md
+0417	09-accessibility-and-inclusive-design/0417-ios-accessibility-localization	2	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/ios-accessibility-localization/SKILL.md
+0418	09-accessibility-and-inclusive-design/0418-accessibility-auditor	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/creative-design/accessibility-auditor/SKILL.md
+0419	09-accessibility-and-inclusive-design/0419-a11y-audit	16	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering-team/a11y-audit/skills/a11y-audit/SKILL.md
+0420	09-accessibility-and-inclusive-design/0420-bevy-a11y	16	part	MIT	shinyobjectz/raea	731edb8a0b8a770cffb317c9d1743c69a5c5b476	skills/bevy/pack/bevy-a11y/SKILL.md
+0421	09-accessibility-and-inclusive-design/0421-color-accessibility-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/analysis/dataviz/color-accessibility-guide/SKILL.md
+0422	09-accessibility-and-inclusive-design/0422-accessibility-audit-runner	1	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/05-frontend-dev/accessibility-audit-runner/SKILL.md
+0423	09-accessibility-and-inclusive-design/0423-aria-attribute-helper	1	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/05-frontend-dev/aria-attribute-helper/SKILL.md
+0424	09-accessibility-and-inclusive-design/0424-color-contrast-checker	1	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/05-frontend-dev/color-contrast-checker/SKILL.md
+0425	09-accessibility-and-inclusive-design/0425-scanning-accessibility	6	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/scanning-accessibility/SKILL.md
+0426	09-accessibility-and-inclusive-design/0426-accessibility-wcag	1	all	Apache-2.0	rohitg00/awesome-claude-code-toolkit	973bc97dd71d12612e223c73e8976c72261dfcfb	skills/accessibility-wcag/SKILL.md
+0427	09-accessibility-and-inclusive-design/0427-accessibility-audit	1	all	MIT	Trystan-SA/product-engineer-skills	5e0534c97f29b82a5e2077000eb1cb8732f03296	skills/accessibility-audit/SKILL.md
+0428	09-accessibility-and-inclusive-design/0428-accessibility-compliance-auditing	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/social-sciences-humanities/education/skills/accessibility-compliance-auditing/SKILL.md
+0429	09-accessibility-and-inclusive-design/0429-accessibility-games	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/game-development/skills/accessibility-games/SKILL.md
+0430	09-accessibility-and-inclusive-design/0430-accessibility-report	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/accessibility-report/SKILL.md
+0431	09-accessibility-and-inclusive-design/0431-accessibility-test-runner	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/desktop-development/skills/accessibility-test-runner/SKILL.md
+0432	09-accessibility-and-inclusive-design/0432-axe-accessibility	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/axe-accessibility/SKILL.md
+0433	09-accessibility-and-inclusive-design/0433-contrast-checker	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/ux-ui-design/skills/contrast-checker/SKILL.md
+0434	09-accessibility-and-inclusive-design/0434-a11y-check	1	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/haabe/mycelium/skills/a11y-check/SKILL.md
+0435	09-accessibility-and-inclusive-design/0435-accessibility-operable	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/process-and-robustness-principles/skills/accessibility-operable/SKILL.md
+0436	09-accessibility-and-inclusive-design/0436-accessibility-perceivable	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/process-and-robustness-principles/skills/accessibility-perceivable/SKILL.md
+0437	09-accessibility-and-inclusive-design/0437-accessibility-robust	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/process-and-robustness-principles/skills/accessibility-robust/SKILL.md
+0438	09-accessibility-and-inclusive-design/0438-accessibility-understandable	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/process-and-robustness-principles/skills/accessibility-understandable/SKILL.md
+0439	09-accessibility-and-inclusive-design/0439-awesome-accessibility-audit	2	all	MIT	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/khasky/awesome-agent-skills/skills/awesome-accessibility-audit/SKILL.md
+0440	09-accessibility-and-inclusive-design/0440-accessible-travel-planner	1	all	MIT	mohitagw15856/pm-claude-skills	c7ccf0be4c30c9908065e49ea5b3355b68da323e	skills/accessible-travel-planner/SKILL.md
+0441	09-accessibility-and-inclusive-design/0441-ios-accessibility	5	none	not licensed for copying	dpearson2699/swift-ios-skills	0f7263c13e8617e9d07bb63887c214120320e8d4	skills/ios-accessibility/SKILL.md
+0442	09-accessibility-and-inclusive-design/0442-audit-accessibility	5	all	MIT	microsoft/power-platform-skills	e7caa835d6cf13917ea4f1640f820edeb4b2a28b	plugins/power-pages/skills/audit-accessibility/SKILL.md
+0443	09-accessibility-and-inclusive-design/0443-inclusive-design	5	all	MIT	evanca/flutter-ai-rules	3d56952f84ce436a2ae0873d69561d04bb103b87	skills/inclusive-design/SKILL.md
+0444	09-accessibility-and-inclusive-design/0444-a11y-ally	4	all	MIT	proffesor-for-testing/agentic-qe	ac40ff1ff647c4f88ac1800adb179e94765b11a6	assets/skills/a11y-ally/SKILL.md
+0445	09-accessibility-and-inclusive-design/0445-qe-accessibility-testing	4	all	MIT	proffesor-for-testing/agentic-qe	ac40ff1ff647c4f88ac1800adb179e94765b11a6	.kiro/skills/qe-accessibility-testing/SKILL.md
+0446	09-accessibility-and-inclusive-design/0446-qe-visual-accessibility	4	all	MIT	proffesor-for-testing/agentic-qe	ac40ff1ff647c4f88ac1800adb179e94765b11a6	assets/skills/qe-visual-accessibility/SKILL.md
+0447	09-accessibility-and-inclusive-design/0447-accessibility-check	1	all	MIT	zhuyansen/agent-skills-hub	a30657a3f530f03e47776ba64593331450623ab7	ops/skillmgr-runs/in/input/library/accessibility-check/SKILL.md
+0448	09-accessibility-and-inclusive-design/0448-accessibility-fundamentals	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/danielpodolsky/accessibility-fundamentals/SKILL.md
+0449	09-accessibility-and-inclusive-design/0449-accessible-component	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/copymom/accessible-component/SKILL.md
+0450	09-accessibility-and-inclusive-design/0450-browser-audit	4	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/johnwayneeee/browser-audit/SKILL.md
+0451	10-forms-and-input-experiences/0451-fillout_forms-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/fillout_forms-automation/SKILL.md
+0452	10-forms-and-input-experiences/0452-form-validation	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/form-validation/SKILL.md
+0453	10-forms-and-input-experiences/0453-session-timeout-recovery	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/session-timeout-recovery/SKILL.md
+0454	10-forms-and-input-experiences/0454-trust-signals	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/trust-signals/SKILL.md
+0455	10-forms-and-input-experiences/0455-signup	2	all	MIT	coreyhaines31/marketingskills	52e78c716af775e50b80f72025413872aa0b09b5	skills/signup/SKILL.md
+0456	10-forms-and-input-experiences/0456-cro	6	all	MIT	coreyhaines31/marketingskills	52e78c716af775e50b80f72025413872aa0b09b5	skills/cro/SKILL.md
+0457	10-forms-and-input-experiences/0457-developer-signup-flow	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/developer-signup-flow/SKILL.md
+0458	10-forms-and-input-experiences/0458-file-uploads	2	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/file-uploads/SKILL.md
+0459	10-forms-and-input-experiences/0459-signup-flow-cro	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/signup-flow-cro/SKILL.md
+0460	10-forms-and-input-experiences/0460-zod-validation-expert	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/zod-validation-expert/SKILL.md
+0461	10-forms-and-input-experiences/0461-form-cro	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/form-cro/SKILL.md
+0462	10-forms-and-input-experiences/0462-collect-user-input	1	all	MIT	dotnet/skills	33c0c744b09ba5c8c0f73b0ec12cbedbc8806412	plugins/dotnet-blazor/skills/collect-user-input/SKILL.md
+0463	10-forms-and-input-experiences/0463-questionnaire-design-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/analysis/wrangling/questionnaire-design-guide/SKILL.md
+0464	10-forms-and-input-experiences/0464-skyvern	1	all	MIT	davepoon/buildwithclaude	3f05ccaa0873aa4c2955e493e13118eac03eb4df	plugins/all-skills/skills/skyvern/SKILL.md
+0465	10-forms-and-input-experiences/0465-widget-forms	1	none	not licensed for copying	0xsline/OpenChatCut	bc6aaaf4f94914d997b1c20452a11bba00301091	src/agent/skills/widget-forms/SKILL.md
+0466	10-forms-and-input-experiences/0466-form-builder-helper	1	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/19-business-automation/form-builder-helper/SKILL.md
+0467	10-forms-and-input-experiences/0467-shopify-checkout-extensions	4	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/shopify-checkout-extensions/SKILL.md
+0468	10-forms-and-input-experiences/0468-amazon-checkout	32	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/amazon-checkout/SKILL.md
+0469	10-forms-and-input-experiences/0469-agb-webshop-checkout	1	all	Apache-2.0	Klotzkette/claude-fuer-deutsches-recht	c318cf014e318865c8c01b4daa70d27baa67c78b	agb-werkstatt/skills/agb-webshop-checkout/SKILL.md
+0470	10-forms-and-input-experiences/0470-autocomplete-engine	1	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/domains/business/knowledge-management/skills/autocomplete-engine/SKILL.md
+0471	10-forms-and-input-experiences/0471-vendor-security-questionnaire	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/security-compliance/skills/vendor-security-questionnaire/SKILL.md
+0472	10-forms-and-input-experiences/0472-zod	2	all	MIT	a5c-ai/babysitter	feb68abe397acc14f32b34984975c48fedba2b33	library/specializations/web-development/skills/zod/SKILL.md
+0473	10-forms-and-input-experiences/0473-ecommerce-checkout-optimization	1	all	MIT	nexscope-ai/eCommerce-Skills	55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a	ecommerce-checkout-optimization/SKILL.md
+0474	10-forms-and-input-experiences/0474-shopify-checkout-customization	1	all	MIT	nexscope-ai/eCommerce-Skills	55c38c0fcc487d68041199cbd6a6c70fdd3d1f8a	shopify-checkout-customization/SKILL.md
+0475	10-forms-and-input-experiences/0475-django-forms-validation-tdd	4	all	MIT	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/LVTD-LLC/skills/skills/django-forms-validation-tdd/SKILL.md
+0476	10-forms-and-input-experiences/0476-group-forms	1	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/questionpunk/codex-plugin/skills/group-forms/SKILL.md
+0477	10-forms-and-input-experiences/0477-guard-signups	9	all	MIT	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/moonetix/revenue-skills/skills/guard-signups/SKILL.md
+0478	10-forms-and-input-experiences/0478-chunking	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/cognition-and-learnability-principles/skills/chunking/SKILL.md
+0479	10-forms-and-input-experiences/0479-chunking-form-grouping	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/cognition-and-learnability-principles/skills/chunking-form-grouping/SKILL.md
+0480	10-forms-and-input-experiences/0480-errors	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/HDeibler/universal-design-principles/plugins/interaction-and-control-principles/skills/errors/SKILL.md
+0481	10-forms-and-input-experiences/0481-import-survey	1	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/questionpunk/codex-plugin/skills/import-survey/SKILL.md
+0482	10-forms-and-input-experiences/0482-agent-checkout-readiness	1	all	MIT	mohitagw15856/pm-claude-skills	c7ccf0be4c30c9908065e49ea5b3355b68da323e	skills/agent-checkout-readiness/SKILL.md
+0483	10-forms-and-input-experiences/0483-security-questionnaire-autofill	1	all	MIT	mohitagw15856/pm-claude-skills	c7ccf0be4c30c9908065e49ea5b3355b68da323e	skills/security-questionnaire-autofill/SKILL.md
+0484	10-forms-and-input-experiences/0484-data-forms	2	all	MIT	huytieu/COG-second-brain	d9b07bbafb03e43a6b7fb69690d834da2982fc2d	skills/data-forms/SKILL.md
+0485	10-forms-and-input-experiences/0485-product-ui-taste	6	all	MIT	huytieu/COG-second-brain	d9b07bbafb03e43a6b7fb69690d834da2982fc2d	skills/product-ui-taste/SKILL.md
+0486	10-forms-and-input-experiences/0486-decision-questionnaire	14	none	not licensed for copying	borghei/Claude-Skills	8af464db1719d78007b18bb60079f805ab857739	project-management/execution/decision-questionnaire/SKILL.md
+0487	10-forms-and-input-experiences/0487-verify-form-validation	1	all	Apache-2.0	reticlehq/reticle	990d5d50ce4b15a7dc4a63842c557d730db3f70b	skills/verify-form-validation/SKILL.md
+0488	10-forms-and-input-experiences/0488-form-strategy	3	all	MIT	rampstackco/claude-skills	9d281db6e7a5c4a0084ba89c91633a07f5f7e42b	skills/form-strategy/SKILL.md
+0489	10-forms-and-input-experiences/0489-building-forms	43	all	MIT	ancoleman/ai-design-components	76551b7b19ebc667764ec75da14990d0aef8b6e5	skills/building-forms/SKILL.md
+0490	10-forms-and-input-experiences/0490-cooper-agent-signup-otp	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/cooper-email/cooper-agent-signup-otp/SKILL.md
+0491	10-forms-and-input-experiences/0491-delon-form-dynamic-schema-forms	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/7spade/delon-form-dynamic-schema-forms/SKILL.md
+0492	10-forms-and-input-experiences/0492-find-flats-and-fill-forms	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/20vision/find-flats-and-fill-forms/SKILL.md
+0493	10-forms-and-input-experiences/0493-softsync-forms	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/softsync-lab/softsync-forms/SKILL.md
+0494	10-forms-and-input-experiences/0494-to-questionnaire	3	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/mattpocock/to-questionnaire/SKILL.md
+0495	10-forms-and-input-experiences/0495-waba-embedded-signup	6	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/sentdm/waba-embedded-signup/SKILL.md
+0496	10-forms-and-input-experiences/0496-zod-validation-patterns	11	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/barnhardt-enterprises-inc/zod-validation-patterns/SKILL.md
+0497	10-forms-and-input-experiences/0497-ecommerce-email-marketing-specialist	14	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/email-marketing-skills-hub/ecommerce-email-marketing-specialist/SKILL.md
+0498	10-forms-and-input-experiences/0498-forms-specialist	10	all	MIT	Community-Access/accessibility-agents	a538edc9edfb98cdd8bae96d6b79542874b478f7	skills/forms-specialist/SKILL.md
+0499	10-forms-and-input-experiences/0499-zod-validation-utilities	2	all	MIT	giuseppe-trisciuoglio/developer-kit	fe73fb33a09ee6562eeec7415a3f9a3bcf795177	plugins/developer-kit-typescript/skills/zod-validation-utilities/SKILL.md
+0500	10-forms-and-input-experiences/0500-vendor-questionnaire	1	all	MIT	aels/redcat	8f15bf18f821cefff59733821d563db1303a2141	library/methodology/third-party-vendor-risk--SKILL/SKILL.md
+0501	11-data-tables-and-dashboards/0501-dashboard-builder	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/dashboard-builder/SKILL.md
+0502	11-data-tables-and-dashboards/0502-dashboard-chat-best-practices	2	all	Apache-2.0	thedotmack/claude-mem	f1e8b60107fa0dcbdd04334d65b2a4122ebb29c3	integrations/eve/template/.agents/skills/dashboard-chat-best-practices/SKILL.md
+0503	11-data-tables-and-dashboards/0503-d3-visualization	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/d3-visualization/SKILL.md
+0504	11-data-tables-and-dashboards/0504-dashboard	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/dashboard/SKILL.md
+0505	11-data-tables-and-dashboards/0505-flowai-live-dashboard-template	4	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/flowai-live-dashboard-template/SKILL.md
+0506	11-data-tables-and-dashboards/0506-frame-data-chart-nyt	3	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/frame-data-chart-nyt/SKILL.md
+0507	11-data-tables-and-dashboards/0507-github-dashboard	7	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/github-dashboard/SKILL.md
+0508	11-data-tables-and-dashboards/0508-live-dashboard	7	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/live-dashboard/SKILL.md
+0509	11-data-tables-and-dashboards/0509-understand-dashboard	1	all	MIT	KnowifyLab/Understand-Anything	92b209661b7a0f327938312ca20a90a0dc4b14c5	understand-anything-plugin/skills/understand-dashboard/SKILL.md
+0510	11-data-tables-and-dashboards/0510-rosette-text-analytics-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/rosette-text-analytics-automation/SKILL.md
+0511	11-data-tables-and-dashboards/0511-simple-analytics-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/simple-analytics-automation/SKILL.md
+0512	11-data-tables-and-dashboards/0512-pagination	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/pagination/SKILL.md
+0513	11-data-tables-and-dashboards/0513-analytics	5	all	MIT	coreyhaines31/marketingskills	52e78c716af775e50b80f72025413872aa0b09b5	skills/analytics/SKILL.md
+0514	11-data-tables-and-dashboards/0514-a7s-analytics	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/a7s-analytics/SKILL.md
+0515	11-data-tables-and-dashboards/0515-advanced-analytics-dashboard	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/advanced-analytics-dashboard/SKILL.md
+0516	11-data-tables-and-dashboards/0516-analytics-product	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/analytics-product/SKILL.md
+0517	11-data-tables-and-dashboards/0517-analytics-tracking	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/analytics-tracking/SKILL.md
+0518	11-data-tables-and-dashboards/0518-apify-content-analytics	3	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/apify-content-analytics/SKILL.md
+0519	11-data-tables-and-dashboards/0519-azure-data-tables-java	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/azure-data-tables-java/SKILL.md
+0520	11-data-tables-and-dashboards/0520-pr-dashboard	4	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/pr-dashboard/SKILL.md
+0521	11-data-tables-and-dashboards/0521-building-incident-response-dashboard	5	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/building-incident-response-dashboard/SKILL.md
+0522	11-data-tables-and-dashboards/0522-performing-user-behavior-analytics	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/performing-user-behavior-analytics/SKILL.md
+0523	11-data-tables-and-dashboards/0523-google-analytics	7	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/analytics/google-analytics/SKILL.md
+0524	11-data-tables-and-dashboards/0524-star-history-chart	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/git/star-history-chart/SKILL.md
+0525	11-data-tables-and-dashboards/0525-officecli-data-dashboard	1	all	Apache-2.0	iOfficeAI/OfficeCLI	4bfa1314e5afd92befc2e3f7e6f8a14ffbb51c22	skills/officecli-data-dashboard/SKILL.md
+0526	11-data-tables-and-dashboards/0526-campaign-analytics	12	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	marketing-skill/skills/campaign-analytics/SKILL.md
+0527	11-data-tables-and-dashboards/0527-helm-chart-builder	5	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/helm-chart-builder/skills/helm-chart-builder/SKILL.md
+0528	11-data-tables-and-dashboards/0528-linkedin-analytics	8	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	marketing/linkedin/skills/linkedin-analytics/SKILL.md
+0529	11-data-tables-and-dashboards/0529-add-dashboard	4	all	MIT	nanocoai/nanoclaw	b0137b463349acad0c51bcc3d1013f0aa6fee645	.claude/skills/add-dashboard/SKILL.md
+0530	11-data-tables-and-dashboards/0530-metrics-dashboard	1	all	MIT	phuryn/pm-skills	9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef	pm-product-discovery/skills/metrics-dashboard/SKILL.md
+0531	11-data-tables-and-dashboards/0531-react-vite-dashboard	2	all	Apache-2.0	google-labs-code/stitch-skills	5f0a59a4b58fd4e1eac60b95447bfb8005412902	plugins/stitch-build/skills/react-vite-dashboard/SKILL.md
+0532	11-data-tables-and-dashboards/0532-academic-plotting	4	all	MIT	Orchestra-Research/AI-Research-SKILLs	773a52944ba4747a18bd4ae9ade53fff041adcbc	20-ml-paper-writing/academic-plotting/SKILL.md
+0533	11-data-tables-and-dashboards/0533-hive.chart-creation-foundations	1	all	Apache-2.0	aden-hive/hive	7a96ac2b50f2d2c4a59c5ebed3ccb93ac88d6868	core/framework/skills/_preset_skills/chart-creation-foundations/SKILL.md
+0534	11-data-tables-and-dashboards/0534-d3-viz	7	none	not licensed for copying	anbeime/skill	e56e109bf5777b48a83c41783a019c539f4e23c3	skills/openmontage/.claude/skills/d3-viz/SKILL.md
+0535	11-data-tables-and-dashboards/0535-linkedin-engager-analytics	2	all	MIT	sergebulaev/linkedin-skills	5fee38cb1736ff6e28d6cb2360fd04239622517f	skills/linkedin-engager-analytics/SKILL.md
+0536	11-data-tables-and-dashboards/0536-scenario-admin-analytics	5	all	MIT	scenario-labs/skills	208936255772598e9e64f83a5f6873ea882c474f	skills/scenario-admin-analytics/SKILL.md
+0537	11-data-tables-and-dashboards/0537-arxiv-batch-reporting	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/literature/search/arxiv-batch-reporting/SKILL.md
+0538	11-data-tables-and-dashboards/0538-chart-image-generator	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/analysis/dataviz/chart-image-generator/SKILL.md
+0539	11-data-tables-and-dashboards/0539-d3-visualization-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/analysis/dataviz/d3-visualization-guide/SKILL.md
+0540	11-data-tables-and-dashboards/0540-metabase-analytics-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/analysis/dataviz/metabase-analytics-guide/SKILL.md
+0541	11-data-tables-and-dashboards/0541-methods-reporting	4	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/54-scdenney-open-science-skills/skills/methods-reporting/SKILL.md
+0542	11-data-tables-and-dashboards/0542-mooc-analytics-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/domains/education/mooc-analytics-guide/SKILL.md
+0543	11-data-tables-and-dashboards/0543-chart-image	4	all	MIT	zebbern/claude-code-guide	b6f73c1a74cfab34ded25451b2e6caf83f3f4e32	skills/chart-image/SKILL.md
+0544	11-data-tables-and-dashboards/0544-openfold3-nim	12	none	not licensed for copying	NVIDIA/skills	6082b69f5fc93f713e7a5a59f6a54708e34bb82d	skills/bionemo-openfold3-nim/SKILL.md
+0545	11-data-tables-and-dashboards/0545-vss-query-analytics	6	none	not licensed for copying	NVIDIA/skills	6082b69f5fc93f713e7a5a59f6a54708e34bb82d	skills/vss-query-analytics/SKILL.md
+0546	11-data-tables-and-dashboards/0546-openfold3	2	all	Apache-2.0	aipoch/open-science	bdd2100108c3cbb0335af4b0deb54a89658efe75	resources/skills/openfold3/SKILL.md
+0547	11-data-tables-and-dashboards/0547-wiki-dashboard	1	all	MIT	Ar9av/obsidian-wiki	88618a9ee39d5a967d2f41e2fbb909d1cbc8a809	skills/wiki-dashboard/SKILL.md
+0548	11-data-tables-and-dashboards/0548-agent-analytics	1	all	MIT	davepoon/buildwithclaude	3f05ccaa0873aa4c2955e493e13118eac03eb4df	plugins/all-skills/skills/agent-analytics/SKILL.md
+0549	11-data-tables-and-dashboards/0549-creating-data-visualizations	7	all	MIT	foryourhealth111-pixel/Vibe-Skills	8a99c4e46026c9c61e408b866bf28fd8ba61f722	bundled/skills/creating-data-visualizations/SKILL.md
+0550	11-data-tables-and-dashboards/0550-datavis	4	all	Apache-2.0	foryourhealth111-pixel/Vibe-Skills	8a99c4e46026c9c61e408b866bf28fd8ba61f722	bundled/skills/datavis/SKILL.md
+0551	12-complex-application-architecture/0551-agent-architecture-audit	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/agent-architecture-audit/SKILL.md
+0552	12-complex-application-architecture/0552-android-clean-architecture	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/android-clean-architecture/SKILL.md
+0553	12-complex-application-architecture/0553-architecture-decision-records	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/architecture-decision-records/SKILL.md
+0554	12-complex-application-architecture/0554-enterprise-agent-ops	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/enterprise-agent-ops/SKILL.md
+0555	12-complex-application-architecture/0555-google-workspace-ops	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/google-workspace-ops/SKILL.md
+0556	12-complex-application-architecture/0556-hexagonal-architecture	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/hexagonal-architecture/SKILL.md
+0557	12-complex-application-architecture/0557-taste-style-workspace	1	all	MIT	Leonxlnx/taste-skill	bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb	skills/taste-skill/subskills/workspace/SKILL.md
+0558	12-complex-application-architecture/0558-paperclip-dev-workspace-run-verify-fix	1	all	MIT	paperclipai/paperclip	8dfbe4ea0363b570ce333726cf26b1f55cee907b	.agents/skills/paperclip-dev-workspace-run-verify-fix/SKILL.md
+0559	12-complex-application-architecture/0559-data-fetching-architecture	3	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/data-fetching-architecture/SKILL.md
+0560	12-complex-application-architecture/0560-permissions-policy	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/permissions-policy/SKILL.md
+0561	12-complex-application-architecture/0561-clawhub-lesson-plan-architect	8	all	MIT-0	HKUDS/DeepTutor	37d9d984683e014a17c01751baf391dbe2933eec	eduhub/skills/registry.official.deeptutor/clawhub-lesson-plan-architect/SKILL.md
+0562	12-complex-application-architecture/0562-learn-ai-architect	10	all	MIT	HKUDS/DeepTutor	37d9d984683e014a17c01751baf391dbe2933eec	eduhub/skills/registry.google.pathtoresiliencebv/learn-ai-architect/SKILL.md
+0563	12-complex-application-architecture/0563-site-architecture	6	all	MIT	coreyhaines31/marketingskills	52e78c716af775e50b80f72025413872aa0b09b5	skills/site-architecture/SKILL.md
+0564	12-complex-application-architecture/0564-ai-agents-architect	2	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ai-agents-architect/SKILL.md
+0565	12-complex-application-architecture/0565-architect-review	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/architect-review/SKILL.md
+0566	12-complex-application-architecture/0566-architecture	7	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/architecture/SKILL.md
+0567	12-complex-application-architecture/0567-architecture-patterns	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/architecture-patterns/SKILL.md
+0568	12-complex-application-architecture/0568-architecture-review	10	none	not licensed for copying	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/architecture-review/SKILL.md
+0569	12-complex-application-architecture/0569-backend-architect	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/backend-architect/SKILL.md
+0570	12-complex-application-architecture/0570-write-architecture-docs	1	all	Apache-2.0	prisma/orm	671b655084ec549c900c52f1cc123657bfe0a875	skills-contrib/write-architecture-docs/SKILL.md
+0571	12-complex-application-architecture/0571-agent-architecture	16	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/agent-architecture/SKILL.md
+0572	12-complex-application-architecture/0572-architecture-blueprint-generator	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/architecture-blueprint-generator/SKILL.md
+0573	12-complex-application-architecture/0573-aws-well-architected-review	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/aws-well-architected-review/SKILL.md
+0574	12-complex-application-architecture/0574-azure-architecture-autopilot	18	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/azure-architecture-autopilot/SKILL.md
+0575	12-complex-application-architecture/0575-azure-well-architected-review	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/azure-well-architected-review/SKILL.md
+0576	12-complex-application-architecture/0576-create-architectural-decision-record	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/create-architectural-decision-record/SKILL.md
+0577	12-complex-application-architecture/0577-architect	1	all	MIT	Yeachan-Heo/oh-my-claudecode	6c8b573ac5ce7a338b16363cd9d90245138b3f27	skills/architect/SKILL.md
+0578	12-complex-application-architecture/0578-architecture-survey	1	all	MIT	Yeachan-Heo/oh-my-claudecode	6c8b573ac5ce7a338b16363cd9d90245138b3f27	skills/architecture-survey/SKILL.md
+0579	12-complex-application-architecture/0579-frontend-large-feature-architecture	8	all	MIT	langfuse/langfuse	55d27b274ff35580877c2d347d397d5f3c4f88bb	.agents/skills/frontend-large-feature-architecture/SKILL.md
+0580	12-complex-application-architecture/0580-auditing-aws-s3-bucket-permissions	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/auditing-aws-s3-bucket-permissions/SKILL.md
+0581	12-complex-application-architecture/0581-auditing-gcp-iam-permissions	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/auditing-gcp-iam-permissions/SKILL.md
+0582	12-complex-application-architecture/0582-auditing-kubernetes-cluster-rbac	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/auditing-kubernetes-cluster-rbac/SKILL.md
+0583	12-complex-application-architecture/0583-building-role-mining-for-rbac-optimization	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/building-role-mining-for-rbac-optimization/SKILL.md
+0584	12-complex-application-architecture/0584-implementing-aws-iam-permission-boundaries	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/implementing-aws-iam-permission-boundaries/SKILL.md
+0585	12-complex-application-architecture/0585-implementing-google-workspace-sso-configuration	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/implementing-google-workspace-sso-configuration/SKILL.md
+0586	12-complex-application-architecture/0586-c4-architecture	5	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/creative-design/c4-architecture/SKILL.md
+0587	12-complex-application-architecture/0587-context-architecture	1	all	CC-BY-4.0	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/context-architecture/SKILL.md
+0588	12-complex-application-architecture/0588-model-architecture-litgpt	5	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/model-architecture-litgpt/SKILL.md
+0589	12-complex-application-architecture/0589-model-architecture-mamba	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/model-architecture-mamba/SKILL.md
+0590	12-complex-application-architecture/0590-model-architecture-rwkv	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/model-architecture-rwkv/SKILL.md
+0591	12-complex-application-architecture/0591-model-architecture-torchtitan	5	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/model-architecture-torchtitan/SKILL.md
+0592	12-complex-application-architecture/0592-cognee-permissions	1	all	Apache-2.0	topoteretes/cognee	ca35e580c182882cccd4e315fb6987117e808bbf	.agents/skills/cognee-permissions/SKILL.md
+0593	12-complex-application-architecture/0593-google-workspace-memory	1	all	Apache-2.0	topoteretes/cognee	ca35e580c182882cccd4e315fb6987117e808bbf	.agents/skills/google-workspace-memory/SKILL.md
+0594	12-complex-application-architecture/0594-aws-solution-architect	9	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering-team/skills/aws-solution-architect/SKILL.md
+0595	12-complex-application-architecture/0595-azure-cloud-architect	7	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering-team/skills/azure-cloud-architect/SKILL.md
+0596	12-complex-application-architecture/0596-culture-architect	3	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	c-level-advisor/skills/culture-architect/SKILL.md
+0597	12-complex-application-architecture/0597-feature-flags-architect	9	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/feature-flags-architect/SKILL.md
+0598	12-complex-application-architecture/0598-gcp-cloud-architect	7	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering-team/skills/gcp-cloud-architect/SKILL.md
+0599	12-complex-application-architecture/0599-google-workspace-cli	11	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering-team/google-workspace-cli/skills/google-workspace-cli/SKILL.md
+0600	12-complex-application-architecture/0600-review-architecture	5	all	MIT	pascalorg/editor	297a880032d408fc8ab6d7320fbe873b73a241b9	.agents/skills/review-architecture/SKILL.md
+0601	13-frontend-engineering-excellence/0601-angular-developer	36	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/angular-developer/SKILL.md
+0602	13-frontend-engineering-excellence/0602-frontend-design-direction	2	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/frontend-design-direction/SKILL.md
+0603	13-frontend-engineering-excellence/0603-frontend-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/frontend-patterns/SKILL.md
+0604	13-frontend-engineering-excellence/0604-frontend-slides	7	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/frontend-slides/SKILL.md
+0605	13-frontend-engineering-excellence/0605-nextjs-turbopack	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/nextjs-turbopack/SKILL.md
+0606	13-frontend-engineering-excellence/0606-react-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/react-patterns/SKILL.md
+0607	13-frontend-engineering-excellence/0607-frontend-design	2	all	Apache-2.0	anthropics/skills	719bc4d770751e89b8937629f83a2f87bcdef070	skills/frontend-design/SKILL.md
+0608	13-frontend-engineering-excellence/0608-web-artifacts-builder	5	part	Apache-2.0	anthropics/skills	719bc4d770751e89b8937629f83a2f87bcdef070	skills/web-artifacts-builder/SKILL.md
+0609	13-frontend-engineering-excellence/0609-design-taste-frontend	3531	part	MIT	Leonxlnx/taste-skill	bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb	skills/taste-skill/SKILL.md
+0610	13-frontend-engineering-excellence/0610-frontend-ui-engineering	2	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/frontend-ui-engineering/SKILL.md
+0611	13-frontend-engineering-excellence/0611-design-taste-frontend-v1	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/taste-skill-v1/SKILL.md
+0612	13-frontend-engineering-excellence/0612-frontend-dev	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/frontend-dev/SKILL.md
+0613	13-frontend-engineering-excellence/0613-frontend-skill	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/frontend-skill/SKILL.md
+0614	13-frontend-engineering-excellence/0614-imagegen-frontend-web	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/imagegen-frontend-web/SKILL.md
+0615	13-frontend-engineering-excellence/0615-react	2	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/react/SKILL.md
+0616	13-frontend-engineering-excellence/0616-typescript	1	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/typescript/SKILL.md
+0617	13-frontend-engineering-excellence/0617-frontend-checklist-global	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/frontend-checklist-global/SKILL.md
+0618	13-frontend-engineering-excellence/0618-frontendchecklist	15	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	packages/cli/SKILL.md
+0619	13-frontend-engineering-excellence/0619-typescript-strict-mode	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/typescript-strict-mode/SKILL.md
+0620	13-frontend-engineering-excellence/0620-frontend	346	none	not licensed for copying	code-yeongyu/oh-my-openagent	36b2c4e47e2f31b3cc8633050ed067f8b7e299cc	packages/shared-skills/skills/frontend/SKILL.md
+0621	13-frontend-engineering-excellence/0621-vercel-react-best-practices	65	none	not licensed for copying	CherryHQ/cherry-studio	03e888d8e96a8ad161213a41f2bf12703ad297e2	.agents/skills/vercel-react-best-practices/SKILL.md
+0622	13-frontend-engineering-excellence/0622-angular	5	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/angular/SKILL.md
+0623	13-frontend-engineering-excellence/0623-angular-best-practices	5	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/angular-best-practices/SKILL.md
+0624	13-frontend-engineering-excellence/0624-angular-migration	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/angular-migration/SKILL.md
+0625	13-frontend-engineering-excellence/0625-angular-state-management	5	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/angular-state-management/SKILL.md
+0626	13-frontend-engineering-excellence/0626-angular-ui-patterns	5	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/angular-ui-patterns/SKILL.md
+0627	13-frontend-engineering-excellence/0627-cc-skill-frontend-patterns	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/cc-skill-frontend-patterns/SKILL.md
+0628	13-frontend-engineering-excellence/0628-web-component-design	4	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/ui-design/skills/web-component-design/SKILL.md
+0629	13-frontend-engineering-excellence/0629-javascript-typescript-jest	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/javascript-typescript-jest/SKILL.md
+0630	13-frontend-engineering-excellence/0630-premium-frontend-ui	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/premium-frontend-ui/SKILL.md
+0631	13-frontend-engineering-excellence/0631-react-audit-grep-patterns	5	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/react-audit-grep-patterns/SKILL.md
+0632	13-frontend-engineering-excellence/0632-react-container-presentation-component	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/react-container-presentation-component/SKILL.md
+0633	13-frontend-engineering-excellence/0633-react18-batching-patterns	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/react18-batching-patterns/SKILL.md
+0634	13-frontend-engineering-excellence/0634-react18-dep-compatibility	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/react18-dep-compatibility/SKILL.md
+0635	13-frontend-engineering-excellence/0635-typescript-best-practices	2	all	MIT	Yeachan-Heo/oh-my-claudecode	6c8b573ac5ce7a338b16363cd9d90245138b3f27	skills/typescript-best-practices/SKILL.md
+0636	13-frontend-engineering-excellence/0636-frontend-browser-review	1	all	MIT	langfuse/langfuse	55d27b274ff35580877c2d347d397d5f3c4f88bb	.agents/skills/frontend-browser-review/SKILL.md
+0637	13-frontend-engineering-excellence/0637-react-component-cleaner	2	all	MIT	langfuse/langfuse	55d27b274ff35580877c2d347d397d5f3c4f88bb	.agents/skills/react-component-cleaner/SKILL.md
+0638	13-frontend-engineering-excellence/0638-react-component-guidelines	1	all	MIT	langfuse/langfuse	55d27b274ff35580877c2d347d397d5f3c4f88bb	.agents/skills/react-component-guidelines/SKILL.md
+0639	13-frontend-engineering-excellence/0639-refactor-react-effects	3	all	MIT	langfuse/langfuse	55d27b274ff35580877c2d347d397d5f3c4f88bb	.agents/skills/refactor-react-effects/SKILL.md
+0640	13-frontend-engineering-excellence/0640-reactivity-diagnostics	1	all	MIT	solidjs/solid	ffd5493ada349f1a30eb16750a9ebb0940b4e8d3	packages/solid/skills/reactivity-diagnostics/SKILL.md
+0641	13-frontend-engineering-excellence/0641-openapi-to-typescript	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/openapi-to-typescript/SKILL.md
+0642	13-frontend-engineering-excellence/0642-react-dev	9	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/react-dev/SKILL.md
+0643	13-frontend-engineering-excellence/0643-react-useeffect	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/react-useeffect/SKILL.md
+0644	13-frontend-engineering-excellence/0644-reactome-database	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/scientific/reactome-database/SKILL.md
+0645	13-frontend-engineering-excellence/0645-frontend-engineer	1	all	MIT	nanocoai/nanoclaw	b0137b463349acad0c51bcc3d1013f0aa6fee645	container/skills/frontend-engineer/SKILL.md
+0646	13-frontend-engineering-excellence/0646-stitch-code-to-design	1	all	Apache-2.0	google-labs-code/stitch-skills	5f0a59a4b58fd4e1eac60b95447bfb8005412902	plugins/stitch-design/skills/code-to-design/SKILL.md
+0647	13-frontend-engineering-excellence/0647-stitch-react-components	16	all	Apache-2.0	google-labs-code/stitch-skills	5f0a59a4b58fd4e1eac60b95447bfb8005412902	plugins/stitch-build/skills/react-components/SKILL.md
+0648	13-frontend-engineering-excellence/0648-frontend-forge-fe-operations	6	all	Apache-2.0	kubesphere/kubesphere	04a29b5c601470fa6bc2f2e92358dcb802a0d414	skills/frontend-forge-fe-operations/SKILL.md
+0649	13-frontend-engineering-excellence/0649-frontend-forge-fi-operations	5	all	Apache-2.0	kubesphere/kubesphere	04a29b5c601470fa6bc2f2e92358dcb802a0d414	skills/frontend-forge-fi-operations/SKILL.md
+0650	13-frontend-engineering-excellence/0650-frontend-integration-yaml	4	all	Apache-2.0	kubesphere/kubesphere	04a29b5c601470fa6bc2f2e92358dcb802a0d414	skills/frontend-integration-yaml/SKILL.md
+0651	14-backend-engineering-excellence/0651-api-connector-builder	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/api-connector-builder/SKILL.md
+0652	14-backend-engineering-excellence/0652-api-design	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/api-design/SKILL.md
+0653	14-backend-engineering-excellence/0653-backend-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/backend-patterns/SKILL.md
+0654	14-backend-engineering-excellence/0654-database-migrations	3	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/database-migrations/SKILL.md
+0655	14-backend-engineering-excellence/0655-django-celery	2	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/django-celery/SKILL.md
+0656	14-backend-engineering-excellence/0656-django-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/django-patterns/SKILL.md
+0657	14-backend-engineering-excellence/0657-claude-api	132	all	Apache-2.0	anthropics/skills	719bc4d770751e89b8937629f83a2f87bcdef070	skills/claude-api/SKILL.md
+0658	14-backend-engineering-excellence/0658-api-and-interface-design	1	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/api-and-interface-design/SKILL.md
+0659	14-backend-engineering-excellence/0659-observability-and-instrumentation	2	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/observability-and-instrumentation/SKILL.md
+0660	14-backend-engineering-excellence/0660-omni-api-keys	1	none	not licensed for copying	cheaper-inference/OmniRoute	b665a9e7864e815c22e653b95265c9c74424c16e	skills/omni-api-keys/SKILL.md
+0661	14-backend-engineering-excellence/0661-ai-ml-api-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/ai-ml-api-automation/SKILL.md
+0662	14-backend-engineering-excellence/0662-api-bible-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/api-bible-automation/SKILL.md
+0663	14-backend-engineering-excellence/0663-api-labz-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/api-labz-automation/SKILL.md
+0664	14-backend-engineering-excellence/0664-api-ninjas-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/api-ninjas-automation/SKILL.md
+0665	14-backend-engineering-excellence/0665-api-sports-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/api-sports-automation/SKILL.md
+0666	14-backend-engineering-excellence/0666-asin-data-api-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/asin-data-api-automation/SKILL.md
+0667	14-backend-engineering-excellence/0667-database-lookup	83	all	MIT	K-Dense-AI/scientific-agent-skills	e4e38c16181e688f379e7fbe287a9fae882b447d	skills/database-lookup/SKILL.md
+0668	14-backend-engineering-excellence/0668-agent-observability	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-observability/SKILL.md
+0669	14-backend-engineering-excellence/0669-api-analyzer	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/api-analyzer/SKILL.md
+0670	14-backend-engineering-excellence/0670-api-design-principles	7	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/api-design-principles/SKILL.md
+0671	14-backend-engineering-excellence/0671-api-designer	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/api-designer/SKILL.md
+0672	14-backend-engineering-excellence/0672-api-documentation	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/api-documentation/SKILL.md
+0673	14-backend-engineering-excellence/0673-api-documentation-generator	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/api-documentation-generator/SKILL.md
+0674	14-backend-engineering-excellence/0674-build-mcp-server	9	all	Apache-2.0	anthropics/claude-plugins-official	c9308d8f85c0dd11919e9c9620743e5246980241	plugins/mcp-server-dev/skills/build-mcp-server/SKILL.md
+0675	14-backend-engineering-excellence/0675-competition-graphql-rpc-drift	3	all	MIT	zhaoxuya520/reverse-skill	b972ad0e90f26d8f044828f004da22a4a585da12	CTF-Sandbox-Orchestrator/competition-graphql-rpc-drift/SKILL.md
+0676	14-backend-engineering-excellence/0676-postgresql-table-design	2	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/database-design/skills/postgresql-table-design/SKILL.md
+0677	14-backend-engineering-excellence/0677-python-observability	2	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/python-development/skills/python-observability/SKILL.md
+0678	14-backend-engineering-excellence/0678-aspnet-minimal-api-openapi	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/aspnet-minimal-api-openapi/SKILL.md
+0679	14-backend-engineering-excellence/0679-create-spring-boot-java-project	13	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/create-spring-boot-java-project/SKILL.md
+0680	14-backend-engineering-excellence/0680-create-spring-boot-kotlin-project	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/create-spring-boot-kotlin-project/SKILL.md
+0681	14-backend-engineering-excellence/0681-creating-oracle-to-postgres-migration-bug-report	2	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/creating-oracle-to-postgres-migration-bug-report/SKILL.md
+0682	14-backend-engineering-excellence/0682-creating-oracle-to-postgres-migration-integration-tests	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/creating-oracle-to-postgres-migration-integration-tests/SKILL.md
+0683	14-backend-engineering-excellence/0683-go-mcp-server-generator	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/go-mcp-server-generator/SKILL.md
+0684	14-backend-engineering-excellence/0684-analyzing-web-server-logs-for-intrusion	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/analyzing-web-server-logs-for-intrusion/SKILL.md
+0685	14-backend-engineering-excellence/0685-detecting-sql-injection-via-waf-logs	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/detecting-sql-injection-via-waf-logs/SKILL.md
+0686	14-backend-engineering-excellence/0686-implementing-api-key-security-controls	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/implementing-api-key-security-controls/SKILL.md
+0687	14-backend-engineering-excellence/0687-implementing-api-rate-limiting-and-throttling	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/implementing-api-rate-limiting-and-throttling/SKILL.md
+0688	14-backend-engineering-excellence/0688-implementing-api-schema-validation-security	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/implementing-api-schema-validation-security/SKILL.md
+0689	14-backend-engineering-excellence/0689-implementing-api-threat-protection-with-apigee	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/implementing-api-threat-protection-with-apigee/SKILL.md
+0690	14-backend-engineering-excellence/0690-server-components	1	all	MIT	solidjs/solid	ffd5493ada349f1a30eb16750a9ebb0940b4e8d3	packages/web/skills/server-components/SKILL.md
+0691	14-backend-engineering-excellence/0691-alphafold-database	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/scientific/alphafold-database/SKILL.md
+0692	14-backend-engineering-excellence/0692-api-integration-specialist	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/api-integration-specialist/SKILL.md
+0693	14-backend-engineering-excellence/0693-backend-to-frontend-handoff-docs	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/enterprise-communication/backend-to-frontend-handoff-docs/SKILL.md
+0694	14-backend-engineering-excellence/0694-biorxiv-database	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/scientific/biorxiv-database/SKILL.md
+0695	14-backend-engineering-excellence/0695-brenda-database	5	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/scientific/brenda-database/SKILL.md
+0696	14-backend-engineering-excellence/0696-chembl-database	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/scientific/chembl-database/SKILL.md
+0697	14-backend-engineering-excellence/0697-cognee-server	1	all	Apache-2.0	topoteretes/cognee	ca35e580c182882cccd4e315fb6987117e808bbf	.agents/skills/cognee-server/SKILL.md
+0698	14-backend-engineering-excellence/0698-api-test-suite-builder	2	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/api-test-suite-builder/SKILL.md
+0699	14-backend-engineering-excellence/0699-database-designer	15	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/database-designer/SKILL.md
+0700	14-backend-engineering-excellence/0700-mcp-server-builder	9	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/mcp-server-builder/SKILL.md
+0701	15-ai-native-product-experiences/0701-agent-eval	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/agent-eval/SKILL.md
+0702	15-ai-native-product-experiences/0702-agent-self-evaluation	7	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/agent-self-evaluation/SKILL.md
+0703	15-ai-native-product-experiences/0703-agent-evals	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-evals/SKILL.md
+0704	15-ai-native-product-experiences/0704-agent-evaluation	3	all	Apache-2.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-evaluation/SKILL.md
+0705	15-ai-native-product-experiences/0705-agent-evaluation-reporting	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-evaluation-reporting/SKILL.md
+0706	15-ai-native-product-experiences/0706-agent-memory-mcp	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-memory-mcp/SKILL.md
+0707	15-ai-native-product-experiences/0707-agentapigate-web-data-mcp	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agentapigate-web-data-mcp/SKILL.md
+0708	15-ai-native-product-experiences/0708-ai-agent-evaluation-benchmarking	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ai-agent-evaluation-benchmarking/SKILL.md
+0709	15-ai-native-product-experiences/0709-competition-agent-cloud	3	all	MIT	zhaoxuya520/reverse-skill	b972ad0e90f26d8f044828f004da22a4a585da12	CTF-Sandbox-Orchestrator/competition-agent-cloud/SKILL.md
+0710	15-ai-native-product-experiences/0710-competition-prompt-injection	3	all	MIT	zhaoxuya520/reverse-skill	b972ad0e90f26d8f044828f004da22a4a585da12	CTF-Sandbox-Orchestrator/competition-prompt-injection/SKILL.md
+0711	15-ai-native-product-experiences/0711-agentic-eval	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/agentic-eval/SKILL.md
+0712	15-ai-native-product-experiences/0712-finalize-agent-prompt	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/finalize-agent-prompt/SKILL.md
+0713	15-ai-native-product-experiences/0713-mcp-create-declarative-agent	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/mcp-create-declarative-agent/SKILL.md
+0714	15-ai-native-product-experiences/0714-mcp-deploy-manage-agents	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/mcp-deploy-manage-agents/SKILL.md
+0715	15-ai-native-product-experiences/0715-tldr-prompt	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/tldr-prompt/SKILL.md
+0716	15-ai-native-product-experiences/0716-hunt-llm-ai	1	all	MIT	elementalsouls/Claude-BugHunter	bffea524abb2a9e5c841e9019d36c57ce5494bbd	skills/hunt-llm-ai/SKILL.md
+0717	15-ai-native-product-experiences/0717-create-repo-agent	5	all	MIT	langfuse/langfuse	55d27b274ff35580877c2d347d397d5f3c4f88bb	.agents/skills/create-repo-agent/SKILL.md
+0718	15-ai-native-product-experiences/0718-detecting-indirect-prompt-injection	5	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/detecting-indirect-prompt-injection/SKILL.md
+0719	15-ai-native-product-experiences/0719-agents-langchain	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/agents-langchain/SKILL.md
+0720	15-ai-native-product-experiences/0720-agents-llamaindex	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/agents-llamaindex/SKILL.md
+0721	15-ai-native-product-experiences/0721-eval-genius	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/eval-genius/SKILL.md
+0722	15-ai-native-product-experiences/0722-prompt-engineering-dspy	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/prompt-engineering-dspy/SKILL.md
+0723	15-ai-native-product-experiences/0723-senior-prompt-engineer	7	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/senior-prompt-engineer/SKILL.md
+0724	15-ai-native-product-experiences/0724-system-prompt-defense-audit	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/security/system-prompt-defense-audit/SKILL.md
+0725	15-ai-native-product-experiences/0725-agent-regression-evals	11	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/agent-regression-evals/SKILL.md
+0726	15-ai-native-product-experiences/0726-prompt-master	5	all	MIT	nidhinjs/prompt-master	b9f82f6173b93bc6a2663c131262aa49150ca045	SKILL.md
+0727	15-ai-native-product-experiences/0727-evolving-ai-agents	9	all	MIT	Orchestra-Research/AI-Research-SKILLs	773a52944ba4747a18bd4ae9ade53fff041adcbc	14-agents/a-evolve/SKILL.md
+0728	15-ai-native-product-experiences/0728-llm-evaluation-guide	1	none	not licensed for copying	brycewang-stanford/Auto-Empirical-Research-Skills	3c097c79b85e974d8ab3bbb5aa16e2a11419838d	skills/43-wentorai-research-plugins/skills/domains/ai-ml/llm-evaluation-guide/SKILL.md
+0729	15-ai-native-product-experiences/0729-rag-eval	10	none	not licensed for copying	NVIDIA/skills	6082b69f5fc93f713e7a5a59f6a54708e34bb82d	skills/rag-eval/SKILL.md
+0730	15-ai-native-product-experiences/0730-agentica-prompts	1	all	MIT	parcadei/Continuous-Claude-v3	d07ff4b06b62f43771bc0c927d0211b734d6149e	.claude/skills/agentica-prompts/SKILL.md
+0731	15-ai-native-product-experiences/0731-rag-evaluation-harness	4	all	MIT	davepoon/buildwithclaude	3f05ccaa0873aa4c2955e493e13118eac03eb4df	plugins/all-skills/skills/rag-evaluation-harness/SKILL.md
+0732	15-ai-native-product-experiences/0732-m365-agent-evaluator	17	all	MIT	microsoft/skills	a50fc3f32c922763fef923d8ce4623fd5badbf73	.github/plugins/microsoft-365-agents-toolkit/skills/m365-agent-evaluator/SKILL.md
+0733	15-ai-native-product-experiences/0733-langchain-eval-harness	6	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/langchain-eval-harness/SKILL.md
+0734	15-ai-native-product-experiences/0734-vertex-agent-builder	6	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/vertex-agent-builder/SKILL.md
+0735	15-ai-native-product-experiences/0735-llm-integration	1	all	Apache-2.0	rohitg00/awesome-claude-code-toolkit	973bc97dd71d12612e223c73e8976c72261dfcfb	skills/llm-integration/SKILL.md
+0736	15-ai-native-product-experiences/0736-agent-prompt-patterns	2	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/agent-prompt-patterns/SKILL.md
+0737	15-ai-native-product-experiences/0737-agent-repo-init	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/study8677/antigravity-workspace-template/skills/agent-repo-init/SKILL.md
+0738	15-ai-native-product-experiences/0738-expose-agentkit-mcp	2	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/scalekit-inc/authstack/skills/expose-agentkit-mcp/SKILL.md
+0739	15-ai-native-product-experiences/0739-prompt-eval	1	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/galyarderlabs/forge-anything/.agents/skills/prompt-eval/SKILL.md
+0740	15-ai-native-product-experiences/0740-rag-design	1	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/galyarderlabs/forge-anything/.agents/skills/rag-design/SKILL.md
+0741	15-ai-native-product-experiences/0741-suede-ai-eval	5	all	Apache-2.0	hashgraph-online/awesome-codex-plugins	715fdf6f965fff0c739f0a3ec8dc5ec4789d98aa	plugins/JasonColapietro/suede-creator-skills/skills/suede-ai-eval/SKILL.md
+0742	15-ai-native-product-experiences/0742-evals-bootstrap	1	all	MIT	undefined-ui/second-brain-os	53aea8231aff3024352e21839dc08668f7ecc0b9	plugins/agents-course/skills/evals-bootstrap/SKILL.md
+0743	15-ai-native-product-experiences/0743-ai-eval-plan	1	all	MIT	mohitagw15856/pm-claude-skills	c7ccf0be4c30c9908065e49ea5b3355b68da323e	skills/ai-eval-plan/SKILL.md
+0744	15-ai-native-product-experiences/0744-eval-rubric-designer	1	all	MIT	mohitagw15856/pm-claude-skills	c7ccf0be4c30c9908065e49ea5b3355b68da323e	skills/eval-rubric-designer/SKILL.md
+0745	15-ai-native-product-experiences/0745-agentic-evaluation-framework	12	none	not licensed for copying	borghei/Claude-Skills	8af464db1719d78007b18bb60079f805ab857739	engineering/agentic-evaluation-framework/SKILL.md
+0746	15-ai-native-product-experiences/0746-nw-agent-evals	1	all	MIT	nWave-ai/nWave	1b94bacdc998051679bfb1b26d44f5298be0b7cf	nWave/skills/nw-agent-evals/SKILL.md
+0747	15-ai-native-product-experiences/0747-eval-agents	22	all	MIT	me2resh/apexyard	3fcea212c12cb132778f8602022c815a690919f1	.claude/skills/eval-agents/SKILL.md
+0748	15-ai-native-product-experiences/0748-evaluating-llms	18	all	MIT	ancoleman/ai-design-components	76551b7b19ebc667764ec75da14990d0aef8b6e5	skills/evaluating-llms/SKILL.md
+0749	15-ai-native-product-experiences/0749-agent-experience-audit	6	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/squirrelscan/agent-experience-audit/SKILL.md
+0750	15-ai-native-product-experiences/0750-agent-ui	2	none	not licensed for copying	aiskillstore/marketplace	8ee3e781b2ff9bfce223fe601f9cac8d9e6c179d	skills/inference-sh/agent-ui/SKILL.md
+0751	16-security-and-privacy/0751-defi-amm-security	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/defi-amm-security/SKILL.md
+0752	16-security-and-privacy/0752-laravel-security	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/laravel-security/SKILL.md
+0753	16-security-and-privacy/0753-perl-security	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/perl-security/SKILL.md
+0754	16-security-and-privacy/0754-quarkus-security	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/quarkus-security/SKILL.md
+0755	16-security-and-privacy/0755-rails-security	2	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/rails-security/SKILL.md
+0756	16-security-and-privacy/0756-security-review	2	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/security-review/SKILL.md
+0757	16-security-and-privacy/0757-doc-coauthoring	1	none	not licensed for copying	anthropics/skills	719bc4d770751e89b8937629f83a2f87bcdef070	skills/doc-coauthoring/SKILL.md
+0758	16-security-and-privacy/0758-security-and-hardening	3	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/security-and-hardening/SKILL.md
+0759	16-security-and-privacy/0759-deal-with-security-advisory	1	all	MIT	paperclipai/paperclip	8dfbe4ea0363b570ce333726cf26b1f55cee907b	.agents/skills/deal-with-security-advisory/SKILL.md
+0760	16-security-and-privacy/0760-od-plugin-authoring	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	plugins/_official/scenarios/od-plugin-authoring/SKILL.md
+0761	16-security-and-privacy/0761-omni-auth	1	none	not licensed for copying	cheaper-inference/OmniRoute	b665a9e7864e815c22e653b95265c9c74424c16e	skills/omni-auth/SKILL.md
+0762	16-security-and-privacy/0762-security-audit	85	all	MIT	cloudflare/security-audit-skill	ff8913ca900023b4b50b7d0db54fb9c321d7d29f	skills/security-audit/SKILL.md
+0763	16-security-and-privacy/0763-desktop-security-update	1	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/desktop-security-update/SKILL.md
+0764	16-security-and-privacy/0764-auth0-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/auth0-automation/SKILL.md
+0765	16-security-and-privacy/0765-onesignal-user-auth-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/onesignal-user-auth-automation/SKILL.md
+0766	16-security-and-privacy/0766-securitytrails-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/securitytrails-automation/SKILL.md
+0767	16-security-and-privacy/0767-accessible-authentication	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/accessible-authentication/SKILL.md
+0768	16-security-and-privacy/0768-author-byline	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/author-byline/SKILL.md
+0769	16-security-and-privacy/0769-author-expertise	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/author-expertise/SKILL.md
+0770	16-security-and-privacy/0770-author-info	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/author-info/SKILL.md
+0771	16-security-and-privacy/0771-content-security-policy	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/content-security-policy/SKILL.md
+0772	16-security-and-privacy/0772-cross-origin-security	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/cross-origin-security/SKILL.md
+0773	16-security-and-privacy/0773-ai-agent-security	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ai-agent-security/SKILL.md
+0774	16-security-and-privacy/0774-ai-security-hardening	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ai-security-hardening/SKILL.md
+0775	16-security-and-privacy/0775-api-security	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/api-security/SKILL.md
+0776	16-security-and-privacy/0776-api-security-best-practices	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/api-security-best-practices/SKILL.md
+0777	16-security-and-privacy/0777-au-privacy-adm-compliance	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/au-privacy-adm-compliance/SKILL.md
+0778	16-security-and-privacy/0778-auth-implementation-patterns	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/auth-implementation-patterns/SKILL.md
+0779	16-security-and-privacy/0779-claude-security	10	all	Apache-2.0	anthropics/claude-plugins-official	c9308d8f85c0dd11919e9c9620743e5246980241	plugins/claude-security/skills/claude-security/SKILL.md
+0780	16-security-and-privacy/0780-threat-model	1	all	Apache-2.0	anthropics/claude-plugins-official	c9308d8f85c0dd11919e9c9620743e5246980241	plugins/claude-security/skills/threat-model/SKILL.md
+0781	16-security-and-privacy/0781-competition-oauth-oidc-chain	3	all	MIT	zhaoxuya520/reverse-skill	b972ad0e90f26d8f044828f004da22a4a585da12	CTF-Sandbox-Orchestrator/competition-oauth-oidc-chain/SKILL.md
+0782	16-security-and-privacy/0782-agent-owasp-compliance	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/agent-owasp-compliance/SKILL.md
+0783	16-security-and-privacy/0783-gdpr-compliant	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/gdpr-compliant/SKILL.md
+0784	16-security-and-privacy/0784-ingress-nginx-security-backport	2	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/ingress-nginx-security-backport/SKILL.md
+0785	16-security-and-privacy/0785-mcp-security-audit	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/mcp-security-audit/SKILL.md
+0786	16-security-and-privacy/0786-secret-scanning	4	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/secret-scanning/SKILL.md
+0787	16-security-and-privacy/0787-spring-security	9	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/spring-security/SKILL.md
+0788	16-security-and-privacy/0788-analyzing-ethereum-smart-contract-vulnerabilities	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/analyzing-ethereum-smart-contract-vulnerabilities/SKILL.md
+0789	16-security-and-privacy/0789-analyzing-ransomware-encryption-mechanisms	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/analyzing-ransomware-encryption-mechanisms/SKILL.md
+0790	16-security-and-privacy/0790-analyzing-sbom-for-supply-chain-vulnerabilities	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/analyzing-sbom-for-supply-chain-vulnerabilities/SKILL.md
+0791	16-security-and-privacy/0791-analyzing-security-logs-with-splunk	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/analyzing-security-logs-with-splunk/SKILL.md
+0792	16-security-and-privacy/0792-auditing-foundry-smart-contract-security	6	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/auditing-foundry-smart-contract-security/SKILL.md
+0793	16-security-and-privacy/0793-auditing-terraform-infrastructure-for-security	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/auditing-terraform-infrastructure-for-security/SKILL.md
+0794	16-security-and-privacy/0794-cra-vulnerability-obligations	1	all	CC-BY-4.0	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/security/cra-vulnerability-obligations/SKILL.md
+0795	16-security-and-privacy/0795-data-privacy-compliance	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/enterprise-communication/data-privacy-compliance/SKILL.md
+0796	16-security-and-privacy/0796-gdpr-dsgvo-expert	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/enterprise-communication/gdpr-dsgvo-expert/SKILL.md
+0797	16-security-and-privacy/0797-google-cloud-auth	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/security/google-cloud-auth/SKILL.md
+0798	16-security-and-privacy/0798-google-cloud-waf-security	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/security/google-cloud-waf-security/SKILL.md
+0799	16-security-and-privacy/0799-information-security-manager-iso27001	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/enterprise-communication/information-security-manager-iso27001/SKILL.md
+0800	16-security-and-privacy/0800-docstring-author	1	all	Apache-2.0	topoteretes/cognee	ca35e580c182882cccd4e315fb6987117e808bbf	.agents/skills/docstring-author/SKILL.md
+0801	17-performance-and-reliability/0801-rea-analysis-optimization	3	all	MIT	morluto/rea	9b9e141b00c82590f178890ccc208aa4841b9e0e	.agents/skills/rea-analysis-optimization/SKILL.md
+0802	17-performance-and-reliability/0802-benchmark-optimization-loop	2	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/benchmark-optimization-loop/SKILL.md
+0803	17-performance-and-reliability/0803-content-hash-cache-pattern	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/content-hash-cache-pattern/SKILL.md
+0804	17-performance-and-reliability/0804-latency-critical-systems	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/latency-critical-systems/SKILL.md
+0805	17-performance-and-reliability/0805-parallel-execution-optimizer	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/parallel-execution-optimizer/SKILL.md
+0806	17-performance-and-reliability/0806-prompt-caching-strategy	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/prompt-caching-strategy/SKILL.md
+0807	17-performance-and-reliability/0807-prompt-optimizer	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/prompt-optimizer/SKILL.md
+0808	17-performance-and-reliability/0808-performance-optimization	3	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/performance-optimization/SKILL.md
+0809	17-performance-and-reliability/0809-cli-resilience	1	none	not licensed for copying	cheaper-inference/OmniRoute	b665a9e7864e815c22e653b95265c9c74424c16e	skills/cli-resilience/SKILL.md
+0810	17-performance-and-reliability/0810-omni-cache	1	none	not licensed for copying	cheaper-inference/OmniRoute	b665a9e7864e815c22e653b95265c9c74424c16e	skills/omni-cache/SKILL.md
+0811	17-performance-and-reliability/0811-omni-resilience	1	none	not licensed for copying	cheaper-inference/OmniRoute	b665a9e7864e815c22e653b95265c9c74424c16e	skills/omni-resilience/SKILL.md
+0812	17-performance-and-reliability/0812-twitter-algorithm-optimizer	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	twitter-algorithm-optimizer/SKILL.md
+0813	17-performance-and-reliability/0813-back-forward-cache	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/back-forward-cache/SKILL.md
+0814	17-performance-and-reliability/0814-browser-caching	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/browser-caching/SKILL.md
+0815	17-performance-and-reliability/0815-dom-performance	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/dom-performance/SKILL.md
+0816	17-performance-and-reliability/0816-image-optimization	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/image-optimization/SKILL.md
+0817	17-performance-and-reliability/0817-memory-leaks	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/memory-leaks/SKILL.md
+0818	17-performance-and-reliability/0818-optimized	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/optimized/SKILL.md
+0819	17-performance-and-reliability/0819-optimize-for-gpu	16	all	MIT	K-Dense-AI/scientific-agent-skills	e4e38c16181e688f379e7fbe287a9fae882b447d	skills/optimize-for-gpu/SKILL.md
+0820	17-performance-and-reliability/0820-agent-orchestration-multi-agent-optimize	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-orchestration-multi-agent-optimize/SKILL.md
+0821	17-performance-and-reliability/0821-ai-sre-incident-response	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ai-sre-incident-response/SKILL.md
+0822	17-performance-and-reliability/0822-app-store-optimization	14	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/app-store-optimization/SKILL.md
+0823	17-performance-and-reliability/0823-application-performance-performance-optimization	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/application-performance-performance-optimization/SKILL.md
+0824	17-performance-and-reliability/0824-aws-cost-optimization	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/aws-cost-optimization/SKILL.md
+0825	17-performance-and-reliability/0825-aws-cost-optimizer	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/aws-cost-optimizer/SKILL.md
+0826	17-performance-and-reliability/0826-preference-optimization	2	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/llm-finetuning/skills/preference-optimization/SKILL.md
+0827	17-performance-and-reliability/0827-python-resilience	2	all	MIT	wshobson/agents	1f81e6c0ec110edb0886e731aefe325604aac4a7	plugins/python-development/skills/python-resilience/SKILL.md
+0828	17-performance-and-reliability/0828-performance-attribution	1	all	MIT	HKUDS/Vibe-Trading	1164e30fa30e6cf906d87314fb8aad6e0dfcf464	agent/src/skills/performance-attribution/SKILL.md
+0829	17-performance-and-reliability/0829-arize-prompt-optimization	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/arize-prompt-optimization/SKILL.md
+0830	17-performance-and-reliability/0830-aws-cost-optimize	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/aws-cost-optimize/SKILL.md
+0831	17-performance-and-reliability/0831-az-cost-optimize	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/az-cost-optimize/SKILL.md
+0832	17-performance-and-reliability/0832-incident-postmortem	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/incident-postmortem/SKILL.md
+0833	17-performance-and-reliability/0833-optimize-simplicite-logs	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/optimize-simplicite-logs/SKILL.md
+0834	17-performance-and-reliability/0834-performance-review-writer	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/performance-review-writer/SKILL.md
+0835	17-performance-and-reliability/0835-analyzing-windows-amcache-artifacts	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/analyzing-windows-amcache-artifacts/SKILL.md
+0836	17-performance-and-reliability/0836-building-incident-response-playbook	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/building-incident-response-playbook/SKILL.md
+0837	17-performance-and-reliability/0837-building-incident-timeline-with-timesketch	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/building-incident-timeline-with-timesketch/SKILL.md
+0838	17-performance-and-reliability/0838-conducting-cloud-incident-response	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/conducting-cloud-incident-response/SKILL.md
+0839	17-performance-and-reliability/0839-conducting-post-incident-lessons-learned	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/conducting-post-incident-lessons-learned/SKILL.md
+0840	17-performance-and-reliability/0840-implementing-ot-incident-response-playbook	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/implementing-ot-incident-response-playbook/SKILL.md
+0841	17-performance-and-reliability/0841-core-web-vitals	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/core-web-vitals/SKILL.md
+0842	17-performance-and-reliability/0842-google-cloud-waf-cost-optimization	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/google-cloud-waf-cost-optimization/SKILL.md
+0843	17-performance-and-reliability/0843-google-cloud-waf-reliability	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/google-cloud-waf-reliability/SKILL.md
+0844	17-performance-and-reliability/0844-optimization-awq	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/optimization-awq/SKILL.md
+0845	17-performance-and-reliability/0845-optimization-bitsandbytes	4	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/optimization-bitsandbytes/SKILL.md
+0846	17-performance-and-reliability/0846-optimization-flash-attention	3	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/ai-research/optimization-flash-attention/SKILL.md
+0847	17-performance-and-reliability/0847-cognee-performance	1	all	Apache-2.0	topoteretes/cognee	ca35e580c182882cccd4e315fb6987117e808bbf	.agents/skills/cognee-performance/SKILL.md
+0848	17-performance-and-reliability/0848-incident-commander	23	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering-team/skills/incident-commander/SKILL.md
+0849	17-performance-and-reliability/0849-llm-cost-optimizer	1	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/llm-cost-optimizer/skills/llm-cost-optimizer/SKILL.md
+0850	17-performance-and-reliability/0850-performance-profiler	4	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/performance-profiler/SKILL.md
+0851	18-qa-and-testing-methodology/0851-rea-ci-tests-audit	3	all	MIT	morluto/rea	9b9e141b00c82590f178890ccc208aa4841b9e0e	.agents/skills/rea-ci-tests-audit/SKILL.md
+0852	18-qa-and-testing-methodology/0852-receiving-code-review	1	all	MIT	obra/superpowers	522986dabe61efd8bee711a6ffe30df679cf6195	skills/receiving-code-review/SKILL.md
+0853	18-qa-and-testing-methodology/0853-requesting-code-review	2	all	MIT	obra/superpowers	522986dabe61efd8bee711a6ffe30df679cf6195	skills/requesting-code-review/SKILL.md
+0854	18-qa-and-testing-methodology/0854-systematic-debugging	6	all	MIT	obra/superpowers	522986dabe61efd8bee711a6ffe30df679cf6195	skills/systematic-debugging/SKILL.md
+0855	18-qa-and-testing-methodology/0855-test-driven-development	2	all	MIT	obra/superpowers	522986dabe61efd8bee711a6ffe30df679cf6195	skills/test-driven-development/SKILL.md
+0856	18-qa-and-testing-methodology/0856-agent-introspection-debugging	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/agent-introspection-debugging/SKILL.md
+0857	18-qa-and-testing-methodology/0857-agent-runtime-gateway-smoke-test	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/agent-runtime-gateway-smoke-test/SKILL.md
+0858	18-qa-and-testing-methodology/0858-ai-regression-testing	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/ai-regression-testing/SKILL.md
+0859	18-qa-and-testing-methodology/0859-browser-qa	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/browser-qa/SKILL.md
+0860	18-qa-and-testing-methodology/0860-cpp-testing	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/cpp-testing/SKILL.md
+0861	18-qa-and-testing-methodology/0861-csharp-testing	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/csharp-testing/SKILL.md
+0862	18-qa-and-testing-methodology/0862-webapp-testing	6	all	Apache-2.0	anthropics/skills	719bc4d770751e89b8937629f83a2f87bcdef070	skills/webapp-testing/SKILL.md
+0863	18-qa-and-testing-methodology/0863-ios-qa	45	all	MIT	garrytan/gstack	bc08421d88ec3893fe40090d989327ce57ca2709	ios-qa/SKILL.md
+0864	18-qa-and-testing-methodology/0864-qa	26	all	MIT	garrytan/gstack	bc08421d88ec3893fe40090d989327ce57ca2709	qa/SKILL.md
+0865	18-qa-and-testing-methodology/0865-qa-only	8	all	MIT	garrytan/gstack	bc08421d88ec3893fe40090d989327ce57ca2709	qa-only/SKILL.md
+0866	18-qa-and-testing-methodology/0866-test-audit	3	all	MIT	garrytan/gstack	bc08421d88ec3893fe40090d989327ce57ca2709	test-audit/SKILL.md
+0867	18-qa-and-testing-methodology/0867-browser-testing-with-devtools	1	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/browser-testing-with-devtools/SKILL.md
+0868	18-qa-and-testing-methodology/0868-code-review-and-quality	4	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/code-review-and-quality/SKILL.md
+0869	18-qa-and-testing-methodology/0869-debugging-and-error-recovery	2	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/debugging-and-error-recovery/SKILL.md
+0870	18-qa-and-testing-methodology/0870-add-product-e2e-eval	1	all	MIT	paperclipai/paperclip	8dfbe4ea0363b570ce333726cf26b1f55cee907b	.agents/skills/add-product-e2e-eval/SKILL.md
+0871	18-qa-and-testing-methodology/0871-qa-acceptance	1	all	MIT	paperclipai/paperclip	8dfbe4ea0363b570ce333726cf26b1f55cee907b	packages/skills-catalog/catalog/bundled/quality/qa-acceptance/SKILL.md
+0872	18-qa-and-testing-methodology/0872-test-value	5	all	Apache-2.0	tt-a1i/archify	bca5338f3ebe355b2c99fa9d6012dd661fe83450	.agents/skills/test-value/SKILL.md
+0873	18-qa-and-testing-methodology/0873-build-test	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	plugins/_official/atoms/build-test/SKILL.md
+0874	18-qa-and-testing-methodology/0874-community-import-smoke-test	6	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	plugins/community/import-smoke-test/SKILL.md
+0875	18-qa-and-testing-methodology/0875-export-download-debugging	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/export-download-debugging/SKILL.md
+0876	18-qa-and-testing-methodology/0876-html-ppt-testing-safety-alert	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/html-ppt-testing-safety-alert/SKILL.md
+0877	18-qa-and-testing-methodology/0877-agent-testing-bot	16	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/agent-testing-bot/SKILL.md
+0878	18-qa-and-testing-methodology/0878-debug-frontend-with-browser	3	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/debug-frontend-with-browser/SKILL.md
+0879	18-qa-and-testing-methodology/0879-debug-package	1	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/debug-package/SKILL.md
+0880	18-qa-and-testing-methodology/0880-testing	6	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/testing/SKILL.md
+0881	18-qa-and-testing-methodology/0881-testing-heterogeneous-agents	4	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/testing-heterogeneous-agents/SKILL.md
+0882	18-qa-and-testing-methodology/0882-test-app-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/test-app-automation/SKILL.md
+0883	18-qa-and-testing-methodology/0883-contract-testing	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/contract-testing/SKILL.md
+0884	18-qa-and-testing-methodology/0884-cross-browser-testing	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/cross-browser-testing/SKILL.md
+0885	18-qa-and-testing-methodology/0885-integration-testing	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/integration-testing/SKILL.md
+0886	18-qa-and-testing-methodology/0886-mutation-testing	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/mutation-testing/SKILL.md
+0887	18-qa-and-testing-methodology/0887-test-coverage	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/test-coverage/SKILL.md
+0888	18-qa-and-testing-methodology/0888-unit-tests	2	all	MIT	thedaviddias/Front-End-Checklist	4bab469fa87246679a299596e619e730a174e1f9	skills/unit-tests/SKILL.md
+0889	18-qa-and-testing-methodology/0889-codex-qa	16	none	not licensed for copying	code-yeongyu/oh-my-openagent	36b2c4e47e2f31b3cc8633050ed067f8b7e299cc	.agents/skills/codex-qa/SKILL.md
+0890	18-qa-and-testing-methodology/0890-opencode-qa	22	none	not licensed for copying	code-yeongyu/oh-my-openagent	36b2c4e47e2f31b3cc8633050ed067f8b7e299cc	.agents/skills/opencode-qa/SKILL.md
+0891	18-qa-and-testing-methodology/0891-senpi-qa	3	none	not licensed for copying	code-yeongyu/oh-my-openagent	36b2c4e47e2f31b3cc8633050ed067f8b7e299cc	.agents/skills/senpi-qa/SKILL.md
+0892	18-qa-and-testing-methodology/0892-visual-qa	21	none	not licensed for copying	code-yeongyu/oh-my-openagent	36b2c4e47e2f31b3cc8633050ed067f8b7e299cc	packages/shared-skills/skills/visual-qa/SKILL.md
+0893	18-qa-and-testing-methodology/0893-ab-testing	4	all	MIT	coreyhaines31/marketingskills	52e78c716af775e50b80f72025413872aa0b09b5	skills/ab-testing/SKILL.md
+0894	18-qa-and-testing-methodology/0894-open-code-review	2	all	Apache-2.0	alibaba/open-code-review	a4057fb8d401866eeb54b7317802fcff27d78b5c	skills/open-code-review/SKILL.md
+0895	18-qa-and-testing-methodology/0895-open-code-review-delegate	1	all	Apache-2.0	alibaba/open-code-review	a4057fb8d401866eeb54b7317802fcff27d78b5c	skills/open-code-review-delegate/SKILL.md
+0896	18-qa-and-testing-methodology/0896-cherry-regression-test	1	none	not licensed for copying	CherryHQ/cherry-studio	03e888d8e96a8ad161213a41f2bf12703ad297e2	.agents/skills/cherry-regression-test/SKILL.md
+0897	18-qa-and-testing-methodology/0897-ab-test-setup	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/ab-test-setup/SKILL.md
+0898	18-qa-and-testing-methodology/0898-agent-qa-authoring	2	none	not licensed for copying	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-qa-authoring/SKILL.md
+0899	18-qa-and-testing-methodology/0899-agent-qa-debug-fix	1	none	not licensed for copying	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-qa-debug-fix/SKILL.md
+0900	18-qa-and-testing-methodology/0900-agent-qa-result-triage	2	none	not licensed for copying	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/agent-qa-result-triage/SKILL.md
+0901	19-content-and-product-communication/0901-rea-changelog-update	1	all	MIT	morluto/rea	9b9e141b00c82590f178890ccc208aa4841b9e0e	.agents/skills/rea-changelog-update/SKILL.md
+0902	19-content-and-product-communication/0902-codebase-onboarding	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/codebase-onboarding/SKILL.md
+0903	19-content-and-product-communication/0903-firecrawl-build-onboarding	4	none	not licensed for copying	firecrawl/firecrawl	25528c1c5e872a67638ddabebeffc331f6d77db2	skills/firecrawl-build-onboarding/SKILL.md
+0904	19-content-and-product-communication/0904-taste-copywriting	1	all	MIT	Leonxlnx/taste-skill	bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb	skills/taste-copywriting/SKILL.md
+0905	19-content-and-product-communication/0905-release-changelog	1	all	MIT	paperclipai/paperclip	8dfbe4ea0363b570ce333726cf26b1f55cee907b	.agents/skills/release-changelog/SKILL.md
+0906	19-content-and-product-communication/0906-release-changelog-discord-message	1	all	MIT	paperclipai/paperclip	8dfbe4ea0363b570ce333726cf26b1f55cee907b	.agents/skills/release-changelog-discord-message/SKILL.md
+0907	19-content-and-product-communication/0907-copywriting	1	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/copywriting/SKILL.md
+0908	19-content-and-product-communication/0908-hr-onboarding	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/hr-onboarding/SKILL.md
+0909	19-content-and-product-communication/0909-release-notes-one-pager	5	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	skills/release-notes-one-pager/SKILL.md
+0910	19-content-and-product-communication/0910-changelog-video	15	part	Apache-2.0	heygen-com/hyperframes	01f1e42a20b64bc46abca2d28c327c4b74cbfb26	.claude/skills/changelog-video/SKILL.md
+0911	19-content-and-product-communication/0911-docs-changelog	1	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/docs-changelog/SKILL.md
+0912	19-content-and-product-communication/0912-changelog-generator	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	changelog-generator/SKILL.md
+0913	19-content-and-product-communication/0913-onboarding	3	none	not licensed for copying	code-yeongyu/oh-my-openagent	36b2c4e47e2f31b3cc8633050ed067f8b7e299cc	packages/omo-senpi/skills/onboarding/SKILL.md
+0914	19-content-and-product-communication/0914-content-strategy	4	all	MIT	coreyhaines31/marketingskills	52e78c716af775e50b80f72025413872aa0b09b5	skills/content-strategy/SKILL.md
+0915	19-content-and-product-communication/0915-copy-editing	5	all	MIT	coreyhaines31/marketingskills	52e78c716af775e50b80f72025413872aa0b09b5	skills/copy-editing/SKILL.md
+0916	19-content-and-product-communication/0916-app-store-changelog	5	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/app-store-changelog/SKILL.md
+0917	19-content-and-product-communication/0917-blitz-copy	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/blitz-copy/SKILL.md
+0918	19-content-and-product-communication/0918-boring-marketing-direct-response-copy	7	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/boring-marketing-direct-response-copy/SKILL.md
+0919	19-content-and-product-communication/0919-changelog-automation	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/changelog-automation/SKILL.md
+0920	19-content-and-product-communication/0920-changelog-entry	1	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/changelog-entry/SKILL.md
+0921	19-content-and-product-communication/0921-changelog-updates	3	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/changelog-updates/SKILL.md
+0922	19-content-and-product-communication/0922-technical-writing	2	all	MIT	Yeachan-Heo/oh-my-claudecode	6c8b573ac5ce7a338b16363cd9d90245138b3f27	skills/technical-writing/SKILL.md
+0923	19-content-and-product-communication/0923-changelog-writing	1	all	MIT	langfuse/langfuse	55d27b274ff35580877c2d347d397d5f3c4f88bb	.agents/skills/changelog-writing/SKILL.md
+0924	19-content-and-product-communication/0924-performing-log-source-onboarding-in-siem	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/performing-log-source-onboarding-in-siem/SKILL.md
+0925	19-content-and-product-communication/0925-google-cloud-onboarding	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/google-cloud-onboarding/SKILL.md
+0926	19-content-and-product-communication/0926-recipe-copy-sheet-for-new-month	1	all	Apache-2.0	googleworkspace/cli	a03c82b813732736e64d62910fd98f48b01a40c7	skills/recipe-copy-sheet-for-new-month/SKILL.md
+0927	19-content-and-product-communication/0927-release-notes	1	all	MIT	phuryn/pm-skills	9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef	pm-execution/skills/release-notes/SKILL.md
+0928	19-content-and-product-communication/0928-openmotion-onboarding	1	all	Apache-2.0	nexu-io/openmotion	9911299e962ec668d890d52f465f31ff67fed4f4	.codex-plugin/onboarding/SKILL.md
+0929	19-content-and-product-communication/0929-antislop-copywriting	1	all	MIT	miqdadbadjuber/anti-slop	0989b09c5a56062991f3e805f66de25aaa4f2859	skills/antislop-copywriting/SKILL.md
+0930	19-content-and-product-communication/0930-ad-copy-variant-generator	1	none	not licensed for copying	Ryze-AI-Adgent/marketing-engineering-skills	07b47516f77d92e174a1069629e15297bdb07b58	skills/ad-copy-variant-generator/SKILL.md
+0931	19-content-and-product-communication/0931-executive-onboarding-playbook	4	none	not licensed for copying	deanpeters/Product-Manager-Skills	222e27f4101d38146583874a92720593679dd809	skills/executive-onboarding-playbook/SKILL.md
+0932	19-content-and-product-communication/0932-copy-to-output-directory	1	all	MIT	dotnet/skills	33c0c744b09ba5c8c0f73b0ec12cbedbc8806412	plugins/dotnet-msbuild/skills/copy-to-output-directory/SKILL.md
+0933	19-content-and-product-communication/0933-daqiri-onboarding	20	none	not licensed for copying	NVIDIA/skills	6082b69f5fc93f713e7a5a59f6a54708e34bb82d	skills/daqiri-onboarding/SKILL.md
+0934	19-content-and-product-communication/0934-nemo-automodel-model-onboarding	9	none	not licensed for copying	NVIDIA/skills	6082b69f5fc93f713e7a5a59f6a54708e34bb82d	skills/nemo-automodel-model-onboarding/SKILL.md
+0935	19-content-and-product-communication/0935-google-ads-copy	1	all	MIT	nowork-studio/notfair-plugin	9a489f5120dc3f69cde9d2b2c9e5ce9ed1dc4190	skills/google-ads-copy/SKILL.md
+0936	19-content-and-product-communication/0936-vscode-release-notes-writer	6	all	Apache-2.0	foryourhealth111-pixel/Vibe-Skills	8a99c4e46026c9c61e408b866bf28fd8ba61f722	bundled/skills/vscode-release-notes-writer/SKILL.md
+0937	19-content-and-product-communication/0937-changelog	1	none	not licensed for copying	wesammustafa/Claude-Code-Quest	287b474b2cb34356cf032a43676f859c3144c4c1	solutions/i-3/dot-claude/skills/changelog/SKILL.md
+0938	19-content-and-product-communication/0938-atlas-changelog	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/ai-agency/tonone/skills/atlas-changelog/SKILL.md
+0939	19-content-and-product-communication/0939-changelog-creator	1	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/01-devops-basics/changelog-creator/SKILL.md
+0940	19-content-and-product-communication/0940-changelog-orchestrator	10	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/changelog-orchestrator/SKILL.md
+0941	19-content-and-product-communication/0941-pitch-copy	2	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	plugins/ai-agency/tonone/skills/pitch-copy/SKILL.md
+0942	19-content-and-product-communication/0942-windsurf-cascade-onboarding	5	all	MIT	jeremylongshore/tons-of-skills-marketplace	98e73491bd3930c5a6e9f5df61896b18a88d2469	skills/.curated/windsurf-cascade-onboarding/SKILL.md
+0943	19-content-and-product-communication/0943-company-onboarding	2	all	MIT	cbrock84/headcount	1c74e5b8a02c1ecc4e082fa18e04611584893e09	claude-directory/headcount-leadership/skills/company-onboarding/SKILL.md
+0944	19-content-and-product-communication/0944-customer-onboarding-and-implementation	3	all	MIT	cbrock84/headcount	1c74e5b8a02c1ecc4e082fa18e04611584893e09	claude-directory/headcount-go-to-market/skills/customer-onboarding-and-implementation/SKILL.md
+0945	19-content-and-product-communication/0945-marketing-copywriting	3	all	MIT	cbrock84/headcount	1c74e5b8a02c1ecc4e082fa18e04611584893e09	claude-directory/headcount-go-to-market/skills/marketing-copywriting/SKILL.md
+0946	19-content-and-product-communication/0946-onboarding-and-offboarding	3	all	MIT	cbrock84/headcount	1c74e5b8a02c1ecc4e082fa18e04611584893e09	claude-directory/headcount-operations/skills/onboarding-and-offboarding/SKILL.md
+0947	19-content-and-product-communication/0947-afrexai-conversion-copywriting	3	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/afrexai-conversion-copywriting/SKILL.md
+0948	19-content-and-product-communication/0948-afrexai-copywriting-mastery	3	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/afrexai-copywriting-mastery/SKILL.md
+0949	19-content-and-product-communication/0949-client-onboarding-agent	2	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/client-onboarding-agent/SKILL.md
+0950	19-content-and-product-communication/0950-moltflow-onboarding	1	all	MIT	LeoYeAI/agent-master-skills	54326f48f652a2c541132fbe7403151a2b96bbc7	skills/whatsapp-automation-a2a/moltflow-onboarding/SKILL.md
+0951	20-product-maturity-and-operational-excellence/0951-deployment-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/deployment-patterns/SKILL.md
+0952	20-product-maturity-and-operational-excellence/0952-docker-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/docker-patterns/SKILL.md
+0953	20-product-maturity-and-operational-excellence/0953-documentation-lookup	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/documentation-lookup/SKILL.md
+0954	20-product-maturity-and-operational-excellence/0954-kubernetes-patterns	7	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/kubernetes-patterns/SKILL.md
+0955	20-product-maturity-and-operational-excellence/0955-terraform-patterns	1	all	MIT	affaan-m/ECC	2e8a48d7ab4bd1335c076761c5ee8751ea46efc9	skills/terraform-patterns/SKILL.md
+0956	20-product-maturity-and-operational-excellence/0956-document-release	8	all	MIT	garrytan/gstack	bc08421d88ec3893fe40090d989327ce57ca2709	document-release/SKILL.md
+0957	20-product-maturity-and-operational-excellence/0957-land-and-deploy	12	all	MIT	garrytan/gstack	bc08421d88ec3893fe40090d989327ce57ca2709	land-and-deploy/SKILL.md
+0958	20-product-maturity-and-operational-excellence/0958-setup-deploy	3	all	MIT	garrytan/gstack	bc08421d88ec3893fe40090d989327ce57ca2709	setup-deploy/SKILL.md
+0959	20-product-maturity-and-operational-excellence/0959-documentation-and-adrs	1	all	MIT	addyosmani/agent-skills	702dac3bb2282d8c88c003acb15070e21331cd08	skills/documentation-and-adrs/SKILL.md
+0960	20-product-maturity-and-operational-excellence/0960-build-and-release	1	all	Apache-2.0	thedotmack/claude-mem	f1e8b60107fa0dcbdd04334d65b2a4122ebb29c3	plugin/skills/build-and-release/SKILL.md
+0961	20-product-maturity-and-operational-excellence/0961-release	1	all	Apache-2.0	thedotmack/claude-mem	f1e8b60107fa0dcbdd04334d65b2a4122ebb29c3	plugin/skills/release/SKILL.md
+0962	20-product-maturity-and-operational-excellence/0962-release-announcement	1	all	MIT	paperclipai/paperclip	8dfbe4ea0363b570ce333726cf26b1f55cee907b	packages/skills-catalog/catalog/optional/content/release-announcement/SKILL.md
+0963	20-product-maturity-and-operational-excellence/0963-eng-runbook	2	all	Apache-2.0	nexu-io/open-design	7971011f71f2fac9ef52c8492ef05520a381668b	design-templates/eng-runbook/SKILL.md
+0964	20-product-maturity-and-operational-excellence/0964-version-release	9	all	Apache-2.0	lobehub/lobehub	b65217da527c04856936c068304356ba12e815b0	.agents/skills/version-release/SKILL.md
+0965	20-product-maturity-and-operational-excellence/0965-skill-release-gate	8	all	MIT	rohitg00/ai-engineering-from-scratch	33726353c8f555baa3bc2800ae3e5a920983af5a	phases/13-tools-and-protocols/27-skill-evals-packaging-and-portability/outputs/skill-release-gate/SKILL.md
+0966	20-product-maturity-and-operational-excellence/0966-docker_hub-automation	1	none	not licensed for copying	ComposioHQ/awesome-claude-skills	be2a406907dbc61b73e6827ded415c96139d13a2	composio-skills/docker_hub-automation/SKILL.md
+0967	20-product-maturity-and-operational-excellence/0967-refactor	1	none	not licensed for copying	code-yeongyu/oh-my-openagent	36b2c4e47e2f31b3cc8633050ed067f8b7e299cc	packages/shared-skills/skills/refactor/SKILL.md
+0968	20-product-maturity-and-operational-excellence/0968-prepare-release	1	none	not licensed for copying	CherryHQ/cherry-studio	03e888d8e96a8ad161213a41f2bf12703ad297e2	.agents/skills/prepare-release/SKILL.md
+0969	20-product-maturity-and-operational-excellence/0969-antigravity-maintainer-batch-release	12	all	CC-BY-4.0	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/antigravity-maintainer-batch-release/SKILL.md
+0970	20-product-maturity-and-operational-excellence/0970-appdeploy	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/appdeploy/SKILL.md
+0971	20-product-maturity-and-operational-excellence/0971-azd-deployment	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/azd-deployment/SKILL.md
+0972	20-product-maturity-and-operational-excellence/0972-azure-devops	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/azure-devops/SKILL.md
+0973	20-product-maturity-and-operational-excellence/0973-azure-monitor-audit	1	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/azure-monitor-audit/SKILL.md
+0974	20-product-maturity-and-operational-excellence/0974-azure-monitor-ingestion-java	2	all	MIT	sickn33/agentic-awesome-skills	3071c6610129602fa661b5a790657e268e6e0e54	skills/azure-monitor-ingestion-java/SKILL.md
+0975	20-product-maturity-and-operational-excellence/0975-draft-release-notes	1	all	Apache-2.0	prisma/orm	671b655084ec549c900c52f1cc123657bfe0a875	skills-contrib/draft-release-notes/SKILL.md
+0976	20-product-maturity-and-operational-excellence/0976-azure-deployment-preflight	4	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/azure-deployment-preflight/SKILL.md
+0977	20-product-maturity-and-operational-excellence/0977-azure-devops-cli	9	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/azure-devops-cli/SKILL.md
+0978	20-product-maturity-and-operational-excellence/0978-devops-rollout-plan	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/devops-rollout-plan/SKILL.md
+0979	20-product-maturity-and-operational-excellence/0979-documentation-writer	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/documentation-writer/SKILL.md
+0980	20-product-maturity-and-operational-excellence/0980-gem-devops-guidelines	1	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/gem-devops-guidelines/SKILL.md
+0981	20-product-maturity-and-operational-excellence/0981-github-release	3	all	MIT	github/awesome-copilot	72b50b3a8e3730d0d4f715cb8202740894414f74	skills/github-release/SKILL.md
+0982	20-product-maturity-and-operational-excellence/0982-release-watch	2	all	MIT	Yeachan-Heo/oh-my-claudecode	6c8b573ac5ce7a338b16363cd9d90245138b3f27	skills/release-watch/SKILL.md
+0983	20-product-maturity-and-operational-excellence/0983-analyzing-docker-container-forensics	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/analyzing-docker-container-forensics/SKILL.md
+0984	20-product-maturity-and-operational-excellence/0984-analyzing-kubernetes-audit-logs	4	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/analyzing-kubernetes-audit-logs/SKILL.md
+0985	20-product-maturity-and-operational-excellence/0985-benchmarking-kubernetes-with-kube-bench	5	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/benchmarking-kubernetes-with-kube-bench/SKILL.md
+0986	20-product-maturity-and-operational-excellence/0986-deploying-active-directory-honeytokens	5	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/deploying-active-directory-honeytokens/SKILL.md
+0987	20-product-maturity-and-operational-excellence/0987-deploying-cloud-deception-with-decoy-resources	5	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/deploying-cloud-deception-with-decoy-resources/SKILL.md
+0988	20-product-maturity-and-operational-excellence/0988-deploying-cloudflare-access-for-zero-trust	8	all	Apache-2.0	mukul975/Anthropic-Cybersecurity-Skills	87435c9b130524649ac81fbc06a886d074600ba5	skills/deploying-cloudflare-access-for-zero-trust/SKILL.md
+0989	20-product-maturity-and-operational-excellence/0989-agent-md-refactor	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/agent-md-refactor/SKILL.md
+0990	20-product-maturity-and-operational-excellence/0990-cloudflare-deploy	312	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/cloudflare-deploy/SKILL.md
+0991	20-product-maturity-and-operational-excellence/0991-devops-iac-engineer	15	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/devops-iac-engineer/SKILL.md
+0992	20-product-maturity-and-operational-excellence/0992-github-actions-creator	2	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/github-actions-creator/SKILL.md
+0993	20-product-maturity-and-operational-excellence/0993-netlify-deploy	8	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/development/netlify-deploy/SKILL.md
+0994	20-product-maturity-and-operational-excellence/0994-notion-research-documentation	1	all	MIT	davila7/claude-code-templates	43fe0c7e06d3d4fdc85615b780a78ff16c50b568	cli-tool/components/skills/productivity/notion-research-documentation/SKILL.md
+0995	20-product-maturity-and-operational-excellence/0995-cognee-docker	1	all	Apache-2.0	topoteretes/cognee	ca35e580c182882cccd4e315fb6987117e808bbf	.agents/skills/cognee-docker/SKILL.md
+0996	20-product-maturity-and-operational-excellence/0996-docker-development	5	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/docker-development/skills/docker-development/SKILL.md
+0997	20-product-maturity-and-operational-excellence/0997-kubernetes-operator	10	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/kubernetes-operator/SKILL.md
+0998	20-product-maturity-and-operational-excellence/0998-runbook-generator	3	all	MIT	alirezarezvani/claude-skills	40b19f35dbeb989f87fae219f700cbc7af635a61	engineering/skills/runbook-generator/SKILL.md
+0999	20-product-maturity-and-operational-excellence/0999-release-skills	1	all	MIT	JimLiu/baoyu-skills	bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c	.claude/skills/release-skills/SKILL.md
+1000	20-product-maturity-and-operational-excellence/1000-monitor-experiment	1	all	MIT	wanshuiyin/Auto-claude-code-research-in-sleep	0676e3dcb4aca51869181e518a7294d13e01d270	skills/skills-codex/monitor-experiment/SKILL.md

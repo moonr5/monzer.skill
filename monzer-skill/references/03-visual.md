@@ -51,7 +51,7 @@ Build two layers: **primitives** (`neutral-200`, `blue-600`) and **semantic role
 
 - **COL-01** About 90% neutral, and accent only where action or selection happens. Colour everywhere means attention nowhere.
 - **COL-02** One accent hue. Add another only when two things must be told apart instantly.
-- **COL-03** Contrast: 4.5:1 text, 3:1 for large text (24px, or 18.66px bold), control boundaries, icons that carry meaning and focus rings. Measure it; do not estimate.
+- **COL-03** Contrast: 4.5:1 text, 3:1 for large text (24px, or 18.66px bold), control boundaries, icons that carry meaning and focus rings. Measure it; do not estimate. [detail]
 - **COL-04** Measure against the background actually behind it, including tints, hover and selected rows.
 - **COL-05** Colour never carries meaning alone. Add an icon, label or shape.
 - **COL-06** Red is for danger and error only. A red brand needs a distinct treatment for destructive actions.

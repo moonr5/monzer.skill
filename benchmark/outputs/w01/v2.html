@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New quotation · Najd Breeze</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f6f7; --surface:#fff; --sunken:#f3f6f7; --hover:#eaf1f3;
+  --text:#16252b; --muted:#54666d; --border:#dbe3e6; --control:#7d9098;
+  --accent:#0b6577; --accent-hover:#085161; --accent-subtle:#e2f0f3; --on-accent:#fff;
+  --danger:#b3261e; --danger-subtle:#fdf0ef;
+  --shadow:0 2px 4px rgba(18,42,50,.06),0 12px 32px rgba(18,42,50,.16);
+  --h:40px; --r:8px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"IBM Plex Sans Arabic","Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .875rem/1.45 var(--font)}
+body.locked{overflow:hidden}
+h1,h2,p,ul,dl,dd{margin:0;padding:0}
+h1{font-size:1.5rem;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+h2{font-size:1rem;line-height:1.4;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+svg{display:block;flex:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)}
+
+.page{max-width:1200px;margin:0 auto;padding:24px 32px 48px}
+.page-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.company{color:var(--muted);margin-bottom:4px}
+.page-header .number{color:var(--muted);font-weight:400;font-size:.875rem;letter-spacing:0;margin-inline-start:8px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:20px;align-items:start}
+.main{display:grid;gap:20px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.panel>h2{margin-bottom:12px}
+.summary{position:sticky;top:20px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--h);padding:8px 16px;border:1px solid transparent;border-radius:var(--r);background:none;font-weight:500;cursor:pointer;text-decoration:none;color:var(--text);touch-action:manipulation}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.secondary{background:var(--surface);border-color:var(--control)}
+.btn.secondary:hover,.btn.ghost:hover{background:var(--hover)}
+.btn.ghost{color:var(--accent)}
+#reset{margin-inline-end:-16px;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.link{border:0;background:none;padding:2px 0;color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:start}
+.link:hover{color:var(--accent-hover)}
+.icon-btn{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:var(--r);background:none;color:var(--muted);cursor:pointer}
+.icon-btn:hover{background:var(--danger-subtle);color:var(--danger)}
+
+.field{min-width:0}
+.field>label,.label{display:block;font-weight:500;margin-bottom:6px}
+.label .opt,.field>label .opt{color:var(--muted);font-weight:400}
+.control{width:100%;height:var(--h);padding:0 12px;border:1px solid var(--control);border-radius:var(--r);background:var(--surface)}
+textarea.control{height:auto;min-height:72px;padding:9px 12px;resize:vertical;line-height:1.45;display:block}
+.control::placeholder{color:var(--muted);opacity:1}
+.control:hover{border-color:var(--text)}
+.control:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.control[aria-invalid=true]{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.control[aria-invalid=true]:focus{outline-color:var(--danger)}
+.error{color:var(--danger);font-size:.8125rem;margin-top:6px}
+.hint{color:var(--muted);font-size:.8125rem;margin-top:6px}
+.right{text-align:end}
+
+.seg{display:inline-flex;border:1px solid var(--control);border-radius:var(--r);background:var(--surface);padding:0;margin:0;height:var(--h);overflow:hidden}
+.seg label{position:relative;display:grid;place-items:center;padding:0 12px;cursor:pointer;font-weight:500;color:var(--muted)}
+.seg label+label{border-inline-start:1px solid var(--control)}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+.seg label:hover{background:var(--hover)}
+.seg label:has(:checked){background:var(--accent-subtle);color:var(--accent-hover);font-weight:600}
+.seg label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:-3px;border-radius:var(--r)}
+
+/* Search field with its list */
+.combo{position:relative}
+.combo-top{position:relative;display:flex;gap:8px}
+.combo-top svg{position:absolute;inset-inline-start:12px;top:50%;translate:0 -50%;color:var(--muted);pointer-events:none}
+.combo-top .control{padding-left:40px;padding-right:12px}
+.combo-top input::-webkit-search-cancel-button{display:none}
+.combo-close{display:none}
+.list{position:absolute;z-index:20;inset-inline:0;top:calc(100% + 4px);overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);padding:4px}
+.group-label{padding:12px 10px 4px;font-size:.75rem;font-weight:600;color:var(--muted)}
+.group:first-child .group-label{padding-top:6px}
+.option{display:flex;align-items:center;gap:12px;min-height:36px;padding:6px 10px;border-radius:4px;cursor:pointer;scroll-margin:32px}
+.option .grow{flex:1;min-width:0}
+.option .sub{color:var(--muted);font-size:.8125rem}
+.option:hover{background:var(--hover)}
+.option.active{background:var(--accent-subtle);outline:1px solid var(--accent);outline-offset:-1px}
+.option.add{color:var(--accent);font-weight:500}
+.in-quote{font-size:.75rem;font-weight:600;color:var(--accent-hover);background:var(--accent-subtle);border-radius:4px;padding:2px 6px;white-space:nowrap}
+.option.active .in-quote{background:var(--surface)}
+.no-match{padding:10px;color:var(--muted)}
+
+/* Customer */
+.chosen{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.chosen .who{flex:1 1 128px;min-width:0}
+.chosen .name{font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+.new-customer{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.new-customer .foot{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lang{display:flex;align-items:center;gap:10px}
+
+/* Lines */
+.lines{width:100%;border-collapse:collapse;margin-top:12px}
+.lines th{font-size:.8125rem;font-weight:500;color:var(--muted);text-align:start;padding:8px 6px;border-bottom:1px solid var(--border);white-space:nowrap}
+.lines td{padding:10px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+.lines tr:last-child td{border-bottom:0;padding-bottom:0}
+.lines th:first-child,.lines td:first-child{padding-inline-start:0}
+.lines th:last-child,.lines td:last-child{padding-inline-end:0}
+.lines th.right{text-align:end}
+.c-qty{width:136px}.c-price{width:132px}.c-total{width:112px}.c-x{width:42px}
+.lines .name{padding-top:9px;overflow-wrap:anywhere}
+.lines .total{padding-top:19px;font-weight:600}
+.lines .c-x .icon-btn{margin-top:2px}
+.cell-label{display:none}
+.stepper{display:flex;border:1px solid var(--control);border-radius:var(--r);height:var(--h);background:var(--surface);overflow:hidden}
+.stepper button{width:36px;flex:none;border:0;background:none;display:grid;place-items:center;color:var(--text);cursor:pointer;touch-action:manipulation}
+.stepper button:hover{background:var(--hover)}
+.stepper button:disabled{color:#9aa9af;cursor:default;background:none}
+.stepper button:focus-visible{outline-offset:-3px}
+.stepper input{flex:1;min-width:0;width:0;border:0;text-align:center;background:none;font-variant-numeric:tabular-nums;outline:0}
+.stepper:focus-within:has(input:focus){outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.stepper:has([aria-invalid=true]){border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.under{font-size:.8125rem;color:var(--muted);margin-top:4px;text-align:end}
+.empty{padding:32px 16px 16px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-weight:600;margin-bottom:4px}
+
+.terms{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px}
+
+/* Totals */
+.totals>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.totals dt{color:var(--muted)}
+.discount-row{padding:10px 0;margin:6px 0;border-block:1px solid var(--border)}
+.discount-inputs{display:flex;gap:8px}
+.discount-inputs .control{flex:1;min-width:0;text-align:end}
+.discount-off{display:flex;justify-content:space-between;margin-top:8px;color:var(--muted)}
+.totals .grand{align-items:baseline;border-top:1px solid var(--border);margin-top:6px;padding-top:14px}
+.totals .grand dt{color:var(--text);font-weight:600}
+.totals .grand dd{font-size:1.375rem;font-weight:600;letter-spacing:-.01em}
+.actions{display:grid;gap:8px;margin-top:16px}
+.actions .btn{width:100%}
+.send-total{display:none}
+
+/* After sending */
+.sent{max-width:560px;margin:32px auto 0;padding:32px}
+.sent h1:focus{outline:0}
+.sent>p{margin-top:8px;font-size:1rem;line-height:1.5}
+.sent dl{margin:24px 0;border-block:1px solid var(--border);padding:8px 0}
+.sent dl div{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.sent dt{color:var(--muted)}
+.sent dd{font-weight:500;text-align:end;overflow-wrap:anywhere;min-width:0}
+.sent .row{display:flex;gap:8px;flex-wrap:wrap}
+.sent .change{margin-top:16px}
+
+.toast{position:fixed;z-index:50;bottom:24px;inset-inline-start:24px;display:flex;align-items:center;gap:16px;background:#16252b;color:#fff;border-radius:var(--r);padding:8px 8px 8px 16px;box-shadow:var(--shadow);max-width:calc(100vw - 32px)}
+.toast button{border:0;background:none;color:#9fdcea;font-weight:600;padding:8px 12px;border-radius:4px;cursor:pointer}
+.toast button:hover{background:#2b3d44}
+.toast button:focus-visible{outline-color:#9fdcea}
+
+/* Preview */
+dialog{border:0;padding:0;border-radius:16px;width:min(840px,calc(100vw - 48px));max-width:none;max-height:calc(100dvh - 48px);color:var(--text);background:var(--sunken);box-shadow:var(--shadow);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(10,24,29,.5)}
+.d-head,.d-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:var(--surface);flex:none}
+.d-head{border-bottom:1px solid var(--border)}
+.d-foot{border-top:1px solid var(--border);justify-content:flex-end}
+.d-body{overflow-y:auto;overscroll-behavior:contain;padding:20px}
+.d-body .doc{background:#fff;border:1px solid var(--border);padding:32px}
+#print-root{display:none}
+
+/* The customer's document */
+.doc{color:#16252b;font-size:.8125rem;line-height:1.45;container-type:inline-size}
+.doc [lang=ar]{line-height:1.7}
+.doc-head{display:flex;justify-content:space-between;gap:24px;padding-bottom:16px;border-bottom:2px solid var(--accent)}
+.doc-head .co{font-size:1.125rem;font-weight:600}
+.doc-head .title{font-size:1.125rem;font-weight:600;white-space:nowrap}
+.doc-meta{display:grid;grid-template-columns:1fr auto;gap:24px;padding:16px 0 20px}
+.doc-meta .to{font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+.doc-meta dl{display:grid;grid-template-columns:auto auto;gap:2px 16px;align-content:start}
+.doc-meta dd{text-align:end;font-weight:500}
+.doc dt,.doc .lbl{color:#54666d}
+.doc table{width:100%;border-collapse:collapse}
+.doc th{text-align:start;font-weight:600;padding:8px 6px;border-bottom:1px solid #7d9098;vertical-align:bottom}
+.doc th span{display:block;text-align:left;font-weight:400;color:#54666d}
+.doc td{padding:8px 6px;border-bottom:1px solid #dbe3e6;vertical-align:top;overflow-wrap:anywhere}
+.doc td.num{overflow-wrap:normal}
+.doc td [lang=ar]{color:#54666d;display:block}
+.doc th.right,.doc td.right{text-align:end}
+.doc th.right span{text-align:right}
+.doc th:first-child,.doc td:first-child{padding-inline-start:0}
+.doc th:last-child,.doc td:last-child{padding-inline-end:0}
+.doc-totals{margin:12px 0 0 auto;width:min(360px,100%)}
+.doc-totals div{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.doc-totals .grand{border-top:1px solid #7d9098;margin-top:4px;padding-top:8px;font-size:1rem;font-weight:600}
+.doc-totals .grand dt{color:inherit}
+.doc-note{margin-top:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc-foot{margin-top:24px;padding-top:12px;border-top:1px solid #dbe3e6;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@container (max-width:480px){
+  .doc .unit-col{display:none}
+  .doc .unit-inline{display:block!important}
+  .doc-head{flex-direction:column;gap:12px}
+  .doc-meta{grid-template-columns:1fr;gap:12px}
+  .doc-meta dd{text-align:start}
+}
+.unit-inline{display:none;color:#54666d}
+
+@media (max-width:1160px) and (min-width:1001px){
+  .page{padding-inline:24px}
+  .layout{grid-template-columns:minmax(0,1fr) 288px;gap:16px}
+  .c-qty{width:124px}.c-price{width:112px}.c-total{width:92px}
+}
+@media (max-width:1000px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .summary{position:static}
+}
+@media (max-width:720px){
+  :root{--h:44px}
+  .control,.stepper input{font-size:1rem}
+  .page{padding:16px 16px calc(104px + env(safe-area-inset-bottom))}
+  .page-header{align-items:flex-start;margin-bottom:16px}
+  .page-header .number{display:block;margin:2px 0 0}
+  .layout,.main{gap:16px}
+  .panel{padding:16px}
+  .new-customer,.terms{grid-template-columns:minmax(0,1fr);gap:16px}
+  .icon-btn{width:44px;height:44px}
+
+  .combo.open{position:fixed;z-index:40;inset:0 0 auto;height:var(--vvh,100dvh);background:var(--surface);display:flex;flex-direction:column}
+  .combo.open .combo-top{padding:12px 16px;border-bottom:1px solid var(--border)}
+  .combo.open .combo-top svg{inset-inline-start:28px}
+  .combo.open .combo-close{display:inline-flex;padding-inline:12px;margin-inline-end:-8px;white-space:nowrap}
+  .combo.open .list{position:static;flex:1;max-height:none!important;border:0;border-radius:0;box-shadow:none;padding:4px 8px calc(16px + env(safe-area-inset-bottom))}
+  .option{min-height:48px;padding:8px}
+  .group-label{padding-inline:8px}
+
+  .lines,.lines tbody{display:block}
+  .lines thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lines tr{display:grid;grid-template-columns:minmax(128px,1fr) minmax(0,1fr) 34px;gap:8px 12px;padding:12px 0;border-bottom:1px solid var(--border)}
+  .lines tr:last-child{border-bottom:0;padding-bottom:0}
+  .lines td{display:block;border:0;padding:0!important;width:auto}
+  .lines .c-item{grid-column:1/3;grid-row:1}
+  .lines .c-x{grid-column:3;grid-row:1;justify-self:end;margin:-2px -10px 0 0}
+  .lines .c-x .icon-btn{margin:0}
+  .lines .c-qty{grid-column:1}
+  .lines .c-price{grid-column:2/4}
+  .lines .c-total{grid-column:1/4;display:flex;justify-content:space-between;align-items:baseline}
+  .lines .name{padding-top:10px;font-weight:500}
+  .cell-label{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:4px;font-weight:400}
+  .lines .total .cell-label{margin:0}
+  .stepper button{width:44px}
+
+  .send{position:fixed;z-index:30;inset:auto 0 0;display:flex;align-items:center;gap:12px;background:var(--surface);border-top:1px solid var(--border);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .send .send-total{display:block;flex:1;min-width:0}
+  .send-total b{display:block;font-size:1.0625rem;line-height:1.3}
+  .send-total span{font-size:.75rem;color:var(--muted)}
+  .send .btn{width:auto;flex:none}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));inset-inline:16px;justify-content:space-between}
+  .sent{margin-top:0;padding:20px 16px}
+  .sent .row .btn{flex:1 1 100%}
+  dialog{width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0;margin:0}
+  .d-head{padding:8px 16px}.d-body{padding:12px}.d-body .doc{padding:16px}
+  .d-foot{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .d-foot .btn{flex:1}
+}
+@media (max-width:380px){.send .btn svg{display:none}.send .btn{padding-inline:12px}.send-total b{font-size:.9375rem}}
+@media (max-height:480px){.send,.d-foot{padding-block:4px}}
+@media (hover:none){.control,.stepper input{font-size:1rem}}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff}
+  body>*:not(#print-root){display:none!important}
+  #print-root{display:block}
+  .doc{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .doc thead{display:table-header-group}
+  .doc tr,.doc-totals,.doc-foot,.doc-note{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="page" id="editor">
+  <header class="page-header">
+    <div>
+      <p class="company">Najd Breeze Air Conditioning</p>
+      <h1><span id="heading">New quotation</span> <span class="number num" id="number"></span></h1>
+    </div>
+    <button class="btn ghost" id="reset" type="button" hidden></button>
+  </header>
+
+  <main class="layout">
+    <div class="main">
+      <section class="panel" aria-labelledby="h-customer">
+        <h2 id="h-customer">Customer</h2>
+        <div class="combo" id="customer-combo">
+          <div class="combo-top">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+            <input class="control" id="customer-search" type="search" aria-label="Customer name or mobile" placeholder="Name or mobile number" autocomplete="off" enterkeyhint="done" dir="auto">
+            <button class="btn ghost combo-close" type="button">Close</button>
+          </div>
+          <div class="list" id="customer-list" role="listbox" aria-label="Customers" hidden></div>
+        </div>
+        <div id="customer-chosen"></div>
+        <p class="error" id="customer-error" hidden></p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-items">
+        <h2 id="h-items">Items</h2>
+        <div class="combo" id="item-combo">
+          <div class="combo-top">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+            <input class="control" id="item-search" type="search" aria-label="Add a product or service" placeholder="Add a product or service" autocomplete="off" enterkeyhint="done" dir="auto">
+            <button class="btn ghost combo-close" type="button">Done</button>
+          </div>
+          <div class="list" id="item-list" role="listbox" aria-label="Products and services" hidden></div>
+        </div>
+        <p class="error" id="items-error" hidden></p>
+        <table class="lines" id="lines" hidden>
+          <thead><tr>
+            <th scope="col">Item</th><th scope="col" class="c-qty">Quantity</th>
+            <th scope="col" class="c-price right">Unit price, SAR</th><th scope="col" class="c-total right">Total, SAR</th>
+            <th scope="col" class="c-x"><span class="sr">Remove</span></th>
+          </tr></thead>
+          <tbody id="line-body"></tbody>
+        </table>
+        <div class="empty" id="empty"><strong>No items yet</strong>Search by name, BTU or tonnage, such as “split 18000” or “1.5 ton”.</div>
+      </section>
+
+      <section class="panel terms" aria-label="Validity and note">
+        <div class="field">
+          <label for="valid">Valid for</label>
+          <select class="control" id="valid" aria-describedby="valid-hint"><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option></select>
+          <p class="hint" id="valid-hint"></p>
+        </div>
+        <div class="field">
+          <label for="note">Note to customer <span class="opt">(optional)</span></label>
+          <textarea class="control" id="note" rows="2" dir="auto" maxlength="600"></textarea>
+        </div>
+      </section>
+    </div>
+
+    <aside class="panel summary" aria-labelledby="h-total">
+      <h2 id="h-total">Total</h2>
+      <dl class="totals">
+        <div><dt>Subtotal, before VAT</dt><dd class="num" id="t-sub"></dd></div>
+      </dl>
+      <div class="discount-row">
+        <label class="label" for="discount">Discount</label>
+        <div class="discount-inputs">
+          <input class="control num" id="discount" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="discount-error">
+          <fieldset class="seg"><legend class="sr">Discount type</legend>
+            <label><input type="radio" name="dtype" value="pct"><span aria-hidden="true">%</span><span class="sr">Percent</span></label>
+            <label><input type="radio" name="dtype" value="sar"><span>SAR</span></label>
+          </fieldset>
+        </div>
+        <p class="error" id="discount-error" hidden></p>
+        <div class="discount-off" id="discount-off" hidden><span>Taken off</span><span class="num" id="t-disc"></span></div>
+      </div>
+      <dl class="totals">
+        <div id="net-row" hidden><dt>After discount</dt><dd class="num" id="t-net"></dd></div>
+        <div><dt>VAT 15%</dt><dd class="num" id="t-vat"></dd></div>
+        <div class="grand"><dt>Total with VAT</dt><dd class="num" id="t-total"></dd></div>
+      </dl>
+      <p class="hint" id="t-missing" hidden></p>
+      <div class="actions">
+        <div class="send">
+          <div class="send-total"><span>Total with VAT</span><b class="num" id="t-total-m"></b></div>
+          <button class="btn primary" id="send" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 2 7 9M14 2 9.5 14 7 9 2 6.5z"/></svg>
+            Send on WhatsApp</button>
+        </div>
+        <button class="btn secondary" id="preview" type="button">Preview or save PDF</button>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<main class="page" id="sent-view" hidden></main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="d-head"><h2 id="dlg-title">Quotation PDF</h2></div>
+  <div class="d-body" tabindex="0" aria-label="Quotation document"><div class="doc" id="doc"></div></div>
+  <div class="d-foot"><button class="btn secondary" type="button" id="dlg-close">Back to quotation</button><button class="btn primary" type="button" id="print">Print or save PDF</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo">Undo</button></div>
+<div class="sr" id="live" aria-live="polite"></div>
+<div id="print-root"></div>
+
+<script>
+'use strict';
+/* ---------- Data (invented) ---------- */
+const COMPANY = {
+  en:'Najd Breeze Air Conditioning', ar:'نسيم نجد للتكييف',
+  addressEn:'Al Olaya, Riyadh', addressAr:'العليا، الرياض', phone:'011 000 0100', vat:'300000000000003'
+};
+const SELLER = {en:'Khalid Al-Mutairi', ar:'خالد المطيري', mobile:'050 000 0100'};
+const VAT_BP = 1500; // 15.00%, valid since July 2020
+
+// [id, English, Arabic, price in SAR before VAT, unit, extra search words]
+const CATALOGUE = [
+  ['Split units', [
+    ['s12c','Split AC 12,000 BTU, cool only','مكيف سبليت 12,000 وحدة، بارد',1650,'','1 ton'],
+    ['s18c','Split AC 18,000 BTU, cool only','مكيف سبليت 18,000 وحدة، بارد',2350,'','1.5 ton'],
+    ['s24c','Split AC 24,000 BTU, cool only','مكيف سبليت 24,000 وحدة، بارد',3050,'','2 ton'],
+    ['s30c','Split AC 30,000 BTU, cool only','مكيف سبليت 30,000 وحدة، بارد',3950,'','2.5 ton'],
+    ['s12i','Split AC 12,000 BTU, inverter, hot and cold','مكيف سبليت 12,000 وحدة، انفرتر، حار وبارد',2150,'','1 ton heat'],
+    ['s18i','Split AC 18,000 BTU, inverter, hot and cold','مكيف سبليت 18,000 وحدة، انفرتر، حار وبارد',2950,'','1.5 ton heat'],
+    ['s24i','Split AC 24,000 BTU, inverter, hot and cold','مكيف سبليت 24,000 وحدة، انفرتر، حار وبارد',3800,'','2 ton heat']]],
+  ['Window units', [
+    ['w18c','Window AC 18,000 BTU, cool only','مكيف شباك 18,000 وحدة، بارد',1450,'','1.5 ton'],
+    ['w18h','Window AC 18,000 BTU, hot and cold','مكيف شباك 18,000 وحدة، حار وبارد',1750,'','1.5 ton heat'],
+    ['w24c','Window AC 24,000 BTU, cool only','مكيف شباك 24,000 وحدة، بارد',1950,'','2 ton']]],
+  ['Cassette, ducted and floor-standing', [
+    ['c24','Cassette AC 24,000 BTU','مكيف كاسيت 24,000 وحدة',5200,'','2 ton ceiling'],
+    ['c36','Cassette AC 36,000 BTU','مكيف كاسيت 36,000 وحدة',6900,'','3 ton ceiling'],
+    ['c48','Cassette AC 48,000 BTU','مكيف كاسيت 48,000 وحدة',8400,'','4 ton ceiling'],
+    ['d36','Concealed ducted AC 36,000 BTU','مكيف مخفي 36,000 وحدة',6300,'','3 ton duct'],
+    ['d48','Concealed ducted AC 48,000 BTU','مكيف مخفي 48,000 وحدة',8100,'','4 ton duct'],
+    ['d60','Concealed ducted AC 60,000 BTU','مكيف مخفي 60,000 وحدة',10500,'','5 ton duct'],
+    ['f48','Floor-standing AC 48,000 BTU','مكيف دولابي 48,000 وحدة',7200,'','4 ton cabinet']]],
+  ['Installation', [
+    ['i1','Split installation, up to 24,000 BTU, with 3 m of pipe','تركيب سبليت حتى 24,000 وحدة، شامل 3 م مواسير',350,'','install'],
+    ['i2','Split installation, 30,000 BTU and above','تركيب سبليت 30,000 وحدة وأكثر',500,'','install'],
+    ['i3','Window unit installation','تركيب مكيف شباك',150,'','install'],
+    ['i4','Cassette installation','تركيب مكيف كاسيت',900,'','install'],
+    ['i5','Concealed ducted installation','تركيب مكيف مخفي',1800,'','install'],
+    ['i6','Removal of old unit','فك مكيف قديم',150,'','remove dismantle'],
+    ['i7','Relocation of split unit','نقل مكيف سبليت',450,'','move']]],
+  ['Materials', [
+    ['m1','Copper pipe pair 1/4 and 1/2 in, insulated','مواسير نحاس 1/4 و1/2 بوصة، معزولة',65,'m','tube meter'],
+    ['m2','Copper pipe pair 1/4 and 5/8 in, insulated','مواسير نحاس 1/4 و5/8 بوصة، معزولة',80,'m','tube meter'],
+    ['m3','Copper pipe pair 3/8 and 3/4 in, insulated','مواسير نحاس 3/8 و3/4 بوصة، معزولة',110,'m','tube meter'],
+    ['m4','Electrical cable 3 × 4 mm²','كيبل كهرباء 3 × 4 مم²',18,'m','wire meter'],
+    ['m5','Drain pipe','ماسورة صرف',12,'m','drainage meter'],
+    ['m6','Wall bracket for outdoor unit','حامل جداري للوحدة الخارجية',85,'','stand'],
+    ['m7','Circuit breaker 32 A','قاطع كهرباء 32 أمبير',95,'','switch'],
+    ['m8','Flexible duct, insulated','دكت مرن معزول',45,'m','meter'],
+    ['m9','Air grille 60 × 20 cm','جريلة هواء 60 × 20 سم',120,'','diffuser']]],
+  ['Service and repair', [
+    ['r1','Cleaning, split unit','تنظيف مكيف سبليت',120,'','wash maintenance'],
+    ['r2','Cleaning, cassette unit','تنظيف مكيف كاسيت',220,'','wash maintenance'],
+    ['r3','Gas refill R410A','تعبئة فريون R410A',250,'','freon refrigerant'],
+    ['r4','Gas refill R22','تعبئة فريون R22',200,'','freon refrigerant'],
+    ['r5','Inspection visit','زيارة كشف',100,'','check diagnosis'],
+    ['r6','Capacitor replacement','تغيير كباستر',120,'','condenser'],
+    ['r7','Compressor replacement, up to 24,000 BTU','تغيير كمبروسر حتى 24,000 وحدة',950,'','']]]
+];
+const MOST_QUOTED = ['s18i','s24i','i1','m1','m6','r1'];
+const PRODUCTS = new Map();
+for (const [cat, rows] of CATALOGUE) for (const [id,en,ar,price,unit,words] of rows)
+  PRODUCTS.set(id, {id,en,ar,price:price*100,unit,hay:hay(`${en} ${ar} ${cat} ${words}`)});
+
+const customers = [
+  ['Abdullah Al-Harbi','966500000111','Al Narjis','en'],
+  ['أم فيصل العتيبي','966500000112','حي الياسمين','ar'],
+  ['Noura Al-Qahtani','966500000113','Al Malqa','ar'],
+  ['مطعم بيت الكبسة','966500000114','حي السويدي','ar'],
+  ['Sulaiman Al-Dossary','966500000115','Al Yarmouk','ar'],
+  ['Riyadh Smile Dental Clinic','966500000116','Al Olaya','en'],
+  ['مكتب الراجح للعقار','966500000117','حي النخيل','ar'],
+  ['Omar Siddiqui','966500000118','Al Malaz','en'],
+  ['Green Palm Compound, Facilities Office','966500000119','Al Hamra','en'],
+  ['Maha Al-Shammari','966500000120','Qurtubah','ar'],
+  ['مدرسة رواد المستقبل الأهلية','966500000121','حي الروضة','ar'],
+  ['Joseph Fernandes','966500000122','Al Sulaymaniyah','en']
+].map(([name,mobile,area,lang],i)=>({id:'c'+(i+1),name,mobile,area,lang}));
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+function latin(s){ return String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0); }
+function hay(s){
+  return latin(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/(\d)[,٬](?=\d{3})/g,'$1').replace(/[,،()\-–]/g,' ').replace(/\s+/g,' ').trim();
+}
+// Every typed word must begin a word of the record. "18" finds 18000; Arabic may match after a prefix such as ال.
+function matches(h, q){
+  const words = h.split(' ');
+  return q.split(' ').every(t => words.some(w => w.startsWith(t) || (/[\u0600-\u06FF]/.test(t) && w.includes(t))));
+}
+// Reads "2,950", "2950.5", "٢٩٥٠٫٥" into hundredths, without floating point. null = empty, NaN = not usable.
+function parse2(s){
+  s = latin(s).replace(/[\s\u00A0٬]/g,'').replace(/٫/g,'.');
+  if (s==='') return null;
+  if (/^\d+,\d{1,2}$/.test(s)) s = s.replace(',','.');
+  s = s.replace(/,(?=\d{3}(\D|$))/g,'');
+  const m = /^(\d{0,7})(?:\.(\d{0,2}))?$/.exec(s);
+  if (!m || !(m[1]||m[2])) return NaN;
+  return Number(m[1]||0)*100 + Number((m[2]||'').padEnd(2,'0'));
+}
+const nf = new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nfShort = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
+const amount = h => nf.format(h/100);
+const sar = h => (h<0?'−':'')+'SAR\u00A0'+amount(Math.abs(h));
+const plain = h => nfShort.format(h/100);
+const isArabic = s => /[\u0600-\u06FF]/.test(s);
+function toMobile(s){
+  let d = latin(s).replace(/[\s\-().\u00A0\u200E\u200F\u202A-\u202E]/g,'');
+  const intl = /^(\+|00)/.test(d);
+  d = d.replace(/^(\+|00)/,'');
+  if (!/^\d+$/.test(d)) return null;
+  if (!intl && /^05\d{8}$/.test(d)) d = '966'+d.slice(1);
+  else if (!intl && /^5\d{8}$/.test(d)) d = '966'+d;
+  d = d.replace(/^9660(?=5)/,'966');
+  if (/^966/.test(d)) return /^9665\d{8}$/.test(d) ? d : null;
+  return intl && /^[1-9]\d{7,14}$/.test(d) ? d : null;
+}
+const showMobile = m => /^9665\d{8}$/.test(m) ? `0${m.slice(3,5)} ${m.slice(5,8)} ${m.slice(8)}` : '+'+m;
+const ltr = s => `<span dir="ltr" class="num">${esc(s)}</span>`;
+const fmtDate = (d,loc) => new Intl.DateTimeFormat(loc==='ar'?'ar-SA-u-ca-gregory-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Riyadh'}).format(d);
+const validUntil = () => new Date(Date.now()+state.valid*864e5);
+const isPhone = matchMedia('(max-width:720px)');
+const say = t => { $('live').textContent=''; setTimeout(()=>$('live').textContent=t,30); };
+const count = (n,one,many) => `${n} ${n===1?one:many}`;
+
+/* ---------- State ---------- */
+let seq = 412, nextLine = 1;
+const blank = () => ({customer:{mode:'none'}, lines:[], discount:'', dtype:'pct', valid:14, note:'', rev:1, issued:null, view:'edit'});
+let state = blank();
+const KEY = 'quotation-draft';
+function save(){ try{ sessionStorage.setItem(KEY, JSON.stringify({state,seq,nextLine,added:customers.slice(12)})); }catch(e){ /* storage off: the draft still lives in memory */ } }
+(function restore(){
+  try{
+    const d = JSON.parse(sessionStorage.getItem(KEY));
+    if (d && d.state){ state = {...blank(),...d.state}; seq=d.seq; nextLine=d.nextLine; customers.push(...d.added); }
+  }catch(e){ state = blank(); }
+})();
+
+/* ---------- Rules ---------- */
+const lineQty = l => { const q=parse2(l.qty); return q>0 && (l.unit==='m' || l.custom || q%100===0) ? q : NaN; };
+const linePrice = l => { const p=parse2(l.price); return p===null ? NaN : p; };
+const lineTotal = l => Math.round(lineQty(l)*linePrice(l)/100);
+function totals(){
+  const bad = state.lines.filter(l=>Number.isNaN(lineTotal(l)));
+  const sub = state.lines.reduce((s,l)=>s+(lineTotal(l)||0),0);
+  const d = parse2(state.discount) ?? 0;
+  let discErr = '';
+  if (Number.isNaN(d)) discErr = 'Enter the discount as a number, such as 10.';
+  else if (state.dtype==='pct' && d>10000) discErr = 'A percentage cannot be over 100. For an amount, choose SAR.';
+  else if (state.dtype==='sar' && d>sub && state.lines.length && !bad.length) discErr = `The discount is more than the subtotal, ${sar(sub)}.`;
+  const disc = discErr ? 0 : state.dtype==='pct' ? Math.round(sub*d/10000) : Math.min(d,sub);
+  const net = sub-disc, vat = Math.round(net*VAT_BP/10000);
+  return {bad, sub, disc, net, vat, total:net+vat, discErr, pct: state.dtype==='pct' ? plain(d)+'%' : ''};
+}
+function who(){
+  const c = state.customer;
+  if (c.mode==='saved'){ const r = customers.find(x=>x.id===c.id); return {...r, lang:c.lang}; }
+  if (c.mode==='new') return {name:c.name.trim(), mobile:toMobile(c.mobile), area:c.area.trim(), lang:newLang(c)};
+  return null;
+}
+const newLang = c => c.lang || (isArabic(c.name) ? 'ar' : 'en');
+// A number that already reached a customer is never reused for different content.
+const fingerprint = () => { const c=who(); return JSON.stringify([c&&[c.name,c.mobile,c.area], state.lines.map(l=>[l.name,l.qty,l.price]), state.discount, state.dtype, state.valid, state.note]); };
+const currentRev = () => state.issued && state.issued!==fingerprint() ? state.rev+1 : state.rev;
+const quoteNo = () => `QT-${seq}` + (currentRev()>1 ? `-R${currentRev()}` : '');
+function issue(){ state.rev = currentRev(); state.issued = fingerprint(); save(); }
+const hasContent = () => state.customer.mode!=='none' || state.lines.length || state.discount || state.note;
+
+/* ---------- Search field + list ---------- */
+function combo({wrap,input,list,build,pick}){
+  let opts=[], active=-1;
+  const id = list.id;
+  Object.entries({role:'combobox','aria-expanded':'false','aria-controls':id,'aria-autocomplete':'list'}).forEach(([k,v])=>input.setAttribute(k,v));
+  const isOpen = () => !list.hidden;
+  function draw(keep){
+    const q = hay(input.value);
+    opts=[];
+    list.innerHTML = build(q,input.value.trim()).map((g,gi)=>{
+      const rows = g.options.map(o=>{ const i=opts.push(o)-1;
+        return `<div class="option ${o.cls||''}" role="option" id="${id}-${i}" data-i="${i}" aria-selected="false">${o.html}</div>`; }).join('');
+      return g.note ? `<div class="no-match">${g.note}</div>` : `<div class="group" role="group" ${g.label?`aria-labelledby="${id}-g${gi}"`:'aria-label="More"'}>${g.label?`<div class="group-label" id="${id}-g${gi}">${g.label}</div>`:''}${rows}</div>`;
+    }).join('');
+    setActive(keep ? active : q && opts.length ? 0 : -1, !keep);
+    if (!keep) list.scrollTop=0;
+  }
+  function setActive(i, noScroll){
+    list.querySelector('.active')?.classList.remove('active');
+    list.querySelector('[aria-selected=true]')?.setAttribute('aria-selected','false');
+    active=i;
+    const el = i>=0 && $(`${id}-${i}`);
+    if (el){ el.classList.add('active'); el.setAttribute('aria-selected','true'); input.setAttribute('aria-activedescendant',el.id); if(!noScroll) el.scrollIntoView({block:'nearest'}); }
+    else input.removeAttribute('aria-activedescendant');
+  }
+  function open(){
+    if (isOpen()) return;
+    hideError(input===$('item-search')?'items':'customer');
+    list.hidden=false; wrap.classList.add('open'); input.setAttribute('aria-expanded','true');
+    if (isPhone.matches) document.body.classList.add('locked');
+    draw(); place();
+  }
+  function place(){
+    if (!isOpen() || isPhone.matches) return;
+    let below = innerHeight - input.getBoundingClientRect().bottom - 20;
+    if (below<300){ list.style.maxHeight='400px'; scrollBy(0, Math.min(400-below, input.getBoundingClientRect().top-16)); below = innerHeight - input.getBoundingClientRect().bottom - 20; }
+    list.style.maxHeight = Math.max(160,Math.min(420,below))+'px';
+  }
+  function close(clear){
+    if (clear) input.value='';
+    list.hidden=true; wrap.classList.remove('open'); input.setAttribute('aria-expanded','false'); input.removeAttribute('aria-activedescendant');
+    document.body.classList.remove('locked');
+  }
+  const choose = i => { if (opts[i]) pick(opts[i].value, api); };
+  input.addEventListener('click',open);
+  input.addEventListener('input',()=>{ if(isOpen()) draw(); else open(); });
+  input.addEventListener('keydown',e=>{
+    if (e.isComposing) return;
+    if (e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();
+      if (!isOpen()) return open();
+      const n=opts.length; if(!n) return;
+      setActive(e.key==='ArrowDown' ? (active+1)%n : (active<=0?n:active)-1);
+    } else if (e.key==='Enter'){ e.preventDefault(); if (isOpen()) choose(active); else open(); }
+    else if (e.key==='Escape' && isOpen()){ e.preventDefault(); close(true); }
+  });
+  list.addEventListener('mousedown',e=>e.preventDefault());
+  list.addEventListener('click',e=>{ const o=e.target.closest('.option'); if(o) choose(+o.dataset.i); });
+  wrap.addEventListener('focusout',e=>{ if (!isPhone.matches && !wrap.contains(e.relatedTarget)) close(); });
+  wrap.querySelector('.combo-close').addEventListener('click',()=>close(true));
+  addEventListener('resize',()=>{ if(isOpen()){ document.body.classList.toggle('locked',isPhone.matches); place(); } });
+  const api={open,close,draw,input};
+  return api;
+}
+if (window.visualViewport){
+  const f=()=>document.documentElement.style.setProperty('--vvh',visualViewport.height+'px');
+  visualViewport.addEventListener('resize',f); f();
+}
+
+/* ---------- Customer ---------- */
+const customerCombo = combo({
+  wrap:$('customer-combo'), input:$('customer-search'), list:$('customer-list'),
+  build(q,raw){
+    const digits = latin(raw).replace(/\D/g,'').replace(/^(00)?966|^0/,'');
+    const byNumber = digits.length>1 && /^[+\d\s\-()]+$/.test(latin(raw));
+    const found = customers.filter(c=>!q || (byNumber ? c.mobile.slice(3).includes(digits) : matches(hay(c.name+' '+c.area),q)));
+    const out=[];
+    if (found.length) out.push({label:q?'':'Your customers', options:found.map(c=>({value:c.id, html:`<span class="grow"><bdi>${esc(c.name)}</bdi> <span class="sub">· <bdi>${esc(c.area||'')}</bdi></span></span><span class="sub">${ltr(showMobile(c.mobile))}</span>`}))});
+    else out.push({note:'No saved customer matches.',options:[]});
+    out[q?'push':'unshift']({options:[{value:{create:raw}, cls:'add', html: raw ? `<span>New customer: <bdi>${esc(raw)}</bdi></span>` : 'New customer'}]});
+    return out;
+  },
+  pick(v,c){
+    c.close(true); hideError('customer');
+    if (v.create!==undefined){
+      const isNum = /^[+\d\s\-()]+$/.test(latin(v.create)) && v.create;
+      state.customer={mode:'new',name:isNum?'':v.create,mobile:isNum?v.create:'',area:'',lang:''};
+      drawCustomer(); $(state.customer.name?'c-mobile':'c-name').focus();
+    } else {
+      state.customer={mode:'saved',id:v,lang:customers.find(x=>x.id===v).lang};
+      drawCustomer(); say('Customer chosen');
+      if (!isPhone.matches && !state.lines.length){ itemCombo.input.focus(); itemCombo.open(); } else $('c-change').focus({preventScroll:true});
+    }
+    changed();
+  }
+});
+const langControl = v => `<div class="lang"><span id="lang-l" class="muted">Message in</span><div class="seg" role="radiogroup" aria-labelledby="lang-l">
+  <label><input type="radio" name="lang" value="ar" ${v==='ar'?'checked':''}><span lang="ar">العربية</span></label>
+  <label><input type="radio" name="lang" value="en" ${v==='en'?'checked':''}>English</label></div></div>`;
+function drawCustomer(){
+  const c=state.customer, box=$('customer-chosen');
+  $('customer-combo').hidden = c.mode!=='none';
+  if (c.mode==='none') box.innerHTML='';
+  if (c.mode==='saved'){
+    const r=who();
+    box.innerHTML=`<div class="chosen"><div class="who"><p class="name"><bdi>${esc(r.name)}</bdi></p><p class="muted">${ltr(showMobile(r.mobile))}${r.area?` · <bdi>${esc(r.area)}</bdi>`:''}</p></div><button class="btn secondary" type="button" id="c-change" aria-label="Change customer">Change</button>${langControl(r.lang)}</div>`;
+  }
+  if (c.mode==='new'){
+    box.innerHTML=`<div class="new-customer">
+      <div class="field"><label for="c-name">Name</label><input class="control" id="c-name" dir="auto" autocomplete="off" value="${esc(c.name)}" aria-describedby="c-name-error"><p class="error" id="c-name-error" hidden></p></div>
+      <div class="field"><label for="c-mobile">Mobile, on WhatsApp</label><input class="control num" id="c-mobile" type="tel" dir="ltr" inputmode="tel" autocomplete="off" placeholder="05x xxx xxxx" value="${esc(c.mobile)}" aria-describedby="c-mobile-error c-dup"><p class="error" id="c-mobile-error" hidden></p><p class="hint" id="c-dup" hidden></p></div>
+      <div class="field"><label for="c-area">District <span class="opt">(optional)</span></label><input class="control" id="c-area" dir="auto" autocomplete="off" value="${esc(c.area)}"></div>
+      <div class="foot">${langControl(newLang(c))}<button class="link" type="button" id="c-change">Choose a saved customer</button></div></div>`;
+    checkDuplicate();
+  }
+}
+function checkDuplicate(){
+  const el=$('c-dup'); if(!el) return;
+  const m=toMobile(state.customer.mobile), hit=m && customers.find(x=>x.mobile===m);
+  el.hidden=!hit;
+  el.innerHTML=hit?`This number is saved for <bdi>${esc(hit.name)}</bdi>. <button type="button" class="link" id="c-use" data-id="${hit.id}">Use this customer</button>`:'';
+}
+$('customer-chosen').addEventListener('input',e=>{
+  const c=state.customer, k={'c-name':'name','c-mobile':'mobile','c-area':'area'}[e.target.id];
+  if (k){ c[k]=e.target.value;
+    if (k==='name'&&!c.lang) document.querySelector(`input[name=lang][value=${newLang(c)}]`).checked=true;
+    if (k==='mobile') checkDuplicate();
+    if (e.target.getAttribute('aria-invalid')) checkNew(k,true);
+  }
+  if (e.target.name==='lang') c.lang=e.target.value;
+  changed();
+});
+$('customer-chosen').addEventListener('focusout',e=>{ if(e.target.id==='c-mobile'&&e.target.value.trim()) checkNew('mobile',true); });
+$('customer-chosen').addEventListener('click',e=>{
+  if (e.target.closest('#c-use')){ const id=e.target.dataset.id; state.customer={mode:'saved',id,lang:customers.find(x=>x.id===id).lang}; drawCustomer(); $('c-change').focus(); changed(); }
+  else if (e.target.closest('#c-change')){
+    const back=state.customer;
+    state.customer={mode:'none'}; drawCustomer(); changed(); customerCombo.input.focus(); customerCombo.open();
+    if (back.mode==='new'&&(back.name||back.mobile)) toast('New customer details removed',()=>{ state.customer=back; customerCombo.close(true); drawCustomer(); changed(); });
+  }
+});
+function checkNew(k,needMobile){
+  const c=state.customer; let msg='';
+  if (k==='name'&&!c.name.trim()) msg='Enter the customer’s name.';
+  if (k==='mobile'){
+    if (!c.mobile.trim()) msg=needMobile?'Enter a mobile number to send on WhatsApp.':'';
+    else if (!toMobile(c.mobile)) msg='Check the number. Saudi mobiles look like 050 123 4567; start others with + and the country code.';
+  }
+  setError('c-'+k,msg); return !msg;
+}
+
+/* ---------- Items ---------- */
+const itemOption = p => { const n=state.lines.filter(l=>l.pid===p.id).reduce((s,l)=>s+(lineQty(l)||0),0);
+  return {value:p.id, html:`<span class="grow">${esc(p.en)}${showAr?`<br><span class="sub" lang="ar" dir="rtl">${esc(p.ar)}</span>`:''}</span>${n?`<span class="in-quote num">${plain(n)}${p.unit?' '+p.unit:''} added</span>`:''}<span class="num">${plain(p.price)}${p.unit?`<span class="sub"> / ${p.unit}</span>`:''}</span>`}; };
+let showAr=false;
+const itemCombo = combo({
+  wrap:$('item-combo'), input:$('item-search'), list:$('item-list'),
+  build(q,raw){
+    showAr=isArabic(raw);
+    const out=[];
+    if (!q) out.push({label:'Quoted most often', options:MOST_QUOTED.map(id=>itemOption(PRODUCTS.get(id)))});
+    for (const [cat,rows] of CATALOGUE){
+      const o=rows.map(r=>PRODUCTS.get(r[0])).filter(p=>!q||matches(p.hay,q)).map(itemOption);
+      if (o.length) out.push({label:cat,options:o});
+    }
+    if (!out.length) out.push({note:'Nothing in the price list matches.',options:[]});
+    out.push({options:[{value:{custom:raw},cls:'add',html:raw?`<span>Add “<bdi>${esc(raw)}</bdi>” with your own price</span>`:'Add an item that is not in the list'}]});
+    return out;
+  },
+  pick(v,c){
+    hideError('items');
+    let line, focus='qty';
+    if (v.custom!==undefined){
+      line={key:nextLine++,custom:true,name:v.custom,qty:'1',price:'',unit:''};
+      state.lines.push(line); focus=v.custom?'price':'name';
+    } else {
+      const p=PRODUCTS.get(v);
+      line=state.lines.find(l=>l.pid===v);
+      if (line) line.qty=plain((lineQty(line)||0)+100).replace(/,/g,'');
+      else { line={key:nextLine++,pid:v,name:p.en,qty:'1',price:amount(p.price),unit:p.unit}; state.lines.push(line); }
+    }
+    drawLines(); changed(); say(`${line.name||'Item'} added, quantity ${line.qty}`);
+    if (isPhone.matches && !line.custom){ c.draw(true); c.input.select(); $('item-combo').querySelector('.combo-close').textContent=`Done (${state.lines.length})`; return; }
+    c.close(true); const el=$(`${focus}-${line.key}`); el.focus(); el.select(); el.closest('tr').scrollIntoView({block:'nearest'});
+  }
+});
+const lineName = l => l.custom ? (l.name.trim()||'item') : l.name;
+function drawLines(){
+  $('lines').hidden=!state.lines.length; $('empty').hidden=!!state.lines.length;
+  $('line-body').innerHTML=state.lines.map(l=>{ const k=l.key, n=esc(lineName(l));
+    return `<tr data-k="${k}">
+    <td class="c-item">${l.custom?`<input class="control" id="name-${k}" data-f="name" dir="auto" autocomplete="off" aria-label="Item name" placeholder="Item name" value="${esc(l.name)}" aria-describedby="name-${k}-error"><p class="error" id="name-${k}-error" hidden></p>`:`<div class="name">${n}</div>`}</td>
+    <td class="c-qty"><span class="cell-label" aria-hidden="true">Quantity${l.unit?', '+l.unit:''}</span><div class="stepper"><button type="button" data-step="-1" aria-label="One less: ${n}"><svg width="12" height="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8"/></svg></button><input id="qty-${k}" data-f="qty" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Quantity${l.unit?' in metres':''}: ${n}" value="${esc(l.qty)}" aria-describedby="qty-${k}-error"><button type="button" data-step="1" aria-label="One more: ${n}"><svg width="12" height="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2 6h8M6 2v8"/></svg></button></div><p class="error" id="qty-${k}-error" hidden></p></td>
+    <td class="c-price"><span class="cell-label" aria-hidden="true">Unit price${l.unit?' / '+l.unit:''}</span><input class="control num right" id="price-${k}" data-f="price" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Unit price before VAT: ${n}" value="${esc(l.price)}" aria-describedby="price-${k}-error"><p class="error" id="price-${k}-error" hidden></p><p class="under" id="under-${k}"></p></td>
+    <td class="c-total total right"><span class="cell-label" aria-hidden="true">Total</span><span class="num v" id="total-${k}"></span></td>
+    <td class="c-x"><button class="icon-btn" type="button" data-remove aria-label="Remove ${n}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button></td></tr>`; }).join('');
+  state.lines.forEach(refreshLine);
+}
+function refreshLine(l){
+  const t=lineTotal(l); $('total-'+l.key).textContent=Number.isNaN(t)?'–':amount(t);
+  const u=$('under-'+l.key), list=l.pid&&PRODUCTS.get(l.pid).price, off=l.pid&&linePrice(l)!==list;
+  const want = off?'list':l.unit?'unit':'';
+  if (u.dataset.s!==want){ u.dataset.s=want; u.innerHTML=off?`<button type="button" class="link" data-list aria-label="Go back to list price ${amount(list)}">List ${amount(list)}</button>`:l.unit&&!isPhone.matches?'per metre':''; }
+  const q=lineQty(l); $('qty-'+l.key).previousElementSibling.disabled=!(q>100);
+}
+function checkLine(l,f){
+  let msg='';
+  if (f==='name'&&l.custom&&!l.name.trim()) msg='Enter the item’s name.';
+  if (f==='qty'&&Number.isNaN(lineQty(l))) msg=parse2(l.qty)%100?'Whole numbers only.':'Enter 1 or more.';
+  if (f==='price'&&Number.isNaN(linePrice(l))) msg=l.price.trim()?'Use a number, such as 250.':'Enter a price.';
+  setError(`${f}-${l.key}`,msg); return !msg;
+}
+const lineOf = el => state.lines.find(l=>l.key===+el.closest('tr').dataset.k);
+$('line-body').addEventListener('input',e=>{ const f=e.target.dataset.f; if(!f) return; const l=lineOf(e.target); l[f]=e.target.value; refreshLine(l); if(e.target.getAttribute('aria-invalid')) checkLine(l,f); changed(); });
+$('line-body').addEventListener('focusin',e=>{ if(e.target.dataset.f==='qty'||e.target.dataset.f==='price') e.target.select(); });
+$('line-body').addEventListener('change',e=>{ const f=e.target.dataset.f; if(!f) return; const l=lineOf(e.target);
+  if (checkLine(l,f)&&f!=='name'){ l[f]=e.target.value = f==='price'?amount(linePrice(l)):plain(lineQty(l)).replace(/,/g,''); }
+  changed(); });
+$('line-body').addEventListener('keydown',e=>{
+  if (!e.target.dataset.f||e.isComposing) return;
+  const l=lineOf(e.target);
+  if (e.key==='Enter'){ e.preventDefault(); e.target.dispatchEvent(new Event('change',{bubbles:true}));
+    if (e.target.getAttribute('aria-invalid')) return;
+    if (l.custom && Number.isNaN(linePrice(l))) return $('price-'+l.key).focus();
+    if (isPhone.matches) e.target.blur(); else { itemCombo.input.focus(); itemCombo.open(); } }
+  if (e.target.dataset.f==='qty'&&(e.key==='ArrowUp'||e.key==='ArrowDown')){ e.preventDefault(); step(l,e.key==='ArrowUp'?1:-1); }
+});
+function step(l,d){ const q=(lineQty(l)||0)+d*100; if(q<=0) return; l.qty=plain(q).replace(/,/g,''); const i=$('qty-'+l.key); i.value=l.qty; checkLine(l,'qty'); refreshLine(l); changed(); if(document.activeElement!==i) say(`Quantity ${l.qty}`); }
+$('line-body').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const l=lineOf(b);
+  if (b.dataset.step){ step(l,+b.dataset.step); if (b.disabled) b.nextElementSibling.nextElementSibling.focus(); }
+  if ('list' in b.dataset){ l.price=amount(PRODUCTS.get(l.pid).price); const i=$('price-'+l.key); i.value=l.price; checkLine(l,'price'); refreshLine(l); i.focus(); changed(); }
+  if ('remove' in b.dataset){
+    const i=state.lines.indexOf(l); state.lines.splice(i,1); drawLines(); changed();
+    const next=state.lines[Math.min(i,state.lines.length-1)];
+    (next?document.querySelector(`tr[data-k="${next.key}"] [data-remove]`):itemCombo.input).focus({preventScroll:true});
+    toast(`${lineName(l)} removed`,()=>{ state.lines.splice(i,0,l); drawLines(); changed(); $('qty-'+l.key).focus(); });
+  }
+});
+
+/* ---------- Totals and page ---------- */
+function changed(){
+  const t=totals(), unknown=t.bad.length||t.discErr, v=h=>unknown?'–':sar(h);
+  $('t-sub').textContent=t.bad.length?'–':sar(t.sub);
+  $('discount-off').hidden=$('net-row').hidden=!t.disc||!!unknown;
+  $('t-disc').textContent=sar(-t.disc); $('t-net').textContent=v(t.net); $('t-vat').textContent=v(t.vat);
+  $('t-total').textContent=$('t-total-m').textContent=v(t.total);
+  $('t-missing').hidden=!t.bad.length; $('t-missing').textContent=t.bad.length?`${count(t.bad.length,'item needs','items need')} a price or quantity.`:'';
+  setError('discount',t.discErr);
+  $('number').textContent=quoteNo();
+  $('valid-hint').textContent=`Until ${fmtDate(validUntil())}`;
+  $('heading').textContent=state.issued?'Quotation':'New quotation';
+  $('reset').hidden=!hasContent(); $('reset').textContent=state.issued?'New quotation':'Start over';
+  $('item-combo').querySelector('.combo-close').textContent=state.lines.length?`Done (${state.lines.length})`:'Done';
+  save();
+}
+function drawAll(){
+  drawCustomer(); drawLines(); hideError('customer'); hideError('items');
+  $('discount').value=state.discount; $('valid').value=state.valid; $('note').value=state.note;
+  document.querySelector(`input[name=dtype][value=${state.dtype}]`).checked=true;
+  const sent=state.view==='sent'; $('editor').hidden=sent; $('sent-view').hidden=!sent;
+  if (sent) drawSent();
+  document.title=(sent?`${quoteNo()} sent`:'New quotation')+' · Najd Breeze';
+  changed();
+}
+$('discount').addEventListener('input',e=>{ state.discount=e.target.value; changed(); });
+document.querySelectorAll('input[name=dtype]').forEach(r=>r.addEventListener('change',()=>{ state.dtype=r.value; changed(); }));
+$('valid').addEventListener('change',e=>{ state.valid=+e.target.value; changed(); });
+$('note').addEventListener('input',e=>{ state.note=e.target.value; changed(); });
+
+function setError(id,msg){
+  const box=$(id+'-error'), inp=$(id); if(!box) return;
+  if (box.textContent!==msg) box.textContent=msg; box.hidden=!msg;
+  if (inp){ if(msg) inp.setAttribute('aria-invalid','true'); else inp.removeAttribute('aria-invalid'); }
+}
+const searchOf={customer:'customer-search',items:'item-search'};
+function showError(k,msg){ $(k+'-error').textContent=msg; $(k+'-error').hidden=false; $(searchOf[k]).setAttribute('aria-invalid','true'); $(searchOf[k]).setAttribute('aria-describedby',k+'-error'); }
+function hideError(k){ $(k+'-error').hidden=true; $(searchOf[k]).removeAttribute('aria-invalid'); $(searchOf[k]).removeAttribute('aria-describedby'); }
+
+function validate(needMobile){
+  const bad=[];
+  if (state.customer.mode==='none'){ showError('customer','Choose a customer.'); bad.push('customer-search'); }
+  if (state.customer.mode==='new'){ if(!checkNew('name')) bad.push('c-name'); if(!checkNew('mobile',needMobile)) bad.push('c-mobile'); }
+  if (!state.lines.length){ showError('items','Add at least one item.'); bad.push('item-search'); }
+  for (const l of state.lines) for (const f of ['name','qty','price']) if(!checkLine(l,f)) bad.push(`${f}-${l.key}`);
+  if (totals().discErr) bad.push('discount');
+  if (bad.length){ const el=$(bad[0]); el.focus({preventScroll:true}); el.scrollIntoView({block:'center'}); say(bad.length>1?`${bad.length} things to fix before this can go out`:''); }
+  return !bad.length;
+}
+
+/* ---------- What the customer receives ---------- */
+function messageText(){
+  const c=who(), t=totals(), ar=c.lang==='ar', L=[], m=h=>ar?`${amount(h)} ر.س`:`SAR ${amount(h)}`;
+  const nm=l=>ar&&l.pid?PRODUCTS.get(l.pid).ar:lineName(l), unit=l=>l.unit?(ar?' م':' m'):'';
+  L.push(ar?`*عرض سعر ${quoteNo()}*`:`*Quotation ${quoteNo()}*`, ar?COMPANY.ar:COMPANY.en,'', ar?`السلام عليكم ${c.name}،`:`Dear ${c.name},`, ar?'إليكم تفاصيل عرض السعر:':'Here is your quotation:','');
+  state.lines.forEach((l,i)=>L.push(`${i+1}. ${nm(l)}`, `${plain(lineQty(l))}${unit(l)} × ${amount(linePrice(l))} = ${m(lineTotal(l))}`));
+  L.push('',`${ar?'المجموع قبل الضريبة':'Subtotal before VAT'}: ${m(t.sub)}`);
+  if (t.disc) L.push(`${ar?'الخصم':'Discount'}${t.pct?` ${t.pct}`:''}: ${ar?'':'−'}${m(t.disc)}`, `${ar?'بعد الخصم':'After discount'}: ${m(t.net)}`);
+  L.push(`${ar?'ضريبة القيمة المضافة 15%':'VAT 15%'}: ${m(t.vat)}`, `*${ar?'الإجمالي شامل الضريبة':'Total with VAT'}: ${m(t.total)}*`,'', `${ar?'العرض صالح حتى':'Valid until'} ${fmtDate(validUntil(),c.lang)}`);
+  if (state.note.trim()) L.push('',state.note.trim());
+  L.push('', `${ar?SELLER.ar:SELLER.en}, ${SELLER.mobile}`.replace(',',ar?'،':','));
+  return L.join('\n');
+}
+const waLink = () => `https://wa.me/${who().mobile}?text=${encodeURIComponent(messageText())}`;
+function docHTML(){
+  const c=who(), t=totals(), two=(en,ar)=>`${en} <span lang="ar" dir="rtl">${ar}</span>`, th=(en,ar,cls='')=>`<th scope="col" class="${cls}">${en}<span lang="ar" dir="rtl">${ar}</span></th>`;
+  return `<div class="doc-head"><div><p class="co">${COMPANY.en}</p><p class="co" lang="ar" dir="rtl" style="text-align:left">${COMPANY.ar}</p><p class="lbl">${COMPANY.addressEn} · ${ltr(COMPANY.phone)}<br>VAT no. ${ltr(COMPANY.vat)}</p></div><p class="title">${two('Quotation','عرض سعر')}</p></div>
+  <div class="doc-meta"><div><p class="lbl">${two('To','إلى')}</p><p class="to"><bdi>${esc(c.name)}</bdi></p><p>${c.mobile?ltr(showMobile(c.mobile)):''}${c.mobile&&c.area?' · ':''}<bdi>${esc(c.area||'')}</bdi></p></div>
+  <dl><dt>${two('Number','الرقم')}</dt><dd class="num">${quoteNo()}</dd><dt>${two('Date','التاريخ')}</dt><dd class="num">${fmtDate(new Date())}</dd><dt>${two('Valid until','صالح حتى')}</dt><dd class="num">${fmtDate(validUntil())}</dd></dl></div>
+  <table><thead><tr>${th('Item','البند')}${th('Qty','الكمية','right')}${th('Unit price, SAR','سعر الوحدة','right unit-col')}${th('Total, SAR','المجموع','right')}</tr></thead><tbody>
+  ${state.lines.map(l=>`<tr><td><bdi>${esc(lineName(l))}</bdi>${l.pid?`<span lang="ar" dir="rtl" style="text-align:left">${esc(PRODUCTS.get(l.pid).ar)}</span>`:''}<span class="unit-inline num">${amount(linePrice(l))} each${l.unit?' m':''}</span></td><td class="right num">${plain(lineQty(l))}${l.unit?'\u00A0m':''}</td><td class="right num unit-col">${amount(linePrice(l))}</td><td class="right num">${amount(lineTotal(l))}</td></tr>`).join('')}
+  </tbody></table>
+  <dl class="doc-totals"><div><dt>${two('Subtotal before VAT','قبل الضريبة')}</dt><dd class="num">${sar(t.sub)}</dd></div>
+  ${t.disc?`<div><dt>${two('Discount'+(t.pct?` ${t.pct}`:''),'الخصم')}</dt><dd class="num">${sar(-t.disc)}</dd></div><div><dt>${two('After discount','بعد الخصم')}</dt><dd class="num">${sar(t.net)}</dd></div>`:''}
+  <div><dt>${two('VAT 15%','ضريبة القيمة المضافة')}</dt><dd class="num">${sar(t.vat)}</dd></div>
+  <div class="grand"><dt>${two('Total with VAT','الإجمالي')}</dt><dd class="num">${sar(t.total)}</dd></div></dl>
+  ${state.note.trim()?`<p class="doc-note" dir="auto">${esc(state.note.trim())}</p>`:''}
+  <div class="doc-foot"><p><span class="lbl">Prepared by</span> ${SELLER.en}, ${ltr(SELLER.mobile)}</p></div>`;
+}
+
+/* ---------- Send, preview, print ---------- */
+let blocked=false;
+$('send').addEventListener('click',()=>{
+  if (state.view==='sent'||!validate(true)) return;
+  issue();
+  const w=window.open(waLink(),'_blank'); blocked=!w; if(w) try{w.opener=null}catch(e){}
+  if (state.customer.mode==='new'){
+    const c=who(); let r=customers.find(x=>x.mobile===c.mobile&&x.name===c.name);
+    if (!r){ r={id:'c'+(customers.length+1),...c}; customers.push(r); }
+    state.customer={mode:'saved',id:r.id,lang:c.lang}; r.area=c.area||r.area||''; state.issued=fingerprint();
+  }
+  state.view='sent'; drawAll(); scrollTo(0,0); $('sent-title').focus();
+});
+function drawSent(){
+  const c=who(), t=totals();
+  $('sent-view').innerHTML=`<div class="panel sent"><h1 id="sent-title" tabindex="-1">${blocked?'WhatsApp did not open':`${quoteNo()} is ready in WhatsApp`}</h1>
+  <p>${blocked?'The browser blocked the new tab. Use the button below to open the message.':'Press send in WhatsApp to deliver it.'}</p>
+  <dl><div><dt>Customer</dt><dd><bdi>${esc(c.name)}</bdi></dd></div><div><dt>Mobile</dt><dd>${ltr(showMobile(c.mobile))}</dd></div><div><dt>Total with VAT</dt><dd class="num">${sar(t.total)}</dd></div><div><dt>Valid until</dt><dd class="num">${fmtDate(validUntil())}</dd></div></dl>
+  <div class="row">${blocked?`<a class="btn primary" target="_blank" rel="noopener" id="s-wa" href="${esc(waLink())}">Open WhatsApp</a><button class="btn secondary" type="button" id="s-new">New quotation</button>`:`<button class="btn primary" type="button" id="s-new">New quotation</button><a class="btn secondary" target="_blank" rel="noopener" id="s-wa" href="${esc(waLink())}">Open WhatsApp again</a>`}<button class="btn secondary" type="button" id="s-pdf">Print or save PDF</button></div>
+  <button class="link change" type="button" id="s-edit">Change this quotation</button></div>`;
+}
+$('sent-view').addEventListener('click',e=>{
+  const id=e.target.closest('button,a')?.id;
+  if (id==='s-new') startNew();
+  if (id==='s-pdf') printDoc();
+  if (id==='s-wa'&&blocked) setTimeout(()=>{ blocked=false; drawSent(); $('s-new').focus(); },0);
+  if (id==='s-edit'){ state.view='edit'; drawAll(); scrollTo(0,0); (isPhone.matches?$('send'):itemCombo.input).focus({preventScroll:true}); }
+});
+function startNew(){
+  const old={state,seq};
+  if (state.issued) seq++;
+  const wasSent=state.view==='sent';
+  state=blank(); customerCombo.close(true); itemCombo.close(true); drawAll(); scrollTo(0,0);
+  if (!isPhone.matches) customerCombo.input.focus();
+  if (!wasSent) toast('Quotation cleared',()=>{ state=old.state; seq=old.seq; drawAll(); $('reset').focus(); });
+}
+$('reset').addEventListener('click',startNew);
+$('preview').addEventListener('click',()=>{ if(!validate(false)) return; $('doc').innerHTML=docHTML(); $('dlg').showModal(); $('dlg').querySelector('.d-body').scrollTop=0; $('print').focus(); });
+$('dlg-close').addEventListener('click',()=>$('dlg').close());
+$('print').addEventListener('click',printDoc);
+const ready = () => { const c=who(), t=totals(); return c&&c.name&&state.lines.length&&state.lines.every(l=>lineName(l)!=='item')&&!t.bad.length&&!t.discErr; };
+function printDoc(){ issue(); changed(); print(); }
+let title='';
+addEventListener('beforeprint',()=>{ title=document.title; $('print-root').innerHTML= ready()?`<div class="doc">${docHTML()}</div>`:'<p>This quotation is not finished yet. Choose a customer and add priced items, then print.</p>'; if(ready()) document.title=`${quoteNo()} ${who().name}`; });
+addEventListener('afterprint',()=>{ document.title=title; });
+
+/* ---------- Undo message ---------- */
+let undo=null, timer=0;
+const hideToast=()=>{ clearTimeout(timer); $('toast').hidden=true; undo=null; };
+const arm=()=>{ clearTimeout(timer); timer=setTimeout(hideToast,7000); };
+function toast(text,fn){ $('toast-text').textContent=text; undo=fn; $('toast').hidden=false; arm(); }
+$('toast-undo').addEventListener('click',()=>{ const f=undo; hideToast(); f&&f(); });
+['mouseenter','focusin'].forEach(e=>$('toast').addEventListener(e,()=>clearTimeout(timer)));
+['mouseleave','focusout'].forEach(e=>$('toast').addEventListener(e,()=>{ if(undo) arm(); }));
+
+isPhone.addEventListener('change',()=>{ customerCombo.close(); itemCombo.close(); document.querySelectorAll('.under').forEach(u=>delete u.dataset.s); state.lines.forEach(refreshLine); });
+drawAll();
+if (!isPhone.matches && !hasContent()) customerCombo.input.focus();
+</script>
+</body>
+</html>

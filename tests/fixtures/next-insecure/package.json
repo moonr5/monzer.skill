@@ -1,0 +1,2 @@
+{ "name": "desk", "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
+  "dependencies": { "next": "15.1.0", "react": "19.0.0", "react-dom": "19.0.0", "pg": "8.13.0", "openai": "4.70.0", "stripe": "17.0.0", "jsonwebtoken": "9.0.2" }, "devDependencies": { "typescript": "5.7.2" } }

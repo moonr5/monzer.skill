@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maintenance</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f3f5f4; --surface:#fff; --sunken:#f7f9f8; --hover:#f4f7f6;
+  --text:#17211f; --muted:#52605c; --border:#dde3e1; --border-strong:#83918d;
+  --accent:#0f5b57; --accent-hover:#0b4744; --accent-subtle:#e6f1ef; --on-accent:#fff;
+  --danger:#b42318; --danger-subtle:#fdeceA; --danger-text:#9c1c12;
+  --warning-subtle:#fdf1d8; --warning-text:#7a4a00;
+  --neutral-subtle:#e9eeec;
+  --success-text:#1c6b3a;
+  --ctl:36px; --gutter:24px;
+  --r-s:4px; --r-m:7px; --r-l:12px;
+  --z-sticky:10; --z-toast:50;
+}
+*{box-sizing:border-box}
+legend{padding:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:400 .875rem/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--surface);padding:8px 12px;z-index:60;border-radius:var(--r-m)}
+.skip:focus{top:8px}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--ctl);padding:0 14px;border-radius:var(--r-m);border:1px solid var(--border-strong);background:var(--surface);font-weight:600;white-space:nowrap;cursor:pointer;text-decoration:none;color:var(--text);touch-action:manipulation}
+.btn:hover{background:var(--hover)}
+.btn:active{background:var(--neutral-subtle)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.assign{color:var(--accent);border-color:var(--accent)}
+.btn.assign:hover{background:var(--accent-subtle)}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent);padding:0 8px}
+.btn.ghost:hover{background:var(--accent-subtle)}
+.btn.icon{padding:0;width:var(--ctl)}
+.split{display:inline-flex}
+.split .btn:first-child{border-radius:var(--r-m) 0 0 var(--r-m)}
+.split .btn:last-child{border-radius:0 var(--r-m) var(--r-m) 0;margin-left:-1px}
+.split .btn:focus-visible{z-index:1}
+.field-ctl{width:100%;min-height:var(--ctl);border:1px solid var(--border-strong);border-radius:var(--r-m);background:var(--surface);padding:0 12px}
+textarea.field-ctl{padding:8px 12px;min-height:88px;resize:vertical;display:block}
+.sel{appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352605c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center/16px;padding-right:30px;cursor:pointer;text-overflow:ellipsis}
+
+/* page */
+.app{height:100dvh;display:flex;flex-direction:column}
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);z-index:var(--z-sticky)}
+.bar{display:flex;align-items:center;gap:12px;padding:12px var(--gutter)}
+h1{font-size:1.25rem;line-height:1.25;font-weight:650;letter-spacing:-.01em;margin-right:12px}
+.search{position:relative;flex:1;max-width:400px}
+.search>svg{position:absolute;left:11px;top:50%;margin-top:-8px;color:var(--muted);pointer-events:none}
+.search input{padding-left:34px;padding-right:38px}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{position:absolute;right:1px;top:1px;width:36px;height:calc(100% - 2px);border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--muted);border-radius:var(--r-m)}
+.bar .sel{width:220px}
+.bar .sel.on{border-color:var(--accent);background-color:var(--accent-subtle);font-weight:600}
+.bar .new{margin-left:auto}
+.tabs{display:flex;gap:24px;padding:0 var(--gutter)}
+.tabs a{display:flex;align-items:center;gap:6px;min-height:40px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--text)}
+.tabs a[aria-current]{color:var(--accent);border-color:var(--accent)}
+.tabs .n{font-weight:500;background:var(--neutral-subtle);color:var(--text);border-radius:99px;padding:0 7px;font-size:.75rem;line-height:20px;min-width:20px;text-align:center}
+.tabs a[aria-current] .n{background:var(--accent-subtle);color:var(--accent)}
+
+.panes{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 440px}
+.panes.solo{grid-template-columns:minmax(0,1fr)}
+.list{overflow:auto;background:var(--surface);overscroll-behavior:contain;padding-bottom:88px;scroll-padding-top:44px}
+.detail{overflow:auto;background:var(--sunken);border-left:1px solid var(--border);overscroll-behavior:contain;display:flex;flex-direction:column}
+
+.jumps{display:flex;gap:4px 20px;flex-wrap:wrap;padding:12px var(--gutter) 0}
+.jumps button{border:0;background:none;padding:4px 0;color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--border-strong);text-underline-offset:3px;white-space:nowrap}
+.jumps button:hover{color:var(--text)}
+.jumps b{color:var(--text);font-weight:650}
+.jumps .em b,.jumps .em{color:var(--danger-text)}
+.elsewhere{margin:12px var(--gutter) 0;padding:8px 12px;border-radius:var(--r-m);background:var(--neutral-subtle);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.elsewhere.em{background:var(--danger-subtle);color:var(--danger-text)}
+.elsewhere .btn{min-height:28px}
+
+.sec{padding-top:20px}
+.sec-h{position:sticky;top:0;background:var(--surface);z-index:1;display:flex;align-items:baseline;gap:8px;padding:8px var(--gutter);border-bottom:1px solid var(--border)}
+.sec-h h2{font-size:1rem;line-height:1.4;font-weight:650}
+.sec-h .c{color:var(--muted)}
+.sec-h .em{color:var(--danger-text)}
+.sec-h .right{margin-left:auto;color:var(--muted);text-align:right}
+.none{padding:12px var(--gutter);color:var(--muted)}
+
+.row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:12px var(--gutter);border-bottom:1px solid var(--border);cursor:pointer;min-height:68px}
+.row:hover{background:var(--hover)}
+.row.on{background:var(--accent-subtle)}
+.row>.cat{align-self:start;color:var(--muted);margin-top:2px;width:18px;height:18px}
+.row .t{display:flex;align-items:center;gap:8px;min-width:0}
+.row .t a{color:var(--text);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.row .t a:hover{text-decoration:underline}
+.row .m{color:var(--muted)}
+.row .m b{font-weight:400;color:var(--text)}
+.why{font-weight:500}
+.why.bad{color:var(--danger-text)}
+.why.warn{color:var(--warning-text)}
+.acts{display:flex;gap:8px;align-items:center}
+.acts .sel{width:128px;padding-left:10px;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;line-height:20px;font-weight:600;padding:0 7px;border-radius:var(--r-s);white-space:nowrap;background:var(--neutral-subtle);color:var(--text)}
+.tag svg{width:12px;height:12px;stroke-width:2.25}
+.tag.emergency{background:var(--danger);color:#fff}
+.tag.urgent{background:var(--warning-subtle);color:var(--warning-text)}
+.sel.emergency{background-color:var(--danger-subtle);color:var(--danger-text);border-color:var(--danger)}
+.sel.urgent{background-color:var(--warning-subtle);color:var(--warning-text)}
+
+.empty{padding:64px 24px;text-align:center;color:var(--muted);max-width:440px;margin:0 auto}
+.empty h2{font-size:1rem;color:var(--text);margin-bottom:4px}
+.empty .btn{margin-top:16px}
+
+/* detail */
+.d-in{padding:20px 24px 24px;flex:1}
+.d-top{display:none}
+.d-tags{display:flex;gap:8px;align-items:center;margin-bottom:8px;color:var(--muted);flex-wrap:wrap}
+.d h2{font-size:1.25rem;line-height:1.3;font-weight:650;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.d .place{margin-top:4px}
+.d h3{font-size:.875rem;font-weight:650;margin-bottom:8px}
+.block{margin-top:24px}
+.quote{margin-top:16px;font-size:1rem;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+.notice{margin-top:16px;padding:10px 12px;border-radius:var(--r-m);background:var(--neutral-subtle)}
+.notice.bad{background:var(--danger-subtle);color:var(--danger-text)}
+.notice.warn{background:var(--warning-subtle);color:var(--warning-text)}
+.notice .btn{margin-top:8px}
+.notice p+p{margin-top:2px}
+.people{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-l)}
+.people li{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;min-height:56px}
+.people li+li{border-top:1px solid var(--border)}
+.people .who{flex:1;min-width:0}
+.people .who b{font-weight:600;display:block;overflow-wrap:anywhere}
+.people .who span{color:var(--muted);display:block;font-size:.8125rem}
+.people .btn{min-width:72px}
+.people .off b{color:var(--muted)}
+.urg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border-strong);border-radius:var(--r-m);background:var(--surface);overflow:hidden}
+.urg label{position:relative;text-align:center;padding:7px 4px;cursor:pointer;font-weight:600}
+.urg label+label{border-left:1px solid var(--border)}
+.urg span{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.urg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.urg label:hover{background:var(--hover)}
+.urg label:has(:checked){background:var(--accent);color:#fff}
+.urg label:has(:checked) span{color:#fff}
+.urg label.emergency:has(:checked){background:var(--danger)}
+.urg label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:-4px}
+.urg label:has(:checked):has(:focus-visible){outline-color:#fff}
+.hint{color:var(--muted);margin-top:6px}
+.log li{padding:6px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;overflow-wrap:anywhere}
+.log time{color:var(--muted);white-space:nowrap}
+.note{display:flex;gap:8px;margin-bottom:8px}
+.d-foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--border);padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap}
+.d-foot .primary{flex:1}
+.quiet{margin-top:16px;margin-left:-8px}
+
+/* dialogs */
+dialog{border:0;padding:0;color:inherit;background:var(--surface);border-radius:16px;width:min(480px,calc(100vw - 32px));max-height:min(760px,calc(100dvh - 48px));box-shadow:0 1px 2px #0a1f1c1f,0 16px 48px #0a1f1c38;overscroll-behavior:contain}
+dialog::backdrop{background:#0a1f1c80}
+dialog[open]{display:flex;flex-direction:column}
+dialog form{display:flex;flex-direction:column;min-height:0;flex:1}
+.dl-h{display:flex;align-items:center;gap:12px;padding:16px 12px 12px 24px}
+.dl-h h2{font-size:1.125rem;line-height:1.35;font-weight:650;flex:1;min-width:0}
+.dl-b{overflow:auto;padding:4px 24px 20px}
+.dl-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 24px;border-top:1px solid var(--border);padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.f{margin-top:16px}
+.f:first-child{margin-top:4px}
+.f>label,.f>legend,.lab{display:block;font-weight:600;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:var(--ctl);padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-m);cursor:pointer;font-weight:500}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:hover{background:var(--hover)}
+.opts label:has(:checked){background:var(--accent-subtle);border-color:var(--accent);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
+.opts label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--danger-text);margin-top:6px;font-weight:500}
+[aria-invalid=true]{border-color:var(--danger)}
+.opt{font-weight:400;color:var(--muted)}
+
+.toast{position:fixed;inset:auto auto 24px 50%;transform:translateX(-50%);z-index:var(--z-toast);background:#17211f;color:#fff;border-radius:10px;display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;box-shadow:0 8px 28px #0a1f1c40;width:max-content;max-width:calc(100vw - 24px)}
+button,.toast{user-select:none;-webkit-user-select:none}
+.toast p{padding:6px 8px 6px 0;min-width:0;overflow-wrap:anywhere}
+.toast .btn{background:none;border-color:transparent;color:#a9e4dc;padding:0 10px}
+.toast .btn:hover{background:#ffffff1f}
+.toast .btn:focus-visible{outline-color:#fff;outline-offset:-2px}
+
+@media (prefers-reduced-motion:no-preference){
+  dialog[open]{animation:in .16s ease-out}
+  .toast:not([hidden]){animation:tin .18s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}}
+  @keyframes tin{from{opacity:0;transform:translate(-50%,8px)}}
+}
+/* The list alone: one pane at a time */
+@media (max-width:1099px){
+  .app{height:auto;min-height:100dvh}
+  .topbar{position:sticky;top:0}
+  .panes,.panes.solo{display:block}
+  .list,.detail{overflow:visible;border:0}
+  .detail{background:var(--surface);min-height:100dvh}
+  .app:not(.open) .detail,.app.open .list,.app.open .topbar{display:none}
+  .sec-h{position:static}
+  .sec{scroll-margin-top:110px}
+  .d-top{display:flex;align-items:center;gap:4px;position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);padding:4px 12px;z-index:var(--z-sticky)}
+  .d-in,.d-foot{width:100%;max-width:680px;margin-inline:auto}
+  .d-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media (max-width:767px){
+  :root{--ctl:44px;--gutter:16px}
+  input,select,textarea{font-size:1rem!important}
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-block:8px 4px}
+  h1{margin:0;align-self:center}
+  .bar .new{justify-self:end}
+  .bar .new{min-height:40px}
+  .search{order:3}
+  .bar .sel{order:4;width:100%}
+  .tabs{gap:20px}
+  .tabs a{min-height:44px}
+  .jumps{flex-wrap:nowrap;overflow-x:auto;gap:18px;padding-top:4px;scrollbar-width:none}
+  .jumps button{min-height:40px}
+  .sec{padding-top:12px}
+  .jumps+.sec{padding-top:0}
+  .sec-h{flex-wrap:wrap}
+  .sec{scroll-margin-top:150px}
+  .row{grid-template-columns:20px minmax(0,1fr);gap:0 10px}
+  .row .acts{grid-column:1/-1;margin-top:10px}
+  .acts .sel{width:auto;flex:0 0 132px;font-size:.9375rem!important}
+  .acts .split{flex:1;min-width:0}.acts .split .btn:first-child{flex:1;min-width:0}
+  .acts>.btn{flex:1}
+  .num{display:none}
+  .d-in{padding:16px 16px 24px}
+  .d-foot{padding-inline:16px}
+  .d-foot .btn{flex:1 1 auto}
+  .d-foot .primary{flex:1 1 100%}
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:calc(100dvh - 24px)}
+  .dl-h{padding-left:16px}.dl-b,.dl-f{padding-inline:16px}
+  .dl-f .btn{flex:1}
+  .toast{bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px)}
+  .toast p{flex:1}
+  .app.has-foot .toast{bottom:140px}
+}
+@media (max-width:359px){.tabs{gap:12px}.tabs a{gap:4px;font-size:.8125rem}}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true"><defs>
+<symbol id="i-leak" viewBox="0 0 24 24"><path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.500 9.600 12 3 12 3Z"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M13 2.500 4.500 13.500H11l-1 8L18.500 10.500H12l1-8Z"/></symbol>
+<symbol id="i-lift" viewBox="0 0 24 24"><rect x="4.500" y="3" width="15" height="18" rx="2"/><path d="m9 10 3-3 3 3M9 14l3 3 3-3"/></symbol>
+<symbol id="i-locks" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.500a4 4 0 0 1 8 0V11"/></symbol>
+<symbol id="i-heating" viewBox="0 0 24 24"><path d="M5 6v13M9.700 6v13M14.300 6v13M19 6v13M3 9h18M3 16h18"/></symbol>
+<symbol id="i-other" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 1 5-1.200L17 8l1 2 2 .800 1-1.300a4.500 4.500 0 0 1-6.300 4.300L8 20.500a2.100 2.100 0 0 1-3-3l6.800-6.700a4.500 4.500 0 0 1 2.700-4.300Z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.500v3a2 2 0 0 1-2.200 2A18 18 0 0 1 2.500 5.200 2 2 0 0 1 4.500 3h3a1.500 1.500 0 0 1 1.500 1.300l.6 2.900a1.500 1.500 0 0 1-.4 1.400L7.700 10a14 14 0 0 0 6.300 6.300l1.400-1.500a1.500 1.500 0 0 1 1.400-.4l2.900.6a1.500 1.500 0 0 1 1.300 1.500Z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.500 20.500-4.500-4.500"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.500 2.500 20h19L12 3.500ZM12 10v4.500M12 17.300v.1"/></symbol>
+</defs></svg>
+<a class="skip" href="#list" id="skip">Skip to requests</a>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="bar">
+      <h1>Maintenance</h1>
+      <div class="search" role="search"><svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="field-ctl" id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search all requests by flat, tenant, problem or number" placeholder="Search">
+        <button type="button" id="q-clear" aria-label="Clear search" hidden><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <select class="field-ctl sel" id="b" aria-label="Building"></select>
+      <button class="btn primary new" id="new" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>New request</button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Requests"></nav>
+  </header>
+  <main class="panes" id="panes">
+    <div class="list" id="list" tabindex="-1"></div>
+    <section class="detail d" id="detail" aria-label="Request details" tabindex="-1"></section>
+  </main>
+  <div class="toast" id="toast" hidden><p id="toast-t"></p><a class="btn" id="toast-call"></a><button class="btn" id="toast-undo" type="button">Undo</button></div>
+</div>
+<div class="sr" role="status" id="live"></div>
+
+<dialog id="pick" aria-labelledby="pick-h"></dialog>
+<dialog id="wait" aria-labelledby="wait-h"></dialog>
+<dialog id="add" aria-labelledby="add-h"></dialog>
+
+<script>
+'use strict';
+/* ---------- Reference data ---------- */
+const MIN = 6e4, HOUR = 36e5, DAY = 864e5;
+const BUILDINGS = [
+  { id: 'alder', name: 'Alder House', floors: 8, per: 6 },
+  { id: 'birch', name: 'Birch Court', floors: 6, per: 6 },
+  { id: 'cedar', name: 'Cedar Point', floors: 10, per: 6 },
+  { id: 'dock', name: 'Dock View', floors: 8, per: 5 },
+  { id: 'elm', name: 'Elm Lodge', floors: 4, per: 6 },
+  { id: 'foundry', name: 'Foundry Lofts', floors: 4, per: 8 },
+]; // 48 + 36 + 60 + 40 + 24 + 32 = 240 flats
+const CATS = { leak: 'Leak', power: 'Power', lift: 'Lift', locks: 'Locks', heating: 'Heating', other: 'Other' };
+const AREAS = ['Lift', 'Stairs', 'Entrance', 'Hallway', 'Car park', 'Roof'];
+// Time allowed, counted from when the job is given to a technician.
+const URG = {
+  emergency: { name: 'Emergency', ms: 4 * HOUR, text: 'within 4 hours' },
+  urgent: { name: 'Urgent', ms: DAY, text: 'within 24 hours' },
+  normal: { name: 'Normal', ms: 7 * DAY, text: 'within 7 days' },
+};
+const URANK = { emergency: 0, urgent: 1, normal: 2 };
+const morning = (days) => { const d = new Date(); d.setDate(d.getDate() + days); d.setHours(9, 0, 0, 0); return +d; };
+const TECHS = [
+  { id: 'omar', name: 'Omar Haddad', trade: 'Plumber', does: ['leak', 'heating'], phone: '07700 900901' },
+  { id: 'grace', name: 'Grace Lindqvist', trade: 'Electrician', does: ['power'], phone: '07700 900902' },
+  { id: 'pavel', name: 'Pavel Novák', trade: 'Lift engineer, electrician', does: ['lift', 'power'], phone: '07700 900903' },
+  { id: 'aisha', name: 'Aisha Bello', trade: 'Locksmith, joiner', does: ['locks', 'other'], phone: '07700 900904' },
+  { id: 'tom', name: 'Tom Reilly', trade: 'Plumber, general repairs', does: ['leak', 'heating', 'other'], phone: '07700 900905', offUntil: morning(1) },
+];
+const REASONS = ['Waiting for a part', 'Tenant not home', 'Outside contractor needed', 'New time agreed'];
+const building = (id) => BUILDINGS.find((b) => b.id === id);
+const tech = (id) => TECHS.find((t) => t.id === id);
+const first = (t) => t.name.split(' ')[0];
+
+const FIRST = 'Maria Daniel Yusuf Chloe Kwame Ingrid Li Priya Marcus Fatima Owen Sofia Tariq Hannah Dmitri Amara Jonas Leila Peter Noor'.split(' ');
+const LAST = ['Costa', 'Osei', 'Rahman', 'Murphy', 'Kowalski', 'Chen', 'Fernández', 'Ali', 'Schmidt', 'Okafor', 'Jones', 'Sato'];
+const TENANTS = {};
+{ let n = 0;
+  for (const b of BUILDINGS) for (let f = 1; f <= b.floors; f++) for (let k = 1; k <= b.per; k++, n++)
+    TENANTS[b.id + (f * 100 + k)] = { name: FIRST[n % 20] + ' ' + LAST[Math.floor(n / 20)], phone: '07700 900' + String(n).padStart(3, '0') };
+  TENANTS.elm402.name = 'Maximiliane von Hohenberg-Christodoulopoulos'; TENANTS.dock302.name = 'Bo'; }
+const tenantOf = (bid, flat) => Object.hasOwn(TENANTS, bid + flat) ? TENANTS[bid + flat] : null;
+
+/* ---------- Rules ---------- */
+// Reads the tenant's words and suggests an urgency with the reason. The manager decides.
+function suggest(cat, text) {
+  const s = text.toLowerCase().replace(/\b(no|not|without)\s+(any\s+)?(sparks?|smoke|burning|flood\w*|gas)\b/g, '');
+  const rules = [
+    [/(stuck|trapped).*(inside|in (it|the lift))|(inside|someone|person).*(stuck|trapped)/, 'emergency', 'Someone may be trapped'],
+    [/\bgas\b/, 'emergency', 'Gas mentioned'],
+    [/spark|smoke|burning|scorch/, 'emergency', 'Fire risk'],
+    [/(ceiling|water).*(light|socket|electric|fuse)/, cat === 'leak' ? 'emergency' : null, 'Water near electrics'],
+    [/flood|pouring|burst|through the ceiling/, 'emergency', 'Heavy leak'],
+    [/locked out|can.?t get in/, 'emergency', 'Tenant locked out'],
+    [/wheelchair/, cat === 'lift' ? 'emergency' : null, 'Wheelchair user cannot use the lift'],
+    [/no power|power is out|whole flat/, cat === 'power' ? 'emergency' : null, 'Flat has no power'],
+    [/won.?t lock|does not lock|doesn.?t lock/, 'urgent', 'Door cannot be locked'],
+    [/dark|lights? (is|are) out/, cat === 'power' ? 'urgent' : null, 'Dark area, fall risk'],
+    [/no hot water|no heating/, 'urgent', 'No heating or hot water'],
+    [/drip/, 'normal', 'Slow drip'],
+  ];
+  for (const [re, u, why] of rules) if (u && re.test(s)) return { u, why };
+  if (cat === 'lift') return { u: 'urgent', why: 'Lift fault affects the whole building' };
+  if (cat === 'leak' || cat === 'power' || cat === 'locks') return { u: 'urgent', why: CATS[cat] + ' problems get worse if left' };
+  return { u: 'normal', why: 'No sign of danger or damage' };
+}
+// State table: which actions each status allows. Anything else is refused.
+const MOVES = {
+  new: ['give', 'urgency', 'join', 'close', 'note'],
+  assigned: ['give', 'urgency', 'start', 'wait', 'done', 'close', 'note'],
+  started: ['give', 'urgency', 'wait', 'done', 'close', 'note'],
+  waiting: ['give', 'urgency', 'wait', 'resume', 'done', 'close', 'note'],
+  done: ['reopen', 'note'],
+  joined: ['separate'],
+};
+const can = (r, a) => MOVES[r.status].includes(a);
+const isOpen = (r) => r.status !== 'done' && r.status !== 'joined';
+const load = (tid) => all.filter((r) => r.tech === tid && (r.status === 'assigned' || r.status === 'started')).length;
+const offFor = (t, due) => Boolean(t.offUntil && t.offUntil > Date.now() && t.offUntil > due);
+const inBuilding = (t, r) => all.some((x) => x !== r && x.tech === t.id && x.b === r.b && (x.status === 'assigned' || x.status === 'started'));
+// Best technician first: right trade, available in time, already in the building, fewest jobs.
+function ranked(r) {
+  const due = Date.now() + URG[r.urgency].ms;
+  return TECHS.map((t) => ({ t, off: offFor(t, due), away: t.offUntil > Date.now(), fits: t.does.includes(r.cat), here: inBuilding(t, r), n: load(t.id) }))
+    .sort((a, b) => a.off - b.off || b.fits - a.fits || Boolean(a.away) - Boolean(b.away) || (a.n - a.here * 1.5) - (b.n - b.here * 1.5) || TECHS.indexOf(a.t) - TECHS.indexOf(b.t));
+}
+const best = (r) => { const x = ranked(r)[0]; return x.off ? null : x.t; };
+// Why a given job needs the manager now, or null.
+function trouble(r) {
+  const now = Date.now();
+  if (r.status === 'waiting') return r.check <= now ? { tone: 'warn', text: `${r.reason}. Check was due ${when(r.check)}` } : null;
+  if (r.status !== 'assigned' && r.status !== 'started') return null;
+  const t = tech(r.tech), off = r.status === 'assigned' && t.offUntil > now;
+  const state = off ? `${first(t)} is off until ${when(t.offUntil)}` : r.status === 'started' ? `${first(t)} has started` : `${first(t)} has not started`;
+  if (r.due <= now) return { tone: 'bad', text: `${span(now - r.due)} late. ${state}` };
+  if (r.status === 'assigned' && offFor(t, r.due)) return { tone: 'warn', text: `Due ${when(r.due)}, but ${state}` };
+  if (r.status === 'assigned' && r.due - now < HOUR) return { tone: 'warn', text: `Due in ${span(r.due - now)}. ${state}` };
+  return null;
+}
+function group(r) {
+  if (r.status === 'new') return (r.rank || r.urgency) === 'emergency' ? 'em' : 'new';
+  const w = trouble(r);
+  if (!w) return null;
+  return r.urgency === 'emergency' ? 'em' : r.status === 'waiting' ? 'follow' : 'late';
+}
+const trapped = (r) => r.status === 'new' && suggest(r.cat, r.title + '. ' + r.text).why === 'Someone may be trapped';
+// An open request that is probably the same fault: same shared equipment, same flat, or the flat above or below for leaks.
+function twin(r) {
+  return all.find((x) => x !== r && isOpen(x) && x.b === r.b && x.cat === r.cat && Math.abs(x.at - r.at) < 2 * DAY && (x.at < r.at || x.status !== 'new' || (x.at === r.at && x.id < r.id)) &&
+    (r.cat === 'lift' || (r.flat ? x.flat === r.flat || (r.cat === 'leak' && x.flat && Math.abs(x.flat - r.flat) === 100) : x.area === r.area)));
+}
+const repeatOf = (r) => r.flat && all.filter((x) => x.status === 'done' && !x.noRepair && x !== r && x.b === r.b && x.flat === r.flat && x.cat === r.cat && r.at > x.doneAt && r.at - x.doneAt < 60 * DAY).sort((a, b) => b.doneAt - a.doneAt)[0];
+
+/* ---------- Words ---------- */
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const icon = (n, c = '') => `<svg aria-hidden="true" class="${c}"><use href="#i-${n}"/></svg>`;
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+function span(ms) {
+  const m = Math.max(1, Math.round(ms / MIN));
+  if (m < 60) return `${m} min`;
+  if (m < 48 * 60) return plural(Math.round(m / 60), 'hour');
+  return plural(Math.round(m / 1440), 'day');
+}
+const fT = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
+const fD = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+function when(ts) {
+  const a = new Date(ts), z = new Date(); a.setHours(12, 0, 0, 0); z.setHours(12, 0, 0, 0);
+  const d = Math.round((a - z) / DAY), t = fT.format(ts);
+  return d === 0 ? `today ${t}` : d === 1 ? `tomorrow ${t}` : d === -1 ? `yesterday ${t}` : `${fD.format(ts)} ${t}`;
+}
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const tel = (p) => 'tel:' + p.replace(/\s/g, '');
+const place = (r) => `${building(r.b).name}, ${r.flat ? 'flat ' + r.flat : r.area.toLowerCase()}`;
+const URGTAG = (u) => `<span class="tag ${u}">${u === 'emergency' ? icon('alert') : ''}${URG[u].name}</span>`;
+
+/* ---------- Invented requests ---------- */
+let all = [], lastId = 2071;
+function seed() {
+  const now = Date.now(), ago = (h) => now - h * HOUR;
+  const add = (id, cat, b, where, title, text, at, more = {}) => {
+    const flat = typeof where === 'number' ? where : null, s = suggest(cat, title + '. ' + text);
+    const r = { id, cat, b, flat, area: flat ? null : where, title, text, at, by: more.by || flat, urgency: more.u || s.u, status: 'new', tech: null, also: [], access: more.access || '', log: [{ at, text: 'Reported by tenant' }] };
+    if (more.t) {
+      const g = more.given, t = tech(more.t);
+      Object.assign(r, { status: 'assigned', tech: t.id, givenAt: g, due: g + URG[r.urgency].ms, decided: true });
+      r.log.push({ at: g, text: `Given to ${t.name}, ${URG[r.urgency].name.toLowerCase()}` });
+      if (more.started) { r.status = 'started'; r.log.push({ at: more.started, text: `${first(t)} started` }); }
+      if (more.wait) { r.status = 'waiting'; r.reason = more.wait; r.check = more.check; r.log.push({ at: more.held, text: `${more.wait}. ${more.info || ''}`.trim() }); }
+      if (more.done) { r.status = 'done'; r.doneAt = more.done; r.log.push({ at: more.done, text: `Marked done by ${first(t)}` }); }
+    }
+    all.push(r);
+  };
+  // waiting for the manager
+  add(2070, 'lift', 'cedar', 'Lift', 'Lift stuck between floors 6 and 7', 'The lift has stopped between 6 and 7 and there is someone stuck inside. We can hear them knocking.', ago(.2), { by: 702 });
+  add(2071, 'lift', 'cedar', 'Lift', 'Lift not coming to floor 9', 'I press the button and nothing happens. My husband uses a wheelchair and has a hospital appointment at lunch.', ago(.1), { by: 904 });
+  add(2069, 'leak', 'alder', 504, 'Water coming through bathroom ceiling', 'Water is running down onto the light in the bathroom. I have turned the light off and put a bucket under it.', ago(.6), { access: 'Tenant is home all day' });
+  add(2068, 'locks', 'dock', 302, 'Front door will not lock', 'The key snapped and now the front door won’t lock at all. I do not want to leave the flat like this.', ago(1.2), { access: 'Home until 15:00, then call first' });
+  add(2067, 'power', 'birch', 'Stairs', 'Stair lights out on floors 3 and 4', 'Lights are out on the stairs between 3 and 4. It is completely dark in the evening.', ago(3), { by: 401 });
+  add(2065, 'heating', 'elm', 103, 'Bedroom radiator stays cold', 'The other radiators are warm, only the bedroom one is cold.', ago(5), { access: 'Key in the office, tenant has agreed' });
+  add(2061, 'leak', 'foundry', 206, 'Kitchen tap drips', 'The kitchen tap has started to drip again. It is slow but it does not stop.', ago(27), { access: 'After 17:00 on weekdays' });
+  add(2056, 'other', 'elm', 402, 'Cupboard door has come off its hinge', 'The big cupboard door in the kitchen came off this morning. I have put it against the wall.', ago(51), { access: 'Mornings only' });
+  // late, or about to be
+  add(2066, 'power', 'alder', 801, 'No power in the flat', 'The whole flat went off and the switch in the fuse box will not stay up.', ago(3.6), { t: 'grace', given: ago(3.3), access: 'Tenant is home, works from home' });
+  add(2053, 'power', 'dock', 605, 'Half the sockets are dead', 'Sockets in the living room and one bedroom stopped working. Lights are fine.', ago(31), { t: 'grace', given: ago(29), access: 'After 16:00' });
+  add(2062, 'leak', 'cedar', 1003, 'Toilet keeps leaking at the base', 'Every time we flush, water comes out at the bottom.', ago(23), { t: 'tom', given: morning(0) - 4 * HOUR > ago(20) ? ago(18) : Math.min(ago(14), morning(1) - DAY - HOUR), access: 'Any time, call 10 min before' });
+  add(2032, 'locks', 'elm', 'Entrance', 'Main door does not close by itself', 'The entrance door stays open unless you pull it shut.', ago(198), { by: 101, u: 'normal', t: 'aisha', given: ago(190), started: ago(72) });
+  // time to follow up
+  add(2041, 'lift', 'birch', 'Lift', 'Lift doors open and close many times', 'Doors keep opening and closing before it moves. Sometimes takes five minutes.', ago(120), { by: 603, t: 'pavel', given: ago(118), started: ago(110), wait: 'Waiting for a part', info: 'Door sensor ordered', held: ago(100), check: ago(2) });
+  add(2050, 'leak', 'dock', 104, 'Damp patch under kitchen sink', 'The bottom of the cupboard is wet and swelling.', ago(50), { t: 'omar', given: ago(48), wait: 'Tenant not home', info: 'Omar left a card', held: ago(26), check: ago(4), access: 'Call first' });
+  // in hand
+  add(2064, 'heating', 'cedar', 305, 'No hot water', 'No hot water since last night, heating is fine.', ago(9), { t: 'omar', given: ago(8), started: ago(1), access: 'Tenant is home until 18:00' });
+  add(2063, 'leak', 'birch', 202, 'Washing machine pipe leaks', 'Small puddle after each wash.', ago(12), { t: 'omar', given: ago(10), access: 'Any time' });
+  add(2060, 'locks', 'cedar', 'Car park', 'Car park gate remote not working', 'Two remotes do not open the gate. Other people say the same.', ago(28), { by: 210 - 5, t: 'aisha', given: ago(16) });
+  add(2059, 'locks', 'alder', 203, 'Window handle broken', 'The handle in the living room turns but the window doesn’t lock.', ago(29), { t: 'aisha', given: ago(6), started: ago(.7), access: 'After 13:00' });
+  add(2058, 'power', 'foundry', 'Car park', 'Two car park lights flicker', 'They flicker all night by the bins.', ago(33), { by: 104, u: 'normal', t: 'pavel', given: ago(30) });
+  add(2057, 'other', 'dock', 803, 'Extractor fan very loud', 'The bathroom fan makes a grinding noise.', ago(49), { t: 'tom', given: ago(47), access: 'After 18:00 or weekend' });
+  add(2055, 'leak', 'foundry', 401, 'Shower drains slowly', 'Water stands in the shower for about ten minutes.', ago(54), { u: 'normal', t: 'tom', given: ago(50), access: 'Key in the office, tenant has agreed' });
+  add(2052, 'power', 'elm', 204, 'Doorbell not working', 'Visitors have to call me from outside.', ago(70), { u: 'normal', t: 'pavel', given: ago(66) });
+  add(2048, 'power', 'cedar', 802, 'Kitchen light buzzes', 'It buzzes when it is on for more than a few minutes.', ago(76), { u: 'normal', t: 'grace', given: ago(72), access: 'After 17:00' });
+  add(2046, 'other', 'birch', 'Hallway', 'Loose floor tile on floor 2', 'One tile moves when you step on it.', ago(98), { by: 204, t: 'aisha', given: ago(95) });
+  add(2044, 'heating', 'alder', 604, 'Thermostat screen is blank', 'Heating works from the boiler but the wall thermostat is blank.', ago(110), { t: 'omar', given: ago(104), wait: 'Waiting for a part', info: 'New thermostat ordered', held: ago(80), check: morning(2) });
+  add(2039, 'locks', 'dock', 'Entrance', 'Entry phone silent for floor 5', 'Nobody on our floor hears the entry phone.', ago(140), { by: 501, u: 'normal', t: 'grace', given: ago(136), wait: 'Outside contractor needed', info: 'Entry phone company booked', held: ago(90), check: morning(3) });
+  // finished
+  const done = [
+    [2054, 'locks', 'cedar', 601, 'Locked out, lost keys', 'I lost my keys and cannot get in.', 55, 'aisha', 53], [2051, 'power', 'alder', 302, 'Fuse trips with the oven', 'The fuse goes each time I use the oven.', 72, 'grace', 30],
+    [2049, 'leak', 'elm', 301, 'Radiator valve leaks', 'A cup of water a day.', 78, 'omar', 34], [2047, 'other', 'foundry', 303, 'Balcony door sticks', 'I need both hands to open it.', 97, 'aisha', 45],
+    [2045, 'lift', 'alder', 'Lift', 'Lift light broken', 'It is dark inside the lift.', 108, 'pavel', 82], [2043, 'heating', 'dock', 402, 'Radiators bang at night', 'Loud banging when heating starts.', 116, 'tom', 74],
+    [2042, 'leak', 'birch', 505, 'Bath seal is open', 'Water goes behind the bath.', 119, 'tom', 77], [2040, 'power', 'cedar', 'Hallway', 'Hall light out on floor 4', 'The light by the lift is out.', 130, 'grace', 101],
+    [2036, 'locks', 'foundry', 108, 'Letterbox lock jammed', 'My key does not turn.', 170, 'aisha', 122], [2034, 'heating', 'alder', 105, 'Boiler shows an error', 'It says F22 and there is no heating.', 180, 'omar', 165],
+    [2018, 'leak', 'foundry', 206, 'Kitchen tap drips', 'The tap drips all day.', 330, 'omar', 290], [2012, 'lift', 'dock', 'Lift', 'Lift stops at the wrong floor', 'I press 5 and it stops at 4.', 400, 'pavel', 372],
+  ];
+  for (const [id, cat, b, w, title, text, at, t, d] of done) add(id, cat, b, w, title, text, ago(at), { t, given: ago(at - (at - d) * .3), done: ago(d), by: typeof w === 'number' ? w : 401 });
+}
+if (new URLSearchParams(location.search).get('data') !== 'empty') seed(); // ?data=empty shows a first day with no requests
+
+/* ---------- Screen state, kept in the address ---------- */
+const $ = (id) => document.getElementById(id);
+const wide = matchMedia('(min-width:1100px)');
+const S = { view: 'needs', b: '', q: '', job: null };
+let autoJob = null, noteDraft = {}, listScroll = 0;
+const byId = (id) => all.find((r) => r.id === id);
+function address(o = {}) {
+  const s = { ...S, ...o }, p = new URLSearchParams();
+  if (s.view !== 'needs') p.set('view', s.view);
+  if (s.b) p.set('building', s.b);
+  if (s.q) p.set('q', s.q);
+  if (s.job) p.set('request', s.job);
+  return '#' + p;
+}
+function readAddress() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  S.view = ['needs', 'team', 'done'].includes(p.get('view')) ? p.get('view') : 'needs';
+  S.b = building(p.get('building')) ? p.get('building') : '';
+  S.q = p.get('q') || '';
+  S.job = byId(Number(p.get('request'))) ? Number(p.get('request')) : null;
+}
+const settle = () => all.forEach((r) => { r.rank = r.urgency; });
+function go(o) { Object.assign(S, { job: null }, o); autoJob = null; settle(); history.replaceState(null, '', address()); render(); $('list').scrollTop = 0; if (!wide.matches) scrollTo(0, 0); }
+function openJob(id) {
+  if (wide.matches) { S.job = id; history.replaceState(null, '', address()); render(); $('detail').scrollTop = 0; return; }
+  if (!S.job) listScroll = scrollY;
+  const from = S.job; S.job = id;
+  history[from ? 'replaceState' : 'pushState']({ pushed: from ? history.state?.pushed : true }, '', address());
+  render(); scrollTo(0, 0); $('detail').focus({ preventScroll: true });
+}
+function closeJob() {
+  if (history.state?.pushed) return history.back();
+  const id = S.job; S.job = null; history.replaceState(null, '', address()); render(); backTo(id);
+}
+function backTo(id) { scrollTo(0, listScroll); (document.querySelector(`[data-k="t${id}"]`) || $('list')).focus({ preventScroll: true }); }
+addEventListener('popstate', () => { const id = S.job; closeDialogs(); readAddress(); autoJob = null; render(); if (id && !S.job && !wide.matches) backTo(id); });
+
+/* ---------- What the list shows ---------- */
+const plain = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const reporter = (r) => tenantOf(r.b, r.by);
+function matches(r, q) {
+  const people = [r, ...r.also].map((x) => { const t = tenantOf(r.b, x.by); return t ? `${t.name} ${t.phone} ${t.phone.replace(/\s/g, '')} flat ${x.by}` : ''; }).join(' ');
+  const hay = plain([r.id, r.title, r.text, CATS[r.cat], place(r), people, r.tech ? tech(r.tech).name : ''].join(' '));
+  if (/^[\d\s]{7,}$/.test(q)) return hay.includes(q.replace(/\s/g, ''));
+  return plain(q).split(/[\s,]+/).filter(Boolean).every((w) => /^\d+$/.test(w) ? hay.includes('flat ' + w) || hay.split(/[\s,.]+/).includes(w) : hay.includes(w)); // 206 is a flat or a whole number, not part of 2061
+}
+const oldest = (a, b) => a.at - b.at || a.id - b.id;
+const byDue = (a, b) => URANK[a.urgency] - URANK[b.urgency] || (a.status === 'waiting' ? a.check : a.due) - (b.status === 'waiting' ? b.check : b.due) || a.id - b.id;
+function sections() {
+  const here = all.filter((r) => !S.b || r.b === S.b);
+  if (S.q.trim()) {
+    const hit = here.filter((r) => matches(r, S.q)).sort((a, b) => b.at - a.at || b.id - a.id);
+    return [{ key: 'open', title: 'Open', items: hit.filter(isOpen) }, { key: 'closed', title: 'Done', items: hit.filter((r) => !isOpen(r)) }].filter((s) => s.items.length);
+  }
+  if (S.view === 'done') { const items = here.filter((r) => r.status === 'done').sort((a, b) => b.doneAt - a.doneAt); return items.length ? [{ key: 'done', title: 'Done', items }] : []; }
+  if (S.view === 'team') {
+    const items = here.filter((r) => r.tech && isOpen(r));
+    if (!items.length) return [];
+    return TECHS.map((t) => ({ key: t.id, title: t.name, t, items: items.filter((r) => r.tech === t.id).sort((a, b) => (a.status === 'waiting') - (b.status === 'waiting') || (a.status === 'waiting' ? a.check - b.check : a.due - b.due)) }));
+  }
+  const g = { em: [], new: [], late: [], follow: [] };
+  for (const r of here) if (isOpen(r)) { const k = group(r); if (k) g[k].push(r); }
+  g.em.sort((a, b) => trapped(b) - trapped(a) || (a.status !== 'new') - (b.status !== 'new') || oldest(a, b));
+  g.new.sort((a, b) => URANK[a.rank || a.urgency] - URANK[b.rank || b.urgency] || oldest(a, b));
+  g.late.sort(byDue); g.follow.sort(byDue);
+  return [{ key: 'em', title: 'Emergencies', items: g.em }, { key: 'new', title: 'To assign', items: g.new }, { key: 'late', title: 'Late or at risk', items: g.late }, { key: 'follow', title: 'Follow up', items: g.follow }].filter((s) => s.items.length);
+}
+const flatList = () => sections().flatMap((s) => s.items);
+const current = () => S.job ? byId(S.job) : wide.matches ? (flatList().find((r) => r.id === autoJob) || flatList()[0] || null) : null;
+
+/* ---------- Drawing ---------- */
+function statusText(r) {
+  const t = r.tech && tech(r.tech);
+  switch (r.status) {
+    case 'new': return `Reported ${span(Date.now() - r.at)} ago`;
+    case 'assigned': return `Due ${when(r.due)}`;
+    case 'started': return `Started, due ${when(r.due)}`;
+    case 'waiting': return `${r.reason}, check ${when(r.check)}`;
+    case 'joined': return `Joined with ${r.into}`;
+    default: return r.noRepair ? `Closed ${when(r.doneAt)}, no repair needed` : `Done ${when(r.doneAt)} by ${first(t)}`;
+  }
+}
+const callBtn = (t) => `<a class="btn" href="${tel(t.phone)}" data-k="c" aria-label="Call ${esc(first(t))}, ${t.phone}">${icon('phone')}${esc(first(t))}<span class="num"> ${t.phone}</span></a>`;
+function row(r, sec) {
+  const w = trouble(r), t = r.tech && tech(r.tech), needs = S.view === 'needs' && !S.q.trim();
+  let acts = '', line = '';
+  if (r.status === 'new') {
+    const b = best(r), sg = suggest(r.cat, r.title + '. ' + r.text), tw = twin(r), rep = repeatOf(r), wait = Date.now() - r.at;
+    acts = `<select class="field-ctl sel ${r.urgency}" data-a="urgency" data-k="u${r.id}" aria-label="Urgency of ${r.id}">${Object.entries(URG).map(([k, u]) => `<option value="${k}"${k === r.urgency ? ' selected' : ''}>${u.name}</option>`).join('')}</select>
+      <span class="split">${b ? `<button class="btn assign" type="button" data-a="give" data-t="${b.id}" data-k="g${r.id}">Give to ${esc(first(b))}</button><button class="btn assign icon" type="button" data-a="pick" data-k="p${r.id}" aria-label="Choose another technician for ${r.id}">${icon('down')}</button>` : `<button class="btn assign" type="button" data-a="pick" data-k="p${r.id}">Choose technician</button>`}</span>`;
+    line = `Reported ${span(wait)} ago` + (tw ? `. <span class="why warn">May be the same as ${tw.id}</span>` : rep ? `. <span class="why warn">Fixed ${span(r.at - rep.doneAt)} before, back again</span>` : r.urgency === 'emergency' && sg.u === 'emergency' ? `. <span class="why bad">${sg.why}</span>` : wait > DAY && !r.decided ? '. <span class="why warn">Still not assigned</span>' : '');
+  } else {
+    if (needs && r.status === 'waiting') acts = callBtn(t) + `<button class="btn" type="button" data-a="resume" data-k="r${r.id}">Resume job</button>`;
+    else if (needs) acts = callBtn(t) + `<button class="btn" type="button" data-a="done" data-k="d${r.id}">Mark done</button>`;
+    else if (isOpen(r)) acts = `<button class="btn" type="button" data-a="done" data-k="d${r.id}">Mark done</button>`;
+    line = w ? `<span class="why ${w.tone}">${esc(w.text)}</span>` : esc(statusText(r));
+    if (!sec.t && t && isOpen(r) && !w) line = `${esc(first(t))}. ` + line;
+  }
+  const n = r.also.length + 1, tag = r.status !== 'new' && isOpen(r) && r.urgency !== 'normal' ? URGTAG(r.urgency) : '';
+  return `<li class="row${current()?.id === r.id ? ' on' : ''}" data-id="${r.id}">${icon(r.cat, 'cat')}
+    <div><div class="t"><a href="${esc(address({ job: r.id }))}" data-k="t${r.id}"${current()?.id === r.id ? ' aria-current="true"' : ''}>${esc(r.title)}</a>${tag}</div>
+    <div class="m"><b>${esc(place(r))}</b>${n > 1 ? ` · ${n} tenants reported it` : ''}</div><div class="m">${line}</div></div>
+    ${acts ? `<div class="acts">${acts}</div>` : ''}</li>`;
+}
+function listHTML() {
+  const secs = sections(), q = S.q.trim(), bn = S.b && building(S.b).name;
+  let h = '';
+  if (S.view === 'needs' && !q && S.b) {
+    const out = all.filter((r) => r.b !== S.b && isOpen(r) && group(r)), em = out.filter((r) => group(r) === 'em').length;
+    if (out.length) h += `<div class="elsewhere${em ? ' em' : ''}">${em ? `${plural(em, 'emergency', 'emergencies')} in other buildings` : `${out.length} more need you in other buildings`}<button class="btn ghost" type="button" data-a="all-b" data-k="allb">Show all buildings</button></div>`;
+  }
+  if (!all.length) return `<div class="empty"><h2>No requests yet</h2><p>Problems reported by tenants appear here. You can also add one from a call or a visit.</p><button class="btn" type="button" data-a="new">Add the first request</button></div>`;
+  if (!secs.length) {
+    const clear = S.b ? `<button class="btn" type="button" data-a="all-b">Show all buildings</button>` : '';
+    if (q) return h + `<div class="empty"><h2>Nothing matches “${esc(q)}”${bn ? ` in ${bn}` : ''}</h2><p>Try a flat number, a tenant’s name or one word of the problem.</p>${clear || '<button class="btn" type="button" data-a="clear-q">Clear search</button>'}</div>`;
+    if (S.view === 'done') return `<div class="empty"><h2>Nothing finished yet${bn ? ` in ${bn}` : ''}</h2>${clear}</div>`;
+    if (S.view === 'team') return `<div class="empty"><h2>No technician has a job${bn ? ` in ${bn}` : ''}</h2>${clear}</div>`;
+    const k = all.filter((r) => isOpen(r) && r.tech && (!S.b || r.b === S.b)).length;
+    return h + `<div class="empty"><h2>Nothing needs you${bn ? ` in ${bn}` : ''}</h2><p>${k ? `${plural(k, 'job')} with technicians, all on time.` : 'No open jobs.'}</p>${k ? '<button class="btn" type="button" data-a="team">See jobs with technicians</button>' : ''}</div>`;
+  }
+  if (S.view === 'needs' && !q && secs.length > 1) h += `<div class="jumps">${secs.map((s) => `<button type="button" class="${s.key}" data-a="jump" data-s="${s.key}" data-k="j${s.key}"><b>${s.items.length}</b> ${s.title.toLowerCase()}</button>`).join('')}</div>`;
+  for (const s of secs) {
+    let right = '';
+    if (s.t) {
+      const w = s.items.filter((r) => r.status === 'waiting').length, n = s.items.length - w;
+      right = `<span class="c">${[n || !w ? plural(n, 'job') : '', w ? `${w} waiting` : ''].filter(Boolean).join(', ')}</span><span class="right">${s.t.offUntil > Date.now() ? `Off until ${when(s.t.offUntil)}` : `<a href="${tel(s.t.phone)}">${s.t.phone}</a>`}</span>`;
+    } else right = `<span class="c">${s.items.length}</span>`;
+    h += `<section class="sec" id="s-${s.key}" aria-labelledby="h-${s.key}"><div class="sec-h"><h2 id="h-${s.key}" tabindex="-1" class="${s.key}">${esc(s.title)}</h2>${right}</div>${s.items.length ? `<ul>${s.items.map((r) => row(r, s)).join('')}</ul>` : `<p class="none">No jobs${bn ? ` in ${bn}` : ', free for work'}</p>`}</section>`;
+  }
+  return h;
+}
+function techRows(r) {
+  return `<ul class="people">${ranked(r).map((x, i) => {
+    const mine = x.t.id === r.tech, bits = [x.off || x.away ? `Off until ${when(x.t.offUntil)}` : '', plural(x.n, 'job') + ' now', x.here ? `has a job in ${building(r.b).name}` : ''].filter(Boolean);
+    const side = mine ? '<span class="tag">Has it now</span>' : x.off ? '<span class="tag">Not in time</span>' : `<button class="btn ${i === 0 && !r.tech ? 'primary' : ''}" type="button" data-a="give" data-t="${x.t.id}" data-k="dg${x.t.id}" aria-label="Give to ${esc(x.t.name)}">Give</button>`;
+    return `<li class="${x.off ? 'off' : ''}"><div class="who"><b>${esc(x.t.name)}</b><span>${esc(x.t.trade)}</span><span>${esc(bits.join(' · '))}</span></div>${side}</li>`;
+  }).join('')}</ul>`;
+}
+const person = (name, sub, phone) => `<li><div class="who"><b>${esc(name)}</b><span>${esc(sub)}</span></div>${phone ? `<a class="btn" href="${tel(phone)}" aria-label="Call ${esc(name)}, ${phone}">${icon('phone')}${phone}</a>` : ''}</li>`;
+function detailHTML(r) {
+  if (!r) return '';
+  const w = trouble(r), t = r.tech && tech(r.tech), s = suggest(r.cat, r.title + '. ' + r.text), tw = r.status === 'new' && twin(r), rep = isOpen(r) && repeatOf(r), me = reporter(r);
+  const label = { new: 'Not assigned', assigned: 'Not started', started: 'Started', waiting: 'Waiting', done: 'Done', joined: 'Joined' }[r.status];
+  const back = { needs: 'Needs you', team: 'With technicians', done: 'Done' }[S.view];
+  let h = `<div class="d-top"><button class="btn ghost" type="button" data-a="back">${icon('back')}${S.q.trim() ? 'Search results' : back}</button></div><div class="d-in">
+    <div class="d-tags">${isOpen(r) && r.status !== 'new' ? URGTAG(r.urgency) : ''}<span class="tag">${label}</span><span>${r.id}</span></div>
+    <h2>${esc(r.title)}</h2><p class="place"><b>${esc(place(r))}</b></p>`;
+  if (w) h += `<div class="notice ${w.tone}">${esc(w.text)}</div>`;
+  else if (r.status !== 'new' && r.status !== 'joined') h += `<div class="notice">${esc(statusText(r))}</div>`;
+  if (r.status === 'joined') h += `<div class="notice"><p>Handled together with request ${r.into}.</p><button class="btn" type="button" data-a="open" data-id="${r.into}">Open ${r.into}</button> <button class="btn" type="button" data-a="separate">Make it separate again</button></div>`;
+  if (tw) h += `<div class="notice warn"><p><b>May be the same problem as ${tw.id}</b></p><p>${esc(tw.title)}, reported ${span(Date.now() - tw.at)} ago${tw.tech ? `, with ${first(tech(tw.tech))}` : ''}.</p><button class="btn" type="button" data-a="join" data-into="${tw.id}" data-k="join">Join with ${tw.id}</button></div>`;
+  if (rep) h += `<div class="notice warn">The same kind of problem was fixed here by ${first(tech(rep.tech))} on ${fD.format(rep.doneAt)}. <a href="${esc(address({ job: rep.id }))}" data-a="open" data-id="${rep.id}">See ${rep.id}</a></div>`;
+  h += `<p class="quote" dir="auto">${esc(r.text)}</p>`;
+  h += `<div class="block"><h3>${r.also.length ? `Reported by ${r.also.length + 1} tenants` : 'Reported by'}</h3><ul class="people">${me ? person(me.name, `Flat ${r.by}, ${when(r.at)}`, me.phone) : person('You', when(r.at))}${r.also.map((a) => { const p = tenantOf(r.b, a.by); return person(p ? p.name : 'You', (p ? `Flat ${a.by}, ` : '') + when(a.at), p?.phone); }).join('')}</ul>${r.access ? `<p class="hint">Access: ${esc(r.access)}</p>` : ''}</div>`;
+  if (can(r, 'urgency')) h += `<fieldset class="block"><legend class="lab">Urgency</legend><div class="urg">${Object.entries(URG).map(([k, u]) => `<label class="${k}"><input type="radio" name="urg" value="${k}" data-a="urgency" data-k="du${k}"${k === r.urgency ? ' checked' : ''}>${u.name}<span>${u.text}</span></label>`).join('')}</div>${r.status === 'new' ? `<p class="hint">Suggested: ${URG[s.u].name.toLowerCase()}. ${s.why}.</p>` : ''}</fieldset>`;
+  if (r.status === 'new') h += `<div class="block"><h3>Give to</h3>${techRows(r)}</div>`;
+  else if (t && isOpen(r)) h += `<div class="block"><h3>Technician</h3><ul class="people">${person(t.name, `Given ${when(r.givenAt)}`, t.phone)}</ul><button class="btn ghost quiet" style="margin-top:4px" type="button" data-a="pick" data-k="dp">Give to someone else</button></div>`;
+  if (r.status !== 'joined') h += `<div class="block"><h3>Notes and progress</h3><form class="note" data-form="note"><input class="field-ctl" name="note" id="note" maxlength="300" autocomplete="off" enterkeyhint="done" aria-label="Add a note" placeholder="Add a note" dir="auto" data-k="note" value="${esc(noteDraft[r.id] || '')}"><button class="btn" type="submit" data-k="noteb">Add</button></form>
+    <ol class="log">${r.log.map((l, i) => ({ ...l, i })).sort((a, b) => b.at - a.at || b.i - a.i).map((l) => `<li><span dir="auto">${esc(l.text)}</span><time>${when(l.at)}</time></li>`).join('')}</ol></div>`;
+  if (can(r, 'close')) h += `<button class="btn ghost quiet" type="button" data-a="close" data-k="close">Close, no repair needed</button>`;
+  h += '</div>';
+  const f = [];
+  if (can(r, 'resume')) f.push('<button class="btn" type="button" data-a="resume" data-k="dr">Resume job</button>');
+  if (can(r, 'start')) f.push('<button class="btn" type="button" data-a="start" data-k="ds">Mark started</button>');
+  if (can(r, 'wait')) f.push('<button class="btn" type="button" data-a="wait" data-k="dw">Check back later</button>');
+  if (can(r, 'done')) f.push('<button class="btn primary" type="button" data-a="done" data-k="dd">Mark done</button>');
+  if (can(r, 'reopen')) f.push('<button class="btn" type="button" data-a="reopen" data-k="do">Reopen, problem is back</button>');
+  return h + (f.length ? `<div class="d-foot">${f.join('')}</div>` : '');
+}
+let drawn = {};
+function put(id, html) { if (drawn[id] === html) return; drawn[id] = html; $(id).innerHTML = html; }
+function render() {
+  const a = document.activeElement, key = a?.dataset?.k, inList = $('list').contains(a), pane = inList ? $('list') : $('detail').contains(a) ? $('detail') : null;
+  const at = key && pane ? [...pane.querySelectorAll('.row')].indexOf(a.closest('.row')) : -1, caret = a?.id === 'note' ? a.selectionStart : null;
+  const r = current(), here = all.filter((x) => (!S.b || x.b === S.b)), q = S.q.trim();
+  const counts = { needs: here.filter((x) => isOpen(x) && group(x)).length, team: here.filter((x) => isOpen(x) && x.tech).length };
+  $('app').classList.toggle('open', Boolean(S.job)); $('app').classList.toggle('has-foot', Boolean(S.job && r && isOpen(r) && r.status !== 'new'));
+  put('tabs', [['needs', 'Needs you'], ['team', 'With technicians'], ['done', 'Done']].map(([k, n]) => `<a href="${esc(address({ view: k, q: '', job: null }))}" data-v="${k}"${!q && S.view === k ? ' aria-current="page"' : ''}>${n}${counts[k] ? `<span class="n">${counts[k]}</span>` : ''}</a>`).join(''));
+  put('b', `<option value="">All buildings</option>` + BUILDINGS.map((b) => `<option value="${b.id}">${b.name} (${all.filter((x) => x.b === b.id && isOpen(x)).length} open)</option>`).join(''));
+  $('b').value = S.b; $('b').classList.toggle('on', Boolean(S.b));
+  if ($('q') !== a) $('q').value = S.q;
+  $('q-clear').hidden = !S.q;
+  $('q').placeholder = wide.matches ? 'Search flat, tenant or problem' : 'Search';
+  put('list', listHTML()); put('detail', detailHTML(r));
+  $('detail').hidden = !r; $('panes').classList.toggle('solo', !r);
+  document.title = S.job && r ? `${r.id} ${r.title} · Maintenance` : `${q ? 'Search' : { needs: `Needs you (${counts.needs})`, team: 'With technicians', done: 'Done' }[S.view]} · Maintenance`;
+  if (pane && !pane.contains(document.activeElement)) {
+    const again = key && pane.querySelector(`[data-k="${key}"]`), rows = pane.querySelectorAll('.row');
+    const to = again || (inList && rows.length ? rows[Math.min(Math.max(at, 0), rows.length - 1)].querySelector('a') : pane);
+    to.focus({ preventScroll: true }); if (caret !== null && to.id === 'note') to.setSelectionRange(caret, caret);
+  }
+}
+
+/* ---------- Changing a request ---------- */
+let undo = null, toastTimer, lastAct = -1e6;
+const closeDialogs = () => document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+function say(text, call) {
+  clearTimeout(toastTimer);
+  $('toast-t').textContent = text; $('live').textContent = text;
+  $('toast-call').hidden = !call; if (call) { $('toast-call').href = tel(call.phone); $('toast-call').textContent = `Call ${first(call)}`; $('toast-call').title = call.phone; }
+  $('toast-undo').hidden = !undo; $('toast').hidden = false; hideLater();
+}
+function hideLater() { clearTimeout(toastTimer); toastTimer = setTimeout(() => { const t = $('toast'); if (t.matches(':hover') || t.contains(document.activeElement)) return hideLater(); t.hidden = true; undo = null; }, 8000); }
+function hideToast() { clearTimeout(toastTimer); $('toast').hidden = true; undo = null; }
+// Every change goes through here: checks the state table, remembers how it was, moves on to the next request.
+function act(action, r, change, text, call) {
+  if (!r || !can(r, action)) return false;
+  const before = flatList().map((x) => x.id), snap = all.map((x) => structuredClone(x)), was = current()?.id;
+  change(r);
+  lastAct = performance.now();
+  undo = text ? { snap, id: r.id } : null;
+  if (was === r.id && !flatList().some((x) => x.id === r.id) && before.includes(r.id)) {
+    const left = flatList().map((x) => x.id), i = before.indexOf(r.id);
+    autoJob = before.slice(i + 1).find((id) => left.includes(id)) ?? left.at(-1) ?? null;
+    if (wide.matches) { S.job = null; history.replaceState(null, '', address()); $('detail').scrollTop = 0; }
+    else if (S.job) closeJob();
+  }
+  render();
+  if (text) say(typeof text === 'function' ? text(r) : text, call); else hideToast();
+  return true;
+}
+const note = (r, text) => r.log.push({ at: Date.now(), text });
+const A = {
+  give(r, tid) {
+    const t = tech(tid);
+    if (!t || r.tech === tid || offFor(t, Date.now() + URG[r.urgency].ms)) return;
+    act('give', r, () => {
+      const old = r.tech && tech(r.tech), now = Date.now(), fresh = !old || r.status === 'waiting' || r.due <= now || offFor(t, r.due);
+      Object.assign(r, { tech: tid, givenAt: now, status: 'assigned', decided: true, due: fresh ? now + URG[r.urgency].ms : r.due });
+      note(r, old ? `Moved from ${first(old)} to ${first(t)}` : `Given to ${t.name}, ${URG[r.urgency].name.toLowerCase()}`);
+    }, () => `${r.id} given to ${first(t)}, due ${when(r.due)}`, r.urgency === 'emergency' ? t : null);
+  },
+  urgency(r, u) {
+    if (r.urgency === u) return;
+    act('urgency', r, () => {
+      const from = r.urgency; r.urgency = u; r.decided = true;
+      if (r.status === 'assigned' || r.status === 'started') { r.due += URG[u].ms - URG[from].ms; }
+      note(r, `Urgency set to ${URG[u].name.toLowerCase()}`);
+    }, r.status === 'new' ? null : () => `${r.id} is now ${URG[u].name.toLowerCase()}` + (r.status === 'waiting' ? '' : `, due ${when(r.due)}`));
+  },
+  start: (r) => act('start', r, () => { r.status = 'started'; note(r, `${first(tech(r.tech))} started`); }, `${r.id} started`),
+  done: (r) => act('done', r, () => { r.status = 'done'; r.doneAt = Date.now(); r.noRepair = false; note(r, `Done by ${first(tech(r.tech))}`); }, `${r.id} marked done`),
+  close: (r) => act('close', r, () => { r.status = 'done'; r.doneAt = Date.now(); r.noRepair = true; note(r, 'Closed, no repair needed'); }, `${r.id} closed, no repair needed`),
+  resume: (r) => act('resume', r, () => { r.status = 'assigned'; r.due = Date.now() + URG[r.urgency].ms; note(r, 'Resumed'); }, () => `${r.id} back with ${first(tech(r.tech))}, due ${when(r.due)}`),
+  reopen: (r) => act('reopen', r, () => { r.status = 'new'; r.tech = null; r.rank = r.urgency; note(r, 'Reopened, problem is back'); }, `${r.id} reopened, choose a technician`),
+  join: (r, into) => { const m = byId(into); if (!m || !isOpen(m)) return; act('join', r, () => {
+    r.status = 'joined'; r.into = m.id; m.also.push({ by: r.by, at: r.at, id: r.id }, ...r.also); r.kept = r.also; r.also = [];
+    if (URANK[r.urgency] < URANK[m.urgency] && m.status === 'new') m.urgency = m.rank = r.urgency;
+    note(m, `Joined with ${r.id}: ${r.text}`); }, `${r.id} joined with ${m.id}`); },
+  separate: (r) => act('separate', r, () => { const m = byId(r.into), ids = [r.id, ...(r.kept || []).map((k) => k.id)]; m.also = m.also.filter((x) => !ids.includes(x.id)); r.also = r.kept || []; r.status = 'new'; note(r, `Separated from ${r.into}`); }, `${r.id} is separate again`),
+  wait: (r, reason, check) => act('wait', r, () => { r.status = 'waiting'; r.reason = reason; r.check = check; note(r, `${reason}. Check ${when(check)}`); }, `${r.id} waiting, back on your list ${when(check)}`),
+};
+$('toast-undo').onclick = () => {
+  if (!undo) return;
+  const { snap, id } = undo; all = snap; hideToast(); drawn.list = drawn.detail = null;
+  if (wide.matches) { S.job = null; autoJob = id; history.replaceState(null, '', address()); }
+  render(); $('live').textContent = 'Undone';
+  (document.querySelector(`[data-k="t${id}"]`) || $('list')).focus();
+};
+
+/* ---------- Dialogs ---------- */
+const head = (id, title) => `<div class="dl-h"><h2 id="${id}">${esc(title)}</h2><button class="btn ghost icon" type="button" data-close aria-label="Close">${icon('x')}</button></div>`;
+document.querySelectorAll('dialog').forEach((d) => d.addEventListener('click', (e) => {
+  if (e.target.closest('[data-close]')) return d.close();
+  const b = d.getBoundingClientRect(); // a click on the backdrop closes; nothing typed is lost (see draft)
+  if (e.target === d && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) d.close();
+}));
+function openPick(r) {
+  const d = $('pick');
+  d.innerHTML = head('pick-h', `Give ${r.id} to`) + `<div class="dl-b"><p class="hint" style="margin:0 0 12px">${esc(r.title)}. ${URG[r.urgency].name}, ${URG[r.urgency].text}.</p>${techRows(r)}</div>`;
+  d.onclick = (e) => { const b = e.target.closest('[data-a=give]'); if (b) { d.close(); A.give(byId(r.id), b.dataset.t); } };
+  d.showModal(); d.querySelector('[data-a=give]')?.focus();
+}
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function openWait(r) {
+  const d = $('wait'), later = Date.now() + 2 * HOUR, radio = (n, v, l, c) => `<label><input type="radio" name="${n}" value="${v}"${c ? ' checked' : ''}>${l}</label>`;
+  d.innerHTML = `<form novalidate>${head('wait-h', `When should ${r.id} come back to you?`)}<div class="dl-b">
+    <fieldset class="f"><legend class="lab">Why it has to wait</legend><div class="opts">${REASONS.map((x) => radio('reason', x, x, x === (r.reason || REASONS[0]))).join('')}</div></fieldset>
+    <fieldset class="f"><legend class="lab">Check again</legend><div class="opts">${radio('on', later, 'In 2 hours')}${radio('on', morning(1), 'Tomorrow 09:00', true)}${radio('on', morning(3), fD.format(morning(3)))}${radio('on', 'date', 'Another date')}</div></fieldset>
+    <div class="f" id="wd" hidden><label for="wdate">Date</label><input class="field-ctl" type="date" id="wdate" name="date" min="${iso(new Date(morning(1)))}" style="max-width:200px" aria-describedby="wd-e"><p class="err" id="wd-e" hidden></p></div>
+    </div><div class="dl-f"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Check back then</button></div></form>`;
+  const f = d.querySelector('form'), err = (t) => { $('wd-e').textContent = t; $('wd-e').hidden = !t; $('wdate').setAttribute('aria-invalid', Boolean(t)); };
+  f.onchange = () => { $('wd').hidden = f.on.value !== 'date'; };
+  $('wdate').oninput = () => err('');
+  f.onsubmit = (e) => {
+    e.preventDefault(); let at = Number(f.on.value);
+    if (f.on.value === 'date') {
+      at = +new Date($('wdate').value + 'T09:00');
+      if (!at || at <= Date.now()) { err('Choose a date from tomorrow on.'); return $('wdate').focus(); }
+    }
+    d.close(); A.wait(byId(r.id), f.reason.value, at);
+  };
+  d.showModal(); f.querySelector('input:checked').focus();
+}
+// New request. What is typed is kept if the dialog is closed or the page reloads.
+const DRAFT = 'maintenance-new-request';
+const draft = { get() { try { return JSON.parse(sessionStorage.getItem(DRAFT)); } catch { return null; } }, set(v) { try { v ? sessionStorage.setItem(DRAFT, JSON.stringify(v)) : sessionStorage.removeItem(DRAFT); } catch { /* storage blocked: the form still works */ } } };
+function openNew() {
+  const d = $('add'), v = { b: S.b, kind: 'flat', flat: '', area: 'Lift', cat: '', text: '', access: '', ...draft.get() };
+  d.innerHTML = `<form novalidate>${head('add-h', 'New request')}<div class="dl-b">
+    <div class="f"><label for="nb">Building</label><select class="field-ctl sel" id="nb" name="b" aria-describedby="nb-e"><option value="">Choose building</option>${BUILDINGS.map((b) => `<option value="${b.id}"${b.id === v.b ? ' selected' : ''}>${b.name}</option>`).join('')}</select><p class="err" id="nb-e" hidden></p></div>
+    <fieldset class="f"><legend class="lab">Where</legend><div class="opts"><label><input type="radio" name="kind" value="flat"${v.kind === 'flat' ? ' checked' : ''}>A flat</label><label><input type="radio" name="kind" value="area"${v.kind === 'area' ? ' checked' : ''}>Shared area</label></div></fieldset>
+    <div class="f" id="n-flat"><label for="nf">Flat number</label><input class="field-ctl" id="nf" name="flat" inputmode="numeric" autocomplete="off" maxlength="12" style="max-width:120px" value="${esc(v.flat)}" aria-describedby="nf-e nf-h"><p class="hint" id="nf-h"></p><p class="err" id="nf-e" hidden></p></div>
+    <div class="f" id="n-area"><label for="na">Shared area</label><select class="field-ctl sel" id="na" name="area" style="max-width:200px">${AREAS.map((a) => `<option${a === v.area ? ' selected' : ''}>${a}</option>`).join('')}</select></div>
+    <fieldset class="f" id="nc" tabindex="-1" aria-describedby="nc-e"><legend class="lab">Problem</legend><div class="opts">${Object.entries(CATS).map(([k, n]) => `<label><input type="radio" name="cat" value="${k}"${k === v.cat ? ' checked' : ''}>${icon(k)}${n}</label>`).join('')}</div><p class="err" id="nc-e" hidden></p></fieldset>
+    <div class="notice warn" id="n-same" hidden></div>
+    <div class="f"><label for="nt">What is wrong</label><textarea class="field-ctl" id="nt" name="text" maxlength="600" dir="auto" aria-describedby="nt-e">${esc(v.text)}</textarea><p class="err" id="nt-e" hidden></p></div>
+    <div class="f" id="n-access"><label for="nx">When can we get in <span class="opt">(optional)</span></label><input class="field-ctl" id="nx" name="access" maxlength="120" autocomplete="off" dir="auto" value="${esc(v.access)}"></div>
+    </div><div class="dl-f"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit">Add request</button></div></form>`;
+  const f = d.querySelector('form'), val = () => ({ b: f.b.value, kind: f.kind.value, flat: f.flat.value, area: f.area.value, cat: f.cat.value, text: f.text.value, access: f.access.value });
+  const flatNo = (s) => s.normalize('NFKC').replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632).replace(/^\s*(flat)?\s*/i, '').trim();
+  const checks = {
+    nb: (x) => x.b ? '' : 'Choose the building.',
+    nf: (x) => { if (x.kind !== 'flat') return ''; const n = flatNo(x.flat); if (!n) return 'Enter the flat number.'; if (!x.b || tenantOf(x.b, n)) return ''; const b = building(x.b); return `${b.name} has no flat ${n}. Flats run from 101 to ${b.floors * 100 + b.per}, ${b.per} on each floor.`; },
+    nc: (x) => x.cat ? '' : 'Choose the kind of problem.',
+    nt: (x) => x.text.trim() ? '' : 'Describe the problem in a few words.',
+  };
+  const shown = new Set();
+  const show = (id, x) => { const m = checks[id](x); $(id + '-e').textContent = m; $(id + '-e').hidden = !m; if (id !== 'nc') $(id).setAttribute('aria-invalid', Boolean(m)); return !m; };
+  const same = (x) => x.b && x.cat && all.find((r) => isOpen(r) && r.b === x.b && r.cat === x.cat && (x.kind === 'flat' ? r.flat === Number(flatNo(x.flat)) : r.area === x.area));
+  const sync = () => {
+    const x = val(), t = x.b && x.kind === 'flat' && tenantOf(x.b, flatNo(x.flat)), s = same(x);
+    $('n-flat').hidden = x.kind !== 'flat'; $('n-area').hidden = x.kind !== 'area'; $('n-access').hidden = x.kind !== 'flat';
+    $('nf-h').textContent = t ? `${t.name}, ${t.phone}` : '';
+    $('n-same').hidden = !s; $('n-same').innerHTML = s ? `Already open here: ${esc(s.title)} (${s.id}). <a href="${esc(address({ job: s.id }))}" data-open="${s.id}">Open it</a>` : '';
+    shown.forEach((id) => show(id, x));
+  };
+  const dirty = (x) => x.text.trim() || x.flat.trim() || x.access.trim() || x.cat;
+  f.oninput = () => { const x = val(); draft.set(dirty(x) ? x : null); sync(); };
+  f.addEventListener('focusout', (e) => { if (e.target.id === 'nf' && e.target.value.trim()) { shown.add('nf'); show('nf', val()); } });
+  f.onclick = (e) => { const a = e.target.closest('[data-open]'); if (a) { e.preventDefault(); d.close(); openJob(Number(a.dataset.open)); } };
+  f.onkeydown = (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) f.requestSubmit(); };
+  f.onsubmit = (e) => {
+    e.preventDefault(); if (!d.open) return;
+    const x = val(), bad = Object.keys(checks).filter((id) => { shown.add(id); return !show(id, x); });
+    if (bad.length) { const el = $(bad[0]); (bad[0] === 'nc' ? el.querySelector('input') : el).focus(); return; }
+    const text = x.text.trim(), flat = x.kind === 'flat' ? Number(flatNo(x.flat)) : null, line = text.split(/[.\n!?]/).find((s) => s.trim()) || text;
+    const title = line.trim().length > 64 ? line.trim().slice(0, 64).replace(/\s+\S*$/, '') + '…' : line.trim(), s = suggest(x.cat, text), now = Date.now();
+    const r = { id: ++lastId, cat: x.cat, b: x.b, flat, area: flat ? null : x.area, title: cap(title), text, at: now, by: flat, urgency: s.u, status: 'new', tech: null, also: [], access: flat ? x.access.trim() : '', log: [{ at: now, text: 'Added by you' }] };
+    all.push(r); draft.set(null); d.close(); hideToast();
+    Object.assign(S, { view: 'needs', q: '', b: S.b && S.b !== r.b ? '' : S.b });
+    settle(); openJob(r.id); $('live').textContent = `${r.id} added, choose a technician`;
+    document.querySelector('#detail [data-a=give]')?.focus({ preventScroll: !wide.matches });
+  };
+  sync(); d.showModal();
+  (f.b.value ? (f.kind.value === 'flat' ? $('nf') : $('na')) : $('nb')).focus();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', (e) => {
+  const v = e.target.closest('[data-v]'), plainClick = !(e.metaKey || e.ctrlKey || e.shiftKey || e.button);
+  if (v) { if (plainClick) { e.preventDefault(); go({ view: v.dataset.v, q: '' }); } return; }
+  if (e.target.closest('dialog')) return;
+  const el = e.target.closest('[data-a]'), li = e.target.closest('.row');
+  if (el && el.tagName !== 'SELECT' && el.type !== 'radio') {
+    const a = el.dataset.a, r = li ? byId(Number(li.dataset.id)) : current();
+    if (a === 'open') { if (plainClick) { e.preventDefault(); openJob(Number(el.dataset.id)); } return; }
+    // A fast second click would land on the next request, which has just moved up.
+    if (A[a] && performance.now() - lastAct < 500) return;
+    if (a === 'give') A.give(r, el.dataset.t);
+    else if (a === 'join') A.join(r, Number(el.dataset.into));
+    else if (a === 'pick') openPick(r);
+    else if (a === 'wait') openWait(r);
+    else if (A[a]) A[a](r);
+    else if (a === 'back') closeJob();
+    else if (a === 'all-b') go({ b: '' });
+    else if (a === 'clear-q') { go({ q: '' }); $('q').value = ''; $('q').focus(); }
+    else if (a === 'team') go({ view: 'team' });
+    else if (a === 'new') openNew();
+    else if (a === 'jump') { $('s-' + el.dataset.s).scrollIntoView({ block: 'start' }); $('h-' + el.dataset.s).focus({ preventScroll: true }); }
+    return;
+  }
+  if (li) {
+    const link = e.target.closest('a');
+    if (link && !link.dataset.k?.startsWith('t')) return;
+    if (link && !plainClick) return;
+    if (e.target.closest('button,select,input') || (String(getSelection()) && li.contains(getSelection().anchorNode))) return;
+    e.preventDefault(); openJob(Number(li.dataset.id));
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.dataset.a === 'urgency') { const li = e.target.closest('.row'); A.urgency(li ? byId(Number(li.dataset.id)) : current(), e.target.value); }
+});
+$('detail').addEventListener('input', (e) => { if (e.target.id === 'note') noteDraft[current().id] = e.target.value; });
+$('detail').addEventListener('submit', (e) => {
+  e.preventDefault(); const r = current(), t = $('note').value.trim();
+  if (!t) return $('note').focus();
+  delete noteDraft[r.id]; act('note', r, () => note(r, t)); $('note').value = ''; $('note').focus(); $('live').textContent = 'Note added';
+});
+let typing;
+$('q').addEventListener('input', () => { clearTimeout(typing); $('q-clear').hidden = !$('q').value; typing = setTimeout(() => { go({ q: $('q').value }); const n = flatList().length; $('live').textContent = S.q.trim() ? plural(n, 'result') : ''; }, 150); });
+$('q').addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('q').value) { e.preventDefault(); $('q-clear').click(); } });
+$('q-clear').onclick = () => { clearTimeout(typing); $('q').value = ''; go({ q: '' }); $('q').focus(); };
+$('b').onchange = () => go({ b: $('b').value });
+$('new').onclick = openNew;
+$('skip').onclick = (e) => { e.preventDefault(); $('list').focus(); };
+wide.addEventListener('change', () => render());
+// Times move on by themselves: a job becomes late or comes back for a check without a reload.
+const tick = () => { if (!document.hidden && !document.querySelector('dialog[open]') && document.activeElement?.tagName !== 'SELECT') render(); };
+setInterval(tick, 30000); document.addEventListener('visibilitychange', tick);
+
+readAddress(); settle(); render();
+</script>
+</body>
+</html>

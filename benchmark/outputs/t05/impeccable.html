@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team · Settings · Foyer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14V8a6 6 0 0 1 12 0v6z' fill='%230c6672'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --rail:#0e3a42; --rail-2:#195059; --rail-ink:#d5e7e9;
+  --ground:#eff4f4; --surface:#fff; --tint:#f5f9f9;
+  --ink:#122c31; --ink-2:#4a6267; --line:#d6e1e2; --line-2:#879ea2;
+  --accent:#0c6672; --accent-d:#094e58; --accent-soft:#dcedee;
+  --admin:#24747f; --member:#c9e1e4;
+  --wait:#fff0c2; --wait-line:#a47600; --wait-ink:#654800;
+  --bad:#b3261e; --bad-d:#8e1b15; --bad-soft:#fdeeec;
+  --r:8px; --seat:50% 50% 22% 22% / 46% 46% 18% 18%;
+  --ease:cubic-bezier(.16,1,.3,1);
+  font:400 1rem/1.5 "Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Roboto,"Noto Sans","Liberation Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{accent-color:var(--accent);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-size:.9375rem}
+h1,h2,p,ul{margin:0}ul{padding:0;list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+::selection{background:var(--accent);color:#fff}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{width:1rem;height:1rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:fixed;left:1rem;top:-4rem;z-index:5;background:var(--surface);padding:.625rem 1rem;border-radius:var(--r);color:var(--accent-d)}
+.skip:focus{top:1rem}
+
+/* Shell */
+.app{display:grid;grid-template-columns:14.5rem minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:var(--rail-ink);padding:1.25rem .75rem;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.rail :focus-visible{outline-color:#ffd45e}
+.brand{display:flex;align-items:center;gap:.625rem;padding:0 .75rem;color:#fff;font-weight:650;font-size:1.125rem}
+.brand svg{width:1.25rem;height:1.25rem;fill:#ffd45e}
+.brand small{display:block;font-size:.8125rem;font-weight:400;color:var(--rail-ink);line-height:1.3}
+.nav{margin-top:1.75rem;display:grid;gap:.125rem}
+.nav a{display:flex;align-items:center;min-height:2.5rem;padding:0 .75rem;border-radius:var(--r);color:inherit;text-decoration:none}
+.nav a:hover{background:var(--rail-2)}
+.nav a[aria-current]{background:var(--rail-2);color:#fff;font-weight:600}
+.me{margin-top:auto;padding:.75rem;display:flex;gap:.625rem;align-items:center;font-size:.875rem;line-height:1.35}
+.me b{display:block;color:#fff;font-weight:600}
+.me .seat{background:#ffd45e;color:var(--rail)}
+main{padding:2.25rem 2.5rem 7rem;width:100%;max-width:69rem;margin:0 auto}
+
+/* Header + seat plan */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem 3rem;flex-wrap:wrap}
+h1{font-size:1.75rem;line-height:1.2;font-weight:650;letter-spacing:-.015em}
+.top p{color:var(--ink-2);margin-top:.25rem}
+.plan{display:flex;align-items:center;gap:1rem}
+.plan-text{text-align:right;font-size:.875rem;color:var(--ink-2);min-width:9rem}
+.plan-text b{display:block;color:var(--ink);font-size:.9375rem;font-weight:600;font-variant-numeric:tabular-nums}
+.plan-text .over{color:var(--bad)}
+.seats{display:grid;grid-template-columns:repeat(10,1.125rem);gap:.3125rem .25rem}
+.seats i{height:1.1875rem;border-radius:var(--seat);border:1.5px solid var(--line-2);transition:background-color .2s var(--ease),border-color .2s var(--ease)}
+.seats i.owner{background:var(--rail);border-color:var(--rail)}
+.seats i.admin{background:var(--admin);border-color:var(--admin)}
+.seats i.member{background:#8fc0c6;border-color:#8fc0c6}
+.seats i.wait{background:#f5c747;border-color:var(--wait-line)}
+.seats i.next{background:var(--wait);border:1.5px dashed var(--wait-line)}
+
+/* Buttons + fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:2.5rem;padding:.375rem 1rem;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);font-weight:600;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.btn:active{background:#c8e0e2}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-d);border-color:var(--accent-d)}
+.btn.primary:active{background:var(--rail)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.danger:hover{background:var(--bad-d);border-color:var(--bad-d)}
+.btn[aria-disabled=true]{opacity:.65;cursor:progress}
+.quiet{border:0;background:none;color:var(--accent-d);font-weight:600;font-size:.875rem;min-height:2.25rem;padding:0 .625rem;border-radius:6px;white-space:nowrap}
+.quiet:hover{background:var(--accent-soft)}
+.quiet.rm{color:var(--ink-2)}
+.quiet.rm:hover{background:var(--bad-soft);color:var(--bad)}
+.field{border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface);width:100%;min-height:2.5rem;padding:.4375rem .75rem}
+.field::placeholder{color:#5d7579;opacity:1}
+.field:hover{border-color:var(--accent)}
+.field:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.field[aria-invalid=true]{border-color:var(--bad)}
+.field[aria-invalid=true]:focus{outline-color:var(--bad)}
+.role{display:inline-flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:2.25rem;min-width:7rem;padding:0 .625rem 0 .75rem;border:1px solid var(--line-2);border-radius:var(--r);background:var(--surface)}
+.role:hover,.role[aria-expanded=true]{border-color:var(--accent);background:var(--accent-soft)}
+
+/* Invite */
+.invite{margin-top:1.75rem;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.125rem 1.25rem}
+.invite form{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.375rem .75rem;align-items:start}
+.lbl{font-weight:600}
+.invite .lbl{grid-row:1}.invite .lbl+.lbl{grid-column:2}
+.invite .field{grid-row:2;grid-column:1;resize:none;display:block;max-height:9rem;line-height:1.5}
+.invite .role{grid-row:2;grid-column:2;min-height:2.5rem;min-width:8rem}
+.invite .btn{grid-row:2;grid-column:3;min-width:8.5rem}
+.hint,.errs{grid-column:1/-1;font-size:.875rem;color:var(--ink-2)}
+.errs{color:var(--bad);display:grid;gap:.125rem;overflow-wrap:anywhere}
+.errs li{display:flex;gap:.5rem}.errs .ic{margin-top:.1875rem}
+details{margin-top:.75rem;border-top:1px solid var(--line);padding-top:.625rem}
+summary{cursor:pointer;color:var(--accent-d);font-weight:600;font-size:.875rem;width:max-content;max-width:100%;padding:.25rem 0;border-radius:4px;list-style:none;display:flex;gap:.375rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:hover{text-decoration:underline;text-underline-offset:3px}
+summary .ic{transition:transform .2s var(--ease)}details[open] summary .ic{transform:rotate(90deg)}
+.can{border-collapse:collapse;width:100%;max-width:44rem;margin:.375rem 0 .25rem;font-size:.875rem}
+.can th,.can td{padding:.4375rem .5rem;border-bottom:1px solid var(--line);text-align:center;width:5.25rem}
+.can th:first-child,.can td:first-child{text-align:left;padding-left:0;width:auto;font-weight:400}
+.can tr:last-child>*{border-bottom:0}
+.can thead th{font-weight:600}
+.can .ic{color:var(--accent);stroke-width:2.2;vertical-align:-.125rem}
+.note{margin-top:1.75rem;background:var(--accent-soft);border-radius:12px;padding:1rem 1.25rem}
+
+/* List */
+.bar{display:flex;gap:.75rem 1.25rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:1.75rem 0 .75rem}
+.filters{display:flex;gap:.25rem;flex-wrap:wrap}
+.filters button{display:flex;align-items:center;gap:.4375rem;min-height:2.25rem;padding:0 .75rem;border-radius:var(--r);border:1px solid transparent;background:none;color:var(--ink-2)}
+.filters button:hover{background:#dfeaeb;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--surface);border-color:var(--line-2);color:var(--ink);font-weight:600}
+.filters i{width:.6875rem;height:.75rem;border-radius:var(--seat)}
+.filters span{font-variant-numeric:tabular-nums;font-weight:400;color:var(--ink-2)}
+.find{position:relative;flex:1 1 13rem;max-width:18rem}
+.find .ic{position:absolute;left:.75rem;top:.75rem;color:var(--ink-2);pointer-events:none}
+.find .field{padding-left:2.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:clip}
+.list{width:100%;border-collapse:collapse;table-layout:fixed}
+.list col.c-role{width:10.5rem}.list col.c-when{width:10.5rem}.list col.c-act{width:11.5rem}
+.list th{text-align:left;font-weight:600;font-size:.875rem;color:var(--ink-2)}
+.list thead th{padding:.25rem .5rem;border-bottom:1px solid var(--line);background:var(--tint)}
+.list thead th:first-child{padding-left:.75rem}
+.sort{border:0;background:none;font-weight:600;min-height:2rem;padding:0 .5rem;border-radius:6px;display:inline-flex;align-items:center;gap:.25rem}
+.sort:hover{background:var(--accent-soft);color:var(--ink)}
+.sort .ic{width:.875rem;height:.875rem;opacity:0}
+th[aria-sort] .sort{color:var(--ink)}th[aria-sort] .ic{opacity:1}
+th[aria-sort=descending] .ic{transform:rotate(180deg)}
+.group th{padding:1rem 1.25rem .375rem;color:var(--ink)}
+.group span{font-weight:400;color:var(--ink-2)}
+.person td{padding:.625rem 1rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.person td:first-child{padding-left:1.25rem}
+.person td:nth-child(2){padding-left:.25rem}
+tbody:last-of-type .person:last-child td{border-bottom:0}
+.person:hover{background:var(--tint)}
+.person.new{animation:new 2.4s var(--ease)}
+@keyframes new{from{background:var(--wait)}}
+.who{display:flex;align-items:center;gap:.75rem;min-width:0}
+.who>div:last-child{min-width:0}
+.seat{width:2.125rem;height:2.25rem;border-radius:var(--seat);flex:none;display:grid;place-items:center;font-size:.8125rem;font-weight:650;padding-top:.125rem}
+.seat.owner{background:var(--rail);color:#fff}.seat.admin{background:var(--admin);color:#fff}.seat.member{background:var(--member);color:var(--rail)}
+.seat.wait{background:var(--wait);color:var(--wait-ink);border:1.5px dashed var(--wait-line)}
+.name{font-weight:600;overflow-wrap:anywhere}
+.name em{font-style:normal;font-weight:400;color:var(--ink-2)}
+.mail{font-size:.875rem;color:var(--ink-2);overflow-wrap:anywhere;line-height:1.4}
+.fixed{padding-left:.8125rem}
+.fixed small{display:block;font-size:.8125rem;color:var(--ink-2);line-height:1.35}
+.when{color:var(--ink-2);font-size:.875rem}
+.when .exp{color:var(--wait-ink);font-weight:600}
+.acts{text-align:right;white-space:nowrap}
+.empty{padding:2.75rem 1.5rem;text-align:center}
+.empty b{display:block;font-size:1.0625rem;font-weight:600;overflow-wrap:anywhere}
+.empty p{color:var(--ink-2);margin:.25rem 0 1rem}
+
+/* Menu, dialog, toast */
+.menu{position:fixed;inset:auto;margin:0;width:19rem;max-width:calc(100vw - 1.5rem);padding:.375rem;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:inherit;box-shadow:0 12px 32px -8px rgb(14 58 66/.32)}
+.menu:popover-open{animation:drop .16s var(--ease)}
+@keyframes drop{from{opacity:.4;transform:translateY(-4px)}}
+.menu button{display:grid;grid-template-columns:1fr 1rem;gap:0 .75rem;width:100%;text-align:left;border:0;background:none;border-radius:var(--r);padding:.5rem .625rem}
+.menu button:hover,.menu button:focus{background:var(--accent-soft);outline:0}
+.menu button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.menu b{font-weight:600}.menu small{grid-column:1;font-size:.8125rem;line-height:1.4;color:var(--ink-2)}
+.menu .ic{color:var(--accent);stroke-width:2.2;margin-top:.25rem}
+.menu [aria-disabled=true]{cursor:not-allowed}.menu [aria-disabled=true] b{color:var(--ink-2);font-weight:400}
+.menu [aria-disabled=true]:hover{background:none}
+dialog{border:0;border-radius:14px;padding:1.5rem;width:27rem;max-width:calc(100vw - 2rem);color:inherit;box-shadow:0 24px 64px -16px rgb(14 58 66/.5)}
+dialog::backdrop{background:rgb(9 34 39/.5)}
+dialog[open]{animation:drop .2s var(--ease)}
+dialog h2{font-size:1.1875rem;line-height:1.35;font-weight:650;overflow-wrap:anywhere;text-wrap:balance}
+dialog p{margin-top:.5rem;color:var(--ink-2);overflow-wrap:anywhere}
+.row{display:flex;justify-content:flex-end;gap:.625rem;margin-top:1.5rem;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:.25rem;background:var(--rail);color:#fff;border-radius:10px;padding:.375rem .375rem .375rem 1rem;box-shadow:0 12px 32px -8px rgb(14 58 66/.55);width:max-content;max-width:min(34rem,calc(100vw - 2rem));animation:up .22s var(--ease)}
+@keyframes up{from{opacity:0;transform:translate(-50%,8px)}}
+.toast p{padding:.375rem .75rem .375rem 0;overflow-wrap:anywhere;min-width:0}
+.toast button{border:0;background:none;color:#ffd45e;font-weight:600;min-height:2.25rem;min-width:2.25rem;padding:0 .625rem;border-radius:6px;display:grid;place-items:center;flex:none}
+.toast button:hover{background:var(--rail-2)}
+.toast :focus-visible{outline-color:#ffd45e}
+.toast .x{color:var(--rail-ink)}
+
+@media (max-width:62rem){
+  .app{display:block}
+  .rail{position:static;height:auto;padding:.75rem 1.25rem .5rem;display:block}
+  .brand{padding:0}.brand small{display:inline;margin-left:.375rem}
+  .nav{margin:.625rem -.75rem 0;display:flex;overflow-x:auto}
+  .nav a{min-height:2.75rem}
+  .me{display:none}
+  main{padding:1.75rem 1.5rem 7rem}
+  .list col.c-role{width:8.25rem}.list col.c-when{width:8.75rem}.list col.c-act{width:10.5rem}
+  .person td{padding-inline:.5rem}
+}
+@media (max-width:47.99rem){
+  body{font-size:1rem}
+  main{padding:1.5rem 1rem 7rem}
+  .top{display:block}
+  .plan{margin-top:1rem;justify-content:space-between;gap:.75rem}
+  .plan-text{order:-1;text-align:left;min-width:0}
+  .seats{grid-template-columns:repeat(10,.8125rem);gap:.25rem .1875rem}.seats i{height:.9375rem}
+  .invite{padding:1rem;margin-top:1.25rem}.note{margin-top:1.25rem}
+  .invite form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .invite .lbl,.invite .field,.invite .hint,.invite .errs{grid-column:1/-1;grid-row:auto}
+  .invite .lbl+.lbl{display:none}
+  .invite #to{order:1}.invite .errs{order:2}.invite .hint{order:3}
+  .invite .role,.invite .btn{order:4;grid-row:auto;grid-column:auto;min-width:0;min-height:2.75rem;margin-top:.375rem}
+  .btn,.field,.role,.filters button,.quiet,.toast button{min-height:2.75rem}
+  summary{min-height:2.75rem}
+  details{padding-top:.25rem;margin-top:.5rem}
+  .can th,.can td{width:4.25rem;padding-inline:.25rem}
+  .find{flex:1 0 100%;max-width:none}.find .ic{top:.875rem}
+  .bar{margin-top:1.5rem}
+  .filters{gap:0;width:100%;justify-content:space-between}.filters i{display:none}.filters button{padding:0 .5rem;gap:.3125rem;font-size:.875rem;white-space:nowrap}
+  .list,.list tbody{display:block}.list thead,.list colgroup{display:none}
+  .group,.group th{display:block}.group th{padding:1rem 1rem .25rem;font-size:.9375rem}
+  .person{display:grid;grid-template-columns:auto 1fr;align-items:center;padding:.875rem 1rem;border-bottom:1px solid var(--line)}
+  tbody:last-of-type .person:last-child{border-bottom:0}
+  .person td,.person td:first-child,.person td:nth-child(2){padding:0;border:0}
+  .person td:first-child{grid-column:1/-1}
+  .person .when{grid-column:1/-1;grid-row:2;padding-left:2.875rem}
+  .person td:nth-child(2){grid-row:3;margin:.5rem 0 0 2.875rem}
+  .person .acts{grid-row:3;margin-top:.5rem;margin-right:-.625rem}
+  .fixed{padding:0}
+  .row .btn{flex:1}
+}
+@media (max-width:23rem){.filters button{padding:0 .25rem;gap:.1875rem;font-size:.8125rem}.nav a{padding:0 .5625rem}.person td:nth-child(2){margin-left:0}.role{min-width:6.25rem}}
+@media (prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media (forced-colors:active){.seats i.owner,.seats i.admin,.seats i.member,.seats i.wait{background:CanvasText;forced-color-adjust:none}.seat{border:1px solid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to team</a>
+<svg hidden>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+  <symbol id="i-right" viewBox="0 0 16 16"><path d="m6 4 4 4-4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.2 3.2L13 5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-find" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.25"/><path d="m10.2 10.2 3.3 3.3"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.25"/><path d="M8 4.8v3.8M8 11v.1"/></symbol>
+</svg>
+<div class="app">
+  <header class="rail">
+    <div class="brand">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18v-8a7 7 0 0 1 14 0v8z"/></svg>
+      <div>Foyer <small>Alder Street Theatre</small></div>
+    </div>
+    <nav class="nav" aria-label="Settings">
+      <a href="#general">General</a>
+      <a href="#main" aria-current="page">Team</a>
+      <a href="#billing">Billing</a>
+      <a href="#integrations">Integrations</a>
+    </nav>
+    <div class="me" id="me"></div>
+  </header>
+  <main id="main" tabindex="-1" style="outline:0">
+    <div class="top">
+      <div><h1>Team</h1><p>Everyone who can sign in to Alder Street Theatre.</p></div>
+      <div class="plan"><p class="plan-text" id="planText"></p><div class="seats" id="seats" aria-hidden="true"></div></div>
+    </div>
+
+    <section class="invite" id="invite" aria-label="Invite people">
+      <form id="form" novalidate>
+        <label class="lbl" for="to">Invite by email</label>
+        <span class="lbl" id="roleLbl">Role</span>
+        <textarea class="field" id="to" rows="1" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email" placeholder="name@example.com" aria-describedby="errs hint"></textarea>
+        <button type="button" class="role" id="invRole" data-k="invRole" aria-haspopup="menu" aria-expanded="false"></button>
+        <button class="btn primary" id="send">Send invite</button>
+        <ul class="errs" id="errs" hidden></ul>
+        <p class="hint" id="hint"></p>
+      </form>
+      <details>
+        <summary><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg>What each role can do</summary>
+        <table class="can" id="can"></table>
+      </details>
+    </section>
+    <p class="note" id="note" hidden></p>
+
+    <div class="bar">
+      <div class="filters" id="filters" role="group" aria-label="Filter by role"></div>
+      <div class="find"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg>
+        <input class="field" id="q" type="search" autocomplete="off" aria-label="Find by name or email" placeholder="Find by name or email"></div>
+    </div>
+    <div class="card">
+      <table class="list" id="list" role="table" aria-label="Team">
+        <colgroup><col><col class="c-role"><col class="c-when"><col class="c-act"></colgroup>
+        <thead><tr id="head"></tr></thead>
+      </table>
+      <div class="empty" id="empty" hidden><b id="emptyT"></b><p>Check the spelling, or look through everyone.</p><button class="btn" id="clear">Show everyone</button></div>
+    </div>
+  </main>
+</div>
+<div class="menu" id="menu" popover="auto" role="menu"></div>
+<dialog id="dlg" aria-labelledby="dlgT" aria-describedby="dlgP"><h2 id="dlgT"></h2><p id="dlgP"></p>
+  <div class="row"><button class="btn" id="no"></button><button class="btn" id="yes"></button></div></dialog>
+<div id="toasts"></div>
+<div class="sr" id="live" role="status"></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const mail = s => esc(s).replace('@', '<wbr>@');
+const icon = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+const HOUR = 60, DAY = 1440, SEATS = 20, TEAM = 'Alder Street Theatre';
+const ROLES = {
+  owner:  {label:'Owner',  text:'Everything, including billing and other owners.'},
+  admin:  {label:'Admin',  text:'Sets up shows and prices, and manages admins and members.'},
+  member: {label:'Member', text:'Sells tickets and sees sales reports.'}
+};
+const ORDER = Object.keys(ROLES);
+const POWERS = [
+  ['Sell and refund tickets', 'owner admin member'],
+  ['See sales reports', 'owner admin member'],
+  ['Set up shows and prices', 'owner admin'],
+  ['Invite and remove admins and members', 'owner admin'],
+  ['Add and remove owners', 'owner'],
+  ['Change plan and billing', 'owner']
+];
+
+/* In-memory data. ago = minutes since last active, or since the invite was sent. */
+let uid = 0;
+const P = (name, email, role, ago) => ({id:'p' + ++uid, name, email:email + '@alderstreet.example', role, ago});
+let people = [
+  P('Marta Lindqvist','marta','owner',0), P('Devon Achebe','devon','owner',3*HOUR),
+  P('Hana Kobayashi','hana','admin',12), P('Priya Raman','priya','admin',DAY), P('Tomasz Zieliński','tomasz','admin',2*DAY),
+  P('Aoife Brennan','aoife','member',40), P('Ben Carrow','ben','member',152*DAY), P('Grace Whitlock','grace','member',5*HOUR),
+  P('Jun Park','jun','member',DAY), P('Lucía Ferrer','lucia','member',4*DAY), P('Nadia Petrova','nadia','member',2*HOUR),
+  P('Oluwaseun Adeyemi-Fairweather','oluwaseun.adeyemi-fairweather','member',9*DAY), P('Samir Haddad','samir','member',21*DAY)
+];
+let invites = [
+  {id:'i1', email:'r.okafor@alderstreet.example', role:'member', ago:2*DAY},
+  {id:'i2', email:'lighting@northlight.example', role:'admin', ago:16*DAY}
+];
+const EXPIRES = 14*DAY, meId = 'p1';
+let filter = 'all', sort = {by:'role', dir:1}, invRole = 'member', fresh = new Set(), sending = false;
+
+const me = () => people.find(p => p.id === meId);
+const owners = () => people.filter(p => p.role === 'owner');
+const manages = () => me().role !== 'member';
+const openSeats = () => SEATS - people.length - invites.length;
+const canEdit = p => me().role === 'owner' || (me().role === 'admin' && p.role !== 'owner');
+const first = p => p.name.split(' ')[0];
+const initials = n => { const w = n.split(/\s+/); return ([...w[0]][0] + (w.length > 1 ? [...w.at(-1)][0] : '')).toUpperCase(); };
+const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/ł/g, 'l').toLowerCase();
+function since(m) {
+  if (m < 1) return 'just now';
+  if (m < HOUR) return plural(m, 'minute') + ' ago';
+  if (m < DAY) return plural(Math.floor(m / HOUR), 'hour') + ' ago';
+  const d = Math.floor(m / DAY);
+  return d === 1 ? 'yesterday' : d < 30 ? `${d} days ago` : plural(Math.floor(d / 30), 'month') + ' ago';
+}
+const cap = s => s[0].toUpperCase() + s.slice(1);
+
+/* ---------- Rendering ---------- */
+function render(focusKey) {
+  const key = focusKey || document.activeElement?.dataset?.k;
+  const m = me(), manage = manages();
+  $('me').innerHTML = `<div class="seat" aria-hidden="true">${initials(m.name)}</div><div><b>${esc(m.name)}</b>${ROLES[m.role].label}</div>`;
+  $('invite').hidden = !manage;
+  $('note').hidden = manage;
+  $('note').textContent = `Members can see the team but not change it. To invite, remove or change someone, ask ${owners().map(o => o.name).join(' or ')}.`;
+  $('invRole').innerHTML = `<span>${ROLES[invRole].label}</span>${icon('down')}`;
+  $('invRole').setAttribute('aria-label', `Role for new invites: ${ROLES[invRole].label}`);
+
+  const count = r => people.concat(invites).filter(x => r === 'all' || x.role === r).length;
+  $('filters').innerHTML = [['all','All'],['owner','Owners'],['admin','Admins'],['member','Members']].map(([r, l]) =>
+    `<button data-f="${r}" data-k="f-${r}" aria-pressed="${filter === r}">${r === 'all' ? '' : `<i style="background:var(--${{owner:'rail',admin:'admin'}[r]},#8fc0c6)"></i>`}${l} <span>${count(r)}</span></button>`).join('');
+
+  $('head').innerHTML = [['name','Person'],['role','Role'],['ago','Last active']].map(([k, l]) =>
+    `<th scope="col" role="columnheader"${sort.by === k ? ` aria-sort="${sort.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button class="sort" data-s="${k}" data-k="s-${k}">${l}${icon('down')}</button></th>`).join('') + '<th scope="col" role="columnheader"><span class="sr">Actions</span></th>';
+
+  const q = fold($('q').value.trim());
+  const show = x => (filter === 'all' || x.role === filter) && (!q || fold((x.name || '') + ' ' + x.email).includes(q));
+  const title = x => x.name || x.email;
+  const cmp = (a, b) => (sort.by === 'name' ? 0 : sort.by === 'role' ? ORDER.indexOf(a.role) - ORDER.indexOf(b.role) : a.ago - b.ago) * sort.dir
+    || title(a).localeCompare(title(b)) * (sort.by === 'name' ? sort.dir : 1);
+  const inv = invites.filter(show), ppl = people.filter(show);
+  /* A newly sent invite stays at the top of its group so the result is visible. */
+  inv.sort((a, b) => fresh.has(b.id) - fresh.has(a.id) || cmp(a, b)); ppl.sort(cmp);
+
+  const list = $('list');
+  list.querySelectorAll('tbody').forEach(t => t.remove());
+  const group = (label, n, rows) => n ? `<tbody role="rowgroup"><tr class="group" role="row"><th colspan="4" scope="rowgroup" role="rowheader">${label} <span>${n}</span></th></tr>${rows}</tbody>` : '';
+  list.insertAdjacentHTML('beforeend', group('Invited, not joined yet', inv.length, inv.map(inviteRow).join('')) + group('On the team', ppl.length, ppl.map(personRow).join('')));
+  const none = !inv.length && !ppl.length;
+  list.hidden = none; $('empty').hidden = !none;
+  if (none) $('emptyT').textContent = q ? `No ${filter === 'all' ? 'one' : ROLES[filter].label.toLowerCase()} matches “${$('q').value.trim()}”` : 'No one has this role';
+  renderSeats();
+  if (key) { const el = document.querySelector(`[data-k="${CSS.escape(key)}"]`); if (el && el !== document.activeElement) el.focus({preventScroll:!focusKey}); }
+  return inv.length + ppl.length;
+}
+const roleBtn = (x, who) => `<button class="role" data-role="${x.id}" data-k="r-${x.id}" aria-haspopup="menu" aria-expanded="false" aria-label="Role for ${esc(who)}: ${ROLES[x.role].label}"><span>${ROLES[x.role].label}</span>${icon('down')}</button>`;
+const fixedRole = (x, why) => `<div class="fixed">${ROLES[x.role].label}${why ? `<small>${why}</small>` : ''}</div>`;
+function personRow(p) {
+  const mine = p.id === meId, only = p.role === 'owner' && owners().length === 1;
+  const editable = canEdit(p) && !only;
+  return `<tr class="person${fresh.has(p.id) ? ' new' : ''}" role="row"><td role="cell"><div class="who"><div class="seat ${p.role}" aria-hidden="true">${initials(p.name)}</div><div><div class="name">${esc(p.name)}${mine ? ' <em>(you)</em>' : ''}</div><div class="mail">${mail(p.email)}</div></div></div></td>
+  <td role="cell">${editable ? roleBtn(p, p.name) : fixedRole(p, only && me().role === 'owner' ? 'Add another owner to change this' : '')}</td>
+  <td role="cell" class="when">${mine ? 'Active now' : cap(since(p.ago))}</td>
+  <td role="cell" class="acts">${canEdit(p) && !mine ? `<button class="quiet rm" data-rm="${p.id}" data-k="x-${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button>` : ''}</td></tr>`;
+}
+function inviteRow(i) {
+  const old = i.ago >= EXPIRES, ed = manages(), e = esc(i.email);
+  return `<tr class="person${fresh.has(i.id) ? ' new' : ''}" role="row"><td role="cell"><div class="who"><div class="seat wait" aria-hidden="true">${esc(i.email[0].toUpperCase())}</div><div class="name">${mail(i.email)}</div></div></td>
+  <td role="cell">${ed ? roleBtn(i, i.email) : fixedRole(i)}</td>
+  <td role="cell" class="when">${old ? '<span class="exp">Invite expired</span>' : 'Invited ' + since(i.ago)}</td>
+  <td role="cell" class="acts">${ed ? `<button class="quiet" data-again="${i.id}" data-k="a-${i.id}" aria-label="Resend invite to ${e}">Resend</button><button class="quiet rm" data-cancel="${i.id}" data-k="x-${i.id}" aria-label="Cancel invite to ${e}">Cancel</button>` : ''}</td></tr>`;
+}
+function renderSeats() {
+  const {good} = parse($('to').value), open = openSeats(), want = manages() ? good.length : 0;
+  const taken = SEATS - open, cls = [];
+  ORDER.forEach(r => people.forEach(p => p.role === r && cls.push(r)));
+  invites.forEach(() => cls.push('wait'));
+  for (let i = 0; i < want && cls.length < SEATS; i++) cls.push('next');
+  while (cls.length < SEATS) cls.push('');
+  const box = $('seats');
+  if (box.children.length !== SEATS) box.innerHTML = '<i></i>'.repeat(SEATS);
+  cls.forEach((c, i) => box.children[i].className = c);
+  $('planText').innerHTML = `<b>${taken} of ${SEATS} seats taken</b>` + (want > open
+    ? `<span class="over">${want - open} too many to invite</span>`
+    : want ? `${open - want} left after this invite` : open ? `${open} open` : 'None open');
+  $('hint').textContent = open ? 'Separate addresses with commas. An invite lasts 14 days and holds a seat until it’s accepted or cancelled.'
+    : `All ${SEATS} seats are taken. Remove someone or cancel an invite to free one.`;
+  if (!sending) $('send').textContent = want > 1 ? `Send ${want} invites` : 'Send invite';
+}
+
+/* ---------- Invites ---------- */
+function parse(text) {
+  /* Accepts "Name <a@b.c>", commas, semicolons, spaces and new lines. */
+  const angled = [...text.matchAll(/<([^<>]*)>/g)];
+  const rest = angled.length ? text.split(/[,;\n]+/).map(s => s.match(/<([^<>]*)>/)?.[1] ?? s).join(',') : text;
+  const all = [...new Map(rest.split(/[\s,;]+/).filter(Boolean).map(e => [e.toLowerCase(), e])).values()];
+  const good = [], bad = [];
+  for (const raw of all) {
+    const e = raw.toLowerCase();
+    const p = people.find(x => x.email.toLowerCase() === e), i = invites.find(x => x.email.toLowerCase() === e);
+    if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(e) || e.length > 254) bad.push(`“${raw}” isn’t a full email address. It should look like name@example.com.`);
+    else if (p) bad.push(`${raw} is already on the team as ${p.name}.`);
+    else if (i) bad.push(`${raw} already has an invite. You can resend it from the list below.`);
+    else good.push(raw);
+  }
+  return {good, bad, all};
+}
+function showErrors(list) {
+  $('errs').hidden = !list.length;
+  $('errs').innerHTML = list.map(t => `<li>${icon('warn')}<span>${esc(t)}</span></li>`).join('');
+  list.length ? $('to').setAttribute('aria-invalid', 'true') : $('to').removeAttribute('aria-invalid');
+}
+const grow = () => { const t = $('to'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+$('to').addEventListener('input', () => {
+  grow(); renderSeats();
+  if (!$('errs').hidden) showErrors([]);
+});
+$('to').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } });
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (sending) return;
+  const {good, bad, all} = parse($('to').value), open = openSeats();
+  const errs = [...bad];
+  if (!all.length) errs.push('Enter at least one email address.');
+  if (good.length > open) errs.push(open
+    ? `You have ${plural(open, 'open seat')} but entered ${good.length} new addresses. Take out ${good.length - open}, or free up some seats.`
+    : 'There are no open seats. Remove someone or cancel an invite first.');
+  showErrors(errs);
+  if (errs.length) { say(errs.join(' ')); $('to').focus(); return; }
+  sending = true;
+  const role = invRole;
+  $('send').textContent = 'Sending…'; $('send').setAttribute('aria-disabled', 'true'); $('to').readOnly = true;
+  setTimeout(() => {
+    sending = false;
+    $('send').removeAttribute('aria-disabled'); $('to').readOnly = false;
+    const made = good.map(email => ({id:'i-' + ++uid, email, role, ago:0}));
+    invites.unshift(...made);
+    fresh = new Set(made.map(i => i.id));
+    $('to').value = ''; grow(); filter = 'all'; $('q').value = '';
+    render();
+    toast(made.length === 1 ? `Invite sent to ${good[0]}` : `${made.length} invites sent`);
+  }, 600);
+});
+
+/* ---------- Role menu ---------- */
+const menu = $('menu');
+let trigger = null, pick = null, closed = {el:null, at:0};
+function openMenu(btn, current, options, onPick, name) {
+  if (closed.el === btn && performance.now() - closed.at < 250) { closed.el = null; return; }
+  trigger = btn; pick = onPick;
+  menu.setAttribute('aria-label', name);
+  menu.innerHTML = options.map(o => `<button role="menuitemradio" tabindex="-1" data-v="${o.v}" aria-checked="${o.v === current}"${o.off ? ' aria-disabled="true"' : ''}><b>${ROLES[o.v].label}</b>${o.v === current ? icon('check') : '<span></span>'}<small>${o.off || ROLES[o.v].text}</small></button>`).join('');
+  menu.showPopover();
+  place();
+  btn.setAttribute('aria-expanded', 'true');
+  menu.querySelector('[aria-checked=true]').focus({preventScroll:true});
+}
+function place() {
+  const r = trigger.getBoundingClientRect(), h = menu.offsetHeight, w = menu.offsetWidth;
+  const below = r.bottom + 6 + h <= innerHeight - 8;
+  menu.style.top = Math.max(8, below ? r.bottom + 6 : r.top - 6 - h >= 8 ? r.top - 6 - h : innerHeight - h - 8) + 'px';
+  menu.style.left = Math.max(12, Math.min(r.left, document.documentElement.clientWidth - w - 12)) + 'px';
+}
+menu.addEventListener('beforetoggle', e => {
+  if (e.newState !== 'closed' || !trigger) return;
+  closed = {el:trigger, at:performance.now()};
+  trigger.setAttribute('aria-expanded', 'false');
+});
+function closeMenu(refocus) { const t = trigger; if (menu.matches(':popover-open')) menu.hidePopover(); closed.el = null; if (refocus && t?.isConnected) t.focus({preventScroll:true}); }
+menu.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.getAttribute('aria-disabled')) return;
+  const same = b.getAttribute('aria-checked') === 'true';
+  closeMenu(true);
+  if (!same) pick(b.dataset.v);
+});
+menu.addEventListener('keydown', e => {
+  const items = [...menu.children], at = items.indexOf(document.activeElement);
+  const go = {ArrowDown:(at + 1) % items.length, ArrowUp:(at - 1 + items.length) % items.length, Home:0, End:items.length - 1}[e.key];
+  if (go !== undefined) { e.preventDefault(); items[go].focus(); }
+  else if (e.key === 'Tab') { e.preventDefault(); closeMenu(true); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+});
+/* The menu follows its button, and closes once the button leaves the screen. */
+const follow = () => {
+  if (!menu.matches(':popover-open')) return;
+  const r = trigger.getBoundingClientRect();
+  r.bottom < 0 || r.top > innerHeight ? closeMenu(true) : place();
+};
+addEventListener('scroll', follow, {passive:true});
+addEventListener('resize', follow);
+
+const INVITE_OPTIONS = [{v:'owner', off:'Make someone an owner after they’ve joined.'}, {v:'admin'}, {v:'member'}];
+$('invRole').addEventListener('click', e => openMenu(e.currentTarget, invRole, INVITE_OPTIONS, v => { invRole = v; render(); }, 'Role for new invites'));
+
+/* ---------- Dialog + toast ---------- */
+function ask({title, text, yes, no = 'Cancel', danger}, then) {
+  $('dlgT').textContent = title; $('dlgP').textContent = text;
+  $('yes').textContent = yes; $('no').textContent = no;
+  $('yes').className = 'btn ' + (danger ? 'danger' : 'primary');
+  const d = $('dlg');
+  d.onclose = () => { if (d.returnValue === 'yes') then(); };
+  d.returnValue = ''; d.showModal(); $('no').focus();
+}
+$('yes').onclick = () => $('dlg').close('yes');
+$('no').onclick = () => $('dlg').close('');
+$('dlg').addEventListener('mousedown', e => { if (e.target === $('dlg')) { const r = $('dlg').getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $('dlg').close(''); } });
+
+const say = t => { $('live').textContent = ''; setTimeout(() => $('live').textContent = t, 60); };
+let clearToast = () => {};
+function toast(text, undo) {
+  clearToast();
+  const el = document.createElement('div'); el.className = 'toast';
+  el.innerHTML = `<p>${esc(text)}</p>${undo ? '<button class="u">Undo</button>' : ''}<button class="x" aria-label="Dismiss message">${icon('x')}</button>`;
+  $('toasts').append(el); say(text + (undo ? '. Undo is available.' : ''));
+  let t, hover = false;
+  const bye = () => { clearTimeout(t); el.remove(); };
+  const arm = () => { clearTimeout(t); if (!hover && !el.contains(document.activeElement)) t = setTimeout(bye, undo ? 10000 : 6000); };
+  clearToast = bye;
+  el.onmouseenter = () => { hover = true; clearTimeout(t); };
+  el.onmouseleave = () => { hover = false; arm(); };
+  el.addEventListener('focusin', () => clearTimeout(t));
+  el.addEventListener('focusout', () => setTimeout(arm));
+  el.querySelector('.x').onclick = () => { bye(); $('main').focus({preventScroll:true}); };
+  if (undo) el.querySelector('.u').onclick = () => { bye(); undo(); say('Undone.'); };
+  arm();
+}
+
+/* ---------- Row actions ---------- */
+function setRole(x, role) {
+  const was = x.role, mine = x.id === meId, who = mine ? 'You' : x.name || x.email;
+  const label = ROLES[role].label, a = r => (r === 'member' ? 'a ' : 'an ') + r;
+  const apply = () => {
+    x.role = role; fresh = new Set();
+    render('r-' + x.id);
+    if (mine) toast(`You’re now ${a(role)}`);
+    else toast(x.name ? `${who} is now ${a(role)}` : `${who} will join as ${a(role)}`, () => {
+      if (x.name ? people.includes(x) : invites.includes(x)) { x.role = was; render('r-' + x.id); }
+    });
+  };
+  if (mine) ask({title:`Give up your ${was} role?`, text:`You’ll become ${a(role)}. ${role === 'member' ? 'You won’t be able to invite, remove or change anyone.' : 'You won’t be able to manage owners or billing.'} Only ${was === 'owner' ? 'an owner' : 'an owner or admin'} can change it back.`, yes:`Become ${a(role)}`, no:`Stay ${a(was)}`, danger:true}, apply);
+  else if (role === 'owner') ask({title:`Make ${x.name} an owner?`, text:`They’ll have full control of ${TEAM}, including billing. They can also remove other owners, including you.`, yes:'Make owner'}, apply);
+  else apply();
+}
+/* After a row goes away, keep keyboard focus next to where it was. */
+function neighbour(id) {
+  const keys = [...document.querySelectorAll('#list [data-k^="x-"]')].map(b => b.dataset.k), i = keys.indexOf('x-' + id);
+  return keys[i + 1] || keys[i - 1];
+}
+function takeOut(getList, setList, x, message) {
+  const next = neighbour(x.id), at = getList().indexOf(x);
+  setList(getList().filter(y => y !== x)); fresh = new Set();
+  render(next);
+  if (!next) $('q').focus();
+  toast(message, () => {
+    if (openSeats() < 1) return toast(`No open seat for ${x.name || x.email}. Free one up first.`);
+    if (getList().some(y => y.email.toLowerCase() === x.email.toLowerCase())) return;
+    const l = [...getList()]; l.splice(at, 0, x); setList(l);
+    fresh = new Set([x.id]); render('x-' + x.id);
+  });
+}
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.s) { sort = {by:d.s, dir:sort.by === d.s ? -sort.dir : 1}; fresh = new Set(); render(); }
+  else if (d.role) {
+    const p = people.find(x => x.id === d.role), x = p || invites.find(y => y.id === d.role);
+    const opts = !p ? INVITE_OPTIONS : ORDER.map(v => ({v, off: v === 'owner' && me().role !== 'owner' ? 'Only an owner can make someone an owner.' : ''}));
+    openMenu(b, x.role, opts, v => setRole(x, v), `Role for ${x.name || x.email}`);
+  }
+  else if (d.rm) {
+    const p = people.find(x => x.id === d.rm);
+    ask({title:`Remove ${p.name}?`, text:`${first(p)} will be signed out and lose access to ${TEAM} right away. Shows and sales they worked on stay as they are.`, yes:`Remove ${first(p)}`, danger:true},
+      () => takeOut(() => people, v => people = v, p, `${p.name} was removed`));
+  }
+  else if (d.cancel) { const i = invites.find(x => x.id === d.cancel); takeOut(() => invites, v => invites = v, i, `Invite to ${i.email} cancelled`); }
+  else if (d.again) { const i = invites.find(x => x.id === d.again); i.ago = 0; fresh = new Set([i.id]); render(); toast(`Invite resent to ${i.email}`); }
+});
+let sayT;
+$('q').addEventListener('input', () => { fresh = new Set(); const n = render(); clearTimeout(sayT); sayT = setTimeout(() => say(n ? `Showing ${plural(n, 'person', 'people')}` : 'No matches'), 500); });
+$('filters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { filter = b.dataset.f; fresh = new Set(); say(`Showing ${plural(render(), 'person', 'people')}`); } });
+$('clear').onclick = () => { filter = 'all'; $('q').value = ''; render(); $('q').focus(); };
+document.querySelector('.nav').addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return; e.preventDefault();
+  if (!a.hasAttribute('aria-current')) toast(`${a.textContent} isn’t part of this demo. Only Team is built.`);
+});
+
+$('can').innerHTML = `<thead><tr><th scope="col"><span class="sr">Permission</span></th>${ORDER.map(r => `<th scope="col">${ROLES[r].label}</th>`).join('')}</tr></thead><tbody>` +
+  POWERS.map(([t, who]) => `<tr><th scope="row">${t}</th>${ORDER.map(r => `<td>${who.includes(r) ? icon('check') + '<span class="sr">Yes</span>' : '<span class="sr">No</span>'}</td>`).join('')}</tr>`).join('') + '</tbody>';
+render(); grow();
+})();
+</script>
+</body>
+</html>

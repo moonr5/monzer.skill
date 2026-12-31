@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maintenance</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eef1ef; --surface:#fff; --sunken:#f5f7f6; --hover:#f3f6f5;
+  --text:#17211e; --muted:#51605b; --border:#dbe1de; --border-strong:#7d8b86;
+  --accent:#0c5c4d; --accent-hover:#094a3e; --accent-subtle:#e2f0ec; --on-accent:#fff;
+  --danger:#b3261e; --danger-subtle:#fdecea; --warning:#8a4b00; --warning-subtle:#fdf0dc;
+  --control:36px; --radius:7px;
+  --z-sticky:10; --z-toast:50;
+  --shadow:0 1px 2px rgb(16 32 27/.08),0 8px 24px rgb(16 32 27/.16);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .875rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--control);padding:6px 14px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface);font-weight:500;text-decoration:none;color:var(--text);cursor:pointer;text-align:center;touch-action:manipulation}
+.btn:hover{background:var(--hover)} .btn:active{background:var(--border)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover,.btn.primary:active{background:var(--accent-hover)}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent);padding-inline:8px}
+.btn.ghost:hover{background:var(--accent-subtle)}
+.btn.icon{width:var(--control);padding:0}
+input:not([type=radio]),select,textarea{width:100%;min-height:var(--control);padding:6px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface)}
+textarea{resize:vertical;display:block}
+select{text-overflow:ellipsis}
+[aria-invalid=true]{border-color:var(--danger)!important}
+.error{color:var(--danger);margin-top:4px}
+
+/* shell */
+.app{display:grid;grid-template-columns:minmax(380px,460px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--border)}
+h1{font-size:1.125rem;line-height:1.35;font-weight:600;margin-inline-end:12px}
+.filters{display:flex;gap:8px;flex:1;min-width:0}
+.searchbox{flex:0 1 300px;min-width:0}
+.filters select{flex:0 1 210px;min-width:0}
+.filters select.on{border-color:var(--accent);background:var(--accent-subtle);font-weight:500}
+#search-toggle{display:none}
+.list-pane{display:flex;flex-direction:column;min-height:0;background:var(--surface);border-inline-end:1px solid var(--border)}
+.views{display:flex;padding:0 12px;border-bottom:1px solid var(--border);background:var(--surface);z-index:var(--z-sticky)}
+.views a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;color:var(--muted);font-weight:500;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}
+.views a:hover{color:var(--text)}
+.views a[aria-current]{color:var(--accent);border-color:var(--accent)}
+.views a:focus-visible{outline-offset:-3px}
+#list{overflow-y:auto;flex:1;min-height:0;overscroll-behavior:contain;padding-bottom:24px}
+
+/* list */
+.group h2{display:flex;align-items:center;gap:6px;padding:16px 24px 6px;font-size:.875rem;font-weight:600}
+.group h2 .n{color:var(--muted);font-weight:400}
+.group h2 svg{width:16px;height:16px}
+.emergency{color:var(--danger)} .urgent{color:var(--warning)} .routine{color:var(--muted)}
+.row{position:relative;display:grid;grid-template-columns:18px minmax(0,1fr);gap:0 12px;padding:12px 24px;border-bottom:1px solid var(--border)}
+.row:hover{background:var(--hover)}
+.row.selected{background:var(--accent-subtle)}
+.row>svg{margin-top:1px;color:var(--muted)}
+.row .title{font-weight:600;color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+.row .title::after{content:"";position:absolute;inset:0}
+.row .title:focus-visible{outline:none}
+.row:has(.title:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+.row .place{color:var(--text)}
+.row .foot{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;margin-top:4px;flex-wrap:wrap}
+.row .why{color:var(--muted);flex:1 1 150px}
+.late{color:var(--danger);font-weight:500}
+.row .acts{display:flex;gap:8px;position:relative;z-index:1}
+.row .btn{min-height:32px;padding:4px 10px}
+.row .call{display:none}
+.empty{padding:48px 24px;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--text);font-size:1rem;margin-bottom:4px}
+.empty .btn{margin-top:16px}
+.more{padding:16px 24px;color:var(--muted)}
+
+/* detail */
+.detail{overflow-y:auto;min-width:0;container-type:inline-size;overscroll-behavior:contain;scrollbar-gutter:stable}
+.record{max-width:1040px;padding:24px 32px 48px}
+.back{display:none}
+.record header{margin-bottom:20px}
+.record header h2{font-size:1.375rem;line-height:1.3;font-weight:600;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere}
+.record .where{font-size:1rem;margin-top:4px}
+.status{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;color:var(--muted);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-weight:500;background:var(--border);color:var(--text)}
+.badge svg{width:14px;height:14px}
+.badge.emergency{background:var(--danger-subtle);color:var(--danger)}
+.badge.urgent{background:var(--warning-subtle);color:var(--warning)}
+.cols{display:grid;gap:24px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px}
+h3{font-size:.875rem;font-weight:600;margin-bottom:8px}
+@container (min-width:800px){
+  .cols{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;gap:24px 32px}
+  .report{grid-area:1/1} .work{grid-area:1/2/3/3;align-self:start} .updates{grid-area:2/1}
+}
+.said{font-size:1rem;line-height:1.55;overflow-wrap:anywhere;max-width:65ch}
+.facts{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 12px;margin-top:16px}
+.facts dt{color:var(--muted)} .facts dd{overflow-wrap:anywhere}
+.facts a{white-space:nowrap}
+.same{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.same p{margin-bottom:12px}
+.work fieldset+fieldset{margin-top:20px}
+legend{padding:0;font-weight:600;margin-bottom:8px}
+.hint{color:var(--muted);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.opt>span{display:block;min-height:var(--control);padding:7px 10px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface)}
+.opt:hover>span{background:var(--hover)}
+.opt input:checked+span{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-subtle)}
+.opt input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.opt b{font-weight:600;display:block} .opt small{font-size:.8125rem;color:var(--muted);display:block}
+.techs{display:grid;gap:6px}
+.techs .opt>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+.techs .load{text-align:end}
+.techs .off{color:var(--warning)}
+.bar{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.bar .primary{flex:1 1 auto}
+.warn{color:var(--warning);margin-top:12px}
+.quiet{display:flex;flex-direction:column;align-items:flex-start;margin:12px 0 0 -8px}
+.owner{font-size:1rem;font-weight:600}
+.sub{margin-top:20px;padding-top:20px;border-top:1px solid var(--border)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.log{border-inline-start:1px solid var(--border);margin:0 0 16px 4px}
+.log li{position:relative;padding:0 0 12px 16px;overflow-wrap:anywhere}
+.log li:last-child{padding-bottom:0}
+.log li::before{content:"";position:absolute;inset-inline-start:-4px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--border-strong)}
+.log time{color:var(--muted);display:block;font-size:.8125rem}
+.note{display:flex;gap:8px;max-width:560px}
+
+/* dialog */
+dialog{border:0;border-radius:14px;padding:0;width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 48px);color:inherit;box-shadow:var(--shadow)}
+dialog::backdrop{background:rgb(12 24 20/.5)}
+dialog form{display:flex;flex-direction:column;max-height:inherit}
+.dhead,.dfoot{padding:16px 24px;display:flex;align-items:center}
+.dhead{justify-content:space-between}
+.dhead h2{font-size:1.125rem;font-weight:600}
+.dfoot{justify-content:flex-end;gap:8px;border-top:1px solid var(--border)}
+.dbody{overflow-y:auto;padding:4px 24px 24px;display:grid;gap:16px;overscroll-behavior:contain}
+.dbody label.l,.dbody legend{display:block;font-weight:500;margin-bottom:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.who{color:var(--muted);margin-top:6px}
+
+/* toast */
+#toast{position:fixed;z-index:var(--z-toast);inset-block-end:24px;inset-inline-start:24px;max-width:min(520px,calc(100vw - 32px));display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 8px 8px 16px;border-radius:10px;background:#17211e;color:#fff;box-shadow:var(--shadow);border:1px solid transparent}
+#toast p{flex:1 1 180px;padding:6px 0}
+#toast .btn{background:none;border-color:transparent;color:#a5e3d3;padding-inline:10px}
+#toast .btn:hover{background:#2c3a35}
+#toast :focus-visible{outline-color:#a5e3d3}
+
+@media (pointer:coarse),(max-width:899px){
+  :root{--control:44px}
+  .row .btn{min-height:44px;padding-inline:14px}
+  input:not([type=radio]),select,textarea{font-size:1rem}
+  .opt>span{padding-block:10px}
+  .row .call{display:inline-flex}
+  .quiet{gap:0}
+}
+@media (max-width:899px){
+  .app{display:block;height:auto;min-height:100dvh;background:var(--surface)}
+  .topbar{flex-wrap:wrap;padding:8px 16px;gap:8px;border:0}
+  h1{flex:1;margin:0}
+  .filters{flex:1 0 100%;order:3;flex-wrap:wrap}
+  .filters select{flex:1 1 0;padding-inline:6px}
+  #f-tech{flex-grow:1.14}
+  #search-toggle{display:inline-flex}
+  .searchbox{display:none;flex:1 0 100%;order:4}
+  .search-on .searchbox{display:block}
+  .list-pane{display:block;border:0}
+  .views{position:sticky;top:0;padding:0 4px}
+  #list{overflow:visible;padding-bottom:96px}
+  .group h2,.row,.more{padding-inline:16px}
+  .row .foot{margin-top:6px}
+  .detail{display:none;overflow:visible}
+  .has-job .topbar,.has-job .list-pane{display:none}
+  .has-job.app{background:var(--bg)}
+  .has-job .detail{display:block}
+  .record{padding:0 16px calc(120px + env(safe-area-inset-bottom))}
+  .back{display:inline-flex;margin:4px 0 4px -8px}
+  .panel{padding:16px}
+  .bar.main{position:fixed;inset:auto 0 0;z-index:var(--z-sticky);margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--border)}
+  #toast{inset-inline:16px;inset-block-end:calc(16px + env(safe-area-inset-bottom));max-width:none}
+  .has-job~#toast{inset-block-end:calc(76px + env(safe-area-inset-bottom))}
+  dialog{width:100%;max-width:100%;max-height:94dvh;margin:auto 0 0;border-radius:14px 14px 0 0}
+  .dhead,.dfoot,.dbody{padding-inline:16px}
+  .dfoot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media (max-width:899px) and (max-height:480px){.bar.main{position:static;padding:0;border:0;margin-top:16px}}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3s6.5 6.6 6.5 11.2a6.5 6.5 0 0 1-13 0C5.500 9.600 12 3 12 3z"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 9-12h-6z"/></symbol>
+  <symbol id="i-lift" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m9 10 3-3 3 3M9 14l3 3 3-3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-heat" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></symbol>
+  <symbol id="i-other" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 0-5.200 5.200L3.500 17.500l3 3 5.800-5.800a4 4 0 0 0 5.200-5.200L15 12l-3-3z"/></symbol>
+  <symbol id="i-emergency" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17v.01"/></symbol>
+  <symbol id="i-urgent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-routine" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <div class="topbar" role="banner">
+    <h1>Maintenance</h1>
+    <div class="filters" role="search" aria-label="Find jobs">
+      <div class="searchbox"><input type="search" id="q" aria-label="Search jobs" placeholder="Flat, tenant, problem or job number" autocomplete="off" enterkeyhint="search"></div>
+      <select id="f-building" aria-label="Building"></select>
+      <select id="f-tech" aria-label="Technician"></select>
+      <button class="btn icon" id="search-toggle" type="button" aria-label="Search" aria-expanded="false" aria-controls="q"><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+    </div>
+    <button class="btn primary" id="new" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>New report</button>
+  </div>
+  <main class="list-pane" aria-label="Jobs">
+    <nav class="views" id="views" aria-label="Views"></nav>
+    <div id="list" tabindex="-1"></div>
+  </main>
+  <section class="detail" id="detail" aria-label="Job details"></section>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <form id="form" novalidate>
+    <div class="dhead"><h2 id="dlg-t">New report</h2><button type="button" class="btn ghost icon" data-close aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="dbody">
+      <div>
+        <div class="pair">
+          <div><label class="l" for="n-b">Building</label><select id="n-b" name="b" aria-describedby="e-b"></select><p class="error" id="e-b" hidden>Choose the building.</p></div>
+          <div><label class="l" for="n-p">Flat or area</label><select id="n-p" name="p" aria-describedby="e-p n-who"></select><p class="error" id="e-p" hidden>Choose where the problem is.</p></div>
+        </div>
+        <p class="who" id="n-who" aria-live="polite"></p>
+      </div>
+      <fieldset id="n-c" aria-describedby="e-c"><legend>Problem</legend><div class="chips" id="n-cats"></div><p class="error" id="e-c" hidden>Choose the kind of problem.</p></fieldset>
+      <div><label class="l" for="n-t">What is wrong?</label><textarea id="n-t" name="t" rows="3" maxlength="400" aria-describedby="e-t"></textarea><p class="error" id="e-t" hidden>Describe the problem in a few words.</p></div>
+      <div><label class="l" for="n-a">Access (optional)</label><input id="n-a" name="a" maxlength="120" autocomplete="off" placeholder="Home after 17:00"></div>
+    </div>
+    <div class="dfoot"><button type="button" class="btn" data-close>Cancel</button><button class="btn primary">Add report</button></div>
+  </form>
+</dialog>
+<div id="toast" hidden></div>
+<div class="sr" id="live" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+/* ---------- Reference data (invented) ---------- */
+const MIN = 6e4, HOUR = 36e5, DAY = 864e5;
+const BUILDINGS = {palm:'Palm Court', cedar:'Cedar House', harbour:'Harbour View', mill:'Mill Lane 12', orchard:'Orchard Place', station:'Station Road 8'};
+const AREAS = ['Lift','Lobby','Stairs','Car park','Roof'];
+const FLATS = [];
+for (let f = 1; f <= 8; f++) for (let n = 1; n <= 5; n++) FLATS.push(String(f * 100 + n)); // 40 per building, 240 in total
+const CATS = {water:'Leak or water', power:'Power', lift:'Lift', lock:'Lock or door', heat:'Heating or cooling', other:'Other'};
+const TECHS = {
+  omar:  {name:'Omar Haddad',  trade:'Plumbing and heating', does:['water','heat'], phone:'+44 7700 900301'},
+  daniel:{name:'Daniel Reyes', trade:'Electrical and lifts', does:['power','lift'], phone:'+44 7700 900302', off:true},
+  samuel:{name:'Samuel Osei',  trade:'Lifts and electrical', does:['lift','power'], phone:'+44 7700 900303'},
+  priya: {name:'Priya Nair',   trade:'Locks and doors',      does:['lock','other'], phone:'+44 7700 900304'},
+  lina:  {name:'Lina Berg',    trade:'General repairs',      does:['other','water','lock','heat'], phone:'+44 7700 900305'}
+};
+const LEVELS = {emergency:{name:'Emergency', hint:'4 hours'}, urgent:{name:'Urgent', hint:'24 hours'}, routine:{name:'Routine', hint:'5 days'}};
+const REASONS = ['Part on order','Tenant not home','Outside contractor booked','Other'];
+const first = t => TECHS[t].name.split(' ')[0];
+
+const FN = 'Aisha Tom Mei Karim Elena Jonas Fatima Paul Ingrid Ravi Chloe Hassan Nora Victor Leila Ben Sofia Marcus Yara Owen'.split(' ');
+const LN = 'Khan Whitfield Chen Mansour Petrova Lindqvist Zahra Okafor Moreau Iyer Bennett Farouk Walsh Almeida'.split(' ');
+function tenant(b, p) {
+  const i = FLATS.indexOf(p); if (i < 0) return null;
+  const n = Object.keys(BUILDINGS).indexOf(b) * 40 + i;
+  return {name: FN[n * 7 % 20] + ' ' + LN[n * 5 % 14], phone: '+44 7700 900' + String(n).padStart(3, '0')};
+}
+const place = j => FLATS.includes(j.p) ? 'Flat ' + j.p : j.p;
+const floor = j => FLATS.includes(j.p) ? 'floor ' + j.p[0] : '';
+
+/* ---------- Rules: one place each ---------- */
+// How urgent a report sounds. Only a starting point; the manager decides.
+function suggestLevel(j) {
+  const t = (j.t + ' ' + (j.d || '')).toLowerCase();
+  const has = r => r.test(t);
+  if (has(/trapped|stuck inside|someone inside/)) return ['emergency', 'someone may be trapped'];
+  if (has(/spark|burning|smoke|smell of gas|gas smell/)) return ['emergency', 'risk of fire']; 
+  if (has(/flood|pouring|burst|through the ceiling/)) return ['emergency', 'water is spreading'];
+  if (has(/locked out|can.?t get (in|out)|cannot get (in|out)/)) return ['emergency', 'the tenant cannot get in or out'];
+  if (has(/no power|no electric|power is out/)) return ['urgent', 'there is no power'];
+  if (has(/won.?t lock|will not lock|does not lock|doesn.?t lock/)) return ['urgent', 'the door cannot be locked'];
+  if (j.c === 'lift') return ['urgent', 'the lift affects the whole building'];
+  if (j.c === 'water' && has(/leak/)) return ['urgent', 'leaks get worse'];
+  if (has(/no heating|no hot water/)) return ['urgent', 'there is no heating or hot water'];
+  return ['routine', 'nothing in the report suggests danger or damage'];
+}
+function dueFrom(level, now = Date.now()) {
+  if (level === 'emergency') return now + 4 * HOUR;
+  if (level === 'urgent') return now + DAY;
+  const d = new Date(now); d.setDate(d.getDate() + 5); d.setHours(17, 0, 0, 0); return +d;
+}
+const active = j => j.s === 'new' || j.s === 'assigned' || j.s === 'waiting';
+const isLate = j => j.s === 'assigned' && j.due <= Date.now();
+const checkDue = j => j.s === 'waiting' && j.until <= Date.now();
+const levelOf = j => j.u || suggestLevel(j)[0];
+function viewOf(j) {
+  if (j.s === 'done') return 'done';
+  if (!active(j)) return null;
+  return j.s === 'new' || isLate(j) || checkDue(j) ? 'needs' : 'hand';
+}
+const load = t => jobs.filter(j => active(j) && j.tech === t);
+// Right trade, working today, fewest open jobs. A reopened job goes back to whoever did it.
+function suggestTech(j) {
+  const ids = Object.keys(TECHS), on = ids.filter(t => !TECHS[t].off);
+  if (j.tech && !TECHS[j.tech].off && j.s === 'new') return j.tech;
+  const fit = on.filter(t => TECHS[t].does.includes(j.c));
+  return (fit.length ? fit : on).sort((a, b) =>
+    (TECHS[a].does[0] === j.c ? 0 : 1) - (TECHS[b].does[0] === j.c ? 0 : 1) || load(a).length - load(b).length)[0];
+}
+const decision = j => ui.draft[j.id] || {u: levelOf(j), tech: j.s !== 'new' && !TECHS[j.tech].off ? j.tech : suggestTech(j)};
+// An earlier open report of the same kind in the same building may be the same fault.
+const sameAs = j => j.s !== 'new' || !['lift','water','power'].includes(j.c) ? null :
+  jobs.find(o => o.id !== j.id && active(o) && o.b === j.b && o.c === j.c && o.at < j.at && j.at - o.at < (j.c === 'lift' ? 3 : 1) * DAY) || null;
+const doneBefore = j => jobs.filter(o => o.id !== j.id && o.s === 'done' && !o.none && o.b === j.b && o.p === j.p && o.c === j.c && o.closed < j.at && j.at - o.closed < 90 * DAY)
+  .sort((a, b) => b.closed - a.closed);
+
+/* ---------- Dates ---------- */
+const dt = o => new Intl.DateTimeFormat('en-GB', o);
+const fTime = dt({hour:'2-digit', minute:'2-digit'}), fDayShort = dt({weekday:'short', day:'numeric', month:'short'}), fDayYear = dt({day:'numeric', month:'short', year:'numeric'}),
+  fDay = {format: t => new Date(t).getFullYear() === new Date().getFullYear() || Math.abs(t - Date.now()) < 60 * DAY ? fDayShort.format(t) : fDayYear.format(t)};
+const day0 = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return +d; };
+const dayDiff = t => Math.round((day0(t) - day0(Date.now())) / DAY);
+const plural = (n, w) => `${n}\u00a0${w}${n === 1 ? '' : 's'}`;
+function span(ms) {
+  const m = Math.max(0, Math.floor(ms / MIN));
+  return m < 1 ? 'under a minute' : m < 60 ? `${m}\u00a0min` : m < 48 * 60 ? plural(Math.floor(m / 60), 'hour') : plural(Math.floor(m / 1440), 'day');
+}
+const ago = t => Date.now() - t < MIN ? 'just now' : span(Date.now() - t) + ' ago';
+const dayName = t => ({'0':'today', '1':'tomorrow', '-1':'yesterday'})[dayDiff(t)] || fDay.format(t);
+const when = t => Math.abs(dayDiff(t)) <= 1 ? `${fTime.format(t)} ${dayName(t)}` : fDay.format(t);
+const stamp = t => `${fTime.format(t)}, ${dayName(t)}`;
+const isoDay = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+
+/* ---------- Jobs ---------- */
+function seed() {
+  const now = Date.now(), H = h => now - h * HOUR, out = []; let id = 1019;
+  const add = (b, p, c, h, t, d, a, x = {}) => {
+    const j = {id: id++, b, p, c, at: H(h), t, d, a, s: 'new', others: [], log: [], ...x};
+    j.by ||= tenant(b, p) || {name: 'Reported from the lobby phone', phone: ''};
+    j.log.unshift([j.at, 'Reported']);
+    out.push(j);
+  };
+  const flat = (b, p) => tenant(b, p);
+  const did = (tech, u, h0, h1, note) => ({s:'done', tech, u, closed:H(h1), log:[[H(h0), `Given to ${TECHS[tech].name} as ${u}`], ...(note ? [[H(h1), note]] : []), [H(h1), 'Marked done']]});
+  const gave = (tech, u, h0, inH, notes = []) => ({s:'assigned', tech, u, due: now + inH * HOUR, log:[[H(h0), `Given to ${TECHS[tech].name} as ${u}`], ...notes.map(([h, n]) => [H(h), n])]});
+  const hold = (tech, u, h0, why, until) => ({s:'waiting', tech, u, due: H(h0) + DAY, why, until, log:[[H(h0), `Given to ${TECHS[tech].name} as ${u}`], [H(h0 - 5), `Set aside: ${why.toLowerCase()}`]]});
+  const morning = n => { const d = new Date(now); d.setDate(d.getDate() + n); d.setHours(9, 0, 0, 0); return +d; };
+
+  add('palm','304','water',530,'Leak under the kitchen sink','Slow drip from the pipe under the sink.','', did('omar','urgent',528,506,'Replaced the trap and seal.'));
+  add('orchard','702','lock',210,'Letterbox flap has come off','','', did('priya','routine',200,122));
+  add('station','105','power',150,'Hall light keeps flickering','Changed the bulb, still flickers.','', did('daniel','routine',148,98,'Replaced the switch.'));
+  add('harbour','Lobby','lock',100,'Entrance door does not close by itself','','', did('priya','urgent',99,76,'Adjusted the closer.'));
+  add('cedar','201','heat',74,'No hot water','Cold since this morning.','', did('omar','urgent',73,55));
+  add('mill','Stairs','power',54,'Light out on the second floor stairs','','', did('samuel','urgent',53,31));
+  add('palm','601','other',50,'Neighbour is playing loud music','','', {s:'done', none:true, closed:H(47), log:[[H(47), 'Closed, no work needed']]});
+
+  add('orchard','503','heat',150,'Bedroom radiator stays cold','The others in the flat are warm.','Any weekday before 15:00', gave('omar','routine',146,49));
+  add('cedar','Roof','other',120,'Loose gutter bracket above the entrance','Seen from the car park.','Roof key in the office', {...gave('lina','routine',118,3), by:{name:'You, during a visit', phone:''}});
+  add('station','404','power',70,'No power in the kitchen sockets','Fridge is running from an extension lead in the hall.','Home all day', gave('daniel','urgent',68,-44));
+  add('mill','203','water',58,'Shower leaks onto the bathroom floor','Water comes out under the shower tray when it is used.','Home after 17:00', gave('omar','urgent',33,-9,[[10,'Omar needs a second visit to reseal the tray.']]));
+  add('harbour','801','lock',72,'Balcony door does not lock','Top floor. The handle turns but nothing catches.','Key at the office', hold('priya','urgent',70,'Part on order', Math.min(now - 20 * MIN, morning(0) > now ? now - 20 * MIN : morning(0))));
+  add('palm','Car park','other',90,'Pothole at the bottom of the ramp','','', {...hold('lina','routine',88,'Outside contractor booked', morning(3)), by:{name:'You, during a visit', phone:''}});
+  add('cedar','605','lock',46,'Bedroom window handle is broken','Window stays shut but cannot be opened.','Home at weekends', hold('priya','routine',44,'Tenant not home', morning(2)));
+  add('station','302','heat',28,'No heating in the living room','','Home all day', gave('lina','urgent',22,2));
+  add('orchard','Lobby','power',26,'Entry phone buzzes but does not open the door','','', {...gave('samuel','urgent',20,4), by:flat('orchard','101')});
+  add('mill','402','other',24,'Kitchen cupboard door has come off','','Any time, tenant has agreed to use of the office key', gave('lina','routine',21,96));
+  add('harbour','Lift','lift',7,'Lift stops between floors 3 and 4','It started again by itself after a minute, twice this morning.','', {...gave('samuel','urgent',5,19,[[2,'Samuel has switched the lift off and is on site.']]), by:flat('harbour','503')});
+
+  add('orchard','205','other',29,'Extractor fan in the bathroom is very noisy','Works, but rattles the whole time.','Home after 18:00');
+  add('cedar','104','lock',18,'Front door won’t lock','The key turns all the way round. I am staying in until someone comes.','Home now');
+  add('harbour','702','lift',1.6,'Lift is not working','My mother uses a wheelchair and has a hospital appointment at 16:00.','');
+  add('station','203','power',1.1,'No power in the whole flat','The neighbours have power. Main switch will not stay up.','Home until 15:00');
+  add('palm','304','water',.42,'Water coming through the ceiling in the kitchen','It is dripping close to the light fitting. I have put buckets down and switched the light off.','Home now');
+  return out;
+}
+const KEY = 'maintenance-v1';
+let jobs, ui = {draft:{}, note:{}, panel:{}, form:null};
+try { const s = JSON.parse(sessionStorage.getItem(KEY)); if (s && Array.isArray(s.jobs)) { jobs = s.jobs; ui = s.ui; } } catch (e) { /* storage blocked: start fresh, keep in memory */ }
+jobs ||= seed();
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({jobs, ui})); } catch (e) { /* memory only */ } };
+const find = id => jobs.find(j => j.id === +id);
+
+/* ---------- View state, kept in the address ---------- */
+const VIEWS = {needs:'Needs you', hand:'In hand', done:'Done'};
+let st = {view:'needs', b:'', t:'', q:'', job:null};
+let toastState = null, backTo = 0, pushed = false;
+const $ = s => document.querySelector(s);
+const wide = matchMedia('(min-width:900px)');
+const touch = matchMedia('(pointer:coarse)');
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1)), g = k => p.get(k) || '';
+  st = {view: VIEWS[g('view')] ? g('view') : 'needs', b: BUILDINGS[g('b')] ? g('b') : '', t: TECHS[g('t')] ? g('t') : '', q: g('q'), job: +g('job') || null};
+}
+function hashOf(over = {}) {
+  const s = {...st, ...over}, p = new URLSearchParams();
+  p.set('view', s.view); for (const k of ['b','t','q','job']) if (s[k]) p.set(k, s[k]);
+  return '#' + p;
+}
+function go(over, push) {
+  const h = hashOf(over); Object.assign(st, over);
+  history[push && h !== location.hash ? 'pushState' : 'replaceState'](null, '', h);
+  render();
+}
+
+/* ---------- Rendering ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const icon = n => `<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const tel = (p, label) => `<a href="tel:${p.replace(/ /g, '')}">${label || esc(p)}</a>`;
+const ref = j => 'MR-' + j.id;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function matches(j) {
+  if (st.b && j.b !== st.b || st.t && j.tech !== st.t) return false;
+  if (!st.q.trim()) return true;
+  const hay = norm([ref(j), j.t, j.d, BUILDINGS[j.b], place(j), CATS[j.c], j.by.name, j.by.phone.replace(/\D/g, ''), j.tech ? TECHS[j.tech].name : '', ...j.others.map(o => `${o.name} ${o.place} ${o.text}`)].join(' '));
+  return norm(st.q).trim().split(/\s+/).every(w => hay.includes(w));
+}
+function groups(view) {
+  const list = jobs.filter(j => viewOf(j) === view && matches(j)), by = (f) => (a, b) => f(a) - f(b) || a.id - b.id;
+  if (view === 'needs') return Object.keys(LEVELS).map(u => ({
+    name: LEVELS[u].name, cls: u,
+    list: list.filter(j => levelOf(j) === u).sort(by(j => j.s === 'new' ? j.at : j.s === 'waiting' ? j.until : j.due))}));
+  if (view === 'done') return [{name: '', list: list.sort(by(j => -j.closed))}];
+  const a = list.filter(j => j.s === 'assigned').sort(by(j => j.due)), d = j => dayDiff(j.due);
+  return [{name:'Due today', list:a.filter(j => d(j) <= 0)}, {name:'Due tomorrow', list:a.filter(j => d(j) === 1)}, {name:'Due later', list:a.filter(j => d(j) > 1)},
+          {name:'Set aside', list:list.filter(j => j.s === 'waiting').sort(by(j => j.until))}];
+}
+const order = view => groups(view).flatMap(g => g.list);
+
+function why(j) {
+  const o = j.tech && TECHS[j.tech], off = o?.off ? `, who is off today` : '';
+  if (j.s === 'new') {
+    const dup = sameAs(j);
+    return `${j.reopened ? 'Reopened' : 'New'}, reported ${ago(j.at)}${dup ? `. May be the same as ${ref(dup)}` : ''}`;
+  }
+  if (isLate(j)) return `<span class="late">${span(Date.now() - j.due)} late</span>, with ${esc(first(j.tech))}${off}`;
+  if (checkDue(j)) return `<span class="late">Check back now</span>, ${esc(j.why.toLowerCase())}, with ${esc(first(j.tech))}`;
+  if (j.s === 'waiting') return `Check back ${dayName(j.until)}. ${esc(j.why)}, with ${esc(first(j.tech))}`;
+  if (j.s === 'done') return j.none ? `No work needed, closed ${dayName(j.closed)}` : `Done ${dayName(j.closed)} by ${esc(first(j.tech))}`;
+  return `${esc(first(j.tech))}${off}, by ${when(j.due)}`;
+}
+const progress = j => isLate(j) ? `<span class="late">${span(Date.now() - j.due)} late</span>, was due ${when(j.due)}`
+  : checkDue(j) ? `<span class="late">Check back now</span>. ${esc(j.why)}` : j.s === 'waiting' ? `Check back ${dayName(j.until)}. ${esc(j.why)}` : `Finish by ${when(j.due)}`;
+function rowActs(j) {
+  if (j.s === 'done') return '';
+  const dec = decision(j);
+  if (sameAs(j)) return `<button class="btn" data-act="open" data-id="${j.id}" id="r-${j.id}-o">Compare</button>`;
+  if (j.s === 'new' || isLate(j) && TECHS[j.tech].off)
+    return `<button class="btn" data-act="give" data-id="${j.id}" id="r-${j.id}-g">Give to ${esc(first(dec.tech))}<span class="sr">: ${esc(j.t)}, ${LEVELS[dec.u].name.toLowerCase()}</span></button>`;
+  const call = viewOf(j) === 'needs' ? `<a class="btn call" href="tel:${TECHS[j.tech].phone.replace(/ /g, '')}" id="r-${j.id}-c">Call ${esc(first(j.tech))}</a>` : '';
+  return `${call}<button class="btn" data-act="done" data-id="${j.id}" id="r-${j.id}-d">Mark done<span class="sr">: ${esc(j.t)}</span></button>`;
+}
+function row(j, sel) {
+  const urgent = st.view === 'hand' && j.u !== 'routine' ? ` · <span class="${j.u}">${LEVELS[j.u].name}</span>` : '';
+  return `<li class="row${j.id === sel ? ' selected' : ''}">${icon(j.c)}<div>
+    <a class="title" id="r-${j.id}" data-job="${j.id}" href="${esc(hashOf({job: j.id}))}"${j.id === sel ? ' aria-current="true"' : ''}>${esc(j.t)}</a>
+    <p class="place">${BUILDINGS[j.b]} · ${place(j)}${urgent}</p>
+    <div class="foot"><p class="why">${why(j)}</p><div class="acts">${rowActs(j)}</div></div></div></li>`;
+}
+function emptyList(counts) {
+  if (st.q || st.b || st.t) {
+    const else_ = Object.keys(VIEWS).filter(v => v !== st.view && counts[v]);
+    const f = [st.q && `“${esc(st.q)}”`, st.b && BUILDINGS[st.b], st.t && TECHS[st.t].name].filter(Boolean).join(', ');
+    return `<div class="empty"><strong>Nothing in “${VIEWS[st.view]}” for ${f}</strong>
+      ${else_.map(v => `<a class="btn" data-view="${v}" href="${esc(hashOf({view: v, job: null}))}">${VIEWS[v]}: ${counts[v]}</a>`).join(' ')}
+      <button class="btn" data-act="clear">Clear filters</button></div>`;
+  }
+  if (st.view === 'needs') {
+    const n = order('hand').find(j => j.s === 'assigned');
+    return `<div class="empty"><strong>Nothing needs you now</strong>${n ? `Next deadline: ${esc(n.t)}, ${when(n.due)}.` : 'There are no open jobs.'}</div>`;
+  }
+  return `<div class="empty"><strong>${st.view === 'hand' ? 'No jobs in hand' : 'No finished jobs yet'}</strong>${st.view === 'hand' ? 'Jobs you give to a technician appear here until they are late or done.' : 'Jobs appear here when you mark them done.'}</div>`;
+}
+const shownId = () => st.job || (wide.matches ? order(st.view)[0]?.id : null) || null;
+
+function renderList() {
+  const act = document.activeElement, keep = $('#list').contains(act) || $('#views').contains(act) ? act.id : '';
+  const counts = {}; for (const v in VIEWS) counts[v] = jobs.filter(j => viewOf(j) === v && matches(j)).length;
+  $('#views').innerHTML = Object.keys(VIEWS).map(v => `<a id="v-${v}" data-view="${v}" href="${esc(hashOf({view: v, job: null}))}"${v === st.view ? ' aria-current="page"' : ''}>${VIEWS[v]} <span>${counts[v]}</span></a>`).join('');
+  const sel = shownId();
+  $('#list').innerHTML = counts[st.view] ? groups(st.view).filter(g => g.list.length).map(g =>
+    `<section class="group">${g.name ? `<h2 class="${g.cls || ''}">${g.cls ? icon(g.cls) : ''}${g.name} <span class="n">${g.list.length}</span></h2>` : '<h2 class="sr">Done</h2>'}<ul>${g.list.map(j => row(j, sel)).join('')}</ul></section>`).join('')
+    + (st.b || st.t || st.q ? `<p class="more"><button class="btn ghost" data-act="clear">Clear filters</button></p>` : '') : emptyList(counts);
+  if (keep) document.getElementById(keep)?.focus({preventScroll: true});
+  document.title = `${VIEWS[st.view]} (${counts[st.view]}) · Maintenance`;
+  return counts;
+}
+
+function decisionForm(j) {
+  const d = decision(j), [lv, because] = suggestLevel(j), sug = suggestTech(j);
+  return `<fieldset><legend>How urgent is it?</legend>${j.s === 'new' && !j.u ? `<p class="hint">Suggested: ${LEVELS[lv].name.toLowerCase()}, because ${because}.</p>` : ''}
+    <div class="seg">${Object.entries(LEVELS).map(([k, l]) => `<label class="opt"><input type="radio" name="u" value="${k}"${k === d.u ? ' checked' : ''}><span><b>${l.name}</b><small>${l.hint}</small></span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>Who takes it?</legend><div class="techs">${Object.entries(TECHS).sort((a, b) => (b[0] === sug) - (a[0] === sug) || b[1].does.includes(j.c) - a[1].does.includes(j.c)).map(([k, t]) => {
+      const l = load(k).filter(x => x.id !== j.id), e = l.filter(isLate).length;
+      return `<label class="opt"><input type="radio" name="tech" value="${k}"${k === d.tech ? ' checked' : ''}><span><b>${t.name}</b><small class="load">${l.length ? l.length + ' open' : 'Free'}${e ? `, ${e} late` : ''}</small><small>${t.trade}</small>${t.off ? '<small class="load off">Off today</small>' : k === sug ? '<small class="load">Suggested</small>' : ''}</span></label>`;
+    }).join('')}</div></fieldset>
+  <p class="warn" id="off-warn" role="status"></p>`;
+}
+function giveLabel(j) { const d = decision(j); return `Give to ${esc(first(d.tech))}, finish by ${when(dueFrom(d.u))}`; }
+function offWarn(j) { const d = decision(j); return TECHS[d.tech].off && d.u === 'emergency' ? `${first(d.tech)} is off today and this is due within 4 hours.` : ''; }
+function holdForm(j) {
+  const w = ui.hold ||= {id: 0}; if (w.id !== j.id) ui.hold = {id: j.id, why: REASONS[0], date: isoDay(1)};
+  const h = ui.hold;
+  return `<form class="sub" id="hold" novalidate><fieldset><legend>What is it waiting for?</legend><div class="chips">${REASONS.map(r => `<label class="opt"><input type="radio" name="why" value="${r}"${r === h.why ? ' checked' : ''}><span>${r}</span></label>`).join('')}</div></fieldset>
+    <fieldset><legend><label for="hold-date">Check back on</label></legend><input type="date" id="hold-date" min="${isoDay(1)}" value="${esc(h.date)}" aria-describedby="hold-e"><p class="error" id="hold-e" hidden>Choose a date from tomorrow on.</p></fieldset>
+    <div class="bar"><button class="btn" type="button" data-act="panel" data-id="${j.id}" data-p="">Cancel</button><button class="btn primary">Set aside</button></div></form>`;
+}
+function workPanel(j) {
+  const p = ui.panel[j.id] || '', id = `data-id="${j.id}"`;
+  if (j.s === 'new' || p === 'change') {
+    const dup = sameAs(j);
+    return `${dup ? `<div class="same"><h3>Is this the same problem?</h3><p>${ref(dup)}: ${esc(dup.t)}, ${place(dup)}. ${dup.tech ? `With ${esc(first(dup.tech))}, by ${when(dup.due)}.` : 'Not given to anyone yet.'}</p><button class="btn" data-act="join" ${id}>Yes, add to ${ref(dup)}</button></div>` : ''}
+      ${decisionForm(j)}
+      <div class="bar main">${p === 'change' && j.s !== 'new' ? `<button class="btn" data-act="panel" ${id} data-p="">Cancel</button>` : ''}<button class="btn primary" id="give" data-act="give" ${id}>${giveLabel(j)}</button></div>
+      ${j.s === 'new' ? `<div class="quiet"><button class="btn ghost" data-act="none" ${id}>Close, no work needed</button></div>` : ''}`;
+  }
+  if (j.s === 'done') return `<p class="owner">${j.none ? 'No work needed' : 'Done by ' + esc(TECHS[j.tech].name)}</p><p>${stamp(j.closed)}</p>
+      <div class="bar"><button class="btn" data-act="reopen" ${id}>Not fixed, reopen</button></div>`;
+  const t = TECHS[j.tech];
+  return `<p class="owner">${esc(t.name)}</p><p>${t.off ? 'Off today. ' : ''}${tel(t.phone)}</p>
+    <p style="margin-top:8px">${progress(j)}</p>
+    ${p === 'hold' ? holdForm(j) : `<div class="bar main"><button class="btn primary" data-act="done" ${id}>Mark done</button>${touch.matches ? `<a class="btn" href="tel:${t.phone.replace(/ /g, '')}">${icon('phone')}Call ${esc(first(j.tech))}</a>` : ''}</div>
+    <div class="quiet">${sendBtn(j, 'btn ghost')}
+      <button class="btn ghost" data-act="panel" ${id} data-p="change">Change technician or urgency</button>
+      <button class="btn ghost" data-act="panel" ${id} data-p="hold">${j.s === 'waiting' ? 'Change check-back date' : 'Set aside until a date'}</button></div>`}`;
+}
+function message(j) {
+  return [`${ref(j)}, ${LEVELS[j.u].name.toLowerCase()}, finish by ${when(j.due)}`, j.t + (j.d ? '. ' + j.d : ''), `${BUILDINGS[j.b]}, ${place(j)}`, `${j.by.name} ${j.by.phone}`.trim(), j.a && 'Access: ' + j.a].filter(Boolean).join('\n');
+}
+const sendBtn = (j, cls) => touch.matches
+  ? `<a class="${cls}" href="sms:${TECHS[j.tech].phone.replace(/ /g, '')}?&amp;body=${encodeURIComponent(message(j))}">Text job to ${esc(first(j.tech))}</a>`
+  : `<button class="${cls}" type="button" data-act="copy" data-id="${j.id}">Copy job for ${esc(first(j.tech))}</button>`;
+
+let drawn = null;
+function renderDetail() {
+  const id = shownId(), j = id && find(id), el = $('#detail');
+  $('#app').classList.toggle('has-job', !!st.job);
+  const back = `<a class="btn ghost back" id="back" data-act="back" href="${esc(hashOf({job: null}))}">${icon('back')}${VIEWS[st.view]}</a>`;
+  if (!j) { drawn = null; el.innerHTML = id ? `<div class="record">${back}<div class="empty"><strong>There is no job MR-${id}</strong>Check the number, or search for the flat.</div></div>` : ''; return; }
+  if (j.s === 'joined') { st.job = j.into; history.replaceState(null, '', hashOf()); return render(); }
+  const u = j.u, past = doneBefore(j), n = tenant(j.b, j.p);
+  const who = [j.by, ...j.others];
+  el.innerHTML = `<article class="record">${back}
+    <header><h2 id="job-title" tabindex="-1">${esc(j.t)}</h2>
+      <p class="where">${BUILDINGS[j.b]}, ${place(j)}${floor(j) ? ', ' + floor(j) : ''}</p>
+      <p class="status">${u ? `<span class="badge ${u}">${icon(u)}${LEVELS[u].name}</span>` : `<span class="badge">${j.reopened ? 'Reopened' : 'New'}</span>`}<span>Reported ${ago(j.at)}</span><span>${ref(j)}</span></p></header>
+    <div class="cols">
+      <section class="report" aria-label="Report">${j.d ? `<p class="said">${esc(j.d)}</p>` : ''}
+        <dl class="facts"><dt>${who.length > 1 ? 'Reported by' : n ? 'Tenant' : 'Reported by'}</dt><dd>${who.map(w => `<div>${esc(w.name)}${w.place ? `, ${esc(w.place)}` : ''} ${w.phone ? tel(w.phone) : ''}${w.text ? `<br><span style="color:var(--muted)">${esc(w.text)}</span>` : ''}</div>`).join('')}</dd>
+        ${j.a ? `<dt>Access</dt><dd>${esc(j.a)}</dd>` : ''}
+        ${past.length ? `<dt>Before</dt><dd>${past.slice(0, 2).map(o => `<div><a data-job="${o.id}" href="${esc(hashOf({job: o.id}))}" style="white-space:normal">${esc(o.t)}</a>, fixed ${span(Date.now() - o.closed)} ago by ${esc(first(o.tech))}</div>`).join('')}</dd>` : ''}</dl></section>
+      <section class="work panel" aria-label="${j.s === 'new' ? 'Decide' : 'Progress'}">${workPanel(j)}</section>
+      <section class="updates"><h3>Updates</h3><ol class="log">${j.log.map(([t, x]) => `<li>${esc(x)}<time datetime="${new Date(t).toISOString()}">${stamp(t)}</time></li>`).join('')}</ol>
+        <form class="note" id="note"><input name="n" aria-label="Note for ${ref(j)}" placeholder="What did you hear?" maxlength="300" autocomplete="off" enterkeyhint="done" value="${esc(ui.note[j.id])}"><button class="btn" style="flex:none">Add note</button></form></section>
+    </div></article>`;
+  const w = $('#off-warn'); if (w) w.textContent = offWarn(j);
+  if (drawn !== id) { el.scrollTop = 0; if (!wide.matches) scrollTo(0, 0); }
+  drawn = id;
+}
+function render() {
+  if (st.q && !wide.matches) $('#app').classList.add('search-on'), $('#search-toggle').setAttribute('aria-expanded', 'true');
+  if (document.activeElement !== $('#q')) $('#q').value = st.q;
+  $('#f-building').value = st.b; $('#f-building').classList.toggle('on', !!st.b);
+  fillTechs();
+  renderList(); renderDetail();
+}
+function fillTechs() {
+  $('#f-tech').innerHTML = '<option value="">All technicians</option>' + Object.entries(TECHS).map(([k, t]) => `<option value="${k}">${t.name} (${load(k).length} open)</option>`).join('');
+  $('#f-tech').value = st.t; $('#f-tech').classList.toggle('on', !!st.t);
+}
+
+/* ---------- Changes ---------- */
+let timer, changedAt = 0;
+function toast(html, snap, from) {
+  clearTimeout(timer); toastState = snap ? {snap, from} : null;
+  const el = $('#toast');
+  el.innerHTML = `<p>${html.text}</p>${html.extra || ''}${snap ? '<button class="btn" data-act="undo">Undo</button>' : ''}`;
+  el.hidden = false; $('#live').textContent = ''; setTimeout(() => $('#live').textContent = el.querySelector('p').textContent, 50);
+  arm();
+}
+function arm() { clearTimeout(timer); timer = setTimeout(() => { const el = $('#toast'); if (el.matches(':hover') || el.contains(document.activeElement)) return arm(); hideToast(); }, 8000); }
+function hideToast() { $('#toast').hidden = true; toastState = null; clearTimeout(timer); }
+
+// Every change to a job goes through here: snapshot, change, log, move on to the next job.
+function change(j, fn, text, opts = {}) {
+  const snap = JSON.stringify({jobs, ui}), from = {...st, scroll: scrollY}, list = order(st.view), i = list.findIndex(x => x.id === j.id);
+  const inDetail = shownId() === j.id && (wide.matches || !!st.job), wasOpen = !!st.job && !wide.matches;
+  const fromList = $('#list').contains(document.activeElement);
+  fn(); changedAt = Date.now(); delete ui.draft[j.id]; delete ui.panel[j.id]; ui.hold = null; save();
+  const left = order(st.view), stays = left.some(x => x.id === j.id);
+  const next = stays ? j : list.slice(i + 1).concat(list.slice(0, Math.max(i, 0))).find(x => left.some(y => y.id === x.id));
+  if (opts.goto) go(opts.goto, false);
+  else if (wasOpen) go({job: null}, false);
+  else go({job: wide.matches ? (inDetail ? (next?.id || null) : (st.job || shownId())) : null}, false);
+  toast({text, extra: opts.extra}, snap, from);
+  if (wasOpen && !opts.goto) scrollTo(0, backTo);
+  if (fromList) (next && document.getElementById('r-' + next.id) || $('#list')).focus({preventScroll: !wide.matches ? false : true});
+  else if (wide.matches || opts.goto) $('#job-title')?.focus({preventScroll: true});
+  else (next && document.getElementById('r-' + next.id) || $('#list')).focus({preventScroll: true});
+}
+const log = (j, x) => j.log.push([Date.now(), x]);
+const ACT = {
+  open: j => openJob(j.id),
+  give(j) {
+    if (j.s === 'done' || j.s === 'joined') return;
+    const d = decision(j), t = TECHS[d.tech], due = dueFrom(d.u);
+    const next = {...j, u: d.u, tech: d.tech, due};
+    change(j, () => { Object.assign(j, {s:'assigned', u:d.u, tech:d.tech, due}); delete j.why; delete j.until; log(j, `Given to ${t.name} as ${d.u}`); },
+      `${esc(first(d.tech))} has “${esc(j.t)}”, finish by ${when(due)}.`, {extra: sendBtn(next, 'btn')});
+  },
+  done(j) { if (j.s !== 'assigned' && j.s !== 'waiting') return; change(j, () => { j.s = 'done'; j.closed = Date.now(); delete j.none; log(j, 'Marked done'); }, `“${esc(j.t)}” is done.`); },
+  none(j) { if (j.s !== 'new') return; change(j, () => { j.s = 'done'; j.none = true; j.closed = Date.now(); log(j, 'Closed, no work needed'); }, `“${esc(j.t)}” is closed.`); },
+  reopen(j) { if (j.s !== 'done') return; change(j, () => { j.s = 'new'; j.reopened = true; delete j.none; delete j.closed; log(j, 'Reopened, not fixed'); }, 'Reopened. Decide who goes back.', {goto: {view:'needs', job:j.id, b:'', t:'', q:''}}); },
+  join(j) {
+    const o = sameAs(j); if (!o) return;
+    change(j, () => {
+      o.others.push({name:j.by.name, phone:j.by.phone, place:place(j), text:j.t + (j.d ? '. ' + j.d : '')}, ...j.others);
+      log(o, `${j.by.name}, ${place(j)}, reported the same problem`); j.s = 'joined'; j.into = o.id;
+    }, `Added to ${ref(o)}${o.tech ? `, with ${esc(first(o.tech))}` : ''}.`);
+  },
+  panel(j, el) {
+    ui.panel[j.id] = el.dataset.p; if (!el.dataset.p) delete ui.draft[j.id]; save(); renderDetail();
+    (el.dataset.p === 'change' ? $('.work input[name=u]:checked') : el.dataset.p === 'hold' ? $('#hold input:checked') : $('.work [data-p=change]'))?.focus();
+  },
+  async copy(j, el) {
+    const text = message(j); let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } a.remove(); el.focus();
+    }
+    const old = el.textContent; el.textContent = ok ? 'Copied' : 'Could not copy'; $('#live').textContent = el.textContent;
+    setTimeout(() => { if (el.isConnected) el.textContent = old; }, 2000);
+  }
+};
+function undo() {
+  if (!toastState) return;
+  const {snap, from} = toastState; ({jobs, ui} = JSON.parse(snap)); save(); hideToast();
+  const {scroll, ...s} = from;
+  go(s, false); scrollTo(0, scroll); $('#live').textContent = 'Undone';
+  (st.job || wide.matches ? $('#job-title') : $('#list'))?.focus({preventScroll: true});
+}
+function openJob(id) {
+  if (!wide.matches && !st.job) backTo = scrollY;
+  pushed = !wide.matches; go({job: +id}, !wide.matches);
+  if (!wide.matches) $('#job-title')?.focus({preventScroll: true});
+}
+function closeJob() {
+  const id = st.job;
+  if (pushed) { pushed = false; history.back(); return; }
+  go({job: null}, false); returnTo(id);
+}
+function returnTo(id) { scrollTo(0, backTo); document.getElementById('r-' + id)?.focus({preventScroll: true}); }
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act],[data-job],[data-view]'); if (!el) return;
+  if (el.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey)) return;
+  if (el.dataset.job) { e.preventDefault(); return openJob(el.dataset.job); }
+  if (el.dataset.view) { e.preventDefault(); go({view: el.dataset.view, job: null}, true); $('#list').scrollTop = 0; if (!wide.matches) scrollTo(0, 0); document.getElementById('v-' + st.view)?.focus({preventScroll: true}); return; }
+  const a = el.dataset.act;
+  if (a === 'back') { e.preventDefault(); return closeJob(); }
+  if (a === 'undo') return undo();
+  if (a === 'clear') { $('#q').value = ''; go({b:'', t:'', q:''}, false); return $('#list').focus({preventScroll: true}); }
+  // The next job slides into the same place, so the second half of a double click must not act on it.
+  if (Date.now() - changedAt < 600 && ['give','done','none','reopen','join'].includes(a)) return;
+  const j = find(el.dataset.id); if (j && ACT[a]) ACT[a](j, el);
+});
+addEventListener('popstate', () => { const was = st.job; readHash(); pushed = false; render(); if (was && !st.job && !wide.matches) returnTo(was); });
+wide.addEventListener('change', render);
+
+function filter(over) {
+  Object.assign(st, over);
+  const keep = st.job && order(st.view).some(j => j.id === st.job);
+  go({job: keep ? st.job : null}, false);
+  $('#live').textContent = `${order(st.view).length} in ${VIEWS[st.view]}`;
+}
+$('#f-building').innerHTML = '<option value="">All buildings</option>' + Object.entries(BUILDINGS).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+$('#f-building').onchange = e => filter({b: e.target.value});
+$('#f-tech').onchange = e => filter({t: e.target.value});
+let qt; $('#q').oninput = e => { clearTimeout(qt); qt = setTimeout(() => filter({q: e.target.value}), 200); };
+$('#search-toggle').onclick = e => {
+  const on = $('#app').classList.toggle('search-on'); e.currentTarget.setAttribute('aria-expanded', on);
+  if (on) $('#q').focus(); else if (st.q) { $('#q').value = ''; filter({q: ''}); }
+};
+$('#detail').addEventListener('change', e => {
+  const j = find(shownId()); if (!j) return;
+  if (e.target.name === 'u' || e.target.name === 'tech') {
+    ui.draft[j.id] = {...decision(j), [e.target.name]: e.target.value}; save();
+    $('#give').innerHTML = giveLabel(j); $('#off-warn').textContent = offWarn(j); renderList();
+  }
+  if (e.target.name === 'why') ui.hold.why = e.target.value;
+  if (e.target.id === 'hold-date') { ui.hold.date = e.target.value; if (e.target.value >= isoDay(1)) { $('#hold-e').hidden = true; e.target.removeAttribute('aria-invalid'); } }
+  save();
+});
+$('#detail').addEventListener('input', e => { if (e.target.name === 'n') { ui.note[shownId()] = e.target.value; save(); } });
+$('#detail').addEventListener('submit', e => {
+  e.preventDefault(); const j = find(shownId());
+  if (e.target.id === 'note') {
+    const i = e.target.elements.n, v = i.value.trim(); if (!v) return i.focus();
+    hideToast(); log(j, v); delete ui.note[j.id]; save(); renderDetail(); $('#note input').focus(); $('#live').textContent = 'Note added';
+  }
+  if (e.target.id === 'hold') {
+    const i = $('#hold-date'), {why: reason} = ui.hold;
+    if (!i.value || i.value < isoDay(1)) { $('#hold-e').hidden = false; i.setAttribute('aria-invalid', 'true'); return i.focus(); }
+    const until = +new Date(i.value + 'T09:00');
+    change(j, () => { Object.assign(j, {s:'waiting', why:reason, until}); log(j, `Set aside until ${fDay.format(until)}: ${reason.toLowerCase()}`); }, `Set aside. It comes back to “Needs you” ${dayDiff(until) === 1 ? 'tomorrow' : 'on ' + fDay.format(until)}.`);
+  }
+});
+
+/* New report */
+const F = $('#form').elements;
+$('#n-b').innerHTML = '<option value="">Choose</option>' + Object.entries(BUILDINGS).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+$('#n-p').innerHTML = `<option value="">Choose</option><optgroup label="Shared areas">${AREAS.map(a => `<option>${a}</option>`).join('')}</optgroup><optgroup label="Flats">${FLATS.map(f => `<option value="${f}">Flat ${f}</option>`).join('')}</optgroup>`;
+$('#n-cats').innerHTML = Object.entries(CATS).map(([k, n]) => `<label class="opt"><input type="radio" name="c" value="${k}"><span>${n}</span></label>`).join('');
+function formWho() { const t = F.b.value && tenant(F.b.value, F.p.value); $('#n-who').textContent = t ? `Tenant: ${t.name}, ${t.phone}` : ''; }
+const formVals = () => ({b:F.b.value, p:F.p.value, c:F.c.value, t:F.t.value, a:F.a.value});
+const CHECK = {b:v => v.b, p:v => v.p, c:v => v.c, t:v => v.t.trim().length > 2};
+function showErrors(only) {
+  const v = formVals(); let firstBad = null;
+  for (const k in CHECK) {
+    const bad = !CHECK[k](v), err = $('#e-' + k), field = k === 'c' ? $('#n-c') : $('#n-' + k);
+    if (only && err.hidden) continue;
+    err.hidden = !bad; if (k !== 'c') bad ? field.setAttribute('aria-invalid', 'true') : field.removeAttribute('aria-invalid');
+    if (bad && !firstBad) firstBad = k === 'c' ? field.querySelector('input') : field;
+  }
+  return firstBad;
+}
+$('#new').onclick = () => {
+  hideToast(); $('#form').reset();
+  const v = ui.form || {b: st.b}; for (const k in v) if (F[k]) F[k].value = v[k];
+  for (const k in CHECK) { $('#e-' + k).hidden = true; $('#n-' + k).removeAttribute('aria-invalid'); }
+  formWho(); $('#dlg').showModal(); $(v.b ? '#n-p' : '#n-b').focus();
+};
+$('#form').addEventListener('input', () => { ui.form = formVals(); save(); formWho(); showErrors(true); });
+// Closing keeps what was typed; it is there when the form opens again.
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => $('#dlg').close());
+$('#dlg').addEventListener('close', () => { if ($('#dlg').returnValue !== 'saved') $('#new').focus(); $('#dlg').returnValue = ''; });
+$('#n-t').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('#form').requestSubmit(); };
+$('#form').onsubmit = e => {
+  e.preventDefault(); if (!$('#dlg').open) return;
+  const bad = showErrors(false); if (bad) return bad.focus();
+  const v = formVals(), text = v.t.trim().replace(/\s+/g, ' ');
+  // The first sentence becomes the title; the rest stays as the description.
+  const m = text.match(/^(.{3,90}?)[.!?]\s+(.+)$/), title = m ? m[1] : text.length > 90 ? text.slice(0, 88).replace(/\s\S*$/, '') + '…' : text.replace(/\.$/, '');
+  const at = Date.now(), j = {id: Math.max(...jobs.map(x => x.id)) + 1, ...v, a: v.a.trim(), t: title, d: m ? m[2] : text.length > 90 ? text : '', at, s:'new', others:[], by: tenant(v.b, v.p) || {name:'You', phone:''}, log:[[at, 'Added by you']]};
+  jobs.push(j); ui.form = null; save(); $('#dlg').close('saved');
+  if (!wide.matches) { pushed = true; backTo = 0; }
+  go({view:'needs', b: st.b === j.b ? st.b : '', t:'', q:'', job:j.id}, !wide.matches);
+  document.getElementById('r-' + j.id)?.scrollIntoView({block:'nearest'});
+  $('#job-title').focus({preventScroll: true}); $('#live').textContent = `${ref(j)} added. Decide who takes it.`;
+};
+
+/* Times move on by themselves, so a job turns late while the page is open. */
+function tick() {
+  if (document.hidden) return;
+  renderList(); fillTechsQuietly();
+  if (!$('#detail').contains(document.activeElement) && !$('#toast').contains(document.activeElement)) renderDetail();
+}
+function fillTechsQuietly() { if (document.activeElement !== $('#f-tech')) fillTechs(); }
+setInterval(tick, 30000); document.addEventListener('visibilitychange', tick);
+
+readHash(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Team · Settings · Tideline</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c6a4e'/%3E%3Cpath d='M7 13c3-3 6-3 9 0s6 3 9 0M7 20c3-3 6-3 9 0s6 3 9 0' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Theme is applied before first paint so there is no flash. */
+(function () {
+  var pref = 'system';
+  try { pref = localStorage.getItem('tideline-theme') || 'system'; } catch (e) { /* storage blocked: follow the system */ }
+  var dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.themePref = pref;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+})();
+</script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #fbfcfb; --surface: #ffffff; --surface-sunken: #f1f4f2; --surface-hover: #f5f8f6;
+  --text: #17201c; --text-muted: #55615b;
+  --border: #dfe6e2; --border-strong: #7b8881;
+  --accent: #1c6a4e; --accent-hover: #15573f; --accent-pressed: #0f4531; --accent-subtle: #e4f1eb; --on-accent: #ffffff;
+  --danger: #b3261e; --danger-solid: #b3261e; --danger-hover: #951d16; --danger-subtle: #fcedeb; --on-danger: #ffffff;
+  --warning: #855000; --warning-subtle: #fbf0dc;
+  --toast: #1d2823; --on-toast: #f2f6f4; --toast-action: #8fdcba;
+  --overlay: rgb(12 20 16 / .5);
+  --shadow-menu: 0 1px 2px rgb(16 32 24 / .08), 0 8px 24px rgb(16 32 24 / .12);
+  --shadow-dialog: 0 2px 6px rgb(16 32 24 / .1), 0 24px 56px rgb(16 32 24 / .2);
+  --z-dropdown: 20; --z-toast: 50;
+  --fast: 120ms; --base: 180ms; --ease: cubic-bezier(.2, 0, 0, 1);
+  --control: 36px; --control-sm: 32px;
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Noto Sans Arabic", Arial, sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111513; --surface: #1a201d; --surface-sunken: #232a26; --surface-hover: #181d1a;
+  --text: #e8edea; --text-muted: #a5b1aa;
+  --border: #2c3530; --border-strong: #75827b;
+  --accent: #72cda5; --accent-hover: #8bd9b7; --accent-pressed: #a2e2c6; --accent-subtle: #1b3329; --on-accent: #0b1f16;
+  --danger: #ff9d93; --danger-solid: #c4372d; --danger-hover: #b02f26; --danger-subtle: #3a1f1c; --on-danger: #ffffff;
+  --warning: #f0bd6a; --warning-subtle: #35290f;
+  --toast: #e8edea; --on-toast: #17201c; --toast-action: #155f45;
+  --overlay: rgb(0 0 0 / .6);
+  --shadow-menu: 0 8px 24px rgb(0 0 0 / .45);
+  --shadow-dialog: 0 24px 56px rgb(0 0 0 / .55);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow-y: scroll; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text); font: 400 .875rem/1.45 var(--font); }
+h1, h2, p, ul { margin: 0; padding: 0; }
+button, input, select { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[tabindex="-1"]:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.icon-20 { width: 20px; height: 20px; stroke-width: 2; }
+.spinner { width: 14px; height: 14px; flex-shrink: 0; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* Top bar */
+.skip { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; z-index: 60; padding: 8px 12px; border-radius: 8px; background: var(--accent); color: var(--on-accent); transform: translateY(-64px); }
+.skip:focus { transform: none; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 32px; border-block-end: 1px solid var(--border); background: var(--surface); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 600; }
+.brand svg { flex-shrink: 0; }
+.brand .slash { color: var(--border-strong); font-weight: 400; }
+.brand .workspace { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.account { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 8px; margin-inline-end: -8px; border: 0; border-radius: 8px; background: none; font-weight: 500; }
+
+/* Page */
+main { max-width: 1024px; margin: 0 auto; padding: 40px 32px 96px; }
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+h1 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+.page-header p { margin-block-start: 4px; color: var(--text-muted); text-wrap: pretty; }
+.seats-low { color: var(--warning); font-weight: 500; }
+.notice { display: flex; gap: 8px; margin-block-start: 20px; padding: 10px 12px; border-radius: 8px; background: var(--surface-sunken); }
+.notice .icon { margin-block-start: 2px; color: var(--text-muted); }
+
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--control); padding: 6px 14px; border: 1px solid transparent; border-radius: 8px; background: none; font-weight: 500; white-space: nowrap; transition: background-color var(--fast) ease-out, border-color var(--fast) ease-out, color var(--fast) ease-out; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary.has-icon { padding-inline-start: 12px; }
+.btn-secondary { border-color: var(--border-strong); background: var(--surface); }
+.btn-danger { background: var(--danger-solid); color: var(--on-danger); }
+.btn-ghost { color: var(--text-muted); }
+.btn-primary:active { background: var(--accent-pressed); }
+.btn-row { min-height: var(--control-sm); padding: 4px 10px; color: var(--text-muted); }
+.btn[aria-disabled="true"] { cursor: progress; }
+.btn .spinner { position: absolute; inset-inline-start: 9px; }
+@media (hover: hover) {
+  .account:hover, .btn-ghost:hover { background: var(--surface-sunken); color: var(--text); }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary:hover { background: var(--surface-sunken); }
+  .btn-danger:hover { background: var(--danger-hover); }
+  .btn-row.is-danger:hover { background: var(--danger-subtle); color: var(--danger); }
+}
+
+.toolbar { display: flex; align-items: center; gap: 8px; margin-block-start: 28px; }
+.search { position: relative; flex: 0 1 300px; min-width: 0; }
+.search > .icon { position: absolute; inset-block-start: 10px; inset-inline-start: 11px; color: var(--text-muted); pointer-events: none; }
+.input, .select select { width: 100%; height: var(--control); border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); }
+.input::placeholder, .chips input::placeholder { color: var(--text-muted); opacity: 1; }
+.search .input { padding: 0 36px 0 34px; padding-inline: 34px 36px; }
+.search .input::-webkit-search-cancel-button { display: none; }
+.search .clear { position: absolute; inset-block-start: 2px; inset-inline-end: 2px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 6px; background: none; color: var(--text-muted); }
+.input:focus-visible, .select select:focus-visible { outline-offset: -1px; border-color: var(--accent); }
+.select { position: relative; }
+.select select { appearance: none; padding-inline: 12px 34px; cursor: pointer; }
+.select select option { background: var(--surface); color: var(--text); }
+.select .icon { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; color: var(--text-muted); pointer-events: none; }
+.toolbar .end { margin-inline-start: auto; margin-inline-end: -14px; }
+.only-mobile { display: none; }
+
+section { margin-block-start: 28px; }
+section + section { margin-block-start: 44px; }
+h2 { font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.count { margin-inline-start: 4px; color: var(--text-muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* Tables */
+table { width: 100%; margin-block-start: 8px; border-collapse: collapse; table-layout: fixed; }
+.col-role { width: 128px; } .col-when { width: 144px; } .col-act { width: 148px; }
+th { height: 36px; padding: 0 12px 0 0; padding-inline: 0 12px; border-block-end: 1px solid var(--border); color: var(--text-muted); font-size: .8125rem; font-weight: 500; text-align: start; }
+th button { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0; border: 0; border-radius: 4px; background: none; font-weight: 500; }
+th button .icon { width: 14px; height: 14px; opacity: 0; }
+th[aria-sort] button { color: var(--text); }
+th[aria-sort] button .icon { opacity: 1; }
+th[aria-sort="descending"] button .icon { transform: rotate(180deg); }
+th button:focus-visible .icon { opacity: 1; }
+td { height: 60px; padding: 8px 12px 8px 0; padding-inline: 0 12px; border-block-end: 1px solid var(--border); vertical-align: middle; font-variant-numeric: tabular-nums; }
+td.act, th.act { padding-inline: 0; text-align: end; }
+td.act .btn:last-child { margin-inline-end: -10px; }
+@media (hover: hover) { th button:hover { color: var(--text); } th button:hover .icon { opacity: 1; } }
+.person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.person > div { min-width: 0; }
+.name { font-weight: 500; overflow-wrap: anywhere; }
+.sub { color: var(--text-muted); font-size: .8125rem; overflow-wrap: anywhere; }
+.muted { color: var(--text-muted); }
+.expired { display: inline-flex; vertical-align: middle; align-items: center; gap: 6px; color: var(--warning); font-weight: 500; }
+.you { display: inline-block; margin-inline-start: 6px; padding: 0 6px; border-radius: 4px; background: var(--surface-sunken); color: var(--text-muted); font-size: .75rem; line-height: 18px; font-weight: 500; }
+.avatar { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; font-size: .75rem; font-weight: 600; line-height: 1; }
+.avatar.sm { width: 28px; height: 28px; }
+.avatar.unclaimed { border: 1px dashed var(--border-strong); color: var(--text-muted); }
+.av-0 { background: #d8e8f4; color: #1c4967; } .av-1 { background: #f5dfd3; color: #77361a; } .av-2 { background: #e3e0f3; color: #433a7c; }
+.av-3 { background: #d6ebdf; color: #1c5239; } .av-4 { background: #f3e5c3; color: #62470b; } .av-5 { background: #f3dbe4; color: #752a49; }
+.role-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; width: 108px; min-height: var(--control-sm); padding: 4px 8px 4px 10px; padding-inline: 10px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-weight: 500; }
+.role-btn .icon { color: var(--text-muted); }
+.role-btn[aria-disabled="true"] { cursor: progress; }
+.role-btn[aria-expanded="true"] { border-color: var(--border-strong); background: var(--surface-sunken); }
+@media (hover: hover) { .role-btn:hover { border-color: var(--border-strong); } }
+.role-text { display: inline-block; padding-inline-start: 11px; }
+tr.is-new td { animation: arrive 2.4s ease-out; }
+@keyframes arrive { 0%, 50% { background: var(--accent-subtle); } }
+.skeleton { display: block; height: 12px; border-radius: 4px; background: var(--surface-sunken); }
+.skeleton.round { width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; }
+
+.empty { margin-block-start: 28px; padding: 48px 24px; border: 1px dashed var(--border); border-radius: 12px; text-align: center; }
+.empty h2 + p { margin-block-start: 4px; color: var(--text-muted); text-wrap: balance; }
+.empty .btn { margin-block-start: 16px; }
+.line-empty { padding: 16px 0; color: var(--text-muted); }
+
+/* Menu */
+.menu { position: fixed; z-index: var(--z-dropdown); width: 304px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-menu); animation: pop var(--fast) ease-out; }
+@keyframes pop { from { opacity: 0; transform: scale(.97); } }
+.menu [role^="menuitem"] { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 0 8px; padding: 8px; border-radius: 8px; cursor: pointer; outline-offset: -2px; }
+.menu [role^="menuitem"] .icon { margin-block-start: 2px; color: var(--accent); }
+.menu .label { font-weight: 500; }
+.menu .desc { display: block; color: var(--text-muted); font-size: .8125rem; font-weight: 400; }
+.menu [aria-disabled="true"] { cursor: not-allowed; }
+.menu [aria-disabled="true"] .label { color: var(--text-muted); font-weight: 400; }
+.menu [role^="menuitem"]:focus { background: var(--surface-sunken); }
+.menu .head { padding: 8px 8px 4px; color: var(--text-muted); font-size: .75rem; font-weight: 500; }
+.menu .note { margin: 0 0 4px; padding: 8px; border-radius: 8px; background: var(--warning-subtle); color: var(--warning); font-size: .8125rem; }
+.menu hr { margin: 4px 8px; border: 0; border-block-start: 1px solid var(--border); }
+
+/* Dialogs */
+dialog { width: 480px; max-width: calc(100vw - 32px); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: var(--shadow-dialog); overscroll-behavior: contain; }
+dialog.wide { width: 560px; }
+dialog[open] { display: flex; animation: rise var(--base) var(--ease); }
+dialog::backdrop { background: var(--overlay); }
+@keyframes rise { from { opacity: 0; transform: scale(.98); } }
+dialog form { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.d-head { padding: 20px 24px 0; }
+.d-head h2 { font-size: 1.125rem; line-height: 1.35; overflow-wrap: anywhere; }
+.d-body { overscroll-behavior: contain; flex: 1; min-height: 0; overflow: auto; padding: 8px 24px 4px; }
+.d-body > p + p { margin-block-start: 8px; }
+.d-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding: 20px 24px; }
+.d-foot .btn[type="submit"] { padding-inline: 28px; }
+.d-foot .ask { flex: 1 1 160px; font-weight: 500; }
+.facts { margin-block-start: 12px; padding-inline-start: 18px; color: var(--text-muted); }
+.facts li + li { margin-block-start: 4px; }
+.form-error { display: flex; gap: 8px; margin-block: 12px 4px; padding: 10px 12px; border-radius: 8px; background: var(--danger-subtle); color: var(--danger); }
+.form-error .icon { margin-block-start: 2px; }
+.field { margin-block-start: 12px; }
+.field + .field { margin-block-start: 20px; }
+.field > label:not(.radio), legend { display: block; padding: 0; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-height: 168px; overflow: auto; margin-block-start: 6px; padding: 6px; min-height: 72px; align-content: flex-start; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); cursor: text; }
+.chips:focus-within { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -1px; }
+.chips.bad { border-color: var(--danger); }
+.chips ul { display: contents; list-style: none; }
+.chip { display: inline-flex; align-items: center; max-width: 100%; min-height: 28px; padding-inline-start: 8px; border: 1px solid transparent; border-radius: 6px; background: var(--surface-sunken); }
+.chip.bad { border-color: var(--danger); background: var(--danger-subtle); color: var(--danger); }
+.chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip button { display: grid; place-items: center; width: 26px; height: 26px; flex-shrink: 0; border: 0; border-radius: 5px; background: none; outline-offset: -2px; }
+.chip .icon { width: 12px; height: 12px; stroke-width: 3; }
+.chips input { flex: 1 1 180px; min-width: 0; height: 28px; padding: 0 4px; border: 0; background: none; outline: none; }
+.help { margin-block-start: 6px; color: var(--text-muted); font-size: .8125rem; }
+.error { margin-block-start: 6px; color: var(--danger); font-size: .8125rem; overflow-wrap: anywhere; }
+.error + .error { margin-block-start: 2px; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.radio { display: flex; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; }
+legend + .radio { margin-block-start: 6px; }
+.radio + .radio { margin-block-start: 8px; }
+.radio input { width: 16px; height: 16px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--accent); }
+.radio:has(:checked) { border-color: var(--accent); background: var(--accent-subtle); }
+.radio strong { display: block; font-weight: 500; }
+.radio span span { color: var(--text-muted); font-size: .8125rem; }
+.radio:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.radio input:focus-visible { outline: none; }
+.matrix td, .matrix th { height: 44px; padding-inline: 0 12px; text-align: start; }
+.matrix tbody th { width: auto; color: var(--text); font-size: .875rem; font-weight: 400; }
+.matrix thead th:not(:first-child) { width: 19%; }
+.matrix .icon { display: block; color: var(--accent); }
+.matrix tbody tr:last-child > * { border-block-end: 0; }
+
+/* Toasts */
+.toasts { position: fixed; z-index: var(--z-toast); inset-block-end: calc(24px + env(safe-area-inset-bottom)); inset-inline-start: 24px; display: flex; flex-direction: column; gap: 8px; width: min(400px, calc(100vw - 32px)); pointer-events: none; }
+.toast { display: flex; align-items: flex-start; gap: 10px; padding: 8px 8px 8px 14px; padding-inline: 14px 8px; border: 1px solid transparent; border-radius: 10px; background: var(--toast); color: var(--on-toast); box-shadow: var(--shadow-menu); pointer-events: auto; animation: toast var(--base) var(--ease); }
+.toast > .icon { margin-block-start: 8px; }
+.toast p { flex: 1; min-width: 0; padding-block: 6px; overflow-wrap: anywhere; }
+.toast button { min-width: 32px; min-height: 32px; display: grid; place-items: center; padding: 0 8px; border: 0; border-radius: 6px; background: none; color: var(--toast-action); font-weight: 600; }
+.toast button.x { padding: 0; color: inherit; }
+.toast button:focus-visible { outline-color: currentColor; outline-offset: -2px; }
+@keyframes toast { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 719px) {
+  :root { --control: 44px; --control-sm: 40px; }
+  .topbar { padding-inline: 16px; }
+  .account .who { display: none; }
+  .account { min-height: 44px; }
+  main { padding: 24px 16px 96px; }
+  .page-header { flex-direction: column; gap: 16px; }
+  .page-header .btn { width: 100%; }
+  .toolbar { flex-wrap: wrap; margin-block-start: 16px; }
+  .search { flex: 1 1 100%; }
+  .search > .icon, .select .icon { inset-block-start: 14px; }
+  .search .clear { width: 40px; height: 40px; }
+  .select { flex: 1 1 0; min-width: 0; }
+  .only-mobile { display: block; }
+  .toolbar .end { flex: 1 1 100%; margin-inline: 0; }
+  .input, .select select, .chips input { font-size: 1rem; }
+  .list, .list tbody { display: block; }
+  .list colgroup { display: none; }
+  .list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .list thead button { visibility: hidden; }
+  .list tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px 12px; padding: 14px 0; border-block-end: 1px solid var(--border); }
+  .list td { display: block; height: auto; padding: 0; border: 0; }
+  .list td.who { grid-column: 1 / -1; }
+  .list td.role { padding-inline-start: 44px; }
+  .list td.when { font-size: .8125rem; }
+  .list.invites td.when { grid-column: 2 / -1; }
+  .list.invites td.act { grid-column: 1 / -1; padding-inline-start: 34px; text-align: start; }
+  .role-text { padding: 0; }
+  .menu [role^="menuitem"] { padding-block: 10px; }
+  dialog { max-height: calc(100dvh - 32px); }
+  .d-head { padding: 20px 16px 0; } .d-body { padding-inline: 16px; } .d-foot { padding: 16px; }
+  .d-foot .btn { flex: 1 1 auto; }
+  .chip { min-height: 34px; } .chip button { width: 34px; height: 32px; } .chips input { height: 34px; }
+  .matrix { font-size: .8125rem; } .matrix tbody th { font-size: .8125rem; } .matrix td, .matrix th { padding-inline-end: 8px; } .matrix thead th:not(:first-child) { width: 23%; }
+  .toasts { inset-inline: 16px; inset-block-end: calc(16px + env(safe-area-inset-bottom)); width: auto; }
+}
+@media (max-width: 359px) { /* no room for role, date and action on one line */
+  .list td.role { grid-column: 1 / -1; }
+  .list:not(.invites) td.when { grid-column: 1 / 3; padding-inline-start: 44px; }
+  .list.invites td.when { grid-column: 1 / -1; padding-inline-start: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; }
+  .menu, dialog[open], .toast { animation-name: fade; }
+  .btn:active { transform: none; }
+  .spinner { animation-duration: 2.4s; }
+}
+@keyframes fade { from { opacity: 0; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 20h18.4zM12 10v4M12 17v.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to team</a>
+<header class="topbar">
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1c6a4e"/><path d="M7 13c3-3 6-3 9 0s6 3 9 0M7 20c3-3 6-3 9 0s6 3 9 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <span>Tideline</span><span class="slash" aria-hidden="true">/</span><span class="workspace">Marlow Studio</span>
+  </div>
+  <button type="button" class="account" id="account" data-fk="account" aria-haspopup="menu" aria-expanded="false"></button>
+</header>
+<main id="main" tabindex="-1"></main>
+<div class="toasts" id="toasts" role="region" aria-label="Notifications"></div>
+<div class="sr" id="live" role="status"></div>
+<div class="sr" id="alert" role="alert"></div>
+<noscript><p style="padding:32px">The team page needs JavaScript to run.</p></noscript>
+
+<script>
+'use strict';
+
+/* ---------- Domain rules: one place, used by both the screen and the "server" ---------- */
+const WORKSPACE = 'Marlow Studio';
+const HOME_DOMAIN = 'marlow.example';
+const DAY = 864e5, INVITE_DAYS = 7;
+const ROLES = {
+  owner:  { label: 'Owner',  plural: 'Owners',  rank: 0, desc: 'Everything, including billing and deleting the workspace.' },
+  admin:  { label: 'Admin',  plural: 'Admins',  rank: 1, desc: 'Invites people and manages members and admins.' },
+  member: { label: 'Member', plural: 'Members', rank: 2, desc: 'Works on projects. Can’t manage people.' },
+};
+const isExpired = inv => inv.expires <= Date.now();
+const seatsUsed = d => d.members.length + d.invites.filter(i => !isExpired(i)).length;
+const seatsLeft = d => d.seats - seatsUsed(d);
+const isManager = me => me.role !== 'member';
+const canManage = (me, target) => me.role === 'owner' || (me.role === 'admin' && target.role !== 'owner');
+const isLastOwner = (d, m) => m.role === 'owner' && d.members.filter(x => x.role === 'owner').length === 1;
+
+/* Each returns a sentence saying why the change is refused, or '' when it is allowed. */
+function roleBlock(d, me, target, role) {
+  if (!canManage(me, target)) return me.role === 'admin' ? 'Only an owner can change an owner’s role.' : 'Only owners and admins can change roles.';
+  if (role === 'owner' && me.role !== 'owner') return 'Only an owner can make someone an owner.';
+  if (role !== 'owner' && isLastOwner(d, target)) return `${WORKSPACE} needs at least one owner. Make someone else an owner first.`;
+  return '';
+}
+function removeBlock(d, me, target) {
+  if (isLastOwner(d, target)) return `${WORKSPACE} needs at least one owner. Make someone else an owner first.`;
+  if (me.id !== target.id && !canManage(me, target)) return 'You don’t have permission to remove this person.';
+  return '';
+}
+
+/* ---------- In-memory "server": re-checks every rule, answers after a short delay ---------- */
+class RuleError extends Error {}
+function seed() {
+  const now = Date.now();
+  const m = (id, name, email, role, agoMin, tasks) => ({ id, name, email: email + '@' + HOME_DOMAIN, role, active: now - agoMin * 6e4, tasks });
+  return {
+    seats: 14,
+    members: [
+      m('u1', 'Dana Whitfield', 'dana', 'owner', 0, 5),
+      m('u2', 'Tomás Ferreira', 'tomas', 'admin', 22, 11),
+      m('u3', 'Priya Raman', 'priya', 'admin', 190, 7),
+      m('u4', 'Kofi Mensah', 'kofi', 'member', 4, 3),
+      m('u5', 'Zoë Lindqvist-Aaltonen', 'zoe.lindqvist-aaltonen', 'member', 1500, 8),
+      m('u6', 'ليلى حداد', 'layla.haddad', 'member', 65, 1),
+      m('u7', 'Marcus Oyelaran', 'marcus', 'member', 3 * 1440, 0),
+      m('u8', 'Wen Li', 'wen', 'member', 9 * 1440, 2),
+      m('u9', 'Hannah Brandt', 'hannah', 'member', 47 * 1440, 0),
+    ],
+    invites: [
+      { id: 'i1', email: 'jonas.weber@' + HOME_DOMAIN, role: 'member', by: 'Dana Whitfield', expires: now + 5.2 * DAY },
+      { id: 'i2', email: 'accounts@pellworth.example', role: 'admin', by: 'Tomás Ferreira', expires: now + 1.4 * DAY },
+      { id: 'i3', email: 'ines.carvalho@' + HOME_DOMAIN, role: 'member', by: 'Priya Raman', expires: now - 2 * DAY },
+    ],
+  };
+}
+let db = seed(), nextId = 100, failNext = false;
+function request(work, delay = 550) {
+  return new Promise((resolve, reject) => setTimeout(() => {
+    if (failNext) { failNext = false; reject(new Error('network')); return; }
+    try { resolve(work()); } catch (e) { reject(e); }
+  }, delay));
+}
+const actor = id => db.members.find(m => m.id === id) || deny('You no longer have access to this workspace.');
+const deny = msg => { throw new RuleError(msg); };
+const server = {
+  load: () => request(() => structuredClone(db), 350),
+  setRole: (by, id, role) => request(() => {
+    const me = actor(by), t = db.members.find(m => m.id === id) || deny('That person is no longer in the workspace.');
+    const why = roleBlock(db, me, t, role); if (why) deny(why);
+    t.role = role;
+  }),
+  remove: (by, id) => request(() => {
+    const me = actor(by), t = db.members.find(m => m.id === id) || deny('That person is no longer in the workspace.');
+    const why = removeBlock(db, me, t); if (why) deny(why);
+    db.members = db.members.filter(m => m !== t);
+  }),
+  invite: (by, emails, role) => request(() => {
+    const me = actor(by);
+    if (!isManager(me)) deny('Only owners and admins can invite people.');
+    if (role === 'owner') deny('Invite them first, then make them an owner.');
+    emails.forEach(e => { const why = emailProblem(db, e); if (why) deny(`${e} ${why}`); });
+    if (emails.length > seatsLeft(db)) deny('There aren’t enough seats left for these invitations.');
+    db.invites = db.invites.filter(i => !emails.includes(i.email)); // a new invite replaces an expired one
+    const made = emails.map(email => ({ id: 'i' + nextId++, email, role, by: me.name, expires: Date.now() + INVITE_DAYS * DAY }));
+    db.invites.unshift(...made);
+    return made.map(i => i.id);
+  }, 700),
+  inviteAction: (by, id, fn) => request(() => {
+    const me = actor(by); if (!isManager(me)) deny('Only owners and admins can manage invitations.');
+    const inv = db.invites.find(i => i.id === id) || deny('That invitation no longer exists.');
+    fn(inv);
+  }),
+  restoreInvite: (by, inv, index) => request(() => {
+    if (!isManager(actor(by))) deny('Only owners and admins can manage invitations.');
+    const why = emailProblem(db, inv.email); if (why) deny(`${inv.email} ${why}`);
+    if (!isExpired(inv) && seatsLeft(db) < 1) deny('There are no seats left to restore this invitation.');
+    db.invites.splice(index, 0, inv);
+  }),
+};
+const EMAIL = /^[^\s@<>(),;:"\\[\]]+@[^\s@.<>(),;:"\\[\]]+(\.[^\s@.<>(),;:"\\[\]]+)+$/;
+function emailProblem(d, email) {
+  if (!EMAIL.test(email)) return 'isn’t a complete email address, like name@company.com.';
+  if (d.members.some(m => m.email === email)) return 'is already a member.';
+  if (d.invites.some(i => i.email === email && !isExpired(i))) return 'already has a pending invitation.';
+  return '';
+}
+
+/* ---------- Screen state ---------- */
+let data = null, loadState = 'loading', meId = 'u1', left = false;
+let fresh = new Set();
+const pending = new Map();                       // row key -> what is being saved
+const view = { q: '', role: 'all', sort: 'name', dir: 'asc' };
+const $ = (s, r = document) => r.querySelector(s);
+const main = $('#main');
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const icon = (n, c = '') => `<svg class="icon ${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const list = a => new Intl.ListFormat('en', { type: 'conjunction' }).format(a);
+const me = () => data.members.find(m => m.id === meId);
+const fold = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const fullDate = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' });
+const rel = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+
+function readUrl() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  view.q = p.get('q') || '';
+  view.role = ROLES[p.get('role')] ? p.get('role') : 'all';
+  view.sort = ['name', 'role', 'active'].includes(p.get('sort')) ? p.get('sort') : 'name';
+  view.dir = p.get('dir') === 'desc' ? 'desc' : 'asc';
+}
+function writeUrl() {
+  const p = new URLSearchParams();
+  if (view.q) p.set('q', view.q);
+  if (view.role !== 'all') p.set('role', view.role);
+  if (view.sort !== 'name' || view.dir !== 'asc') { p.set('sort', view.sort); p.set('dir', view.dir); }
+  try { history.replaceState(null, '', '#' + p); } catch (e) { /* embedded previews can forbid this; the view still works */ }
+}
+function ago(t) {
+  const min = Math.round((Date.now() - t) / 6e4);
+  if (min < 5) return 'Active now';
+  const s = min < 60 ? `${min} min ago` : min < 1440 ? rel.format(-Math.round(min / 60), 'hour') : min < 43200 ? rel.format(-Math.round(min / 1440), 'day') : rel.format(-Math.round(min / 43200), 'month');
+  return s[0].toUpperCase() + s.slice(1);
+}
+function until(t) {
+  const h = (t - Date.now()) / 36e5;
+  return h < 1 ? 'Expires within the hour' : h < 24 ? 'Expires ' + rel.format(Math.floor(h), 'hour') : 'Expires ' + rel.format(Math.round(h / 24), 'day');
+}
+function avatar(m, small) {
+  const words = m.name.trim().split(/\s+/);
+  const latin = /^\p{Script=Latin}/u.test(m.name);
+  const text = latin && words.length > 1 ? [...words[0]][0] + [...words.at(-1)][0] : [...words[0]][0];
+  const hue = [...m.id].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) % 6;
+  return `<span class="avatar av-${hue}${small ? ' sm' : ''}" aria-hidden="true">${esc(text.toUpperCase())}</span>`;
+}
+
+/* ---------- Rendering ---------- */
+function render() {
+  const fk = document.activeElement?.dataset?.fk, sel = document.activeElement?.selectionStart;
+  renderAccount();
+  if (loadState === 'loading') main.innerHTML = skeleton();
+  else if (loadState === 'error') main.innerHTML = `<h1>Team</h1><div class="empty"><h2>The team list didn’t load</h2><p>The connection dropped before we got an answer. Nothing has changed.</p><button type="button" class="btn btn-secondary" data-act="reload" data-fk="reload">Try again</button></div>`;
+  else if (left) main.innerHTML = `<h1 tabindex="-1" data-fk="h1">You’ve left ${esc(WORKSPACE)}</h1><div class="empty"><h2>You no longer have access</h2><p>To come back, ask an owner or admin to invite you again.</p><button type="button" class="btn btn-secondary" data-act="reset">Reset the sample workspace</button></div>`;
+  else {
+    main.innerHTML = page();
+    renderLists();
+  }
+  if (fk) refocus(fk, sel);
+}
+function refocus(fk, sel) {
+  const el = document.querySelector(`[data-fk="${CSS.escape(fk)}"]`);
+  if (!el) return false;
+  el.focus({ preventScroll: true });
+  if (sel != null && el.type === 'search') el.setSelectionRange(sel, sel);
+  return true;
+}
+function renderAccount() {
+  const m = data && me(), b = $('#account');
+  b.hidden = !m;
+  if (m) b.innerHTML = `${avatar(m, true)}<span class="who">${esc(m.name)}</span>${icon('down')}<span class="sr">, account menu</span>`;
+}
+const skeleton = () => `<h1>Team</h1><p class="sr" role="status">Loading the team…</p><div aria-hidden="true" style="margin-block-start:96px">${[150, 118, 134, 96, 170, 110].map(w =>
+  `<div class="person" style="height:60px;border-block-end:1px solid var(--border)"><span class="skeleton round"></span><span class="skeleton" style="width:${w}px"></span></div>`).join('')}</div>`;
+
+function page() {
+  const my = me(), n = data.members.length;
+  const owners = data.members.filter(m => m.role !== 'member').map(m => m.name);
+  const leftN = seatsLeft(data), low = seatsUsed(data) / data.seats >= .8;
+  const seatText = leftN > 0 ? `${plural(leftN, 'seat', 'seats')} left` : 'no seats left';
+  const summary = isManager(my)
+    ? `${seatsUsed(data)} of ${data.seats} seats in use, counting pending invitations. <span class="${low ? 'seats-low' : ''}">${seatText[0].toUpperCase() + seatText.slice(1)}.</span>`
+    : `${plural(n, 'person has', 'people have')} access to ${esc(WORKSPACE)}.`;
+  const note = my.role === 'owner' ? '' : my.role === 'admin'
+    ? 'You’re an admin. You can manage members and other admins. Only an owner can change owners.'
+    : `You’re a member, so this list is view only. To invite someone or change a role, ask ${esc(new Intl.ListFormat('en', { type: 'disjunction' }).format(owners.slice(0, 3)))}.`;
+  const opt = (v, l, cur) => `<option value="${v}"${v === cur ? ' selected' : ''}>${l}</option>`;
+  return `
+  <div class="page-header">
+    <div><h1 tabindex="-1" data-fk="h1">Team</h1><p>${summary}</p></div>
+    ${isManager(my) ? `<button type="button" class="btn btn-primary has-icon" data-act="invite" data-fk="invite">${icon('plus')}Invite people</button>` : ''}
+  </div>
+  ${note ? `<div class="notice">${icon('info')}<p>${note}</p></div>` : ''}
+  <div class="toolbar">
+    <div class="search">${icon('search')}<input class="input" type="search" id="q" data-fk="q" aria-label="Search by name or email" placeholder="Search by name or email" autocomplete="off" spellcheck="false" enterkeyhint="search" value="${esc(view.q)}">
+      <button type="button" class="clear" data-act="clear-q" aria-label="Clear search"${view.q ? '' : ' hidden'}>${icon('x')}</button></div>
+    <div class="select"><select id="role" data-fk="role" aria-label="Filter by role">${opt('all', 'All roles', view.role)}${Object.entries(ROLES).map(([k, r]) => opt(k, r.plural, view.role)).join('')}</select>${icon('down')}</div>
+    <div class="select only-mobile"><select id="sort" data-fk="sort" aria-label="Sort members">${opt('name', 'Sort: name', view.sort)}${opt('role', 'Sort: role', view.sort)}${opt('active', 'Sort: last active', view.sort)}</select>${icon('down')}</div>
+    <button type="button" class="btn btn-ghost end" data-act="roles" data-fk="roles">Compare roles</button>
+  </div>
+  <div id="lists"></div>`;
+}
+function matches(x) {
+  if (view.role !== 'all' && x.role !== view.role) return false;
+  return fold(`${x.name || ''} ${x.email}`).includes(fold(view.q.trim()));
+}
+function sorted(a) {
+  const byName = (x, y) => x.name.localeCompare(y.name, 'en', { sensitivity: 'base' }) || x.id.localeCompare(y.id);
+  const key = { name: () => 0, role: (x, y) => ROLES[x.role].rank - ROLES[y.role].rank, active: (x, y) => x.active - y.active }[view.sort];
+  const flip = view.dir === 'desc' ? -1 : 1;
+  return [...a].sort((x, y) => view.sort === 'name' ? flip * byName(x, y) : flip * key(x, y) || byName(x, y));
+}
+function renderLists() {
+  const my = me(), filtering = view.q.trim() || view.role !== 'all';
+  const people = sorted(data.members.filter(matches));
+  const allInv = isManager(my) ? data.invites : [], inv = allInv.filter(matches);
+  const count = (n, total) => `<span class="count">${filtering ? `${n} of ${total}` : total}</span>`;
+  const box = $('#lists');
+  if (filtering && !people.length && !inv.length) {
+    const what = [view.q.trim() && `“${esc(view.q.trim())}”`, view.role !== 'all' && `the ${ROLES[view.role].label.toLowerCase()} role`].filter(Boolean).join(' and ');
+    box.innerHTML = `<div class="empty"><h2>No one matches ${what}</h2><p>Check the spelling, or look through everyone.</p><button type="button" class="btn btn-secondary" data-act="clear-all">Clear filters</button></div>`;
+    return;
+  }
+  const th = (k, label) => `<th scope="col" role="columnheader"${view.sort === k ? ` aria-sort="${view.dir}ending"` : ''}><button type="button" data-act="sort" data-key="${k}" data-fk="sort-${k}">${label}${icon('up')}</button></th>`;
+  let html = `<section aria-labelledby="h-members"><h2 id="h-members">Members ${count(people.length, data.members.length)}</h2>`;
+  html += people.length ? `<table class="list" role="table" aria-labelledby="h-members"><colgroup><col><col class="col-role"><col class="col-when"><col class="col-act"></colgroup>
+    <thead role="rowgroup"><tr role="row">${th('name', 'Name')}${th('role', 'Role')}${th('active', 'Last active')}<th scope="col" role="columnheader" class="act"><span class="sr">Actions</span></th></tr></thead>
+    <tbody role="rowgroup">${people.map(memberRow).join('')}</tbody></table>` : '<p class="line-empty">No members match. See the invitations below.</p>';
+  html += '</section>';
+  if (inv.length) html += `<section aria-labelledby="h-invites"><h2 id="h-invites">Invitations ${count(inv.length, allInv.length)}</h2>
+    <table class="list invites" role="table" aria-labelledby="h-invites"><colgroup><col><col class="col-role"><col class="col-when"><col class="col-act"></colgroup>
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Email</th><th scope="col" role="columnheader">Role</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader" class="act"><span class="sr">Actions</span></th></tr></thead>
+    <tbody role="rowgroup">${inv.map(inviteRow).join('')}</tbody></table></section>`;
+  else if (data.members.length === 1 && isManager(my) && !filtering) html += `<div class="empty"><h2>It’s just you so far</h2><p>Invite the people you work with. They get an email with a link that lasts ${INVITE_DAYS} days.</p><button type="button" class="btn btn-secondary" data-act="invite">Invite people</button></div>`;
+  box.innerHTML = html;
+}
+function roleControl(x, key, who, editable) {
+  const p = pending.get(key), role = p?.role || x.role;
+  if (!editable) return `<span class="role-text">${ROLES[role].label}</span>`;
+  return `<button type="button" class="role-btn" data-act="role" data-key="${key}" data-fk="role-${key}" aria-haspopup="menu" aria-expanded="false" ${p ? 'aria-disabled="true"' : ''} aria-label="${ROLES[role].label}, change role for ${esc(who)}">${ROLES[role].label}${p?.role ? '<span class="spinner"></span>' : icon('down')}</button>`;
+}
+const rowButton = (act, key, label, who, danger) => {
+  const p = pending.get(key);
+  return `<button type="button" class="btn btn-ghost btn-row${danger ? ' is-danger' : ''}" data-act="${act}" data-key="${key}" data-fk="${act}-${key}" aria-label="${label} ${esc(who)}" ${p ? 'aria-disabled="true"' : ''}>${label}</button>`;
+};
+function memberRow(m) {
+  const my = me(), self = m.id === my.id, key = m.id;
+  const act = self ? rowButton('remove', key, 'Leave', WORKSPACE, true) : canManage(my, m) ? rowButton('remove', key, 'Remove', m.name, true) : '';
+  return `<tr role="row"${fresh.has(key) ? ' class="is-new"' : ''}>
+    <td role="cell" class="who"><div class="person">${avatar(m)}<div><div class="name"><bdi>${esc(m.name)}</bdi>${self ? '<span class="you">You</span>' : ''}</div><div class="sub">${esc(m.email)}</div></div></div></td>
+    <td role="cell" class="role">${roleControl(m, key, m.name, canManage(my, m))}</td>
+    <td role="cell" class="when muted"><time datetime="${new Date(m.active).toISOString()}" title="${fullDate.format(m.active)}">${ago(m.active)}</time></td>
+    <td role="cell" class="act">${act}</td></tr>`;
+}
+function inviteRow(i) {
+  const gone = isExpired(i);
+  return `<tr role="row"${fresh.has(i.id) ? ' class="is-new"' : ''}>
+    <td role="cell" class="who"><div class="person"><span class="avatar unclaimed" aria-hidden="true">${icon('mail')}</span><div><div class="name">${esc(i.email)}</div><div class="sub">Invited by <bdi>${esc(i.by)}</bdi></div></div></div></td>
+    <td role="cell" class="role">${roleControl(i, i.id, i.email, !gone)}</td>
+    <td role="cell" class="when muted"><time datetime="${new Date(i.expires).toISOString()}" title="${fullDate.format(i.expires)}">${gone ? `<span class="expired">${icon('clock')}Expired</span>` : until(i.expires)}</time></td>
+    <td role="cell" class="act">${rowButton('resend', i.id, 'Resend', 'invitation to ' + i.email)}${rowButton('revoke', i.id, 'Revoke', 'invitation to ' + i.email, true)}</td></tr>`;
+}
+
+/* ---------- Feedback ---------- */
+function say(text, urgent) { const el = $(urgent ? '#alert' : '#live'); el.textContent = ''; setTimeout(() => { el.textContent = text; }, 50); }
+function toast(text, { action, onAction, error } = {}) {
+  const box = $('#toasts'), t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `${icon(error ? 'alert' : 'check')}<p>${esc(text)}</p>${action ? `<button type="button" class="go">${action}</button>` : ''}<button type="button" class="x" aria-label="Dismiss notification">${icon('x')}</button>`;
+  while (box.children.length > 2) box.firstChild.remove();
+  box.append(t);
+  let timer;
+  const close = () => { clearTimeout(timer); const had = t.contains(document.activeElement); t.remove(); if (had) refocus('h1'); };
+  const start = () => { clearTimeout(timer); if (!error) timer = setTimeout(close, action ? 9000 : 5000); }; // errors stay until dismissed
+  const hold = () => clearTimeout(timer);
+  t.addEventListener('mouseenter', hold); t.addEventListener('focusin', hold);
+  t.addEventListener('mouseleave', start); t.addEventListener('focusout', start);
+  $('.x', t).onclick = close;
+  if (action) $('.go', t).onclick = () => { close(); onAction(); };
+  start(); say(text, error);
+}
+const explain = (e, what) => e instanceof RuleError ? e.message : `${what} The connection dropped, so nothing was changed.`;
+if (!window.structuredClone) window.structuredClone = o => JSON.parse(JSON.stringify(o));
+const sync = () => { data = structuredClone(db); };
+
+/* Row-level save: only that row waits; a failure puts the old value back and offers a retry. */
+async function saveRow(key, mark, call, failText) {
+  if (pending.has(key)) return false;
+  pending.set(key, mark); render();
+  try { await call(); return true; }
+  catch (e) {
+    toast(explain(e, failText), e instanceof RuleError ? { error: true } : { error: true, action: 'Retry', onAction: mark.retry });
+    return false;
+  } finally { pending.delete(key); sync(); render(); }
+}
+
+/* ---------- Actions ---------- */
+async function load() {
+  loadState = 'loading'; render();
+  try { data = await server.load(); loadState = 'ready'; } catch (e) { loadState = 'error'; say('The team list didn’t load.', true); }
+  render();
+}
+async function changeRole(id, role, undoing) {
+  const m = data.members.find(x => x.id === id), was = m?.role, by = meId;
+  if (!m) return toast('That person is no longer in the workspace.', { error: true });
+  const ok = await saveRow(id, { role, retry: () => changeRole(id, role, undoing) }, () => server.setRole(by, id, role), `${m.name}’s role wasn’t saved.`);
+  if (!ok) return;
+  if (undoing) say(`${m.name} is ${ROLES[role].label.toLowerCase()} again.`);
+  else toast(`${m.name} is now ${role === 'member' ? 'a' : 'an'} ${role}.`, { action: 'Undo', onAction: () => changeRole(id, was, true) });
+}
+async function changeInviteRole(id, role) {
+  const inv = data.invites.find(x => x.id === id);
+  if (!inv) return toast('That invitation no longer exists.', { error: true });
+  if (await saveRow(id, { role, retry: () => changeInviteRole(id, role) }, () => server.inviteAction(meId, id, i => { i.role = role; }), `The role for ${inv.email} wasn’t saved.`))
+    say(`${inv.email} will join as ${role === 'member' ? 'a' : 'an'} ${role}.`);
+}
+function pickRole(key, role) {
+  const inv = data.invites.find(i => i.id === key);
+  if (inv) { if (role !== inv.role) changeInviteRole(key, role); return; }
+  const m = data.members.find(x => x.id === key), self = m.id === meId;
+  if (role === m.role) return;
+  if (self) return confirmDialog({
+    title: `Change your own role to ${role}?`, fk: 'role-' + key,
+    body: `<p>${role === 'admin' ? 'You’ll lose access to billing and won’t be able to change owners.' : 'You’ll no longer be able to invite people, change roles or remove anyone.'} You can’t undo this yourself. ${m.role === 'owner' ? 'Another owner' : 'An owner or admin'} would have to change it back.</p>`,
+    action: `Become ${role === 'member' ? 'a member' : 'an admin'}`, run: () => server.setRole(meId, key, role), fail: 'Your role wasn’t changed.',
+    done: () => toast(`You’re now ${role === 'member' ? 'a member' : 'an admin'}.`) });
+  if (role === 'owner') return confirmDialog({
+    title: `Make ${m.name} an owner?`, fk: 'role-' + key,
+    body: '<p>Owners have full control. They can manage billing, remove anyone including you, and delete the workspace. You stay an owner too.</p>',
+    action: 'Make owner', run: () => server.setRole(meId, key, 'owner'), fail: `${m.name}’s role wasn’t changed.`,
+    done: () => toast(`${m.name} is now an owner.`) });
+  changeRole(key, role);
+}
+function askRemove(id) {
+  const m = data.members.find(x => x.id === id), self = id === meId;
+  const why = removeBlock(data, me(), m);
+  if (why) return confirmDialog({ title: 'You can’t leave yet', body: `<p>You’re the only owner. ${esc(why)}</p>`, fk: 'remove-' + id });
+  const tasks = m.tasks ? `<li>${self ? 'Your' : 'Their'} ${plural(m.tasks, 'open task becomes', 'open tasks become')} unassigned.</li>` : '';
+  const order = [...document.querySelectorAll('[data-act="remove"]')].map(b => b.dataset.fk), at = order.indexOf('remove-' + id);
+  confirmDialog({
+    title: self ? `Leave ${WORKSPACE}?` : `Remove ${m.name} from ${WORKSPACE}?`, danger: true, fk: 'remove-' + id,
+    body: `<p>${self ? 'You’ll lose' : `<bdi>${esc(m.email)}</bdi> loses`} access immediately.</p><ul class="facts"><li>${self ? 'Your' : 'Their'} projects, files and comments stay in the workspace.</li>${tasks}<li>To come back, ${self ? 'you’ll' : 'they’ll'} need a new invitation.</li></ul>`,
+    action: self ? 'Leave workspace' : 'Remove person', run: () => server.remove(meId, id), fail: self ? 'You haven’t left.' : `${m.name} wasn’t removed.`,
+    before: () => { if (self) left = true; },
+    done: () => { if (self) { refocus('h1'); say(`You’ve left ${WORKSPACE}.`); } else { toast(`${m.name} was removed.`); refocus(order[at + 1] || order[at - 1] || 'h1') || refocus('h1'); } } });
+}
+async function resend(id) {
+  const inv = data.invites.find(i => i.id === id);
+  if (!inv) return toast('That invitation no longer exists.', { error: true });
+  if (await saveRow(id, { retry: () => resend(id) }, () => server.inviteAction(meId, id, i => {
+    if (isExpired(i) && seatsLeft(db) < 1) deny('There are no seats left. Remove someone or revoke an invitation, then resend this one.');
+    i.expires = Date.now() + INVITE_DAYS * DAY;
+  }), `The invitation to ${inv.email} wasn’t resent.`)) toast(`Invitation resent to ${inv.email}. The new link lasts ${INVITE_DAYS} days.`);
+}
+async function revoke(id) {
+  const index = data.invites.findIndex(i => i.id === id), inv = data.invites[index];
+  if (!inv) return toast('That invitation no longer exists.', { error: true });
+  const ok = await saveRow(id, { retry: () => revoke(id) }, () => server.inviteAction(meId, id, i => { db.invites = db.invites.filter(x => x !== i); }), `The invitation to ${inv.email} is still active.`);
+  if (!ok) return;
+  refocus('invite');
+  const undo = async () => {
+    try { await server.restoreInvite(meId, inv, index); sync(); fresh = new Set([inv.id]); render(); fresh = new Set(); refocus('revoke-' + inv.id); say(`Invitation to ${inv.email} restored.`); }
+    catch (e) { toast(explain(e, 'The invitation wasn’t restored.'), e instanceof RuleError ? { error: true } : { error: true, action: 'Retry', onAction: undo }); }
+  };
+  toast(`Invitation to ${inv.email} revoked. The link no longer works.`, { action: 'Undo', onAction: undo });
+}
+
+/* ---------- Dialogs ---------- */
+function openDialog(html, { wide, fk, dirty } = {}) {
+  const d = document.createElement('dialog');
+  if (wide) d.className = 'wide';
+  d.setAttribute('aria-labelledby', 'd-title');
+  d.innerHTML = html; document.body.append(d);
+  d.finish = focus => { d.close(); d.remove(); if (focus !== false) refocus(fk) || refocus('h1'); };
+  const tryClose = () => { if (d.busy) return; if (dirty?.()) return; d.finish(); };
+  d.addEventListener('cancel', e => { e.preventDefault(); tryClose(); });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); tryClose(); } });
+  let downOutside = false;
+  d.addEventListener('pointerdown', e => { downOutside = e.target === d; });
+  d.addEventListener('click', e => { if (e.target === d && downOutside) tryClose(); if (e.target.closest('[data-close]') && !d.busy) d.finish(); });
+  // The page behind stays still while the dialog is open.
+  const still = e => { const b = e.target.closest?.('.d-body, .chips'); if (!b || (b.scrollHeight <= b.clientHeight && $('.d-body', d).scrollHeight <= $('.d-body', d).clientHeight)) e.preventDefault(); };
+  d.addEventListener('wheel', still, { passive: false }); d.addEventListener('touchmove', still, { passive: false });
+  d.showModal();
+  return d;
+}
+function setBusy(d, on) {
+  d.busy = on;
+  const b = $('[type="submit"]', d);
+  b.setAttribute('aria-disabled', on);
+  $('.spinner', b)?.remove();
+  if (on) b.insertAdjacentHTML('afterbegin', '<span class="spinner" aria-hidden="true"></span>');
+}
+function dialogError(d, text) { $('.slot', d).innerHTML = `<div class="form-error" role="alert">${icon('alert')}<p>${esc(text)}</p></div>`; }
+function confirmDialog({ title, body, action, danger, run, before, done, fail, fk }) {
+  const d = openDialog(`<form novalidate><div class="d-head"><h2 id="d-title">${esc(title)}</h2></div><div class="d-body">${body}<div class="slot"></div></div>
+    <div class="d-foot"><button type="button" class="btn ${action ? 'btn-ghost' : 'btn-secondary'}" data-close autofocus>${action ? 'Cancel' : 'Close'}</button>${action ? `<button type="submit" class="btn ${danger ? 'btn-danger' : 'btn-primary'}">${esc(action)}</button>` : ''}</div></form>`, { fk });
+  $('form', d).onsubmit = async e => {
+    e.preventDefault(); if (d.busy || !run) return;
+    $('.slot', d).innerHTML = ''; setBusy(d, true);
+    try { await run(); } catch (err) { setBusy(d, false); dialogError(d, explain(err, fail)); return; }
+    sync(); before?.(); d.finish(false); render(); refocus(fk); done?.();
+  };
+}
+function rolesDialog() {
+  const yes = `${icon('check')}<span class="sr">Yes</span>`, no = '<span class="muted" aria-hidden="true">–</span><span class="sr">No</span>';
+  const rows = [['Work on projects and files', yes, yes, yes], ['See who’s on the team', yes, yes, yes], ['Invite people', yes, yes, no],
+    ['Change roles and remove people', 'Anyone', 'Except owners', no], ['Manage billing and seats', yes, no, no], ['Delete the workspace', yes, no, no]];
+  openDialog(`<form method="dialog"><div class="d-head"><h2 id="d-title">What each role can do</h2></div><div class="d-body"><table class="matrix"><thead><tr><th scope="col"><span class="sr">Permission</span></th>${Object.values(ROLES).map(r => `<th scope="col">${r.label}</th>`).join('')}</tr></thead>
+    <tbody>${rows.map(([h, ...c]) => `<tr><th scope="row">${h}</th>${c.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="d-foot"><button type="button" class="btn btn-secondary" data-close autofocus>Close</button></div></form>`, { wide: true, fk: 'roles' });
+}
+function inviteDialog() {
+  let emails = [], showErrors = false;
+  const roleRadio = (k, on) => `<label class="radio"><input type="radio" name="role" value="${k}"${on ? ' checked' : ''}><span><strong>${ROLES[k].label}</strong><span>${ROLES[k].desc}</span></span></label>`;
+  const foot = `<button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary"><span class="send">Send invitation</span></button>`;
+  const d = openDialog(`<form novalidate><div class="d-head"><h2 id="d-title">Invite people to ${esc(WORKSPACE)}</h2></div><div class="d-body"><div class="slot"></div>
+    <div class="field"><label for="emails">Email addresses</label><div class="chips"><ul></ul><input id="emails" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" dir="ltr" placeholder="name@company.com" aria-describedby="e-err e-help" autofocus></div>
+      <div id="e-err"></div><p class="help" id="e-help"></p></div>
+    <fieldset class="field"><legend>Role</legend>${roleRadio('member', true)}${roleRadio('admin')}<p class="help">To add an owner, invite them first, then change their role.</p></fieldset></div>
+    <div class="d-foot">${foot}</div></form>`, { fk: 'invite', dirty: () => {
+      if (!emails.length && !input.value.trim()) return false;
+      const f = $('.d-foot', d);
+      if ($('.ask', f)) return true;
+      const old = [...f.childNodes];
+      f.innerHTML = '<p class="ask" role="alert">Discard this invitation?</p><button type="button" class="btn btn-ghost keep">Keep editing</button><button type="button" class="btn btn-danger" data-close>Discard</button>';
+      $('.keep', f).onclick = () => { f.replaceChildren(...old); input.focus(); };
+      $('.keep', f).focus();
+      return true;
+    } });
+  const input = $('#emails', d), box = $('.chips', d), ul = $('ul', box), send = $('.send', d);
+  const parse = t => t.split(/[,;\n\t]+|\s+(?=[^\s<>]*@)/).map(s => (s.match(/<([^<>]+)>/)?.[1] || s).trim().replace(/^mailto:/i, '').toLowerCase()).filter(Boolean);
+  const add = t => { const n = parse(t); emails = [...new Set([...emails, ...n])]; };
+  const draw = () => {
+    const bad = emails.map(e => [e, emailProblem(data, e)]).filter(x => x[1]);
+    ul.innerHTML = emails.map((e, i) => `<li class="chip${bad.some(b => b[0] === e) ? ' bad' : ''}"><span title="${esc(e)}">${esc(e)}</span><button type="button" data-i="${i}" aria-label="Remove ${esc(e)}">${icon('x')}</button></li>`).join('');
+    input.placeholder = emails.length ? '' : 'name@company.com';
+    const n = emails.length, free = seatsLeft(data), errs = bad.slice(0, 3).map(([e, w]) => `${e} ${w}`);
+    if (bad.length > 3) errs.push(`${plural(bad.length - 3, 'more address needs', 'more addresses need')} fixing.`);
+    if (!n && showErrors) errs.push('Add at least one email address.');
+    if (n > free && !bad.length) errs.push(free > 0 ? `That’s ${n} people but only ${plural(free, 'seat is', 'seats are')} left. Take ${n - free} off the list, or free up a seat first.` : 'There are no seats left. Remove someone or revoke an invitation first.');
+    const html = errs.map(t => `<p class="error">${esc(t)}</p>`).join('');
+    if ($('#e-err', d).innerHTML !== html) { $('#e-err', d).innerHTML = html; if (errs.length) say(errs.join(' '), true); }
+    box.classList.toggle('bad', !!errs.length); input.setAttribute('aria-invalid', !!errs.length);
+    const outside = emails.filter(e => EMAIL.test(e) && !e.endsWith('@' + HOME_DOMAIN));
+    $('#e-help', d).textContent = outside.length && !errs.length
+      ? `${outside.length === 1 ? outside[0] + ' is' : outside.length + ' addresses are'} outside ${HOME_DOMAIN}. Check the spelling before you send.`
+      : `Paste or type several, separated by commas. ${plural(free, 'seat', 'seats')} left.`;
+    send.textContent = n > 1 ? `Send ${n} invitations` : 'Send invitation';
+    return !errs.length;
+  };
+  input.addEventListener('input', () => { showErrors = false; if (/[,;\s]$/.test(input.value) && input.value.includes('@')) { add(input.value); input.value = ''; draw(); } });
+  input.addEventListener('paste', e => { const t = e.clipboardData.getData('text'); if (parse(t).length > 1) { e.preventDefault(); add(input.value + t); input.value = ''; draw(); input.scrollIntoView({ block: 'nearest' }); } });
+  input.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'Enter' && input.value.trim()) { e.preventDefault(); add(input.value); input.value = ''; draw(); }
+    else if (e.key === 'Backspace' && !input.value && emails.length) { e.preventDefault(); input.value = emails.pop(); draw(); }  // bring it back to edit
+  });
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b && !d.busy) { emails.splice(+b.dataset.i, 1); draw(); }
+    input.focus();
+  });
+  $('form', d).onsubmit = async e => {
+    e.preventDefault(); if (d.busy) return;
+    if (input.value.trim()) { add(input.value); input.value = ''; }
+    showErrors = true; $('.slot', d).innerHTML = '';
+    if (!draw()) { input.focus(); return; }
+    const role = $('[name=role]:checked', d).value, sent = [...emails];
+    setBusy(d, true); d.querySelectorAll('input').forEach(i => { i.disabled = true; });
+    let ids;
+    try { ids = await server.invite(meId, sent, role); }
+    catch (err) { setBusy(d, false); d.querySelectorAll('input').forEach(i => { i.disabled = false; }); sync(); draw(); dialogError(d, explain(err, 'No invitations were sent.')); $('.d-body', d).scrollTop = 0; return; }
+    sync(); fresh = new Set(ids); view.q = ''; view.role = 'all'; writeUrl();
+    d.finish(false); render(); fresh = new Set(); refocus('invite');
+    const row = $('tr.is-new'); row?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    toast(sent.length === 1 ? `Invitation sent to ${sent[0]}.` : `${sent.length} invitations sent.`);
+  };
+  draw();
+}
+
+/* ---------- Menus ---------- */
+let menu = null;
+function closeMenu(focus) {
+  if (!menu) return;
+  const { el, fk } = menu; el.remove(); menu = null;
+  document.querySelector(`[data-fk="${CSS.escape(fk)}"]`)?.setAttribute('aria-expanded', 'false');
+  if (focus) refocus(fk);
+}
+function openMenu(trigger, label, html, onPick) {
+  const fk = trigger.dataset.fk, again = menu?.fk === fk;
+  closeMenu(again); if (again) return;
+  const el = document.createElement('div');
+  el.className = 'menu'; el.setAttribute('role', 'menu'); el.setAttribute('aria-label', label); el.innerHTML = html;
+  document.body.append(el);
+  const r = trigger.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight, vw = document.documentElement.clientWidth;
+  const start = fk === 'account' ? r.right - w : r.left;
+  const up = r.bottom + 4 + h > innerHeight - 8 && r.top - 4 - h > 8;
+  el.style.left = Math.max(8, Math.min(start, vw - w - 8)) + 'px';
+  el.style.top = (up ? r.top - 4 - h : Math.max(8, Math.min(r.bottom + 4, innerHeight - h - 8))) + 'px';
+  el.style.transformOrigin = `${fk === 'account' ? 'right' : 'left'} ${up ? 'bottom' : 'top'}`;
+  trigger.setAttribute('aria-expanded', 'true');
+  menu = { el, fk, trigger, top: r.top };
+  const items = [...el.querySelectorAll('[role^="menuitem"]')];
+  items.forEach(i => { i.tabIndex = -1; });
+  (items.find(i => i.getAttribute('aria-checked') === 'true') || items[0]).focus({ preventScroll: true });
+  const pick = i => { if (!i || i.getAttribute('aria-disabled') === 'true') return; closeMenu(true); onPick(i.dataset.v); };
+  el.addEventListener('click', e => pick(e.target.closest('[role^="menuitem"]')));
+  el.addEventListener('mousemove', e => { const i = e.target.closest('[role^="menuitem"]'); if (i && i !== document.activeElement) i.focus({ preventScroll: true }); });
+  el.addEventListener('keydown', e => {
+    const at = items.indexOf(document.activeElement), n = items.length;
+    const to = { ArrowDown: (at + 1) % n, ArrowUp: (at - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); items[to].focus(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(items[at]); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); }
+    else if (e.key === 'Tab') closeMenu(true);
+    else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+      const hit = [...items.slice(at + 1), ...items.slice(0, at + 1)].find(i => $('.label', i).textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+      hit?.focus();
+    }
+  });
+}
+const radioItem = (v, label, desc, on, off) => `<div role="menuitemradio" data-v="${v}" aria-checked="${on}"${off ? ' aria-disabled="true"' : ''}>${on ? icon('check') : '<span></span>'}<span><span class="label">${esc(label)}</span>${desc ? `<span class="desc">${esc(desc)}</span>` : ''}</span></div>`;
+function roleMenu(btn) {
+  const key = btn.dataset.key, inv = data.invites.find(i => i.id === key), m = inv || data.members.find(x => x.id === key);
+  const blocks = Object.keys(ROLES).filter(k => !(inv && k === 'owner')).map(k => [k, k === m.role ? '' : inv ? '' : roleBlock(data, me(), m, k)]);
+  const sole = !inv && isLastOwner(data, m);
+  const note = sole ? `<p class="note">${m.id === meId ? 'You’re' : esc(m.name) + ' is'} the only owner. Make someone else an owner before changing this role.</p>` : '';
+  openMenu(btn, `Role for ${m.name || m.email}`, note + blocks.map(([k, why]) => radioItem(k, ROLES[k].label, why && !sole ? why : ROLES[k].desc, k === m.role, !!why)).join(''), v => pickRole(key, v));
+}
+function accountMenu(btn) {
+  const pref = document.documentElement.dataset.themePref;
+  const who = [...new Map([me(), ...data.members].map(m => [m.role, m])).keys()].sort((a, b) => ROLES[a].rank - ROLES[b].rank)
+    .map(r => me().role === r ? me() : data.members.find(m => m.role === r));
+  openMenu(btn, 'Account', `<div role="group" aria-labelledby="g1"><div class="head" id="g1">Theme</div>${[['system', 'Match system'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) => radioItem('theme:' + k, l, '', pref === k)).join('')}</div><hr role="separator">
+    <div role="group" aria-labelledby="g2"><div class="head" id="g2">Sample data: view this page as</div>${who.map(m => radioItem('as:' + m.id, ROLES[m.role].label, m.name, m.id === meId)).join('')}</div><hr role="separator">
+    <div role="menuitemcheckbox" data-v="fail" aria-checked="${failNext}">${failNext ? icon('check') : '<span></span>'}<span><span class="label">Fail the next request</span><span class="desc">To see how errors are handled</span></span></div>
+    <div role="menuitem" data-v="reload"><span></span><span class="label">Reload the list</span></div>
+    <div role="menuitem" data-v="reset"><span></span><span class="label">Reset sample data</span></div>`, v => {
+      if (v === 'fail') { failNext = !failNext; say(failNext ? 'The next request will fail.' : 'Requests will succeed.'); }
+      else if (v === 'reload') load();
+      else if (v === 'reset') reset();
+      else if (v.startsWith('as:')) { meId = v.slice(3); render(); say(`Viewing as ${me().name}, ${me().role}.`); }
+      else setTheme(v.slice(6));
+    });
+}
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+function setTheme(pref) {
+  document.documentElement.dataset.themePref = pref;
+  document.documentElement.dataset.theme = pref === 'dark' || (pref === 'system' && systemDark.matches) ? 'dark' : 'light';
+  try { localStorage.setItem('tideline-theme', pref); } catch (e) { /* storage blocked: lasts for this visit */ }
+}
+systemDark.addEventListener('change', () => { const p = document.documentElement.dataset.themePref; if (p === 'system') setTheme(p); });
+function reset() { db = seed(); left = false; meId = 'u1'; failNext = false; Object.assign(view, { q: '', role: 'all', sort: 'name', dir: 'asc' }); writeUrl(); $('#toasts').replaceChildren(); load(); }
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act], #account');
+  if (menu && !menu.el.contains(e.target) && !(b && b.dataset.fk === menu.fk)) closeMenu(false);
+  if (!b || b.getAttribute('aria-disabled') === 'true') return;
+  if (b.id === 'account') return accountMenu(b);
+  const key = b.dataset.key;
+  ({
+    invite: inviteDialog, roles: rolesDialog, reload: load, reset, role: () => roleMenu(b), remove: () => askRemove(key), resend: () => resend(key), revoke: () => revoke(key),
+    'clear-q': () => { view.q = ''; writeUrl(); render(); $('#q').focus(); },
+    'clear-all': () => { view.q = ''; view.role = 'all'; writeUrl(); render(); $('#q').focus(); },
+    sort: () => { if (view.sort === key) view.dir = view.dir === 'asc' ? 'desc' : 'asc'; else { view.sort = key; view.dir = key === 'active' ? 'desc' : 'asc'; } writeUrl(); render(); },
+  })[b.dataset.act]();
+});
+document.addEventListener('keydown', e => { if (['ArrowDown', 'ArrowUp'].includes(e.key) && e.target.matches?.('[aria-haspopup="menu"]') && !menu) { e.preventDefault(); e.target.click(); } });
+let sayTimer;
+function filtered() {
+  writeUrl(); renderLists(); $('.clear').hidden = !view.q;
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(() => { if (!data || left) return; const n = data.members.filter(matches).length, i = isManager(me()) ? data.invites.filter(matches).length : 0; say(`${plural(n, 'member', 'members')}${i ? ' and ' + plural(i, 'invitation', 'invitations') : ''} shown.`); }, 500);
+}
+main.addEventListener('input', e => { if (e.target.id === 'q') { view.q = e.target.value; filtered(); } });
+main.addEventListener('keydown', e => { if (e.target.id === 'q' && e.key === 'Escape' && view.q) { e.preventDefault(); view.q = e.target.value = ''; filtered(); } });
+main.addEventListener('change', e => {
+  if (e.target.id === 'role') { view.role = e.target.value; filtered(); }
+  if (e.target.id === 'sort') { view.sort = e.target.value; view.dir = view.sort === 'active' ? 'desc' : 'asc'; filtered(); }
+});
+addEventListener('scroll', e => { if (menu && !menu.el.contains(e.target) && Math.abs(menu.trigger.getBoundingClientRect().top - menu.top) > 4) closeMenu(menu.el.contains(document.activeElement)); }, true);
+addEventListener('resize', () => closeMenu(false));
+addEventListener('hashchange', () => { if (location.hash === '#main') return; readUrl(); if (loadState === 'ready') render(); });
+
+readUrl();
+load();
+</script>
+</body>
+</html>

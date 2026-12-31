@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New quotation · Najd Cooling</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f1f4f5; --surface: #fff; --surface-sunken: #f5f8f8;
+  --text: #17252a; --text-muted: #51636a;
+  --border: #dbe3e5; --border-strong: #7e9198;
+  --accent: #0c5a6b; --accent-hover: #094756; --accent-pressed: #073844; --accent-subtle: #e4f0f3;
+  --danger: #b3261e; --danger-subtle: #fdeeec;
+  --success: #1b6b43; --success-subtle: #e6f4ec;
+  --control: 40px; --step: 32px;
+  --shadow-pop: 0 1px 2px rgb(16 40 48 / .08), 0 8px 28px rgb(16 40 48 / .16);
+  --z-bar: 10; --z-pop: 20; --z-toast: 50;
+}
+@media (pointer: coarse) { :root { --control: 44px; --step: 44px; } }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding: 16px 0 96px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 .875rem/1.45 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", "Noto Sans Arabic", "Geeza Pro", Arial, sans-serif; }
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+[lang=ar] { line-height: 1.65; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.icon { inline-size: 16px; block-size: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:is(h1, h2)[tabindex="-1"]:focus { outline: none; } /* focus lands here only so that it is read out */
+
+/* controls */
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-block-size: var(--control); padding: 6px 16px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); font-weight: 600; }
+.btn:hover { background: var(--surface-sunken); }
+.btn:active { background: var(--border); }
+.btn.primary { border-color: var(--accent); background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.primary:active { background: var(--accent-pressed); }
+.btn[aria-busy=true] { cursor: progress; background: var(--accent-hover); }
+.link { min-block-size: 32px; padding: 4px 8px; margin-inline: -8px; border: 0; border-radius: 6px; background: none; color: var(--accent); font-weight: 600; }
+.link:hover { background: var(--accent-subtle); }
+.link:active { background: #cfe3e8; }
+@media (pointer: coarse) { .link { min-block-size: 44px; } }
+.icon-btn { display: inline-grid; place-items: center; inline-size: var(--step); block-size: var(--step); padding: 0; border: 0; border-radius: 6px; background: none; color: var(--text-muted); }
+.icon-btn:hover { background: var(--danger-subtle); color: var(--danger); }
+.input { inline-size: 100%; min-block-size: var(--control); padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); }
+.input:hover { border-color: var(--text-muted); }
+.input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+.input[aria-invalid=true] { border-color: var(--danger); }
+.input[aria-invalid=true]:focus { outline-color: var(--danger); }
+textarea.input { display: block; min-block-size: 88px; line-height: 1.5; resize: vertical; field-sizing: content; }
+@media (pointer: coarse) { .input { font-size: 1rem; } }
+.label { display: block; margin-block-end: 6px; font-weight: 500; }
+.label small { font-size: inherit; font-weight: 400; color: var(--text-muted); }
+.error { margin-block-start: 6px; color: var(--danger); font-size: .8125rem; font-weight: 500; }
+.error:empty { display: none; }
+.muted { color: var(--text-muted); }
+.small { font-size: .8125rem; }
+
+/* page */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-block-size: 48px; padding-inline: max(16px, env(safe-area-inset-left)); background: var(--surface); border-block-end: 1px solid var(--border); }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.brand .icon { inline-size: 20px; block-size: 20px; color: var(--accent); }
+.page { max-inline-size: 1240px; margin-inline: auto; padding: 16px 16px 112px; }
+.page-header { display: flex; align-items: center; justify-content: space-between; min-block-size: 32px; margin-block-end: 16px; }
+h1 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; outline: none; }
+h2 { font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.sheet { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.section { padding: 16px; }
+.section + .section { border-block-start: 1px solid var(--border); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; margin-block-end: 12px; }
+.summary { margin-block-start: 16px; }
+
+/* searchable list */
+.combo { position: relative; }
+.combo > .icon { position: absolute; inset-inline-start: 12px; inset-block-start: calc(var(--control) / 2 - 8px); color: var(--text-muted); pointer-events: none; }
+.combo > .input { padding-inline-start: 36px; }
+.combo > .input::placeholder { color: var(--text-muted); opacity: 1; }
+.pop { position: absolute; z-index: var(--z-pop); inset-inline: 0; inset-block-start: calc(100% + 4px); max-block-size: 380px; overflow-y: auto; overscroll-behavior: contain; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-pop); }
+.pop-group { padding: 10px 10px 4px; font-size: .75rem; font-weight: 600; color: var(--text-muted); }
+.opt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: center; min-block-size: 40px; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+@media (pointer: coarse) { .opt { min-block-size: 48px; } }
+.opt:hover { background: var(--surface-sunken); }
+.opt[aria-selected=true] { background: var(--accent-subtle); box-shadow: inset 0 0 0 1px var(--accent); }
+.opt .sub { grid-column: 1; font-size: .8125rem; color: var(--text-muted); }
+.opt .sub:empty { display: none; }
+.opt .side { grid-column: 2; grid-row: 1 / span 2; text-align: end; }
+.opt.new { color: var(--accent); font-weight: 600; }
+.opt.new .icon { margin-inline-end: 8px; vertical-align: -3px; }
+.pop-rule { margin: 4px 0; border-block-start: 1px solid var(--border); }
+
+/* customer */
+.picked { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.picked-name { font-weight: 600; overflow-wrap: anywhere; }
+.picked-actions { display: flex; gap: 20px; flex: none; }
+.picked > div:first-child { min-inline-size: 0; }
+.fields { display: grid; gap: 16px; }
+.fields[data-spaced] { margin-block-start: 16px; }
+
+/* lines */
+.line-head { display: none; }
+.line { display: grid; grid-template-columns: 110px 108px minmax(0, 1fr); gap: 8px; align-items: center; padding-block: 12px; border-block-end: 1px solid var(--border); }
+.line:last-child { border-block-end: 0; padding-block-end: 0; }
+.line-name { grid-column: 1 / -1; grid-row: 1; padding-inline-end: 48px; min-inline-size: 0; overflow-wrap: anywhere; }
+.line-name b { font-weight: 500; }
+.line-remove { grid-column: 1 / -1; grid-row: 1; justify-self: end; align-self: start; margin-inline-end: -8px; }
+.line-total { text-align: end; font-weight: 600; }
+.line-foot { grid-column: 1 / -1; }
+.line-foot:not(:has(:not(:empty))) { display: none; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); }
+.qty:focus-within { border-color: var(--accent); }
+.qty:has([aria-invalid=true]) { border-color: var(--danger); }
+.qty button { display: grid; place-items: center; inline-size: var(--step); block-size: calc(var(--control) - 2px); padding: 0; border: 0; border-radius: 7px; background: none; }
+.qty button:hover:not(:disabled) { background: var(--accent-subtle); }
+.qty button:disabled { color: #a3b1b6; cursor: default; }
+.qty input { inline-size: 52px; block-size: calc(var(--control) - 2px); padding: 0; border: 0; background: none; text-align: center; font-variant-numeric: tabular-nums; border-radius: 4px; }
+.qty input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media (pointer: coarse) { .qty input { font-size: 1rem; } }
+@media (max-width: 719px) {
+  .qty { justify-self: stretch; }
+  .qty button { inline-size: 36px; }
+  .qty input { flex: 1; min-inline-size: 0; inline-size: 0; }
+  .line .price { padding-inline: 8px; }
+}
+@media (max-width: 374px) { .line-total { grid-column: 1 / -1; } }
+.price { text-align: end; font-variant-numeric: tabular-nums; }
+.line.new { animation: arrive 1.2s ease-out; }
+@keyframes arrive { from { background: var(--accent-subtle); } }
+@media (prefers-reduced-motion: reduce) { .line.new { animation: none; } }
+.empty { padding: 24px 16px 8px; text-align: center; color: var(--text-muted); }
+#lines-box { margin-block-start: 8px; }
+
+/* summary */
+.sums > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-block-size: 32px; }
+.sums dt { color: var(--text-muted); }
+.sums .grand { margin-block-start: 8px; padding-block-start: 12px; border-block-start: 1px solid var(--border); align-items: baseline; }
+.sums .grand dt { color: var(--text); font-weight: 600; }
+.sums .grand dd { font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+.discount { margin-block: 8px; padding: 12px; border-radius: 8px; background: var(--surface-sunken); }
+.discount-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface); padding: 2px; }
+.seg label { position: relative; display: grid; place-items: center; min-inline-size: 44px; block-size: calc(var(--control) - 6px); border-radius: 6px; font-weight: 600; cursor: pointer; color: var(--text-muted); }
+.seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.seg label:has(:checked) { background: var(--accent); color: #fff; }
+.seg label:has(:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.summary .btn { inline-size: 100%; margin-block-start: 16px; min-block-size: 44px; display: none; }
+
+.bar { position: fixed; z-index: var(--z-bar); inset-inline: 0; inset-block-end: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-block-start: 1px solid var(--border); box-shadow: 0 -4px 16px rgb(16 40 48 / .06); }
+.bar strong { display: block; font-size: 1.125rem; line-height: 1.3; }
+.bar .btn { min-block-size: 44px; }
+
+@media (min-width: 720px) {
+  .topbar { padding-inline: 32px; }
+  .page { padding: 24px 32px 112px; }
+  .section { padding: 20px 24px; }
+  .line-head, .line { grid-template-columns: minmax(0, 1fr) 128px 128px 116px 32px; }
+  .line-head { display: grid; gap: 12px; padding-block: 12px 6px; border-block-end: 1px solid var(--border); font-size: .8125rem; color: var(--text-muted); }
+  .line-head span:nth-child(2) { text-align: center; }
+  .line-head span:nth-child(3) { text-align: end; padding-inline-end: 12px; }
+  .line-head span:nth-child(4) { text-align: end; }
+  .line { padding-block: 10px; }
+    .line-head, .line { gap: 8px 12px; }
+  .line-name { grid-column: 1; padding: 0; }
+  .line-remove { grid-column: 5; align-self: center; margin: 0; }
+  .line-foot { text-align: end; padding-inline-end: 44px; }
+  .fields { grid-template-columns: 1fr 1fr; }
+  .fields .wide { grid-column: 1 / -1; }
+  .terms { grid-template-columns: 240px minmax(0, 1fr); }
+}
+@media (min-width: 720px) and (pointer: coarse) { .line-head, .line { grid-template-columns: minmax(0, 1fr) 136px 128px 116px 44px; } }
+@media (min-width: 1160px) {
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 328px; gap: 24px; align-items: start; }
+  .summary { position: sticky; inset-block-start: 24px; margin: 0; }
+  .summary .btn { display: flex; }
+  .bar { display: none; }
+  .page { padding-block-end: 48px; }
+}
+
+/* review dialog */
+dialog { inline-size: min(840px, 100vw - 32px); max-block-size: min(920px, 100dvh - 32px); padding: 0; border: 0; border-radius: 16px; color: inherit; background: var(--surface); box-shadow: var(--shadow-pop); overflow: hidden; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog::backdrop { background: rgb(12 28 34 / .5); }
+.dlg-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; padding: 16px 24px; border-block-end: 1px solid var(--border); }
+.dlg-head h2 { font-size: 1.125rem; outline: none; }
+.dlg-body { flex: 1; min-block-size: 0; overflow-y: auto; overscroll-behavior: contain; padding: 24px; background: var(--bg); }
+.dlg-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 12px 24px calc(12px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--border); }
+.dlg-foot .error { flex-basis: 100%; margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--danger-subtle); }
+.channels { border: 0; margin: 0; padding: 0; min-inline-size: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.channels label { display: flex; align-items: center; gap: 8px; min-block-size: 32px; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .channels label { min-block-size: 44px; } }
+.channels input { inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--accent); flex: none; }
+.dlg-actions { display: flex; gap: 8px; margin-inline-start: auto; }
+@media (max-width: 719px) {
+  dialog { inline-size: 100vw; max-inline-size: 100vw; block-size: 100dvh; max-block-size: 100dvh; margin: 0; border-radius: 0; }
+  .dlg-head { padding: 12px 16px; }
+  .dlg-body { padding: 12px; }
+  .dlg-foot { padding-inline: 16px; }
+  .dlg-actions { inline-size: 100%; }
+  .dlg-actions .primary { flex: 1; }
+}
+
+/* the quotation itself */
+.doc { container-type: inline-size; background: #fff; border: 1px solid var(--border); border-radius: 4px; }
+.doc-in { padding: 32px; }
+.doc-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; padding-block-end: 20px; border-block-end: 2px solid var(--accent); }
+.doc-co { font-size: 1.125rem; font-weight: 600; }
+.doc-title { text-align: end; }
+.doc-title b { display: block; font-size: 1.5rem; line-height: 1.3; font-weight: 600; }
+.doc-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; padding-block: 20px; }
+.doc-meta dl { display: grid; grid-template-columns: auto auto; gap: 4px 16px; align-content: start; align-items: baseline; }
+.doc-meta dt, .doc-sums dt, .doc th { color: var(--text-muted); }
+.doc-meta dd { text-align: end; font-weight: 500; }
+.doc table { inline-size: 100%; border-collapse: collapse; }
+.doc th { padding: 8px 0; border-block-end: 1px solid var(--border-strong); font-size: .8125rem; font-weight: 500; text-align: start; vertical-align: bottom; }
+.doc td { padding: 10px 0; border-block-end: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+.doc .n { padding-inline-start: 16px; text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.doc .ar { display: block; text-align: start; color: var(--text-muted); font-size: .8125rem; }
+.doc td .ar { direction: rtl; text-align: left; }
+.doc .calc { display: none; }
+.doc-sums { inline-size: min(420px, 100%); margin: 16px 0 0 auto; }
+.doc-sums > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 4px; }
+.doc-sums .grand { margin-block-start: 6px; padding-block-start: 10px; border-block-start: 1px solid var(--border-strong); font-size: 1rem; font-weight: 600; }
+.doc-sums .grand dt { color: inherit; }
+.doc-terms { margin-block-start: 28px; white-space: pre-line; overflow-wrap: anywhere; }
+.doc-terms b, .doc-by b { font-weight: 600; }
+.doc-by { margin-block-start: 20px; }
+@container (max-width: 560px) {
+  .doc-in { padding: 16px; }
+  .doc-title { text-align: start; }
+  .doc-title b { font-size: 1.125rem; }
+  .doc-meta { grid-template-columns: minmax(0, 1fr); }
+  .doc-meta dl { justify-content: start; }
+  .doc-meta dd { text-align: start; }
+  .doc .wide-only { display: none; }
+  .doc .calc { display: block; }
+}
+
+/* sent */
+.sent-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-block-end: 24px; }
+.sent-text { display: flex; gap: 12px; align-items: flex-start; min-inline-size: 0; }
+.tick { display: grid; place-items: center; inline-size: 32px; block-size: 32px; flex: none; border-radius: 50%; background: var(--success-subtle); color: var(--success); }
+.sent-text p { margin-block-start: 4px; overflow-wrap: anywhere; }
+.sent-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#sent { max-inline-size: 904px; margin-inline: auto; }
+@media (max-width: 719px) { .sent-actions { inline-size: 100%; } .sent-actions .btn { flex: 1 1 45%; padding-inline: 10px; } .sent-actions .primary { flex-basis: 100%; } }
+
+.toasts { position: fixed; z-index: var(--z-toast); inset-inline-start: 16px; inset-block-end: calc(84px + env(safe-area-inset-bottom)); display: grid; gap: 8px; max-inline-size: calc(100vw - 32px); }
+.toast { display: flex; align-items: center; gap: 16px; padding: 6px 8px 6px 16px; border-radius: 8px; background: #17252a; color: #fff; box-shadow: var(--shadow-pop); overflow-wrap: anywhere; }
+.toast button { min-block-size: 36px; padding: 4px 12px; border: 0; border-radius: 6px; background: none; color: #9fdbe8; font-weight: 600; }
+.toast button:hover { background: rgb(255 255 255 / .12); }
+.toast button:focus-visible { outline-color: #9fdbe8; outline-offset: -2px; }
+@media (min-width: 1160px) { .toasts { inset-inline-start: 32px; inset-block-end: 24px; } }
+
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { background: #fff; font-size: 10pt; }
+  .topbar, .sent-box, #editor, .bar, .toasts, dialog, .sr { display: none !important; }
+  .page { padding: 0; max-inline-size: none; }
+  #sent { max-inline-size: none; }
+  .doc { border: 0; } .doc-in { padding: 0; }
+  .doc thead { display: table-header-group; }
+  .doc tr, .doc-sums, .doc-terms, .doc-by { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9 3.5 12 6l3-2.5M9 20.5l3-2.5 3 2.5M3 11l3.7-1.3L6 6M21 13l-3.7 1.3L18 18M21 11l-3.7-1.3L18 6M3 13l3.7 1.3L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 16 16"><path d="M3 8h10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.5 3.5L13 4.5"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand"><svg class="icon" aria-hidden="true"><use href="#i-flake"/></svg>Najd Cooling</div>
+  <div class="muted">Faisal Al-Harbi</div>
+</header>
+
+<main class="page">
+  <div id="editor">
+    <div class="page-header">
+      <h1 id="title" tabindex="-1">New quotation</h1>
+      <button class="link" id="clear" type="button" hidden>Clear</button>
+    </div>
+    <div class="layout">
+      <div class="sheet">
+        <section class="section" aria-labelledby="h-cust">
+          <div class="section-head"><h2 id="h-cust">Customer</h2></div>
+          <div id="cust-search">
+            <div class="combo">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+              <input class="input" id="cust-q" type="text" role="combobox" aria-expanded="false" aria-controls="cust-list" aria-autocomplete="list" aria-label="Find customer by name or mobile" aria-describedby="cust-err" placeholder="Name or mobile" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+              <div class="pop" id="cust-list" role="listbox" aria-label="Customers" hidden></div>
+            </div>
+            <p class="error" id="cust-err"></p>
+          </div>
+          <div id="cust-picked"></div>
+          <div id="cust-fields"></div>
+        </section>
+
+        <section class="section" aria-labelledby="h-items">
+          <div class="section-head"><h2 id="h-items">Items</h2><span class="muted small">Prices in SAR, without VAT</span></div>
+          <div class="combo">
+            <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <input class="input" id="item-q" type="text" role="combobox" aria-expanded="false" aria-controls="item-list" aria-autocomplete="list" aria-label="Add a product or service" aria-describedby="item-err" placeholder="Add a product or service" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
+            <div class="pop" id="item-list" role="listbox" aria-label="Products and services" hidden></div>
+          </div>
+          <p class="error" id="item-err"></p>
+          <div id="lines-box">
+            <div class="line-head" id="line-head" aria-hidden="true"><span>Item</span><span>Quantity</span><span>Unit price</span><span>Amount</span><span></span></div>
+            <ul id="lines" aria-label="Items in this quotation"></ul>
+            <p class="empty" id="lines-empty">No items yet. Search by name, size or code.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="h-terms">
+          <div class="section-head"><h2 id="h-terms">Terms</h2></div>
+          <div class="fields terms">
+            <div><label class="label" for="valid">Valid for</label><select class="input" id="valid"></select></div>
+            <div><label class="label" for="terms">Shown on the quotation <small>(optional)</small></label><textarea class="input" id="terms" dir="auto" maxlength="1500"></textarea></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sheet summary section" aria-labelledby="h-sum">
+        <h2 id="h-sum" class="sr">Totals</h2>
+        <dl class="sums" id="sums-a"><div><dt>Subtotal</dt><dd class="num" id="s-sub"></dd></div></dl>
+        <button class="link" id="disc-add" type="button">Add discount</button>
+        <div class="discount" id="disc-box" hidden>
+          <label class="label" for="disc">Discount on the subtotal</label>
+          <div class="discount-row">
+            <input class="input price" id="disc" type="text" inputmode="decimal" autocomplete="off" aria-describedby="disc-err">
+            <div class="seg" role="radiogroup" aria-label="Discount in">
+              <label><input type="radio" name="disc-unit" value="pct" checked aria-label="Percent">%</label>
+              <label><input type="radio" name="disc-unit" value="sar">SAR</label>
+            </div>
+            <button class="icon-btn" id="disc-remove" type="button" aria-label="Remove discount"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <p class="error" id="disc-err"></p>
+        </div>
+        <dl class="sums">
+          <div id="r-disc"><dt id="s-disc-l">Discount</dt><dd class="num" id="s-disc"></dd></div>
+          <div id="r-net"><dt>Total before VAT</dt><dd class="num" id="s-net"></dd></div>
+          <div><dt>VAT 15%</dt><dd class="num" id="s-vat"></dd></div>
+          <div class="grand"><dt>Total with VAT</dt><dd class="num" id="s-total"></dd></div>
+        </dl>
+        <button class="btn primary" type="button" data-review>Review and send</button>
+      </aside>
+    </div>
+    <div class="bar">
+      <div><span class="muted small">Total with VAT</span><strong class="num" id="b-total"></strong></div>
+      <button class="btn primary" type="button" data-review>Review and send</button>
+    </div>
+  </div>
+
+  <div id="sent" hidden></div>
+</main>
+
+<dialog id="review" aria-labelledby="rv-title">
+  <div class="dlg-head"><h2 id="rv-title" tabindex="-1"></h2><div class="num"><span class="muted">Total with VAT</span> <strong id="rv-total"></strong></div></div>
+  <div class="dlg-body" id="rv-doc" tabindex="0" role="region" aria-label="Quotation as the customer sees it"></div>
+  <div class="dlg-foot">
+    <p class="error" id="rv-err" role="alert"></p>
+    <fieldset class="channels" id="rv-channels"></fieldset>
+    <div class="dlg-actions">
+      <button class="btn" id="rv-back" type="button">Keep editing</button>
+      <button class="btn primary" id="rv-send" type="button"></button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toasts" id="toasts" role="status"></div>
+<div class="sr" id="live" role="status"></div>
+
+<script>
+'use strict';
+/* ---------- Data (invented) ---------- */
+const COMPANY = {
+  name: 'Najd Cooling Est.', ar: 'مؤسسة نجد للتبريد', address: 'King Abdullah Road, Al Wurud, Riyadh', cr: '1010000000', vat: '300000000000003',
+  seller: 'Faisal Al-Harbi', sellerMobile: '+966500000123',
+  terms: '50% in advance, the balance on completion.\nInstallation within 3 working days of the advance payment.\nCompressor warranty 5 years, other parts 1 year.',
+};
+const VAT = 15;
+// code, English, Arabic, unit, price without VAT in SAR, extra search words, often used
+const CATALOGUE = {
+  'Split units': [
+    ['SPL-12C', 'Split AC 12,000 BTU, cooling only', 'مكيف سبليت 12,000 وحدة، بارد', 'each', 1290, '1 ton wall اسبليت'],
+    ['SPL-18C', 'Split AC 18,000 BTU, cooling only', 'مكيف سبليت 18,000 وحدة، بارد', 'each', 1750, '1.5 ton wall اسبليت', 1],
+    ['SPL-24C', 'Split AC 24,000 BTU, cooling only', 'مكيف سبليت 24,000 وحدة، بارد', 'each', 2390, '2 ton wall اسبليت', 1],
+    ['SPL-30C', 'Split AC 30,000 BTU, cooling only', 'مكيف سبليت 30,000 وحدة، بارد', 'each', 3150, '2.5 ton wall اسبليت'],
+    ['SPL-12I', 'Split AC 12,000 BTU, inverter, hot and cold', 'مكيف سبليت 12,000 وحدة، انفرتر، حار وبارد', 'each', 1690, '1 ton wall heat اسبليت'],
+    ['SPL-18I', 'Split AC 18,000 BTU, inverter, hot and cold', 'مكيف سبليت 18,000 وحدة، انفرتر، حار وبارد', 'each', 2250, '1.5 ton wall heat اسبليت', 1],
+    ['SPL-24I', 'Split AC 24,000 BTU, inverter, hot and cold', 'مكيف سبليت 24,000 وحدة، انفرتر، حار وبارد', 'each', 3090, '2 ton wall heat اسبليت'],
+  ],
+  'Window units': [
+    ['WIN-18C', 'Window AC 18,000 BTU, cooling only', 'مكيف شباك 18,000 وحدة، بارد', 'each', 1090, '1.5 ton'],
+    ['WIN-24C', 'Window AC 24,000 BTU, cooling only', 'مكيف شباك 24,000 وحدة، بارد', 'each', 1490, '2 ton'],
+    ['WIN-18H', 'Window AC 18,000 BTU, hot and cold', 'مكيف شباك 18,000 وحدة، حار وبارد', 'each', 1240, '1.5 ton heat'],
+  ],
+  'Cassette, floor and ducted units': [
+    ['CAS-24', 'Cassette AC 24,000 BTU', 'مكيف كاسيت 24,000 وحدة', 'each', 4350, '2 ton ceiling'],
+    ['CAS-36', 'Cassette AC 36,000 BTU', 'مكيف كاسيت 36,000 وحدة', 'each', 5650, '3 ton ceiling'],
+    ['CAS-48', 'Cassette AC 48,000 BTU', 'مكيف كاسيت 48,000 وحدة', 'each', 6900, '4 ton ceiling'],
+    ['FLR-48', 'Floor-standing AC 48,000 BTU', 'مكيف دولابي 48,000 وحدة', 'each', 6450, '4 ton cabinet'],
+    ['DUC-36', 'Concealed ducted AC 36,000 BTU', 'مكيف مخفي 36,000 وحدة', 'each', 5900, '3 ton duct hidden'],
+    ['DUC-60', 'Concealed ducted AC 60,000 BTU', 'مكيف مخفي 60,000 وحدة', 'each', 8750, '5 ton duct hidden'],
+  ],
+  'Installation': [
+    ['INS-SPL', 'Split AC installation, up to 3 m of pipe', 'تركيب مكيف سبليت، حتى 3 أمتار مواسير', 'each', 350, 'install fitting اسبليت', 1],
+    ['INS-WIN', 'Window AC installation', 'تركيب مكيف شباك', 'each', 120, 'install fitting'],
+    ['INS-CAS', 'Cassette AC installation', 'تركيب مكيف كاسيت', 'each', 750, 'install fitting ceiling'],
+    ['INS-DUC', 'Ducted AC installation, without ductwork', 'تركيب مكيف مخفي، بدون مجاري الهواء', 'each', 1200, 'install fitting concealed'],
+    ['REM-OLD', 'Removal of old unit', 'فك وإزالة المكيف القديم', 'each', 100, 'dismantle remove uninstall', 1],
+    ['REL-SPL', 'Split AC relocation, same building', 'نقل مكيف سبليت داخل المبنى', 'each', 450, 'move shift اسبليت'],
+  ],
+  'Pipes and materials': [
+    ['PIP-S', 'Copper pipe 1/4 and 1/2 in, insulated', 'مواسير نحاس معزولة 1/4 و 1/2 بوصة', 'metre', 65, 'extra pipe meter', 1],
+    ['PIP-L', 'Copper pipe 3/8 and 5/8 in, insulated', 'مواسير نحاس معزولة 3/8 و 5/8 بوصة', 'metre', 85, 'extra pipe meter'],
+    ['DRN', 'Drain pipe', 'ماسورة تصريف', 'metre', 15, 'water hose meter'],
+    ['CAB', 'Power cable 3 × 4 mm²', 'كيبل كهرباء 3 × 4 مم²', 'metre', 18, 'electric wire meter'],
+    ['BRK', 'Outdoor unit wall bracket', 'حامل جداري للوحدة الخارجية', 'each', 90, 'stand'],
+    ['BRE-32', 'Circuit breaker 32 A', 'قاطع كهرباء 32 أمبير', 'each', 75, 'electric mcb'],
+    ['TRK', 'PVC pipe cover', 'غطاء مواسير بلاستيك', 'metre', 35, 'trunking duct meter'],
+    ['DCT', 'Galvanised ductwork', 'مجاري هواء مجلفنة', 'kg', 24, 'duct sheet metal'],
+    ['GRL', 'Air grille 60 × 60 cm', 'فتحة هواء 60 × 60 سم', 'each', 110, 'diffuser outlet'],
+  ],
+  'Service and repair': [
+    ['CLN-SPL', 'Split AC deep cleaning', 'غسيل مكيف سبليت', 'each', 150, 'wash service اسبليت', 1],
+    ['CLN-WIN', 'Window AC cleaning', 'غسيل مكيف شباك', 'each', 80, 'wash service'],
+    ['CLN-CAS', 'Cassette AC deep cleaning', 'غسيل مكيف كاسيت', 'each', 250, 'wash service'],
+    ['VIS', 'Inspection visit', 'زيارة كشف', 'visit', 100, 'check diagnose'],
+    ['GAS-410', 'Refrigerant refill R410A, per unit', 'تعبئة فريون R410A للوحدة', 'each', 280, 'gas freon'],
+    ['GAS-32', 'Refrigerant refill R32, per unit', 'تعبئة فريون R32 للوحدة', 'each', 260, 'gas freon'],
+    ['LEK', 'Leak repair and pressure test', 'إصلاح تسريب واختبار ضغط', 'each', 320, 'fix gas'],
+    ['CAP', 'Capacitor replacement', 'تغيير مكثف', 'each', 140, 'fix part'],
+    ['AMC', 'Yearly maintenance contract, 2 visits per unit', 'عقد صيانة سنوي، زيارتان للوحدة', 'each', 300, 'annual amc'],
+  ],
+};
+const PRODUCTS = Object.entries(CATALOGUE).flatMap(([cat, rows]) => rows.map(([code, name, ar, unit, price, words, top]) => ({ code, name, ar, unit, price: price * 100, words, top, cat })));
+// most recent first
+let customers = [
+  ['Khalid Al-Otaibi', '+966501112233', '', 'Villa 14, Al Yasmin, Riyadh'],
+  ['Al Noor Dental Clinic', '+966552223344', 'admin@alnoor.example', 'Olaya Street, Al Olaya, Riyadh'],
+  ['سارة القحطاني', '+966533334455', '', 'حي النرجس، الرياض'],
+  ['Bayt Al-Qahwa Café', '+966564445566', 'orders@baytqahwa.example', 'Prince Turki Road, Al Khuzama, Riyadh'],
+  ['Maha Al-Dossari', '+966505556677', 'maha@dossari.example', 'Apt 6, Al Malqa, Riyadh'],
+  ['Riyadh Star Contracting Co.', '+966546667788', 'projects@rstar.example', 'Exit 10, Al Rabi, Riyadh'],
+  ['Abdullah Al-Shehri', '+966507778899', '', 'Al Aqiq, Riyadh'],
+  ['Green Palm Nursery School', '', 'office@greenpalm.example', 'Al Sahafah, Riyadh'],
+  ['Omar Bakr', '+966598889900', '', 'Al Rawdah, Riyadh'],
+  ['مطعم ليالي نجد', '+966539990011', '', 'طريق الملك فهد، الرياض'],
+  ['Joseph Mathew', '+966560001122', 'j.mathew@mail.example', 'Al Murabba, Riyadh'],
+  ['Al Safwa Property Management', '+966551231234', 'maintenance@alsafwa.example', 'King Fahd District, Riyadh'],
+].map(([name, mobile, email, address], i) => ({ id: i + 1, name, mobile, email, address }));
+
+/* ---------- Text and numbers ---------- */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const icon = (n) => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const latin = (s) => String(s).replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF\u061C]/g, '')
+  .replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, (c) => c.charCodeAt(0) - 0x6F0);
+const key = (s) => latin(String(s).normalize('NFKC')).replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/(\d),(?=\d{3})/g, '$1').replace(/[^\p{L}\p{N}.@/+]+/gu, ' ').trim();
+// Every typed word must start a word of the text, or sit inside one when it has 3 or more letters.
+const matches = (text, query) => { const t = ' ' + key(text); return key(query).split(' ').every((w) => t.includes(' ' + w) || (w.length > 2 && t.includes(w))); };
+
+const div = (a, b) => { const x = BigInt(a), y = BigInt(b); return Number((2n * x + y) / (2n * y)); }; // half up, amounts are never negative
+const fmt = (minor) => new Intl.NumberFormat('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(minor / 100);
+const sar = (minor) => `SAR\u00A0${fmt(minor)}`;
+// Typed amount → whole hundredths, or null when it cannot be read with certainty.
+function hundredths(input) {
+  const s = latin(input).replace(/[\s\u00A0]/g, '').replace(/٬/g, ',').replace(/٫/g, '.').replace(/^(sar|sr|ر\.س)|(sar|sr|ر\.س)$/gi, '');
+  if (!/^(\d+|\d{1,3}(,\d{3})+)?(\.\d{0,2})?$/.test(s) || !/\d/.test(s)) return null;
+  const [w, f = ''] = s.replace(/,/g, '').split('.');
+  return w.length > 9 ? null : Number(w || 0) * 100 + Number(f.padEnd(2, '0'));
+}
+const plain = (h) => String(h / 100);
+function phone(input) {
+  let s = latin(input).replace(/\(0\)/g, '').replace(/[\s().\-–]/g, '');
+  if (!/^\+?\d+$/.test(s)) return null;
+  if (s.startsWith('00')) s = '+' + s.slice(2);
+  if (!s.startsWith('+')) s = s.startsWith('966') && s.length > 10 ? '+' + s : '+966' + s.replace(/^0/, '');
+  s = s.replace(/^\+9660/, '+966');
+  return (s.startsWith('+966') ? /^\+9665\d{8}$/ : /^\+[1-9]\d{7,14}$/).test(s) ? s : null;
+}
+const showPhone = (p) => (/^\+9665\d{8}$/.test(p) ? `0${p.slice(4, 6)} ${p.slice(6, 9)} ${p.slice(9)}` : p);
+const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+const bdi = (s) => `<bdi>${esc(s)}</bdi>`;
+
+const riyadhToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Riyadh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+const plusDays = (iso, n) => new Date(Date.parse(iso + 'T00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const showDate = (iso) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(iso + 'T00:00Z'));
+
+/* ---------- State ---------- */
+const STORE = 'new-quotation';
+const blank = () => ({ customer: null, editing: false, lines: [], discount: null, valid: 15, terms: COMPANY.terms, revises: null, sent: null });
+let S = blank(), nextNumber = 148, uid = 1;
+const shown = new Set(); // fields whose errors may be shown
+try {
+  const saved = JSON.parse(sessionStorage.getItem(STORE));
+  if (saved?.S) { S = { ...blank(), ...saved.S }; nextNumber = saved.nextNumber; customers = saved.customers; uid = Math.max(0, ...S.lines.map((l) => l.id)) + 1; }
+} catch { /* nothing usable saved: start empty */ }
+function save() {
+  try { sessionStorage.setItem(STORE, JSON.stringify({ S, nextNumber, customers })); } catch { /* storage blocked: the page still works */ }
+  $('clear').hidden = !(S.customer || S.lines.length || S.discount || S.revises || S.terms !== COMPANY.terms);
+}
+
+const wholeOnly = (l) => !['metre', 'kg'].includes(l.unit);
+const qtyOf = (l) => { const q = hundredths(l.qty); return q === null || q <= 0 || q > 999900 || (wholeOnly(l) && q % 100) ? null : q; };
+const priceOf = (l) => { const p = hundredths(l.price); return p === null || p > 99999999 ? null : p; };
+const amountOf = (l) => { const q = qtyOf(l), p = priceOf(l); return q === null || p === null ? null : div(q * p, 100); };
+function lineErrors(l) {
+  const e = {};
+  if (!l.code && !l.name.trim()) e.name = 'Enter a description.';
+  if (qtyOf(l) === null) e.qty = wholeOnly(l) ? 'Quantity must be a whole number from 1 to 9,999.' : 'Quantity must be above 0, with up to 2 decimals.';
+  if (priceOf(l) === null) e.price = hundredths(l.price) !== null ? 'The highest unit price is 999,999.99.' : l.price.trim() ? 'Enter the price as a number, such as 1,250.00.' : 'Enter a unit price without VAT.';
+  return e;
+}
+function totals() {
+  const amounts = S.lines.map(amountOf);
+  if (amounts.includes(null)) return null;
+  const sub = amounts.reduce((a, b) => a + b, 0);
+  let off = 0;
+  if (S.discount && S.discount.value.trim()) {
+    const v = hundredths(S.discount.value);
+    if (v === null || discountError(sub)) return null;
+    off = S.discount.unit === 'pct' ? Number((2n * BigInt(sub) * BigInt(v) + 10000n) / 20000n) : v;
+  }
+  const net = sub - off, vat = div(net * VAT, 100);
+  return { sub, off, net, vat, total: net + vat };
+}
+function discountError(sub) {
+  if (!S.discount || !S.discount.value.trim()) return '';
+  const v = hundredths(S.discount.value);
+  if (v === null) return 'Enter the discount as a number, such as 5 or 7.5.';
+  if (S.discount.unit === 'pct') return v > 10000 ? 'A discount can be 100% at most.' : '';
+  if (sub === undefined) { const a = S.lines.map(amountOf); if (a.includes(null)) return ''; sub = a.reduce((x, y) => x + y, 0); }
+  return v > sub ? `The discount is more than the subtotal, ${sar(sub)}.` : '';
+}
+function customerErrors() {
+  const c = S.customer, e = {};
+  if (!c) return e;
+  if (!c.name.trim()) e.name = 'Enter the customer’s name.';
+  if (c.mobile.trim() && !phone(c.mobile)) e.mobile = 'Enter a Saudi mobile such as 050 123 4567, or a foreign number starting with +.';
+  if (c.email.trim() && !isEmail(c.email.trim())) e.email = 'Enter a full email, such as name@company.com.';
+  if (!c.mobile.trim() && !c.email.trim()) e.mobile = 'Enter a mobile or an email, so the quotation can be sent.';
+  return e;
+}
+
+/* ---------- Messages ---------- */
+const say = (t) => { $('live').textContent = ''; requestAnimationFrame(() => { $('live').textContent = t; }); };
+function toast(text, undo) {
+  const el = document.createElement('div');
+  el.className = 'toast'; el.innerHTML = `<span>${esc(text)}</span><button type="button">Undo</button>`;
+  let timer; const stop = () => clearTimeout(timer), go = () => { stop(); timer = setTimeout(() => el.remove(), 8000); };
+  el.addEventListener('pointerenter', stop); el.addEventListener('pointerleave', go); el.addEventListener('focusin', stop); el.addEventListener('focusout', go);
+  el.querySelector('button').onclick = () => { stop(); el.remove(); undo(); };
+  while ($('toasts').children.length >= 3) $('toasts').firstChild.remove();
+  $('toasts').append(el); go();
+}
+
+/* ---------- Searchable list ---------- */
+const touch = matchMedia('(pointer: coarse)');
+function combo(input, list, find) {
+  let options = [], active = -1;
+  const close = () => { list.hidden = true; active = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
+  const mark = (i) => {
+    active = i;
+    list.querySelectorAll('[role=option]').forEach((o, n) => { o.setAttribute('aria-selected', n === i); if (n === i) o.scrollIntoView({ block: 'nearest' }); });
+    if (i < 0) input.removeAttribute('aria-activedescendant'); else input.setAttribute('aria-activedescendant', `${list.id}-${i}`);
+  };
+  const open = () => {
+    const q = input.value.trim();
+    options = []; let html = '';
+    for (const g of find(q)) {
+      if (!g.options.length) continue;
+      const rows = g.options.map((o) => { const n = options.push(o) - 1; return `<div class="opt ${o.isNew ? 'new' : ''}" role="option" aria-selected="false" id="${list.id}-${n}">${o.html}</div>`; }).join('');
+      html += g.label ? `<div role="group" aria-label="${esc(g.label)}"><div class="pop-group" aria-hidden="true">${esc(g.label)}</div>${rows}</div>` : (html ? '<div class="pop-rule" role="presentation"></div>' : '') + rows;
+    }
+    list.innerHTML = html;
+    const was = list.hidden;
+    list.hidden = false; input.setAttribute('aria-expanded', 'true');
+    if (was) {
+      const top = input.getBoundingClientRect().top, view = visualViewport?.height ?? innerHeight;
+      if (touch.matches || view - top < 330) scrollBy({ top: top - (touch.matches ? 12 : Math.max(24, view - 450)) });
+    }
+    const room = (visualViewport?.height ?? innerHeight) - input.getBoundingClientRect().bottom - 16;
+    list.style.maxBlockSize = Math.max(200, Math.min(420, room)) + 'px';
+    list.scrollTop = 0; mark(q ? 0 : -1);
+    if (q) { const n = options.filter((o) => !o.isNew).length; say(n === 1 ? '1 match' : `${n || 'No'} matches`); }
+  };
+  const pick = (i) => { const o = options[i]; if (!o) return; close(); input.value = ''; o.run(); };
+  input.addEventListener('input', () => { input.removeAttribute('aria-invalid'); $(input.getAttribute('aria-describedby')).textContent = ''; open(); });
+  input.addEventListener('click', () => { if (list.hidden) open(); });
+  input.addEventListener('blur', close);
+  input.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (list.hidden) open(); 
+      const n = options.length, d = e.key === 'ArrowDown' ? 1 : -1;
+      if (n) mark(active < 0 ? (d > 0 ? 0 : n - 1) : (active + d + n) % n);
+    } else if (e.key === 'Enter' && !list.hidden) { e.preventDefault(); if (active >= 0) pick(active); }
+    else if (e.key === 'Escape' && !list.hidden) { e.preventDefault(); close(); }
+  });
+  list.addEventListener('mousedown', (e) => e.preventDefault()); // keep focus in the field while scrolling or choosing
+  list.addEventListener('click', (e) => { const o = e.target.closest('[role=option]'); if (o) pick(Number(o.id.slice(list.id.length + 1))); });
+}
+
+/* ---------- Customer ---------- */
+const custOption = (c) => ({
+  html: `<span>${bdi(c.name)}</span><span class="sub">${bdi(c.address)}</span><span class="side muted num">${esc(c.mobile ? showPhone(c.mobile) : c.email)}</span>`,
+  run() { useCustomer({ ...c }); },
+});
+function useCustomer(c) {
+  S.customer = c; S.editing = !c.id;
+  for (const f of ['name', 'mobile', 'email']) shown.delete('c.' + f);
+  $('cust-err').textContent = ''; $('cust-q').removeAttribute('aria-invalid');
+  renderCustomer(); save();
+  if (S.editing) $(c.name ? 'c-mobile' : 'c-name').focus();
+  else if (touch.matches) document.activeElement.blur(); else $('item-q').focus();
+}
+combo($('cust-q'), $('cust-list'), (q) => {
+  const digits = latin(q).replace(/[\s\-()]/g, ''), number = /^\+?\d{3,}$/.test(digits);
+  const tail = digits.replace(/^(\+|00)?966|^0/, '');
+  const found = !q ? customers.slice(0, 6) : customers.filter((c) => (number ? c.mobile.includes(tail) : matches(`${c.name} ${c.address} ${c.email}`, q)));
+  return [
+    { label: q ? 'Customers' : 'Recent customers', options: found.slice(0, 8).map(custOption) },
+    { options: [{ isNew: true, html: `<span>${icon('plus')}${q ? `New customer “${bdi(q)}”` : 'New customer'}</span>`, run: () => useCustomer({ id: null, name: number ? '' : q, mobile: number ? q : '', email: '', address: '' }) }] },
+  ];
+});
+function renderCustomer() {
+  const c = S.customer;
+  $('cust-search').hidden = !!c;
+  if (!c) { $('cust-picked').innerHTML = $('cust-fields').innerHTML = ''; return; }
+  $('cust-picked').innerHTML = `<div class="picked"><div>${S.editing
+    ? `<p class="muted">${c.id ? 'Saved customer' : 'New customer, saved when you send'}</p>`
+    : `<p class="picked-name">${bdi(c.name)}</p><p class="muted">${[c.mobile && showPhone(c.mobile), c.email, c.address].filter(Boolean).map((x) => `<bdi${x === c.address ? '' : ' class="num"'}>${esc(x)}</bdi>`).join(' · ')}</p>`}</div>
+    <div class="picked-actions">${S.editing ? '' : '<button class="link" type="button" id="c-edit">Edit<span class="sr"> customer</span></button>'}<button class="link" type="button" id="c-change">Change<span class="sr"> customer</span></button></div></div>`;
+  const field = (f, label, attrs, wide) => `<div class="${wide ? 'wide' : ''}"><label class="label" for="c-${f}">${label}</label><input class="input" id="c-${f}" data-f="${f}" value="${esc(c[f])}" autocomplete="off" aria-describedby="c-${f}-err" ${attrs}><p class="error" id="c-${f}-err"></p></div>`;
+  $('cust-fields').innerHTML = !S.editing ? '' : `<div class="fields" data-spaced>
+    ${field('name', 'Name', 'type="text" dir="auto" autocapitalize="words" maxlength="120"')}
+    ${field('mobile', 'Mobile', 'type="tel" dir="ltr" maxlength="24"')}
+    ${field('email', 'Email <small>(optional)</small>', 'type="email" dir="ltr" autocapitalize="none" spellcheck="false" maxlength="160"')}
+    ${field('address', 'Site address <small>(optional)</small>', 'type="text" dir="auto" maxlength="200"')}
+  </div><div id="c-dup"></div>`;
+  showCustomerErrors();
+  if ($('c-edit')) $('c-edit').onclick = () => { S.editing = true; renderCustomer(); save(); $('c-name').focus(); };
+  $('c-change').onclick = () => { S.customer = null; S.editing = false; renderCustomer(); save(); $('cust-q').focus(); };
+}
+function showError(input, box, text) {
+  box.textContent = text || '';
+  if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+}
+function showCustomerErrors() {
+  if (!S.customer || !S.editing) return;
+  const e = customerErrors();
+  for (const f of ['name', 'mobile', 'email']) showError($('c-' + f), $(`c-${f}-err`), shown.has('c.' + f) && e[f]);
+  const mobile = phone(S.customer.mobile), twin = mobile && customers.find((c) => c.mobile === mobile && c.id !== S.customer.id);
+  $('c-dup').innerHTML = twin ? `<p style="margin-block-start:12px">This mobile belongs to ${bdi(twin.name)}. <button class="link" type="button" style="margin:0">Use that customer</button></p>` : '';
+  if (twin) $('c-dup').querySelector('button').onclick = () => useCustomer({ ...twin });
+}
+$('cust-fields').addEventListener('input', (e) => { S.customer[e.target.dataset.f] = e.target.value; showCustomerErrors(); save(); });
+$('cust-fields').addEventListener('focusout', (e) => {
+  const f = e.target.dataset?.f; if (!f || !S.customer) return;
+  if (e.target.value.trim()) shown.add('c.' + f);
+  if (f === 'mobile' && phone(e.target.value)) { S.customer.mobile = phone(e.target.value); e.target.value = showPhone(S.customer.mobile); save(); }
+  if (e.relatedTarget?.closest?.('#c-dup')) return;
+  showCustomerErrors();
+});
+
+/* ---------- Items ---------- */
+const itemOption = (p) => {
+  const line = S.lines.find((l) => l.code === p.code);
+  return {
+    html: `<span>${esc(p.name)}</span><span class="sub">${line ? `Already added, quantity ${esc(line.qty)}` : ''}</span><span class="side num">${fmt(p.price)}${p.unit === 'each' ? '' : `<span class="muted"> / ${p.unit}</span>`}</span>`,
+    run() { addItem(p); },
+  };
+};
+combo($('item-q'), $('item-list'), (q) => {
+  if (!q) return [{ label: 'Often used', options: PRODUCTS.filter((p) => p.top).map(itemOption) }, ...Object.keys(CATALOGUE).map((cat) => ({ label: cat, options: PRODUCTS.filter((p) => p.cat === cat && !p.top).map(itemOption) }))];
+  // Best first: exact code, then the typed word early in the name, then the often used ones.
+  const whole = key(q), first = whole.split(' ')[0];
+  const at = (text) => { const i = key(text).split(' ').findIndex((w) => w.replace(/^ال/, '').startsWith(first)); return i < 0 ? 9 : i; };
+  const score = (p) => (key(p.code) === whole ? 20 : 0) - Math.min(at(p.name), at(p.ar)) + (p.top ? 0.5 : 0);
+  const found = PRODUCTS.filter((p) => matches(`${p.name} ${p.ar} ${p.code} ${p.words} ${p.cat}`, q)).sort((a, b) => score(b) - score(a));
+  return [
+    { label: found.length ? 'Products and services' : '', options: found.map(itemOption) },
+    { options: [{ isNew: true, html: `<span>${icon('plus')}Add “${bdi(q)}” as a one-off item</span>`, run: () => addItem({ code: null, name: q, ar: '', unit: 'each', price: null }) }] },
+  ];
+});
+function addItem(p) {
+  let line = p.code && S.lines.find((l) => l.code === p.code);
+  if (line) line.qty = plain(Math.min((qtyOf(line) ?? 0) + 100, 999900));
+  else {
+    line = { id: uid++, code: p.code, name: p.name, ar: p.ar, unit: p.unit, qty: '1', price: p.price === null ? '' : fmt(p.price), list: p.price };
+    S.lines.push(line);
+  }
+  $('item-err').textContent = ''; $('item-q').removeAttribute('aria-invalid');
+  renderLines(line.id); update();
+  say(`${p.name} added, quantity ${line.qty}`);
+  const row = $('l-' + line.id);
+  if (!p.code) row.querySelector('[data-f=price]').focus();
+  else if (touch.matches) { document.activeElement.blur(); row.scrollIntoView({ block: 'nearest' }); }
+  else { const f = row.querySelector('[data-f=qty]'); f.focus(); f.select(); }
+}
+function renderLines(newId) {
+  $('lines').innerHTML = S.lines.map((l) => {
+    const n = esc(l.name || 'one-off item');
+    return `<li class="line ${l.id === newId ? 'new' : ''}" id="l-${l.id}" data-id="${l.id}">
+      <div class="line-name">${l.code ? `<b>${esc(l.name)}</b><div class="muted small">${l.code}${l.unit === 'each' ? '' : ` · per ${l.unit}`}</div>` : `<input class="input" data-f="name" value="${esc(l.name)}" dir="auto" maxlength="160" aria-label="Description" aria-describedby="l-${l.id}-err">`}</div>
+      <div class="qty"><button type="button" data-step="-100" aria-label="One less, ${n}">${icon('minus')}</button><input type="text" data-f="qty" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(l.qty)}" aria-label="Quantity, ${n}" aria-describedby="l-${l.id}-err"><button type="button" data-step="100" aria-label="One more, ${n}">${icon('plus')}</button></div>
+      <input class="input price" type="text" data-f="price" inputmode="decimal" enterkeyhint="done" autocomplete="off" value="${esc(l.price)}" aria-label="Unit price without VAT, ${n}" aria-describedby="l-${l.id}-err">
+      <div class="line-total num" data-total></div>
+      <button class="icon-btn line-remove" type="button" data-remove aria-label="Remove ${n}">${icon('x')}</button>
+      <div class="line-foot small"><div class="muted" data-list></div><div class="error" style="margin:0" id="l-${l.id}-err"></div></div>
+    </li>`;
+  }).join('');
+  $('line-head').hidden = !S.lines.length; $('lines-empty').hidden = !!S.lines.length;
+}
+function updateLine(l) {
+  const row = $('l-' + l.id), a = amountOf(l), e = lineErrors(l), p = priceOf(l);
+  row.querySelector('[data-total]').textContent = a === null ? '–' : fmt(a);
+  row.querySelector('[data-step="-100"]').disabled = (qtyOf(l) ?? 0) <= 100;
+  const box = row.querySelector('[data-list]'), text = l.list !== null && p !== null && p !== l.list ? fmt(l.list) : '';
+  if (box.dataset.for !== text) { box.dataset.for = text; box.innerHTML = text && `List price ${text}. <button class="link" type="button" data-reset style="margin-inline:0 -8px">Use it</button>`; }
+  const msgs = [];
+  for (const f of ['name', 'qty', 'price']) {
+    const input = row.querySelector(`[data-f=${f}]`); if (!input) continue;
+    const bad = shown.has(`${l.id}.${f}`) && e[f];
+    if (bad) { input.setAttribute('aria-invalid', 'true'); msgs.push(bad); } else input.removeAttribute('aria-invalid');
+  }
+  $(`l-${l.id}-err`).textContent = msgs.join(' ');
+}
+const lineAt = (el) => S.lines.find((l) => l.id === Number(el.closest('.line')?.dataset.id));
+$('lines').addEventListener('input', (e) => { lineAt(e.target)[e.target.dataset.f] = e.target.value; update(); });
+$('lines').addEventListener('focusin', (e) => { if (e.target.matches('[data-f=qty], [data-f=price]')) e.target.select(); });
+$('lines').addEventListener('focusout', (e) => {
+  const f = e.target.dataset?.f, l = f && lineAt(e.target); if (!l) return;
+  if (l[f].trim() || f === 'qty') shown.add(`${l.id}.${f}`);
+  if (f === 'qty' && qtyOf(l) !== null) e.target.value = l.qty = plain(qtyOf(l));
+  if (f === 'price' && priceOf(l) !== null) e.target.value = l.price = fmt(priceOf(l));
+  update();
+});
+$('lines').addEventListener('keydown', (e) => { // Enter in a quantity or price returns to the search, ready for the next item
+  if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); if (touch.matches) e.target.blur(); else $('item-q').focus(); }
+});
+$('lines').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  const l = lineAt(b), row = b.closest('.line');
+  if (b.dataset.step) {
+    l.qty = plain(Math.max(100, Math.min(999900, (qtyOf(l) ?? 0) + Number(b.dataset.step))));
+    row.querySelector('[data-f=qty]').value = l.qty; update();
+    if (b.disabled) row.querySelector('[data-step="100"]').focus();
+    say(`Quantity ${l.qty}`);
+  } else if ('reset' in b.dataset) {
+    l.price = fmt(l.list); const i = row.querySelector('[data-f=price]'); i.value = l.price; i.focus(); update();
+  } else if ('remove' in b.dataset) {
+    const at = S.lines.indexOf(l);
+    S.lines.splice(at, 1); renderLines(); update();
+    const next = S.lines[Math.min(at, S.lines.length - 1)];
+    (next ? $('l-' + next.id).querySelector('[data-remove]') : touch.matches ? $('title') : $('item-q')).focus();
+    const owner = S;
+    toast(`${l.name || 'Item'} removed`, () => {
+      if (S !== owner || S.sent) return;
+      S.lines.splice(Math.min(at, S.lines.length), 0, l); renderLines(l.id); update(); $('l-' + l.id).querySelector('[data-remove]').focus();
+    });
+  }
+});
+
+/* ---------- Discount, terms, totals ---------- */
+function renderDiscount() {
+  $('disc-add').hidden = !!S.discount; $('disc-box').hidden = !S.discount;
+  $('disc').value = S.discount?.value ?? '';
+  document.querySelector(`[name=disc-unit][value=${S.discount?.unit ?? 'pct'}]`).checked = true;
+}
+$('disc-add').onclick = () => { S.discount = { value: '', unit: 'pct' }; shown.delete('disc'); renderDiscount(); update(); $('disc').focus(); };
+$('disc-remove').onclick = () => { S.discount = null; renderDiscount(); update(); $('disc-add').focus(); };
+$('disc').addEventListener('input', (e) => { S.discount.value = e.target.value; update(); });
+$('disc').addEventListener('blur', () => { shown.add('disc'); update(); });
+document.querySelectorAll('[name=disc-unit]').forEach((r) => r.addEventListener('change', () => { S.discount.unit = r.value; update(); }));
+function renderTerms() {
+  const today = riyadhToday();
+  $('valid').innerHTML = [7, 15, 30].map((d) => `<option value="${d}" ${d === S.valid ? 'selected' : ''}>${d} days, until ${showDate(plusDays(today, d))}</option>`).join('');
+  $('terms').value = S.terms;
+}
+$('valid').onchange = (e) => { S.valid = Number(e.target.value); save(); };
+$('terms').oninput = (e) => { S.terms = e.target.value; save(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.activeElement !== $('valid')) renderTerms(); }); // the date moves on overnight
+
+function pctLabel(t) {
+  return S.discount?.unit === 'pct' ? `${plain(hundredths(S.discount.value))}%` : `${(t.off / t.sub * 100).toFixed(1).replace(/\.0$/, '')}%`;
+}
+function update() {
+  S.lines.forEach(updateLine);
+  const t = totals(), put = (id, v, sign = '') => { $(id).textContent = t ? sign + sar(v) : '–'; };
+  const a = S.lines.map(amountOf);
+  $('s-sub').textContent = a.includes(null) ? '–' : sar(a.reduce((x, y) => x + y, 0));
+  put('s-disc', t?.off, '−'); put('s-net', t?.net); put('s-vat', t?.vat); put('s-total', t?.total); put('b-total', t?.total);
+  $('r-disc').hidden = $('r-net').hidden = !(t && t.off);
+  if (t?.off) $('s-disc-l').textContent = `Discount ${pctLabel(t)}`;
+  showError($('disc'), $('disc-err'), shown.has('disc') && discountError());
+  save();
+}
+
+/* ---------- The quotation as the customer sees it ---------- */
+function snapshot() {
+  const today = riyadhToday(), c = S.customer, t = totals();
+  return {
+    no: S.revises?.no ?? null, rev: S.revises?.rev ?? 1, date: today, until: plusDays(today, S.valid),
+    customer: { ...c, name: c.name.trim(), mobile: c.mobile.trim() ? phone(c.mobile) : '', email: c.email.trim(), address: c.address.trim() },
+    lines: S.lines.map((l) => ({ name: l.name.trim(), ar: l.ar, qty: `${new Intl.NumberFormat('en').format(qtyOf(l) / 100)}${{ metre: '\u00A0m', kg: '\u00A0kg' }[l.unit] ?? ''}`, price: priceOf(l), amount: amountOf(l) })),
+    ...t, offLabel: t.off ? pctLabel(t) : '', terms: S.terms.trim(),
+  };
+}
+const ref = (q) => q.no + (q.rev > 1 ? ` rev. ${q.rev}` : '');
+const two = (en, ar) => `${en} <span lang="ar" dir="rtl">${ar}</span>`;
+function doc(q) {
+  const c = q.customer;
+  const sum = (en, ar, v, cls = '') => `<div class="${cls}"><dt>${two(en, ar)}</dt><dd class="num">${v}</dd></div>`;
+  return `<article class="doc"><div class="doc-in">
+    <div class="doc-top">
+      <div><div class="doc-co">${COMPANY.name}</div><div class="doc-co" lang="ar" dir="rtl" style="text-align:left">${COMPANY.ar}</div>
+        <div class="muted small">${COMPANY.address}<br>CR ${COMPANY.cr} · VAT no. ${COMPANY.vat}</div></div>
+      <div class="doc-title"><b>${two('Quotation', 'عرض سعر')}</b><span class="num">${q.no ? esc(ref(q)) : 'Number given when sent'}</span></div>
+    </div>
+    <div class="doc-meta">
+      <div><div class="muted">${two('To', 'إلى')}</div><strong>${bdi(c.name)}</strong>
+        ${c.address ? `<div>${bdi(c.address)}</div>` : ''}${c.mobile ? `<div class="num">${esc(showPhone(c.mobile))}</div>` : ''}${c.email ? `<div>${esc(c.email)}</div>` : ''}</div>
+      <dl><dt>${two('Date', 'التاريخ')}</dt><dd class="num">${showDate(q.date)}</dd><dt>${two('Valid until', 'صالح حتى')}</dt><dd class="num">${showDate(q.until)}</dd></dl>
+    </div>
+    <table><thead><tr><th scope="col">Item<span class="ar" lang="ar" dir="rtl" style="text-align:left">الصنف</span></th><th scope="col" class="n wide-only">Quantity<br><span lang="ar">الكمية</span></th><th scope="col" class="n wide-only">Unit price<br><span lang="ar">سعر الوحدة</span></th><th scope="col" class="n">Amount, SAR<br><span lang="ar">المبلغ بالريال</span></th></tr></thead>
+    <tbody>${q.lines.map((l) => `<tr><td>${bdi(l.name)}${l.ar ? `<span class="ar" lang="ar">${esc(l.ar)}</span>` : ''}<span class="calc muted num">${l.qty} × ${fmt(l.price)}</span></td><td class="n wide-only">${l.qty}</td><td class="n wide-only">${fmt(l.price)}</td><td class="n">${fmt(l.amount)}</td></tr>`).join('')}</tbody></table>
+    <dl class="doc-sums">
+      ${sum(q.off ? 'Subtotal' : 'Total before VAT', q.off ? 'المجموع' : 'الإجمالي قبل الضريبة', sar(q.sub))}
+      ${q.off ? sum(`Discount ${q.offLabel}`, 'الخصم', '−' + sar(q.off)) + sum('Total before VAT', 'الإجمالي قبل الضريبة', sar(q.net)) : ''}
+      ${sum(`VAT ${VAT}%`, 'ضريبة القيمة المضافة', sar(q.vat))}
+      ${sum('Total with VAT', 'الإجمالي شامل الضريبة', sar(q.total), 'grand')}
+    </dl>
+    ${q.terms ? `<div class="doc-terms" dir="auto"><b>${two('Terms', 'الشروط')}</b>\n${esc(q.terms)}</div>` : ''}
+    <div class="doc-by"><b>${COMPANY.seller}</b> · <span class="num">${showPhone(COMPANY.sellerMobile)}</span></div>
+  </div></article>`;
+}
+
+/* ---------- Review and send ---------- */
+const dlg = $('review');
+let pending = null, sending = false;
+history.scrollRestoration = 'manual'; // closing the review with Back must not move the page
+function review() {
+  const ce = customerErrors(), todo = [];
+  ['c.name', 'c.mobile', 'c.email', 'disc'].forEach((f) => shown.add(f));
+  if (!S.customer) { showError($('cust-q'), $('cust-err'), 'Choose a customer, or add a new one.'); todo.push(() => $('cust-q')); }
+  else if (Object.keys(ce).length) { if (!S.editing) { S.editing = true; renderCustomer(); } todo.push(() => $('c-' + ['name', 'mobile', 'email'].find((f) => ce[f]))); }
+  if (!S.lines.length) { showError($('item-q'), $('item-err'), 'Add at least one item.'); todo.push(() => $('item-q')); }
+  for (const l of S.lines) {
+    ['name', 'qty', 'price'].forEach((f) => shown.add(`${l.id}.${f}`));
+    const e = lineErrors(l), f = ['name', 'qty', 'price'].find((x) => e[x]);
+    if (f) todo.push(() => $('l-' + l.id).querySelector(`[data-f=${f}]`));
+  }
+  if (discountError()) todo.push(() => $('disc'));
+  showCustomerErrors(); update();
+  if (todo.length) { const el = todo[0](); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'center' }); return; }
+
+  pending = { key: crypto.randomUUID?.() ?? String(Math.random()), quote: snapshot() }; // one key per send, so a retry cannot send twice
+  const c = pending.quote.customer;
+  $('rv-title').textContent = S.revises ? 'Review the correction before sending' : 'Review before sending';
+  $('rv-total').textContent = sar(pending.quote.total);
+  $('rv-doc').innerHTML = doc(pending.quote); $('rv-err').textContent = '';
+  const ways = [c.mobile && ['WhatsApp', showPhone(c.mobile)], c.email && ['email', c.email]].filter(Boolean);
+  $('rv-channels').innerHTML = ways.length === 1
+    ? `<div>To <bdi class="num">${esc(ways[0][1])}</bdi></div><input type="radio" name="way" value="${ways[0][0]}" checked hidden>`
+    : '<legend class="sr">Send by</legend>' + ways.map(([w, to], i) => `<label><input type="radio" name="way" value="${w}" ${i ? '' : 'checked'}><span>${w === 'email' ? 'Email' : w} <bdi class="muted">${esc(to)}</bdi></span></label>`).join('');
+  label(); dlg.showModal(); $('rv-doc').scrollTop = 0; $('rv-send').focus({ preventScroll: true });
+  history.pushState({ review: true }, ''); // Back closes the review, not the page
+}
+const way = () => $('rv-channels').querySelector(':checked').value;
+const label = () => { $('rv-send').textContent = way() === 'email' ? 'Send by email' : 'Send on WhatsApp'; };
+$('rv-channels').addEventListener('change', label);
+document.querySelectorAll('[data-review]').forEach((b) => { b.onclick = review; });
+$('rv-back').onclick = () => { if (!sending) history.back(); };
+dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (!sending) history.back(); });
+addEventListener('popstate', () => { if (!dlg.open) return; if (sending) history.pushState({ review: true }, ''); else dlg.close(); });
+
+// Stand-in for the server: replace the body with the real request. It makes the PDF, gives the number and sends it.
+// Add ?fail to the address to see the first attempt fail.
+let failOnce = new URLSearchParams(location.search).has('fail');
+const handled = new Map();
+function sendQuotation({ key: k, quote }) {
+  return new Promise((done, fail) => setTimeout(() => {
+    if (failOnce || navigator.onLine === false) { failOnce = false; return fail(new Error('offline')); }
+    if (!handled.has(k)) handled.set(k, quote.no ?? `Q-${quote.date.slice(0, 4)}-${String(nextNumber++).padStart(4, '0')}`);
+    done({ no: handled.get(k) });
+  }, 900));
+}
+$('rv-send').onclick = async () => {
+  if (sending) return;
+  sending = true; const b = $('rv-send'), by = way(), old = b.textContent;
+  b.style.minInlineSize = b.offsetWidth + 'px'; b.setAttribute('aria-busy', 'true'); b.textContent = 'Sending…'; $('rv-err').textContent = '';
+  $('rv-channels').disabled = true;
+  try {
+    const { no } = await sendQuotation({ ...pending, by });
+    const q = { ...pending.quote, no };
+    const c = q.customer; c.id ??= Math.max(...customers.map((x) => x.id)) + 1;
+    customers = [c, ...customers.filter((x) => x.id !== c.id)];
+    S.customer = { ...c }; S.editing = false; S.sent = { quote: q, by };
+    save(); sending = false; $('toasts').innerHTML = ''; dlg.close(); history.back(); render(); scrollTo(0, 0); $('sent-title').focus();
+  } catch {
+    $('rv-err').textContent = 'Not sent, there was no connection. The customer has received nothing, and your quotation is safe here. Try again when you are back online.';
+    b.textContent = old;
+  } finally { sending = false; b.removeAttribute('aria-busy'); b.style.minInlineSize = ''; $('rv-channels').disabled = false; }
+};
+
+/* ---------- After sending ---------- */
+function renderSent() {
+  const { quote: q, by } = S.sent;
+  $('sent').innerHTML = `<div class="sent-box"><div class="sent-text"><span class="tick">${icon('check')}</span><div><h1 id="sent-title" tabindex="-1">${esc(ref(q))} sent</h1>
+    <p class="muted">To ${bdi(q.customer.name)} ${by === 'email' ? 'by email' : 'on WhatsApp'}, <bdi class="num">${esc(by === 'email' ? q.customer.email : showPhone(q.customer.mobile))}</bdi></p></div></div>
+    <div class="sent-actions"><button class="btn" type="button" id="st-fix">Correct and resend</button><button class="btn" type="button" id="st-print">Print or save PDF</button><button class="btn primary" type="button" id="st-new">New quotation</button></div></div>${doc(q)}`;
+  $('st-print').onclick = () => print();
+  $('st-new').onclick = () => start(blank());
+  $('st-fix').onclick = () => start({ ...S, sent: null, revises: { no: q.no, rev: q.rev + 1 } });
+}
+function start(state) {
+  S = state; shown.clear(); render(); scrollTo(0, 0);
+  (touch.matches || S.customer ? $('title') : $('cust-q')).focus({ preventScroll: true });
+}
+$('clear').onclick = () => { const before = S; $('toasts').innerHTML = ''; start(blank()); toast('Quotation cleared', () => start(before)); };
+
+function render() {
+  const sent = !!S.sent;
+  $('editor').hidden = sent; $('sent').hidden = !sent;
+  if (sent) { renderSent(); document.title = `${ref(S.sent.quote)} · Najd Cooling`; save(); return; }
+  const name = S.revises ? `Correct ${S.revises.no}` : 'New quotation';
+  $('title').textContent = name; document.title = `${name} · Najd Cooling`;
+  $('cust-err').textContent = $('item-err').textContent = '';
+  $('cust-q').removeAttribute('aria-invalid'); $('item-q').removeAttribute('aria-invalid');
+  renderCustomer(); renderLines(); renderDiscount(); renderTerms(); update();
+}
+render();
+if (!S.sent && !S.customer && !touch.matches) $('cust-q').focus();
+</script>
+</body>
+</html>

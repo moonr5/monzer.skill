@@ -1,0 +1,15 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: sans-serif; background: #fafafa; color: #333333; }
+.nav { display: flex; gap: 25px; padding: 15px 60px; background: #ffffff; min-width: 700px; }
+.nav a { color: #aaaaaa; text-decoration: none; }
+.logo { font-size: 22px; font-weight: bold; color: #7c3aed; }
+.hero { background: linear-gradient(90deg, #7c3aed, #ec4899); color: #ffffff; text-align: center; padding: 90px 20px; }
+.hero h1 { font-size: 52px; }
+.hero p { font-size: 17px; margin: 13px 0 27px; color: #e9d5ff; }
+.cta { background: #ffffff; color: #7c3aed; border: none; padding: 13px 31px; border-radius: 50px; font-size: 15px; transition: all 0.3s; }
+.card { background: #ffffff; width: 500px; margin: 35px auto; padding: 30px; border-radius: 18px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+.card h2 { font-size: 21px; margin-bottom: 17px; color: #111827; }
+input, select, textarea { width: 100%; padding: 11px; margin-bottom: 11px; border: 1px solid #dddddd; border-radius: 7px; font-size: 14px; outline: none; }
+.btn { background: #7c3aed; color: #fff; text-align: center; padding: 12px; border-radius: 9px; cursor: pointer; }
+.btn2 { background: #3b82f6; color: #fff; padding: 9px 22px; border: none; border-radius: 5px; font-size: 13px; }
+td { padding: 9px; border-bottom: 1px solid #eeeeee; font-size: 13px; }

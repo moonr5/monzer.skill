@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northgate Deliveries: today</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d252e'/%3E%3Cpath d='M4 12V4h2l4 5V4h2v8h-2L6 7v5z' fill='%23ffd400'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#e8ecef;--panel:#fff;--ink:#17202b;--mute:#53606d;--line:#d6dce2;--hover:#f3f6f8;
+  --late:#bf1f1c;--late-bg:#fdecea;--risk:#8f4e00;--risk-fill:#eb9a1a;--risk-bg:#fdf1dc;
+  --ok:#56799a;--todo:#c3cdd6;--fail:#6a4c93;--now:#17202b;--focus:#1257c9;--btn:#fff;
+  --road:#1d252e;--vis:#ffd400;
+  --display:"Bahnschrift","DIN Alternate","Avenir Next","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#11161b;--panel:#1a2128;--ink:#e8edf2;--mute:#a3afbb;--line:#323c46;--hover:#222b34;
+  --late:#ff867c;--late-bg:#3c2020;--risk:#f3b354;--risk-fill:#e39a26;--risk-bg:#382a14;
+  --ok:#7ba0c0;--todo:#465360;--fail:#b99be0;--now:#ffd400;--focus:#8ab6ff;--btn:#222b34;
+  --road:#0a0e12;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,.big,.lateby,#clock{font-family:var(--display)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{background:var(--btn);border:1px solid var(--line);border-radius:5px;padding:5px 10px;min-height:32px;white-space:nowrap;text-decoration:none;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:13px}
+.btn:hover{border-color:var(--mute);background:var(--hover)}
+.btn.main{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.btn.main:hover{opacity:.88}
+.btn.told{border-color:transparent;background:none;color:var(--mute);font-weight:400}
+.btn.told:hover{border-color:var(--line)}
+.link{background:none;border:0;padding:0;font-weight:600;text-align:left;text-decoration:underline;text-decoration-color:var(--todo);text-underline-offset:3px}
+.link:hover{text-decoration-color:currentColor}
+.mute{color:var(--mute)}.late{color:var(--late)}.risk{color:var(--risk)}
+
+header{background:var(--road);color:#fff;border-bottom:4px solid var(--vis);padding:0 24px;min-height:56px;display:flex;align-items:center;gap:18px}
+header strong{font-family:var(--display);font-size:17px}
+header .date{color:#bcc7d1}
+header .right{margin-left:auto;display:flex;align-items:center;gap:16px}
+#clock{font-size:26px;font-weight:700;color:var(--vis);line-height:1}
+#feed{color:#bcc7d1;font-size:13px}
+header button{background:none;border:1px solid #5a6774;border-radius:5px;color:#fff;min-height:32px;padding:4px 10px;font-size:13px}
+header button:hover{background:#303b46}
+header :focus-visible{outline-color:var(--vis)}
+
+main{max-width:1680px;margin:0 auto;padding:16px 24px 24px;display:grid;gap:16px;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr)}
+section{background:var(--panel);border-radius:8px;min-width:0}
+#today,#board{grid-column:1/-1}
+#today{padding:18px 20px 14px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px 40px}
+h1{font-size:25px;line-height:1.2;font-weight:700;text-wrap:balance}
+#verdict p{font-size:16px;margin-top:4px;max-width:68ch}
+#nums{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}
+#nums dt{color:var(--mute);font-size:13px}
+#nums .big{font-size:29px;font-weight:700;line-height:1.15}
+#nums .big small{font-size:15px;font-weight:400;color:var(--mute)}
+#nums dd.sub{font-size:13px;color:var(--mute)}
+#nums dd.sub.late{color:var(--late)}
+
+.charthead{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;justify-content:space-between}
+.charthead h2{font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mute)}
+.key i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:1px}
+.k-ok{background:var(--ok)}.k-late{background:var(--late)}.k-risk{background:var(--risk-fill)}.k-todo{background:var(--todo)}.k-fail{background:var(--fail)}
+#hours{display:flex;align-items:flex-end;gap:5px;height:134px;margin-top:6px;position:relative}
+.hr{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-width:0}
+.hr .stack{display:flex;flex-direction:column;gap:1px;border-radius:3px 3px 0 0;overflow:hidden}
+.hr .n{font-size:12px;font-weight:700;text-align:center;line-height:16px;height:16px}
+.hr .h{font-size:12px;color:var(--mute);text-align:center;line-height:18px;border-top:1px solid var(--line)}
+.hr.cur .h{color:var(--road);background:var(--vis);font-weight:700}
+.hr .tip{display:none;position:absolute;bottom:22px;left:50%;transform:translateX(-50%);background:var(--road);color:#fff;border-radius:5px;padding:7px 10px;font-size:12px;white-space:nowrap;z-index:5;pointer-events:none;border:1px solid #5a6774}
+.hr:hover .tip{display:block}.hr:nth-child(n+9) .tip{left:auto;right:0;transform:none}.hr:nth-child(-n+2) .tip{left:0;transform:none}
+
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 20px 10px}
+.head h2{font-size:18px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{background:none;border:1px solid transparent;border-radius:5px;padding:4px 10px;min-height:32px;color:var(--mute)}
+.seg button:hover{background:var(--hover)}
+.seg button[aria-pressed=true]{color:var(--ink);font-weight:600;border-color:var(--mute)}
+.empty{padding:0 20px 20px;color:var(--mute);max-width:56ch}
+.empty b{display:block;color:var(--ink);font-size:16px}
+
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:400;font-size:12px;color:var(--mute);padding:4px 8px;white-space:nowrap}
+td{padding:8px;border-top:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:20px}th:last-child,td:last-child{padding-right:20px}
+.lateT .lateby{font-size:19px;font-weight:700;line-height:1.2;white-space:nowrap}
+.lateT .acts{display:flex;gap:6px;justify-content:flex-end}
+.lateT td small,.lateT td .s{font-size:13px;color:var(--mute);display:block}
+.lateT .nw{white-space:nowrap}
+.tag{display:inline-block;font:600 12px/1.3 "Segoe UI",system-ui,sans-serif;padding:1px 6px;border-radius:3px;background:var(--vis);color:#17202b}
+.more{padding:6px 20px 14px;border-top:1px solid var(--line)}
+
+#attn li{padding:11px 20px 12px;border-top:1px solid var(--line)}
+#attn .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#attn .what{font-weight:600;white-space:nowrap}
+#attn p{margin-top:2px}
+#attn .acts>.mute{margin-left:6px}#attn .acts{align-items:center;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#attn .handled{padding-top:8px;padding-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute)}
+
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}
+.tools input,.tools select{background:var(--btn);border:1px solid var(--line);border-radius:5px;min-height:34px;padding:4px 9px}
+.tools input{width:210px}
+.tools ::placeholder{color:var(--mute);opacity:1}
+#boardT td{padding-top:0;padding-bottom:0;height:32px;vertical-align:middle;white-space:nowrap}
+#boardT tbody tr{cursor:pointer}#boardT tbody tr:hover{background:var(--hover)}
+#boardT .strip{width:52%;padding:0 8px}
+#boardT .strip svg{display:block;width:100%;height:32px}
+#boardT .num{text-align:right}
+#axis{position:relative;height:16px}#axis span{position:absolute;transform:translateX(-50%)}
+.r-ok{fill:var(--ok)}.r-late{fill:var(--late)}.r-risk{fill:var(--risk-fill)}.r-todo{fill:var(--todo)}.r-fail{fill:var(--fail)}.r-now{fill:var(--now)}
+.boardkey{padding:0 20px 8px}
+
+dialog{border:0;padding:0;background:var(--panel);color:var(--ink);box-shadow:0 12px 40px #0006}
+dialog::backdrop{background:#0b0f1477}
+#drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(480px,100vw);max-width:none}
+#move{width:min(540px,calc(100vw - 24px));border-radius:8px}
+.dh{position:sticky;top:0;background:var(--panel);display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:18px 20px 12px;border-bottom:1px solid var(--line);z-index:1}
+.dh h2{font-size:20px;line-height:1.2}
+.db{padding:14px 20px 20px}
+.db .acts{display:flex;gap:8px;margin:12px 0 16px}
+.stops td,.stops th{padding:6px 6px}.stops th:first-child,.stops td:first-child{padding-left:0}.stops th:last-child,.stops td:last-child{padding-right:0}
+.stops small{display:block;color:var(--mute);font-size:12px}
+.cand li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.cand{margin-top:12px}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--road);color:#fff;border:1px solid #5a6774;border-radius:6px;padding:9px 10px 9px 16px;display:flex;gap:14px;align-items:center;z-index:9;max-width:calc(100vw - 24px);box-shadow:0 6px 20px #0005}
+#toast[hidden]{display:none}
+#toast button{background:none;border:0;color:var(--vis);font-weight:700;padding:6px 8px}
+footer{max-width:1680px;margin:0 auto;padding:4px 24px 28px;color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+footer .seg button{font-size:13px}
+
+.head.second{border-top:1px solid var(--line);margin-top:6px}
+.lateT th:nth-child(1){width:126px}.lateT th:nth-child(2){width:23%}.lateT th:nth-child(3){width:92px}.lateT th:nth-child(4){width:78px}
+@media (max-width:1180px){
+  main{grid-template-columns:minmax(0,1fr)}
+  #today{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  #boardT .strip rect:not(.r-now){width:3px}
+  #boardT th:nth-child(2),#boardT .c-zone{display:none}
+}
+@media (max-width:760px){
+  header{padding:8px 14px;gap:4px 12px;flex-wrap:wrap}
+  header .date{display:none}#feed{display:none}
+  main{padding:10px;gap:10px}footer{padding:4px 14px 24px}
+  #today,.head{padding-left:14px;padding-right:14px}
+  h1{font-size:22px}#nums{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+  .lateT thead,#boardT thead{display:none}
+  .lateT,.lateT tbody,#boardT,#boardT tbody{display:block}
+  .lateT tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 14px;border-top:1px solid var(--line)}
+  .lateT td{display:block;padding:0;border:0}
+  .lateT .c-late,.lateT .c-what,.lateT .c-drv,.lateT .c-act{grid-column:1/-1}
+  .lateT .c-late .tag{margin-left:8px}
+  .lateT td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}
+  .lateT .acts{justify-content:stretch}.lateT .acts .btn{flex:1}
+  #attn li{padding-left:14px;padding-right:14px}
+  .btn,.seg button,.tools input,.tools select,header button,#toast button{min-height:44px}
+  .tools{margin:0;width:100%}.tools input{flex:1 1 100%;font-size:16px}.tools select{flex:1}
+  #boardT tr{display:grid;grid-template-columns:1fr auto auto;gap:0 14px;padding:9px 14px 5px;border-top:1px solid var(--line)}
+  #boardT td{display:block;padding:0;border:0;height:auto}
+  #boardT .strip{grid-column:1/-1;width:auto;order:9}
+  #boardT .c-zone,#boardT .c-end{display:none}
+  #boardT .c-st{text-align:right}
+  #boardT .link{min-height:28px}#boardT td .link+.mute{display:none}
+  .boardkey{padding:0 14px 10px}.hr .h{font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>Northgate Deliveries</strong><span class="date" id="date"></span>
+  <div class="right"><span id="feed"></span><time id="clock"></time><button id="theme" type="button"></button></div>
+</header>
+<main>
+  <section id="today" aria-label="Today so far">
+    <div><div id="verdict"></div><dl id="nums"></dl></div>
+    <div>
+      <div class="charthead"><h2>Deliveries by hour promised</h2>
+        <div class="key"><span><i class="k-ok"></i>On time</span><span><i class="k-late"></i>Late</span><span><i class="k-fail"></i>Failed</span><span><i class="k-risk"></i>Likely late</span><span><i class="k-todo"></i>To come</span></div></div>
+      <div id="hours" aria-hidden="true"></div><div id="hoursSr" class="sr"></div>
+    </div>
+  </section>
+  <section aria-label="Late deliveries" id="lates">
+    <div class="head"><h2 id="lateH"></h2></div><table class="lateT" id="lateT" role="table"><thead><tr role="row"><th role="columnheader">Late by</th><th role="columnheader">Delivery</th><th role="columnheader">Promised by</th><th role="columnheader">Expected</th><th role="columnheader">Driver and cause</th><th role="columnheader"><span class="sr">Actions</span></th></tr></thead><tbody id="late"></tbody></table><div id="lateEmpty"></div><div id="lateMore"></div>
+    <div class="head second"><h2 id="soonH"></h2></div><table class="lateT" id="soonT" role="table"><thead><tr role="row"><th role="columnheader">Will miss by</th><th role="columnheader">Delivery</th><th role="columnheader">Promised by</th><th role="columnheader">Expected</th><th role="columnheader">Driver and cause</th><th role="columnheader"><span class="sr">Actions</span></th></tr></thead><tbody id="soon"></tbody></table><div id="soonEmpty"></div><div id="soonMore"></div>
+  </section>
+  <section aria-labelledby="attnH">
+    <div class="head"><h2 id="attnH"></h2></div>
+    <ul id="attn"></ul><div id="attnEmpty"></div>
+  </section>
+  <section id="board" aria-labelledby="boardH">
+    <div class="head"><h2 id="boardH">All 40 drivers</h2><div class="seg" id="boardSeg" role="group" aria-label="Filter drivers"></div>
+      <div class="tools"><input id="q" type="search" placeholder="Name, van or area" aria-label="Find a driver by name, van or area">
+      <select id="sort" aria-label="Sort drivers"><option value="delay">Most behind first</option><option value="name">Name A to Z</option><option value="zone">By area</option><option value="end">Latest finish first</option></select></div></div>
+    <div class="key boardkey"><span>Each mark is one stop:</span><span><i class="k-ok"></i>Delivered on time</span><span><i class="k-late"></i>Late (tall)</span><span><i class="k-fail"></i>Failed</span><span><i class="k-risk"></i>Likely late (tall)</span><span><i class="k-todo"></i>To come</span></div>
+    <table id="boardT" role="table"><thead><tr role="row"><th role="columnheader">Driver</th><th role="columnheader">Area</th><th role="columnheader">Status</th><th role="columnheader" class="strip"><span class="sr">Stops through the day</span><div id="axis" aria-hidden="true"></div></th><th role="columnheader" class="num">Stops done</th><th role="columnheader" class="num">Back at depot</th></tr></thead><tbody id="drivers"></tbody></table>
+    <div id="boardEmpty"></div>
+  </section>
+</main>
+<footer><span>Demo with invented data. The clock is simulated.</span>
+  <div class="seg" id="jump" role="group" aria-label="Jump to a time of day"><button data-j="465">07:45</button><button data-j="642">10:42</button><button data-j="875">14:35</button><button data-j="1145">19:05</button></div>
+  <div class="seg" id="speed" role="group" aria-label="Clock speed"><button data-s="1">Real speed</button><button data-s="60">1 minute per second</button></div>
+</footer>
+<dialog id="drawer" aria-labelledby="drawerH"></dialog>
+<dialog id="move" aria-labelledby="moveH"></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="say" class="sr" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hm=m=>{m=Math.round(m);return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const dur=m=>m<60?m+" min":Math.floor(m/60)+" h"+(m%60?" "+m%60+" min":"");
+const pl=(n,one,many)=>n+" "+(n===1?one:many||one+"s");
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+
+/* ---------- Invented day. Times are minutes after midnight. ---------- */
+const ZONES=["North Hill","Mill Park","Old Town","Riverside","Docks","Station","Southgate","Airport"];
+const NAMES="Amara Obi,Ben Hartley,Carla Mendes,Dev Patel,Ewa Nowak,Farid Rahimi,Grace Lin,Hugo Brandt,Isla Murray,Jonas Weber,Khadija Noor,Liam Doyle,Marta Silva,Nikhil Rao,Olga Petrova,Pete Lawson,Quinn Archer,Rosa Jimenez,Sam Okoro,Tomasz Zielinski,Uma Krishnan,Victor Hale,Wen Zhao,Yusuf Demir,Zoe Fletcher,Aaron Blake,Bianca Rossi,Callum Reid,Dina Haddad,Elias Berg,Fatima Zahra,George Mbeki,Hana Suzuki,Ivan Kolar,Jade Morris,Kofi Mensah,Leila Karim,Marcus Webb,Nadia Osman,Owen Price".split(",");
+const STREETS="Alder Road,Bakers Row,Canal Street,Dover Lane,Elm Terrace,Foundry Way,Granary Lane,Harbour View,Ivy Close,Kiln Street,Linden Avenue,Market Street,Orchard Road,Priory Lane,Quarry Hill,Rope Walk,Station Road,Tanner Street,Weir Lane,York Terrace".split(",");
+const CUST="Cartwright Dental,Helen Marsh,Blue Door Café,J. Adeyemi,Potter & Sons,Rina Kapoor,Elmfield School,Tom Bexley,Corner Pharmacy,Sofia Lindgren,Marlow Optics,D. Whitaker,Fern & Co Florist,Priya Nair,Kestrel Cycles,Alan Brody,Lakeside Vets,M. Castellano,Union Print Shop,Nora Field,Hopper Records,C. Yilmaz,Bright Nursery,Joan Pike".split(",");
+const EVENTS={ // driver index: what goes wrong
+  3:[{k:"stop",at:596,dur:115,note:"Van broke down on Foundry Way. Recovery due 11:50"}],
+  11:[{k:"slow",at:560,dur:42,note:"Held up by the Canal Street closure"}],
+  18:[{k:"quiet",at:612,dur:58}],
+  22:[{k:"start",at:0,dur:52,note:"Left the depot late, waiting for loading"}],
+  27:[{k:"fail",n:[3,5,6,7]}],
+  34:[{k:"slow",at:590,dur:36,note:"Long unloading at Elmfield School"}],
+  7:[{k:"slow",at:535,dur:28,note:"Tyre change this morning"}],
+  14:[{k:"slow",at:800,dur:45,note:"Held up by an accident on Station Road"}],
+  29:[{k:"stop",at:835,dur:80,note:"Van warning light, waiting for the mechanic, due 15:15"}],
+  5:[{k:"quiet",at:848,dur:50}],
+  38:[{k:"slow",at:780,dur:38,note:"Roadworks on Quarry Hill"}],
+  16:[{k:"slow",at:900,dur:40,note:"School traffic in Southgate"}]
+};
+let D=[];
+function build(){
+  let s=90210;const R=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const pick=a=>a[Math.floor(R()*a.length)];
+  let order=48210;
+  D=NAMES.map((name,i)=>{
+    const ev=EVENTS[i]||[],start=[450,465,480][i%3],n=21+Math.floor(R()*6),zone=i%8;
+    const late=ev.find(e=>e.k==="start"),fails=(ev.find(e=>e.k==="fail")||{n:[]}).n;
+    const d={id:i,name,zone,van:"NG"+(101+i),phone:"07700 900"+(110+i),start,shiftEnd:start+600,depart:start+(late?late.dur:Math.floor(R()*5)),ev,stops:[]};
+    let plan=start+18,L=late?late.dur:R()*3-1,prev=0;
+    for(let j=0;j<n;j++){
+      if(j)plan+=15+Math.floor(R()*12)+(j===Math.floor(n/2)?28:0);
+      L+=(R()-.5)*6-.3;if(L>3)L-=1.4;L=Math.max(-5,L);
+      for(const e of ev)if((e.k==="slow"||e.k==="stop")&&plan+L>=e.at&&!d["e"+e.at]){d["e"+e.at]=1;L=e.k==="stop"?e.at+e.dur+9-plan:L+e.dur}
+      const act=Math.max(prev+5,Math.round(plan+L));prev=act;
+      d.stops.push({id:"N"+(order+=1+Math.floor(R()*3)),d:i,cust:pick(CUST),addr:(1+Math.floor(R()*140))+" "+pick(STREETS),plan,due:Math.ceil((plan+16)/15)*15,act,fail:fails.includes(j)||R()<.012,told:0});
+    }
+    return d;
+  });
+}
+
+/* ---------- What the office can know at minute T ---------- */
+let T=642,V=null,handled={},moves=0;
+function derive(){
+  const v={T,all:[],drv:[],late:[],soon:[],c:{ok:0,late:0,over:0,fail:0,risk:0,todo:0}};
+  for(const d of D){
+    const q=d.ev.find(e=>e.k==="quiet"&&T>=e.at&&T<e.at+e.dur);
+    const br=d.ev.find(e=>e.k==="stop"&&T>=e.at&&T<e.at+e.dur);
+    const cause=d.ev.filter(e=>e.note&&T>=(e.at||d.start)&&T<1200).pop();
+    const seen=s=>s.act<=T&&!(q&&s.act>q.at);
+    const open=d.stops.filter(s=>!seen(s)),done=d.stops.filter(seen);
+    const own=done.filter(s=>!s.moved),last=own[own.length-1],next=open.find(s=>!s.moved);
+    const out=T>=d.depart;
+    let delay=last?last.act-last.plan:0;
+    if(next)delay=Math.max(delay,T-next.plan,out?-9:T-d.start);
+    if(br&&next)delay=Math.max(delay,br.at+br.dur+9-next.plan);
+    if(!next)delay=last?last.act-last.plan:0;
+    const x={d,q,br,cause,out,delay,open,done,next:open[0],failed:0,willMiss:0,over:0};
+    open.forEach((s,k)=>{s.eta=s.moved?Math.max(T+2,s.act):Math.max(T+2+k*7,s.plan+Math.max(delay,-5))});
+    for(const s of d.stops){
+      if(seen(s))s.st=s.fail?"fail":s.act>s.due?"late":"ok";
+      else s.st=T>s.due?"over":s.eta>s.due?"risk":"todo";
+      v.c[s.st]++;v.all.push(s);
+      if(s.st==="fail")x.failed++;
+      if(s.st==="over"){x.over++;v.late.push(s)}
+      if(s.st==="risk"){x.willMiss++;if(s.due<=T+60)v.soon.push(s)}
+    }
+    const finalAct=open.length?Math.max(...open.map(s=>s.eta)):Math.max(...d.stops.map(s=>s.act));
+    x.end=finalAct+25;x.home=!open.length&&T>=x.end;
+    x.status=x.home?"Back at depot":q?"No signal":br?"Stopped":!out?(T<d.start?"Not on shift yet":"At depot"):!open.length?"Driving back":delay>=15?dur(delay)+" behind":"On schedule";
+    // reasons to step in, worst first
+    const r=[],hurt=x.over+x.willMiss;
+    if(br)r.push({k:"stop",p:100,w:"Stopped "+dur(T-br.at),t:br.note+"."});
+    if(q&&T-q.at>=15)r.push({k:"quiet",p:90,w:"No signal "+dur(T-q.at),t:"Last seen at "+hm(q.at)+". Deliveries since then may be done but not recorded."});
+    if(!out&&T>=d.start+15)r.push({k:"start",p:80,w:"Not left yet",t:"Due out at "+hm(d.start)+". "+(cause?"Waiting for loading.":"")});
+    if(!br&&!q&&out&&delay>=20&&hurt>=2)r.push({k:"slow",p:40+Math.min(hurt,20)+delay/10,w:dur(delay)+" behind",t:(cause?cause.note:"Losing time across the route")+"."});
+    if(x.failed>=3&&!x.home)r.push({k:"fail",p:35,w:x.failed+" failed deliveries",t:"Well above normal. Check the phone and the address list with the driver."});
+    if(!x.home&&x.open.length&&x.end>d.shiftEnd+20)r.push({k:"hours",p:30,w:"Will overrun shift",t:"Expected back "+hm(x.end)+", shift ends "+hm(d.shiftEnd)+"."});
+    r.sort((a,b)=>b.p-a.p);x.why=r;x.hurt=hurt;
+    const h=handled[d.id];
+    x.handled=h&&T<h.until&&r.every(z=>h.kinds.includes(z.k))?h:null;
+    v.drv.push(x);
+  }
+  v.late.sort((a,b)=>a.due-b.due||a.d-b.d);v.soon.sort((a,b)=>(b.eta-b.due)-(a.eta-a.due));
+  v.attn=v.drv.filter(x=>x.why.length).sort((a,b)=>b.why[0].p-a.why[0].p);
+  v.need=v.attn.filter(x=>!x.handled);
+  return v;
+}
+
+/* ---------- Rendering: only touch what changed, keep focus ---------- */
+function put(el,h){if(el._h!==h){el._h=h;el.innerHTML=h}}
+function keepFocus(fn){const a=document.activeElement,k=a&&a.dataset&&a.dataset.f;fn();
+  if(k&&document.activeElement!==a){const n=document.querySelector('[data-f="'+k+'"]');if(n)n.focus({preventScroll:true})}}
+function list(box,tag,items){ // items: [key, html, class]
+  const old=new Map([...box.children].map(e=>[e.dataset.key,e]));
+  items.forEach(([key,h,c],i)=>{let e=old.get(key);
+    if(!e){e=document.createElement(tag);e.dataset.key=key;if(tag==="tr")e.setAttribute("role","row")}
+    old.delete(key);e.className=c||"";put(e,h);if(box.children[i]!==e)box.insertBefore(e,box.children[i]||null)});
+  old.forEach(e=>e.remove());
+}
+const ui={all:{late:false,soon:false},filter:"all",sort:store.get("ng-sort")||"delay",q:"",open:null,moving:null};
+const seg=(k,on,label)=>`<button type="button" data-v="${k}" data-f="seg-${k}" aria-pressed="${on}">${label}</button>`;
+
+function render(){V=derive();keepFocus(()=>{rToday();rLate();rAttn();rBoard();rDrawer()})}
+
+function rToday(){
+  const c=V.c,made=c.ok+c.late,base=made+c.over,rate=base?c.ok/base*100:null,total=V.all.length;
+  const tried=made+c.fail,planned=V.all.filter(s=>s.plan<=T).length,gap=tried-planned;
+  const left=total-tried,n=V.late.length,m=V.soon.length,a=V.need.length;
+  let h,p;
+  const attn=a?` ${pl(a,"driver needs","drivers need")} attention.`:"";
+  if(!left){h="All deliveries attempted";p=`${c.late?pl(c.late,"delivery","deliveries")+" arrived late":"Nothing arrived late"} and ${c.fail} failed and need rebooking.`+attn}
+  else{
+    h=!base?"The day is just starting":rate>=95?(n+m+a>=8?"On target, but slipping":"On target"):rate>=90?"Slightly below target":"Well below target";
+    p=(n?`${pl(n,"delivery is","deliveries are")} late now`:"Nothing is late now")+(m?`, and ${m}${n?" more":""} will probably miss ${m===1?"its":"their"} time in the next hour.`:".")+attn;
+  }
+  put($("verdict"),`<h1>${h}</h1><p>${p}</p>`);
+  const lastBack=Math.max(...V.drv.map(x=>x.end)),overs=V.drv.filter(x=>x.end>x.d.shiftEnd+20&&!x.home).length,home=V.drv.filter(x=>x.home).length,out=V.drv.filter(x=>x.out&&!x.home).length;
+  const num=(t,b,s,bad)=>`<div><dt>${t}</dt><dd class="big">${b}</dd><dd class="sub${bad?" late":""}">${s}</dd></div>`;
+  put($("nums"),
+    num("On time",rate===null?"–":rate.toFixed(1)+"%",rate===null?"No deliveries yet":rate>=95?"Target 95%":`Target 95%, ${(95-rate).toFixed(1)} points short`,rate!==null&&rate<95)+
+    num("Stops done",`${tried} <small>of ${total}</small>`,!left?"Route plan complete":gap<-3?`${-gap} behind plan`:gap>3?`${gap} ahead of plan`:"Level with plan",gap<-20)+
+    num("Failed",c.fail,c.fail?"To rebook":"None so far")+
+    num("Vans out",`${out} <small>of ${D.length}</small>`,home?`${home} back at depot`:out<D.length?`${D.length-out} still at depot`:"All on the road")+
+    num(home===D.length?"Last van back":"Last van due back",hm(lastBack),overs?`${pl(overs,"driver")} over shift`:"All within shift"));
+  const H={};for(const s of V.all){const k=Math.floor((s.due-1)/60);(H[k]=H[k]||{ok:0,late:0,over:0,fail:0,risk:0,todo:0,n:0})[s.st]++;H[k].n++}
+  const ks=Object.keys(H).map(Number).sort((x,y)=>x-y),mx=Math.max(...ks.map(k=>H[k].n));
+  put($("hours"),ks.map(k=>{const b=H[k],l=b.late+b.over,bar=(q,cl)=>q?`<div class="k-${cl}" style="height:${(q/mx*96).toFixed(1)}px"></div>`:"";
+    const lab=l?`<span class="late">${l}</span>`:b.risk?`<span class="risk">${b.risk}</span>`:"";
+    return `<div class="hr${Math.floor(T/60)===k?" cur":""}"><div class="n">${lab}</div><div class="stack">${bar(b.risk,"risk")}${bar(l,"late")}${bar(b.fail,"fail")}${bar(b.todo,"todo")}${bar(b.ok,"ok")}</div><div class="h">${String(k).padStart(2,"0")}</div><div class="tip"><b>${hm(k*60)} to ${hm(k*60+60)}</b><br>${b.n} promised<br>${b.ok} on time, ${l} late, ${b.fail} failed${b.risk||b.todo?`<br>${b.risk} likely late, ${b.todo} to come`:""}</div></div>`}).join(""));
+  put($("hoursSr"),`<table><caption>Deliveries by hour promised</caption><tr><th>Hour</th><th>On time</th><th>Late</th><th>Failed</th><th>Likely late</th><th>To come</th></tr>${ks.map(k=>`<tr><th>${hm(k*60)}</th><td>${H[k].ok}</td><td>${H[k].late+H[k].over}</td><td>${H[k].fail}</td><td>${H[k].risk}</td><td>${H[k].todo}</td></tr>`).join("")}</table>`);
+  document.title=(n?n+" late · ":"")+(a?a+" to call · ":"")+"Northgate Deliveries";
+}
+function why(x){return x.q?`No signal since ${hm(x.q.at)}, may be done`:x.cause&&x.delay>=10?x.cause.note:x.delay>=10?`Running ${dur(x.delay)} behind`:"Small delays on the route"}
+function rLate(){
+  const L=V.late.length,S=V.soon.length;
+  put($("lateH"),L?pl(L,"delivery","deliveries")+" late now":"Late now");put($("soonH"),S?`${S} likely to be late in the next hour`:"Next hour");
+  const cap=ui.all.late?L:Math.min(L,8);
+  rRows("late",V.late,8);rRows("soon",V.soon,Math.max(4,11-cap));
+  put($("lateEmpty"),L?"":`<div class="empty"><b>Nothing is late</b>New late deliveries appear here on their own.</div>`);
+  put($("soonEmpty"),S?"":`<div class="empty"><b>No misses expected</b>${V.c.todo+V.c.risk?`Everything else promised by ${hm(T+60)} is on course.`:"No deliveries are left today."}</div>`);
+}
+function rRows(id,src,CAP){if(src.length<=CAP+2)CAP=src.length;
+  const now=id==="late",show=ui.all[id]?src:src.slice(0,CAP);
+  $(id+"T").hidden=!src.length;
+  list($(id),"tr",show.map(s=>{const x=V.drv[s.d],by=now?T-s.due:s.eta-s.due;
+    return[s.id,`<td role="cell" class="c-late"><span class="lateby ${now?"late":"risk"}">${dur(by)}</span>${now&&by<=5?' <span class="tag">New</span>':""}</td>
+<td role="cell" class="c-what"><b>${esc(s.cust)}</b><span class="s">${esc(s.addr)}, ${s.id}</span></td>
+<td role="cell" data-l="Promised by" class="nw">${hm(s.due)}</td><td role="cell" data-l="Expected" class="nw">${x.q&&!s.moved?"Unknown":hm(s.eta)}</td>
+<td role="cell" class="c-drv"><button type="button" class="link" data-open="${s.d}" data-f="lo-${s.id}">${x.d.name}</button><span class="s">${s.moved?"Moved from "+D[s.moved.from].name:why(x)}</span></td>
+<td role="cell" class="c-act"><div class="acts"><button type="button" class="btn${s.told?" told":""}" data-told="${s.id}" data-f="t-${s.id}" aria-pressed="${!!s.told}" title="${s.told?"Click to undo":"Record that the customer knows"}">${s.told?"✓ Told "+hm(s.told):"Mark told"}<span class="sr">, ${esc(s.cust)}</span></button><button type="button" class="btn" data-move="${s.id}" data-f="m-${s.id}">Move<span class="sr"> ${esc(s.cust)} to another driver</span></button></div></td>`]}));
+  put($(id+"More"),src.length>CAP?`<div class="more"><button type="button" class="btn" data-more="${id}" data-f="more-${id}">${ui.all[id]?"Show fewer":`Show all ${src.length}`}</button></div>`:"");
+}
+function rAttn(){
+  put($("attnH"),V.need.length?pl(V.need.length,"driver needs","drivers need")+" attention":"Drivers needing attention");
+  const ordered=[...V.need,...V.attn.filter(x=>x.handled)];
+  list($("attn"),"li",ordered.map(x=>{const d=x.d,r=x.why[0];
+    if(x.handled)return["a"+d.id,`<span><button type="button" class="link" data-open="${d.id}" data-f="ao-${d.id}">${d.name}</button> handled ${hm(x.handled.at)}, returns ${hm(x.handled.until)} if not fixed</span><button type="button" class="btn" data-unhandle="${d.id}" data-f="h-${d.id}">Undo<span class="sr"> handled, ${d.name}</span></button>`,"handled"];
+    const eff=[x.over&&`${x.over} late now`,x.willMiss&&`${x.willMiss} likely late`].filter(Boolean).join(", ");
+    return["a"+d.id,`<div class="top"><button type="button" class="link" data-open="${d.id}" data-f="ao-${d.id}">${d.name}</button><span class="what ${r.p>=80?"late":"risk"}">${r.w}</span></div>
+<p>${r.t}${x.why.slice(1).map(z=>" "+(z.k==="hours"?z.t:z.w+".")).join("")}</p><div class="acts"><a class="btn main" href="tel:${d.phone.replace(/ /g,"")}" data-f="c-${d.id}">Call ${d.phone}</a><button type="button" class="btn" data-handle="${d.id}" data-f="h-${d.id}">Mark handled<span class="sr">, ${d.name}</span></button>${eff?`<span class="mute">${eff}</span>`:""}</div>`]}));
+  put($("attnEmpty"),ordered.length?"":`<div class="empty"><b>No one needs a call</b>Drivers appear here when they stop, lose signal, fall 20 minutes behind with deliveries at stake, or will overrun their shift.</div>`);
+}
+const X0=420,X1=1200;
+function strip(x){
+  const w=100/(X1-X0),px=m=>((m-X0)*w).toFixed(2);
+  let o="";for(const s of x.d.stops){const m=["over","risk","todo"].includes(s.st)?s.eta:s.act,k={ok:"ok",late:"late",over:"late",fail:"fail",risk:"risk",todo:"todo"}[s.st],tall=k==="late"||k==="risk";
+    o+=`<rect class="r-${k}" x="${px(m)}%" width="5" y="${tall?5:10}" height="${tall?22:12}" rx="1"/>`}
+  const nowX=T>=X0&&T<=X1?`<rect class="r-now" x="${px(T)}%" width="2" y="0" height="32"/>`:"";
+  return `<svg aria-hidden="true">${o}${nowX}</svg>`;
+}
+function rBoard(){
+  const F={all:()=>1,attn:x=>x.why.length,behind:x=>x.delay>=15&&!x.home,ok:x=>!x.home&&x.delay<15&&!x.why.length,home:x=>x.home},L={all:"All",attn:"Need attention",behind:"Behind",ok:"No problems",home:"Finished"};
+  put($("boardSeg"),Object.keys(F).map(k=>seg(k,ui.filter===k,`${L[k]} ${V.drv.filter(F[k]).length}`)).join(""));
+  const q=ui.q.trim().toLowerCase();
+  const rows=V.drv.filter(F[ui.filter]).filter(x=>!q||(x.d.name+" "+x.d.van+" "+ZONES[x.d.zone]).toLowerCase().includes(q));
+  const nm=(a,b)=>a.d.name.localeCompare(b.d.name),live=x=>x.home?-999:x.delay;
+  rows.sort({delay:(a,b)=>live(b)-live(a)||nm(a,b),name:nm,zone:(a,b)=>a.d.zone-b.d.zone||nm(a,b),end:(a,b)=>b.end-a.end||nm(a,b)}[ui.sort]);
+  $("boardT").hidden=!rows.length;
+  list($("drivers"),"tr",rows.map(x=>{const d=x.d,bad=x.q||x.br||(!x.out&&T>=d.start+15);
+    return["d"+d.id,`<td role="cell"><button type="button" class="link" data-open="${d.id}" data-f="d-${d.id}">${d.name}</button> <span class="mute">${d.van}</span></td><td role="cell" class="c-zone mute">${ZONES[d.zone]}</td><td role="cell" class="c-st ${bad?"late":x.delay>=15&&!x.home&&x.open.length?"risk":"mute"}">${x.status}</td><td role="cell" class="strip">${strip(x)}</td><td role="cell" class="num c-done"><span class="sr">Stops done </span>${x.done.length} of ${d.stops.length}</td><td role="cell" class="num c-end${x.end>d.shiftEnd+20?" risk":""}">${hm(x.end)}</td>`]}));
+  put($("boardEmpty"),rows.length?"":`<div class="empty"><b>No drivers match</b>${q?`Nothing found for “${esc(ui.q)}” in this view. `:"No driver is in this group right now. "}<button type="button" class="link" id="clear">Show all drivers</button></div>`);
+}
+function rDrawer(){
+  if(ui.open===null)return;const x=V.drv[ui.open],d=x.d;
+  const st={ok:s=>["Delivered "+hm(s.act),""],late:s=>[`Delivered ${hm(s.act)}, ${dur(s.act-s.due)} late`,"late"],fail:s=>["Failed at "+hm(s.act),""],over:s=>[`Late by ${dur(T-s.due)}`,"late"],risk:s=>[`Likely ${hm(s.eta)}, ${dur(s.eta-s.due)} late`,"risk"],todo:s=>["Expected "+hm(s.eta),"mute"]};
+  const row=s=>{const[a,c]=st[s.st](s);return`<tr><td><b>${esc(s.cust)}</b><small>${esc(s.addr)}</small></td><td>${hm(s.due)}</td><td class="${c}">${x.q&&!x.done.includes(s)?"Not known, no signal":a}</td>${x.done.includes(s)?"":`<td><button type="button" class="btn" data-move="${s.id}" data-f="dm-${s.id}">Move<span class="sr"> ${esc(s.cust)}</span></button></td>`}</tr>`};
+  const tab=(t,a)=>a.length?`<h3>${t} (${a.length})</h3><table class="stops"><thead><tr><th>Stop</th><th>Promised by</th><th>Status</th>${t==="Done"?"":`<th><span class="sr">Action</span></th>`}</tr></thead><tbody>${a.map(row).join("")}</tbody></table><br>`:"";
+  put($("drawer"),`<div class="dh"><div><h2 id="drawerH">${d.name}</h2><span class="mute">${d.van}, ${ZONES[d.zone]}, shift ${hm(d.start)} to ${hm(d.shiftEnd)}</span></div><button type="button" class="btn" data-close data-f="dc">Close</button></div>
+<div class="db"><p><b>${x.status}.</b> ${x.why.filter(r=>r.k!=="hours").map(r=>r.t).join(" ")} ${x.done.length} of ${d.stops.length} stops done. ${x.home?"Back":"Expected back"} at ${hm(x.end)}.</p><div class="acts"><a class="btn main" data-f="dcall" href="tel:${d.phone.replace(/ /g,"")}">Call ${d.phone}</a></div>${tab("Still to do",x.open)}${tab("Done",[...x.done].reverse())}</div>`);
+}
+
+/* ---------- Moving a delivery to another driver ---------- */
+const find=id=>V.all.find(s=>s.id===id);
+function candidates(s){
+  return V.drv.filter(x=>x.d.id!==s.d&&x.out&&!x.home&&!x.q&&!x.br&&x.delay<12&&x.d.stops.length>0).map(x=>{const a=Math.abs(x.d.zone-D[s.d].zone),z=Math.min(a,8-a);return{x,z,eta:T+14+z*9+(x.d.id*7%6)}}).sort((a,b)=>a.eta-b.eta).slice(0,4);
+}
+function openMove(id){
+  const s=find(id);if(!s||V.drv[s.d].done.includes(s))return;ui.moving=id;const x=V.drv[s.d],c=candidates(s);
+  $("move").innerHTML=`<div class="dh"><div><h2 id="moveH">Move ${esc(s.cust)}</h2><span class="mute">${esc(s.addr)}, promised by ${hm(s.due)}</span></div><button type="button" class="btn" data-close>Cancel</button></div><div class="db"><p>${x.q&&!s.moved?`${x.d.name} has no signal and may have delivered this already. Call before moving it.`:`${x.d.name} is expected there at ${hm(s.eta)}.${c.length&&c.every(k=>k.eta>=s.eta)?" <b>No one else can get there sooner.</b>":""}`}</p>${c.length?`<ul class="cand">${c.map(k=>{const g=s.eta-k.eta;return`<li><span><b>${k.x.d.name}</b>, ${ZONES[k.x.d.zone]}<br><span class="mute">Could arrive about ${hm(k.eta)}${x.q&&!s.moved?"":g>0?`, ${dur(g)} sooner`:g<0?`, ${dur(-g)} later`:", no gain"}</span></span><button type="button" class="btn" data-give="${k.x.d.id}" data-eta="${k.eta}">Move to ${k.x.d.name.split(" ")[0]}</button></li>`}).join("")}</ul>`:`<div class="empty"><b>No driver is free to take this</b>Everyone on the road is behind, stopped or finished.</div>`}</div>`;
+  $("move").showModal();
+}
+function give(to,eta){
+  const s=find(ui.moving);$("move").close();$("drawer").close();
+  if(!s||V.drv[s.d].done.includes(s)){toast("That delivery was completed before it could be moved.");return}
+  const from=s.d,A=D[from],B=D[to],snap=[A,B].map(d=>[d,d.stops.map(z=>({...z}))]),mv=++moves;
+  A.stops=A.stops.filter(z=>z!==s);
+  for(const z of B.stops)if(!V.drv[to].done.includes(z))z.act+=7;
+  s.d=to;s.moved={from};s.act=Math.max(T+5,+eta);s.fail=false;
+  let i=B.stops.findIndex(z=>z.act>s.act);B.stops.splice(i<0?B.stops.length:i,0,s);
+  render();toast(`${s.cust} moved to ${B.name}, expected ${hm(s.act)}.`,()=>{if(mv!==moves)return toast("A later move changed these routes, so this one can’t be undone.");snap.forEach(([d,st])=>{for(const o of st){const cur=[...A.stops,...B.stops].find(z=>z.id===o.id);if(cur)o.told=cur.told}});snap.forEach(([d,st])=>d.stops=st);render()});
+}
+
+/* ---------- Clock, events ---------- */
+let base=642,t0=Date.now(),speed=1,lastT=null,known=null;
+const simNow=()=>Math.min(1200,base+(Date.now()-t0)/60000*speed);
+function tick(){
+  const t=simNow(),m=Math.floor(t);put($("clock"),hm(m));
+  if(m===lastT)return;
+  // don't shuffle rows under a pointer that is about to click
+  if(speed===1&&Date.now()-lastMove<1500)return;
+  T=lastT=m;render();$("feed").textContent=m>=1200?"Day closed":"Live, updated "+hm(m);
+  const ids=new Set(V.late.map(s=>s.id));
+  if(known&&speed===1){const f=V.late.filter(s=>!known.has(s.id));if(f.length)$("say").textContent=pl(f.length,"delivery has","deliveries have")+" just become late: "+f.map(s=>s.cust).join(", ")}
+  known=ids;
+}
+let lastMove=0;for(const id of["lates","attn"])$(id).addEventListener("pointermove",()=>lastMove=Date.now());
+function jump(m){handled={};moves++;build();base=m;t0=Date.now();lastT=null;known=null;lastMove=0;$("toast").hidden=true;tick();marks()}
+function marks(){document.querySelectorAll("#speed button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.s===speed))}
+let tt;function toast(msg,undo){const b=$("toast");b.innerHTML=`<span>${esc(msg)}</span>`;if(undo){const u=document.createElement("button");u.type="button";u.textContent="Undo";u.onclick=()=>{b.hidden=true;undo()};b.append(u)}b.hidden=false;clearTimeout(tt);tt=setTimeout(()=>b.hidden=true,undo?9000:5000)}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a");
+  if(!b){const r=e.target.closest("#drivers tr");if(r&&!String(getSelection()))openDriver(+r.dataset.key.slice(1));
+    if(e.target.tagName==="DIALOG"){const q=e.target.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)e.target.close()}return}
+  const a=b.dataset;
+  if(a.open)openDriver(+a.open);
+  else if("close"in a)b.closest("dialog").close();
+  else if(a.told){const s=find(a.told);s.told=s.told?0:T;render()}
+  else if(a.move)openMove(a.move);
+  else if(a.give)give(+a.give,a.eta);
+  else if(a.handle){const x=V.drv[a.handle];handled[a.handle]={at:T,until:T+30,kinds:x.why.map(r=>r.k)};render();toast(`${x.d.name} marked handled for 30 minutes.`,()=>{delete handled[a.handle];render()})}
+  else if(a.unhandle){delete handled[a.unhandle];render()}
+  else if(a.more){ui.all[a.more]=!ui.all[a.more];render()}
+  else if(b.id==="clear"){ui.filter="all";ui.q=$("q").value="";render();$("q").focus()}
+  else if(b.closest("#boardSeg")){ui.filter=a.v;render()}
+  else if(a.j)jump(+a.j);
+  else if(a.s){base=simNow();t0=Date.now();speed=+a.s;marks()}
+  else if(b.id==="theme")setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark",1);
+});
+function openDriver(i){ui.open=i;rDrawer();if(!$("drawer").open)$("drawer").showModal();$("drawer").scrollTop=0}
+$("drawer").addEventListener("close",()=>ui.open=null);
+$("q").addEventListener("input",e=>{ui.q=e.target.value;rBoard()});
+$("sort").addEventListener("change",e=>{ui.sort=e.target.value;store.set("ng-sort",ui.sort);rBoard()});
+function setTheme(t,save){document.documentElement.dataset.theme=t;$("theme").textContent=t==="dark"?"Light mode":"Dark mode";if(save)store.set("ng-theme",t)}
+const mq=matchMedia("(prefers-color-scheme:dark)");setTheme(store.get("ng-theme")||(mq.matches?"dark":"light"));
+mq.addEventListener("change",()=>{if(!store.get("ng-theme"))setTheme(mq.matches?"dark":"light")});
+if(!["delay","name","zone","end"].includes(ui.sort))ui.sort="delay";$("sort").value=ui.sort;
+$("date").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+for(let h=7;h<=20;h++)if(h%2===0||h===7)$("axis").insertAdjacentHTML("beforeend",h===7?"":`<span style="left:${((h*60-X0)/(X1-X0)*100).toFixed(2)}%">${String(h).padStart(2,"0")}</span>`);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+jump(642);setInterval(tick,1000);
+</script>
+</body>
+</html>

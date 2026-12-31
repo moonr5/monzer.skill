@@ -1,0 +1,18 @@
+// node ui.cjs index.html shotPrefix -> JSON: generic quality checks, same for every UI task
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const axe=fs.readFileSync(process.env.AXE,'utf8');
+(async()=>{const [,,f,shot,lang]=process.argv;const b=await chromium.launch();const R=[];const add=(n,o,d)=>R.push([n,!!o,d]);
+const err=[],net=[];const open=async(w,h,o={})=>{const c=await b.newContext({viewport:{width:w,height:h},...o});const p=await c.newPage();p.on('console',m=>m.type()==='error'&&err.push(m.text()));p.on('pageerror',e=>err.push(String(e)));p.on('request',r=>!/^(file|data|blob)/.test(r.url())&&net.push(r.url()));await p.goto('file://'+path.resolve(f));await p.waitForTimeout(900);return p};
+let p=await open(1440,900);await p.screenshot({path:shot+'-1440.png'});
+const ax=async(p)=>{await p.evaluate(axe);return p.evaluate(async()=>(await axe.run(document,{resultTypes:['violations']})).violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id+'x'+v.nodes.length))};
+let v=await ax(p);add('axe desktop clean',!v.length,v.join());
+const root=await p.evaluate(()=>({lang:document.documentElement.lang,dir:document.documentElement.dir,title:document.title,h1:document.querySelectorAll('h1').length,main:!!document.querySelector('main')}));
+add('lang and dir',lang==='ar'?root.lang.startsWith('ar')&&root.dir==='rtl':!!root.lang,JSON.stringify(root));add('title, one h1, main',root.title&&root.h1===1&&root.main,JSON.stringify(root));
+let vis=0,n=0;for(let i=0;i<8;i++){await p.keyboard.press('Tab');const r=await p.evaluate(()=>{const e=document.activeElement;if(!e||e===document.body)return null;const s=getComputedStyle(e),q=getComputedStyle(e.closest('label,div')||e);return (s.outlineStyle!=='none'&&parseFloat(s.outlineWidth)>0)||s.boxShadow!=='none'||q.boxShadow!=='none'||q.outlineStyle!=='none'});if(r!==null){n++;vis+=r}}add('keyboard focus visible',n>0&&vis===n,vis+'/'+n);
+const ov=p=>p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+p=await open(375,812,{hasTouch:true,isMobile:true});await p.screenshot({path:shot+'-375.png'});add('no sideways scroll 375',await ov(p)<=1,await ov(p));v=await ax(p);add('axe phone clean',!v.length,v.join());
+const small=await p.evaluate(()=>[...document.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,[role=button]')].filter(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(!r.width||s.visibility==='hidden'||s.opacity==='0'||r.right<0||(e.tagName==='A'&&s.display==='inline'))return false;const l=e.closest('label')?.getBoundingClientRect();return Math.max(r.height,l?.height||0)<32}).map(e=>e.outerHTML.slice(0,50)));add('phone targets at least 32px',!small.length,small.length+' '+(small[0]||''));
+const fs16=await p.evaluate(()=>[...document.querySelectorAll('input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select,textarea')].filter(e=>e.offsetParent&&parseFloat(getComputedStyle(e).fontSize)<16).length);add('phone inputs 16px (no iOS zoom)',!fs16,fs16);
+p=await open(320,640);add('no sideways scroll 320',await ov(p)<=1,await ov(p));
+p=await open(1440,900,{reducedMotion:'reduce'});add('reduced motion respected',await p.evaluate(()=>!document.getAnimations().some(a=>a.playState==='running'&&(a.effect.getTiming().iterations===Infinity&&a.effect.getTiming().duration>50))));
+add('no console errors',!err.length,err.slice(0,2).join('|'));add('no network',!net.length,net[0]);
+await b.close();const F=R.filter(r=>!r[1]);console.log(JSON.stringify({pass:R.length-F.length,total:R.length,fails:F.map(x=>x[0]+' :: '+x[2])}))})();

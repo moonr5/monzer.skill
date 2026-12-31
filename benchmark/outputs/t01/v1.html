@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en-GB" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Invoices · Harrow &amp; Finch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5563'/%3E%3Cpath d='M10 7h12v18l-3-2-3 2-3-2-3 2zM13 12h6M13 16h6' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* ---------- Tokens ---------- */
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f5; --surface: #ffffff; --surface-sunken: #eef1f0; --surface-hover: #f5f8f7;
+  --text: #18211f; --text-muted: #55605d; --border: #dde2e0; --border-strong: #7f8b87;
+  --accent: #0b5563; --accent-hover: #084350; --accent-pressed: #06343e; --accent-subtle: #e2eff1; --on-accent: #ffffff; --ring: #0b5563;
+  --danger: #a8271c; --danger-subtle: #fbe9e6; --danger-hover: #8b1e15; --on-danger: #ffffff;
+  --success: #1c6a3c; --success-subtle: #e4f2e8;
+  --info: #3c5068; --info-subtle: #e9eef4;
+  --neutral-subtle: #eceeed;
+  --toast-bg: #1d2927; --toast-text: #ffffff; --toast-action: #9adbe6;
+  --shadow-float: 0 1px 2px rgb(16 32 28 / .10), 0 8px 24px rgb(16 32 28 / .16);
+  --scrim: rgb(12 20 18 / .5);
+  --control: 36px; --gutter: 32px; --radius: 6px;
+  --z-sticky: 10; --z-bulk: 20; --z-toast: 50;
+  --toolbar-h: 56px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Noto Sans Arabic", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111615; --surface: #181f1d; --surface-sunken: #222b29; --surface-hover: #1e2725;
+    --text: #e8edeb; --text-muted: #a3afab; --border: #2c3634; --border-strong: #74817d;
+    --accent: #7ccbd8; --accent-hover: #97d8e3; --accent-pressed: #b3e4ec; --accent-subtle: #173a41; --on-accent: #06272e; --ring: #7ccbd8;
+    --danger: #ff9d90; --danger-subtle: #41201c; --danger-hover: #ffb5ab; --on-danger: #3b0d07;
+    --success: #86d3a1; --success-subtle: #17351f;
+    --info: #b0c4dc; --info-subtle: #243040;
+    --neutral-subtle: #2a3331;
+    --toast-bg: #e8edeb; --toast-text: #18211f; --toast-action: #0b5563;
+    --shadow-float: 0 0 0 1px #37423f, 0 8px 24px rgb(0 0 0 / .5);
+    --scrim: rgb(0 0 0 / .6);
+  }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scrollbar-gutter: stable; scroll-padding: calc(var(--toolbar-h) + 48px) 0 80px; -webkit-text-size-adjust: 100%; }
+/* Lock the page behind a dialog; the padding stands in for the hidden scrollbar so nothing shifts */
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
+html:has(dialog[open]) body { padding-inline-end: var(--scrollbar, 0px); }
+html:has(dialog[open]) .bulk-bar { inset-inline-end: var(--scrollbar, 0px); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 .875rem/1.45 var(--font); }
+h1, h2, h3, p, dl, dd, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.icon { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; inset-inline-start: 16px; top: -60px; z-index: 60; background: var(--surface); padding: 8px 12px; border-radius: var(--radius); }
+.skip:focus { top: 8px; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--control); padding: 6px 14px; border: 1px solid transparent; border-radius: var(--radius); background: transparent; font-weight: 500; white-space: nowrap; text-decoration: none; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary:active { background: var(--accent-pressed); }
+.btn-secondary { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+.btn-secondary:hover { background: var(--surface-hover); }
+.btn-secondary:active { background: var(--surface-sunken); }
+.btn-danger { background: var(--danger); color: var(--on-danger); }
+.btn-danger:hover { background: var(--danger-hover); }
+.btn-ghost { color: var(--accent); }
+.btn-ghost:hover { background: var(--accent-subtle); }
+.btn-icon { width: var(--control); padding: 0; color: var(--text-muted); }
+.btn-icon:hover { background: var(--surface-sunken); color: var(--text); }
+.btn-row { min-height: 28px; padding: 2px 10px; font-size: .8125rem; color: var(--accent); border-color: var(--border); background: var(--surface); }
+.btn-row:hover { border-color: var(--accent); background: var(--accent-subtle); }
+.btn:disabled { opacity: .45; cursor: default; pointer-events: none; }
+
+/* ---------- Page header ---------- */
+.page-header { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; padding: 16px var(--gutter) 12px; }
+.page-header h1 { font-size: 1.5rem; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+.page-header .as-of { margin-inline-start: auto; }
+
+/* ---------- Summary ---------- */
+.summary { display: grid; grid-template-columns: minmax(0, 3.1fr) minmax(0, 1fr) minmax(0, 1fr); margin: 0 var(--gutter); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.summary > div { padding: 12px 16px; min-width: 0; }
+.summary > div + div { border-inline-start: 1px solid var(--border); }
+.summary h2 { font-size: .8125rem; font-weight: 500; line-height: 1.4; color: var(--text-muted); }
+.sum-overdue { display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 2.4fr); gap: 16px; }
+.figure { font-size: 1.5rem; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sum-overdue .figure { color: var(--danger); }
+.link { display: inline-block; border: 0; background: none; padding: 2px 0; color: var(--accent); font-size: .8125rem; font-weight: 500; text-align: start; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+.link:hover { text-decoration-color: currentColor; }
+.ageing { margin-top: -5px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.bucket { display: grid; align-content: start; gap: 2px; border: 1px solid transparent; border-radius: var(--radius); background: none; padding: 4px 8px 6px; text-align: start; min-width: 0; }
+.bucket:hover:not(:disabled) { background: var(--surface-hover); border-color: var(--border); }
+.bucket[aria-pressed="true"] { background: var(--danger-subtle); border-color: var(--danger); }
+.bucket:disabled { cursor: default; }
+.bucket .label, .bucket .count { font-size: .8125rem; color: var(--text-muted); }
+.bucket .amount { font-weight: 600; font-variant-numeric: tabular-nums; }
+.bucket .track { height: 4px; border-radius: 2px; background: var(--surface-sunken); overflow: hidden; margin-block: 2px; }
+.bucket .fill { display: block; height: 100%; background: var(--danger); border-radius: 2px; }
+
+/* ---------- Toolbar ---------- */
+.toolbar { position: sticky; top: 0; z-index: var(--z-sticky); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px var(--gutter); margin-top: 8px; background: var(--bg); }
+.search { position: relative; flex: 0 1 340px; min-width: 240px; }
+.search .icon { position: absolute; inset-inline-start: 11px; top: 50%; translate: 0 -50%; color: var(--text-muted); pointer-events: none; }
+.search input { width: 100%; padding-inline: 34px 36px; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search .btn-icon { position: absolute; inset-inline-end: 2px; top: 2px; width: 32px; min-height: calc(var(--control) - 4px); }
+.search .btn-icon .icon { position: static; translate: none; color: inherit; }
+.input { min-height: var(--control); padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }
+.input::placeholder { color: var(--text-muted); opacity: 1; }
+.input[aria-invalid="true"] { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.select { position: relative; display: inline-flex; }
+.select select { appearance: none; padding-inline-end: 32px; cursor: pointer; max-width: 100%; }
+.select .icon { position: absolute; inset-inline-end: 9px; top: 50%; translate: 0 -50%; pointer-events: none; color: var(--text-muted); }
+.tabs { display: flex; gap: 4px; min-width: 0; }
+.tab { display: inline-flex; align-items: center; gap: 6px; min-height: var(--control); padding: 6px 12px; border: 1px solid transparent; border-radius: var(--radius); background: none; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+.tab:hover { background: var(--surface-sunken); color: var(--text); }
+.tab[aria-pressed="true"] { background: var(--accent-subtle); color: var(--accent); border-color: var(--accent); }
+.tab .count { font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* ---------- Results line ---------- */
+.results { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 var(--gutter) 10px; }
+.results-text strong { font-weight: 600; }
+.view-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-inline-start: auto; }
+.view-options label { color: var(--text-muted); }
+.range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 2px; min-height: 28px; padding-inline-start: 10px; border-radius: 14px; background: var(--accent-subtle); color: var(--accent); font-size: .8125rem; font-weight: 500; }
+.chip button { display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: none; }
+.chip button:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.chip .icon { width: 14px; height: 14px; }
+
+/* ---------- Table ---------- */
+.data { margin: 0 var(--gutter); background: var(--surface); border-block: 1px solid var(--border); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+th, td { padding: 0 12px; text-align: start; vertical-align: middle; }
+thead th { position: sticky; top: var(--toolbar-h); z-index: 5; height: 36px; background: var(--surface); border-bottom: 1px solid var(--border); font-size: .8125rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+tbody th, tbody td { height: 40px; font-weight: 400; }
+tbody tr + tr > * { border-top: 1px solid var(--border); }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--surface-hover); }
+tbody tr.selected { background: var(--accent-subtle); }
+.c-check { width: 44px; padding-inline: 0; }
+.c-check label { display: grid; place-items: center; height: 39px; cursor: pointer; }
+thead .c-check label { height: 35px; }
+.c-number { width: 108px; } .c-issued, .c-due { width: 124px; } .c-status { width: 252px; } .c-amount { width: 124px; } .c-action { width: 122px; }
+.c-amount, .c-action { text-align: end; }
+input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.sort { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; margin-inline: -6px; padding: 0 6px; border: 0; border-radius: 4px; background: none; font-weight: 500; }
+.sort:hover { background: var(--surface-sunken); color: var(--text); }
+.sort .icon { width: 12px; height: 12px; visibility: hidden; }
+.sort:hover .icon { visibility: visible; opacity: .5; }
+[aria-sort] .sort { color: var(--text); font-weight: 600; }
+[aria-sort] .sort .icon { visibility: visible; opacity: 1; }
+.number-link { font-weight: 500; font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
+.number-link:hover { text-decoration: underline; }
+.clip { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-amount { font-variant-numeric: tabular-nums; }
+.c-amount .value { font-weight: 500; }
+.is-void .value { text-decoration: line-through; color: var(--text-muted); }
+.status { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 1px 8px 1px 6px; border-radius: 4px; font-size: .75rem; font-weight: 500; white-space: nowrap; }
+.badge .icon { width: 12px; height: 12px; stroke-width: 2.75; }
+.badge.overdue { background: var(--danger-subtle); color: var(--danger); }
+.badge.awaiting { background: var(--info-subtle); color: var(--info); }
+.badge.paid { background: var(--success-subtle); color: var(--success); }
+.badge.void { background: var(--neutral-subtle); color: var(--text-muted); }
+.note { font-size: .8125rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.note.late { color: var(--danger); }
+
+/* ---------- Phone list ---------- */
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 16px; color: inherit; text-decoration: none; }
+.list li + li { border-top: 1px solid var(--border); }
+.list a:active { background: var(--surface-hover); }
+.list a:focus-visible { outline-offset: -2px; }
+.list .name { font-size: 1rem; font-weight: 500; overflow-wrap: anywhere; }
+.list .value { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.list .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+
+/* ---------- Empty, pager ---------- */
+.empty { padding: 48px 16px; text-align: center; }
+.empty h2 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; overflow-wrap: anywhere; text-wrap: balance; }
+.empty .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px var(--gutter); }
+.pager nav { display: flex; align-items: center; gap: 4px; margin-inline-start: auto; }
+.page-btn { min-width: var(--control); padding: 6px 8px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.page-btn:hover { background: var(--surface-sunken); }
+.page-btn[aria-current] { color: var(--accent); background: var(--accent-subtle); border-color: var(--accent); }
+.page-footer { padding: 4px var(--gutter) 24px; font-size: .8125rem; color: var(--text-muted); }
+body.has-bulk { padding-bottom: 72px; }
+
+/* ---------- Bulk bar and toast ---------- */
+.bulk-bar { position: fixed; z-index: var(--z-bulk); inset-inline: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); box-shadow: var(--shadow-float); }
+.bulk-bar .grow { flex: 1 1 280px; }
+.bulk-bar strong { font-weight: 600; }
+.toast { position: fixed; z-index: var(--z-toast); inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); margin-inline: auto; width: fit-content; max-width: min(560px, calc(100vw - 32px)); display: flex; align-items: center; gap: 4px; padding: 6px 6px 6px 16px; border-radius: 8px; background: var(--toast-bg); color: var(--toast-text); box-shadow: var(--shadow-float); }
+.has-bulk .toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+.toast p { padding-block: 6px; margin-inline-end: 8px; overflow-wrap: anywhere; }
+.toast .btn { color: var(--toast-action); }
+.toast .btn:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+.toast :focus-visible { outline-color: var(--toast-action); }
+
+/* ---------- Dialog and sheet ---------- */
+dialog { border: 1px solid transparent; padding: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-float); overscroll-behavior: contain; }
+dialog::backdrop { background: var(--scrim); }
+.pay-dialog { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); border-radius: 12px; }
+.pay-dialog[open], .sheet[open] { display: flex; flex-direction: column; }
+.pay-dialog form { display: flex; flex-direction: column; min-height: 0; }
+.dlg-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 12px 12px 20px; }
+.dlg-head > div { flex: 1; min-width: 0; padding-top: 4px; }
+.dlg-head h2 { font-size: 1.125rem; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; }
+.dlg-body { padding: 0 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
+.dlg-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); }
+.pay-list { max-height: 216px; overflow-y: auto; margin-bottom: 16px; border-block: 1px solid var(--border); }
+.pay-list li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; padding: 7px 0; }
+.pay-list li + li { border-top: 1px solid var(--border); }
+.info-line { margin-bottom: 12px; padding: 8px 12px; border-radius: var(--radius); background: var(--info-subtle); color: var(--info); }
+.fields { display: grid; gap: 16px; }
+.field label { display: block; margin-bottom: 4px; font-weight: 500; }
+.field label span { font-weight: 400; }
+.field .input { width: 100%; }
+.field.short .input { max-width: 200px; }
+.error { display: flex; gap: 6px; margin-top: 6px; color: var(--danger); font-size: .8125rem; }
+.error .icon { margin-top: 1px; }
+.sheet { width: min(480px, 100vw); max-width: none; height: 100dvh; max-height: none; margin: 0; margin-inline-start: auto; }
+.sheet .dlg-body { flex: 1; }
+.sheet-amount { font-size: 1.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.sheet-section { margin-top: 24px; }
+.sheet-section .link { margin-top: 8px; }
+.sheet-section h3 { font-size: .8125rem; font-weight: 600; margin-bottom: 8px; }
+.facts { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 8px 12px; }
+.facts dt { color: var(--text-muted); }
+.facts dd { overflow-wrap: anywhere; }
+.history { display: grid; gap: 8px; }
+.history li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; }
+.sheet-step { padding: 16px 20px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--border); background: var(--surface); }
+.sheet-step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 12px; }
+.sheet-step .step-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  :root { --gutter: 24px; }
+  .c-issued { display: none; }
+  .summary { grid-template-columns: 1fr 1fr; }
+  .summary > .sum-overdue { grid-column: 1 / -1; border-bottom: 1px solid var(--border); }
+  .summary > div.sum-awaiting { border-inline-start: 0; }
+}
+@media (max-width: 979px) {
+  :root { --gutter: 16px; --control: 44px; }
+  .page-header { padding-top: 12px; }
+  .page-header .as-of { flex-basis: 100%; margin: 0; }
+  .sum-overdue { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .sum-overdue .figure { font-size: 1.75rem; }
+  .sum-awaiting .figure, .sum-paid .figure { font-size: 1.125rem; }
+  .ageing { grid-template-columns: 1fr 1fr; gap: 4px 8px; margin: 0 -8px; }
+  .facts a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .facts { row-gap: 16px; }
+  .toolbar { gap: 8px; }
+  .search { flex-basis: 100%; }
+  .tabs { margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter); overflow-x: auto; scrollbar-width: none; width: calc(100% + 2 * var(--gutter)); flex: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { padding-inline: 12px; }
+  .input { font-size: 1rem; }
+  .results-text { flex-basis: 100%; }
+  .view-options { margin: 0; width: 100%; }
+  .view-options .select { flex: 1 1 140px; }
+  .view-options .select select { width: 100%; }
+  .range { flex-basis: 100%; }
+  .range .input { flex: 1; min-width: 130px; }
+  .link { padding-block: 10px; margin-block: -4px; }
+  .chip, .chip button { min-height: 36px; height: 36px; border-radius: 18px; }
+  .chip button { width: 36px; }
+  .data { margin-inline: 0; }
+  .pager nav { width: 100%; justify-content: space-between; margin: 0; }
+  .pager .page-num { display: none; }
+  .sheet-step .btn, .dlg-foot .btn { flex: 1 1 auto; }
+}
+@media (min-width: 980px) { .phone-only { display: none !important; } }
+@media (max-width: 979px) { .desk-only { display: none !important; } }
+@media (max-height: 480px) { .toolbar { position: static; } thead th { top: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .tab, .bucket { transition: background-color 120ms, border-color 120ms; }
+  .sheet[open] { animation: sheet-in 180ms cubic-bezier(.2, .8, .2, 1); }
+  .toast { animation: toast-in 160ms ease-out; }
+  @keyframes sheet-in { from { transform: translateX(32px); opacity: 0; } }
+  @keyframes toast-in { from { transform: translateY(8px); opacity: 0; } }
+}
+@media (forced-colors: active) { .tab[aria-pressed="true"], .bucket[aria-pressed="true"], .page-btn[aria-current] { border: 2px solid Highlight; } .bucket .fill { background: CanvasText; } }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --text: #000; --text-muted: #333; --border: #bbb; --gutter: 0px; }
+  .toolbar, .view-options, .pager, .bulk-bar, .toast, .c-check, .c-action, .skip, .page-footer, .ageing, .chip button { display: none !important; }
+  .sum-overdue { grid-template-columns: 1fr; }
+  thead th { position: static; } tr { break-inside: avoid; }
+  .results { padding-top: 12px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#data" id="skip">Skip to the invoice list</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-asc" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+  <symbol id="i-desc" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-overdue" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 10v5M12 18v.01"/></symbol>
+  <symbol id="i-awaiting" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-paid" viewBox="0 0 24 24"><path d="m4 12 6 6L20 6"/></symbol>
+  <symbol id="i-void" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></symbol>
+</svg>
+
+<header class="page-header">
+  <h1>Invoices</h1>
+  <p class="muted">Harrow &amp; Finch Ltd</p>
+  <p class="as-of muted num" id="as-of"></p>
+</header>
+
+<main>
+  <section class="summary" id="summary" aria-label="What customers owe"></section>
+
+  <div class="toolbar" id="toolbar">
+    <div class="search" role="search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr-only" for="q">Search invoices by number, customer, amount or payment reference</label>
+      <input class="input" id="q" type="search" placeholder="Number, customer or amount" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-keyshortcuts="/">
+      <button class="btn btn-icon" id="q-clear" type="button" aria-label="Clear search" title="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="tabs" id="tabs" role="group" aria-label="Show invoices by status"></div>
+  </div>
+
+  <div class="results">
+    <p class="results-text num" id="results-text"></p>
+    <div id="chips" style="display:contents"></div>
+    <div class="view-options">
+      <div class="select">
+        <label class="sr-only" for="period">Issue date</label>
+        <select class="input" id="period">
+          <option value="">Issued any time</option>
+          <option value="this-month">Issued this month</option>
+          <option value="last-month">Issued last month</option>
+          <option value="last-90">Issued in last 90 days</option>
+          <option value="this-year">Issued this year</option>
+          <option value="custom">Issued between…</option>
+        </select>
+        <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+      </div>
+      <div class="select phone-only">
+        <label class="sr-only" for="sort-select">Sort by</label>
+        <select class="input" id="sort-select">
+          <option value="issued-desc">Newest first</option>
+          <option value="issued-asc">Oldest first</option>
+          <option value="due-asc">Due date, earliest</option>
+          <option value="due-desc">Due date, latest</option>
+          <option value="amount-desc">Largest amount</option>
+          <option value="amount-asc">Smallest amount</option>
+          <option value="customer-asc">Customer A–Z</option>
+          <option value="customer-desc" hidden>Customer Z–A</option>
+          <option value="number-asc" hidden>Number, lowest</option>
+          <option value="number-desc" hidden>Number, highest</option>
+          <option value="status-asc" hidden>Status</option>
+          <option value="status-desc" hidden>Status, reversed</option>
+        </select>
+        <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+      </div>
+      <div class="range" id="range" hidden>
+        <label for="from">From</label><input class="input" type="date" id="from">
+        <label for="to">to</label><input class="input" type="date" id="to">
+      </div>
+      <button class="btn btn-secondary desk-only" id="export" type="button"><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg>Export CSV</button>
+    </div>
+  </div>
+
+  <div class="data" id="data" tabindex="-1"></div>
+  <div class="pager" id="pager"></div>
+</main>
+
+<footer class="page-footer">Sample data. Payments you record here are kept in memory and reset when the page reloads.</footer>
+
+<div class="bulk-bar desk-only" id="bulk" role="region" aria-label="Selected invoices" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<div class="sr-only" id="live" role="status"></div>
+
+<dialog class="pay-dialog" id="pay" aria-labelledby="pay-title"></dialog>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+
+<script>
+'use strict';
+/* ==================================================================
+   Settings: change these for another country or company
+   ================================================================== */
+const LOCALE = 'en-GB', CURRENCY = 'GBP', COMPANY = 'Harrow & Finch';
+
+/* ---------- Dates are plain YYYY-MM-DD strings, so time zones cannot shift them ---------- */
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const toUTC = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+const addDays = (s, n) => new Date(toUTC(s) + n * 864e5).toISOString().slice(0, 10);
+const daysBetween = (a, b) => Math.round((toUTC(b) - toUTC(a)) / 864e5);
+const isDate = s => /^\d{4}-\d\d-\d\d$/.test(s || '') && !isNaN(toUTC(s)) && new Date(toUTC(s)).toISOString().slice(0, 10) === s;
+const dateFmt = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const shortFmt = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const longFmt = new Intl.DateTimeFormat(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtDate = s => dateFmt.format(toUTC(s)).replace(/ /g, '\u00a0');
+const fmtShort = s => (s.slice(0, 4) === today().slice(0, 4) ? shortFmt : dateFmt).format(toUTC(s)).replace(/ /g, '\u00a0');
+
+/* ---------- Money is whole pence ---------- */
+const moneyFmt = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: CURRENCY });
+const money = p => moneyFmt.format(p / 100);
+const sum = list => list.reduce((t, i) => t + i.amount, 0);
+const plural = (n, one, many = one + 's') => `${n.toLocaleString(LOCALE)} ${n === 1 ? one : many}`;
+const countInv = n => plural(n, 'invoice');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').toLowerCase();
+const icon = n => `<svg class="icon" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const $ = id => document.getElementById(id);
+
+/* ==================================================================
+   Sample data: 204 invoices dated relative to today, same every load
+   ================================================================== */
+const invoices = (() => {
+  let seed = 20417;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const names = ['Alder Street Dental', 'Barrow Joinery', 'Bluebell Nursery', 'Brightwell & Sons', 'Café Ströbel', 'Calder Valley Cycles', 'Castlegate Lettings', 'Copperfield Books', 'Dunmore Farm Shop', 'Eastfield Primary School', 'Fenwick Garage', 'Greenlock Storage', 'Harbour Print', 'Hollis Architects', 'Ivy House Hotel', 'JKL', 'Kestrel Coaches', 'Larkspur Interiors', 'Lomond Outdoor', 'Marlow Veterinary Practice', 'Mill Lane Bakery', 'Netherby Estates', 'North Pier Fish Co.', 'O’Connell Roofing', 'Orchard Care Homes', 'Pemberton, Whitlock & Asquith Chartered Surveyors LLP', 'Quayside Studios', 'Redfern Plumbing', 'Riverside Theatre Trust', 'مخبز الياسمين', 'Saddler’s Yard', 'Thornbury Parish Council', 'Tideway Rowing Club', 'Union Works', 'Vale Catering', 'Westbrook Joinery', 'Yarrow Florists', 'Zephyr Signs'];
+  const customers = names.map((name, i) => {
+    const slug = fold(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').split('-').slice(0, 2).join('') || 'yasminbakery';
+    return { name, email: `accounts@${slug}.example`, phone: `020 7946 0${String(100 + i * 7).padStart(3, '0')}`, terms: [14, 30, 30, 30, 45][Math.floor(rnd() * 5)], slow: rnd() < .28 };
+  });
+  const t = today(), n = 204, out = [];
+  for (let k = 0; k < n; k++) {
+    const age = Math.round((n - 1 - k) * 1.32), c = customers[Math.floor(rnd() * customers.length)];
+    const issued = addDays(t, -age), due = addDays(issued, c.terms), late = daysBetween(due, t);
+    let amount = Math.round(Math.exp(4.6 + rnd() * 4.2) * 100);
+    if (rnd() < .6) amount = Math.round(amount / 500) * 500;
+    if (k === 171) amount = 3890000;
+    const inv = { number: 'INV-' + (1001 + k), customer: c, issued, due, amount, state: 'sent', payment: null, history: [{ on: issued, text: `Issued to ${c.name}` }] };
+    const r = rnd();
+    if (r < .025 && age > 5) {
+      const on = addDays(issued, Math.min(age, 3)); inv.state = 'void'; inv.history.push({ on, text: 'Voided' });
+    } else if (k !== 171 && (late > 0 ? r < (c.slow ? .66 : .93) + (late > 70 ? .06 : 0) : age > 4 && r < .3)) {
+      const on = addDays(issued, Math.min(age, 3 + Math.floor(rnd() * (c.terms + (c.slow ? 16 : 2)))));
+      inv.state = 'paid'; inv.payment = { id: 'seed' + k, on, ref: rnd() < .8 ? 'BACS ' + (40000 + Math.floor(rnd() * 59999)) : '' };
+      inv.history.push({ on, text: paidText(inv) });
+    }
+    out.push(inv);
+  }
+  return out;
+})();
+const byNumber = new Map(invoices.map(i => [i.number, i]));
+function paidText(i) { return `Paid in full, ${money(i.amount)}${i.payment.ref ? ` (${i.payment.ref})` : ''}`; }
+
+/* ==================================================================
+   Rules. Stored state is sent, paid or void; "overdue" is never stored.
+     sent  --recordPayment--> paid    date from issue date to today
+     paid  --removePayment--> sent    returns to awaiting or overdue by due date
+     void  no moves
+   An invoice due today is not overdue until tomorrow.
+   ================================================================== */
+const STATUS = { overdue: 'Overdue', awaiting: 'Awaiting payment', paid: 'Paid', void: 'Void' };
+const STATUS_ORDER = { overdue: 0, awaiting: 1, paid: 2, void: 3 };
+const statusOf = i => i.state !== 'sent' ? i.state : i.due < today() ? 'overdue' : 'awaiting';
+const daysLate = i => daysBetween(i.due, today());
+const payable = i => i.state === 'sent';
+
+function paymentDateError(list, on) {
+  if (!isDate(on)) return 'Enter the date the money arrived.';
+  if (on > today()) return 'The payment date cannot be in the future.';
+  const early = list.filter(i => on < i.issued);
+  if (early.length) return `${early[0].number} was issued on ${fmtDate(early[0].issued)}${early.length > 1 ? `, and ${early.length - 1} more were also issued after this date` : ''}. Choose a later date.`;
+  return '';
+}
+let paySeq = 0;
+function recordPayment(list, on, ref) {
+  const error = paymentDateError(list, on);
+  if (error) return { ok: false, error, done: [] };
+  const done = [];
+  for (const i of list) {
+    if (!payable(i)) continue;               // a second click or an already-paid invoice changes nothing
+    i.state = 'paid'; i.payment = { id: 'p' + (++paySeq), on, ref };
+    i.history.push({ on: today(), text: `${paidText(i)}, received ${fmtDate(on)}` });
+    done.push({ inv: i, id: i.payment.id });
+  }
+  return { ok: true, done };
+}
+function removePayment(done) {
+  let n = 0;
+  for (const { inv, id } of done) {
+    if (inv.state !== 'paid' || inv.payment.id !== id) continue;
+    inv.history.push({ on: today(), text: `Payment dated ${fmtDate(inv.payment.on)} removed${inv.payment.ref ? ` (${inv.payment.ref})` : ''}` });
+    inv.state = 'sent'; inv.payment = null; n++;
+  }
+  return n;
+}
+
+/* ==================================================================
+   View state, kept in the address so refresh, Back and links work
+   ================================================================== */
+const TABS = { all: 'All', overdue: 'Overdue', awaiting: 'Awaiting payment', paid: 'Paid', void: 'Void' };
+const BUCKETS = {
+  '1-30': { label: '1–30 days late', tab: 'overdue', test: i => daysLate(i) <= 30 },
+  '31-60': { label: '31–60 days late', tab: 'overdue', test: i => daysLate(i) > 30 && daysLate(i) <= 60 },
+  '61-90': { label: '61–90 days late', tab: 'overdue', test: i => daysLate(i) > 60 && daysLate(i) <= 90 },
+  '90+': { label: '90+ days late', tab: 'overdue', test: i => daysLate(i) > 90 },
+  'next-7': { label: 'Due in the next 7 days', tab: 'awaiting', test: i => daysLate(i) >= -7 },
+  'last-30': { label: 'Paid in the last 30 days', tab: 'paid', test: i => daysBetween(i.payment.on, today()) < 30 }
+};
+const PERIODS = ['this-month', 'last-month', 'last-90', 'this-year', 'custom'];
+const SORTS = { number: i => +i.number.slice(4), customer: null, issued: i => i.issued, due: i => i.due, status: i => STATUS_ORDER[statusOf(i)], amount: i => i.amount };
+const SIZES = [25, 50, 100, 250];
+const defaultSort = tab => tab === 'overdue' || tab === 'awaiting' ? 'due-asc' : 'issued-desc';
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* preference only */ } } };
+
+const selected = new Set();
+let lastChecked = null, view, size = SIZES.includes(+store.get('invoices.size')) ? +store.get('invoices.size') : 50;
+
+function readView() {
+  const p = new URLSearchParams(location.hash.slice(1)), v = {};
+  v.tab = TABS[p.get('status')] ? p.get('status') : 'all';
+  v.q = p.get('q') || '';
+  v.bucket = BUCKETS[p.get('age')]?.tab === v.tab ? p.get('age') : '';
+  v.period = PERIODS.includes(p.get('issued')) ? p.get('issued') : '';
+  v.from = isDate(p.get('from')) ? p.get('from') : ''; v.to = isDate(p.get('to')) ? p.get('to') : '';
+  const s = p.get('sort') || ''; v.sort = /^\w+-(asc|desc)$/.test(s) && s.split('-')[0] in SORTS ? s : '';
+  v.page = Math.max(1, parseInt(p.get('page'), 10) || 1);
+  v.open = p.get('invoice') || '';
+  return v;
+}
+function hashFor(v) {
+  const p = new URLSearchParams();
+  if (v.tab !== 'all') p.set('status', v.tab);
+  if (v.q) p.set('q', v.q);
+  if (v.bucket) p.set('age', v.bucket);
+  if (v.period) p.set('issued', v.period);
+  if (v.period === 'custom') { if (v.from) p.set('from', v.from); if (v.to) p.set('to', v.to); }
+  if (v.sort) p.set('sort', v.sort);
+  if (v.page > 1) p.set('page', v.page);
+  if (v.open) p.set('invoice', v.open);
+  return '#' + p;
+}
+function go(change, { replace = false, top = false } = {}) {
+  const opening = !view.open && change.open;
+  view = { ...view, ...change };
+  try { history[replace ? 'replaceState' : 'pushState']({ sheet: !!opening }, '', hashFor(view)); } catch { /* embedded page: view still works */ }
+  render();
+  if (top) scrollToList();
+}
+/* After paging or changing a filter deep in the list, return to its first row */
+function scrollToList(always) {
+  const y = $('toolbar').offsetParent ? document.querySelector('.results').getBoundingClientRect().top + scrollY - $('toolbar').offsetHeight : 0;
+  if (always || scrollY > y) scrollTo(0, y);
+}
+
+/* ---------- Filtering ---------- */
+function periodRange(v) {
+  const t = today(), y = t.slice(0, 4), m = t.slice(0, 7);
+  if (v.period === 'this-month') return [m + '-01', t];
+  if (v.period === 'last-month') { const end = addDays(m + '-01', -1); return [end.slice(0, 7) + '-01', end]; }
+  if (v.period === 'last-90') return [addDays(t, -89), t];
+  if (v.period === 'this-year') return [y + '-01-01', t];
+  if (v.period === 'custom') return [v.from || '0000', v.to || '9999'];
+  return null;
+}
+function matcher(v) {
+  const words = fold(v.q).replace(/[£$€]/g, '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 1632).split(/\s+/).filter(Boolean), range = periodRange(v);
+  return i => {
+    if (range && (i.issued < range[0] || i.issued > range[1])) return false;
+    if (!words.length) return true;
+    const text = fold(`${i.number} ${i.customer.name} ${i.payment?.ref || ''}`), amount = (i.amount / 100).toFixed(2);
+    return words.every(w => text.includes(w) || (/^[\d,.]+$/.test(w) && amount.startsWith(w.replace(/,/g, ''))));
+  };
+}
+const collator = new Intl.Collator(LOCALE, { sensitivity: 'base', numeric: true });
+function sortList(list, key) {
+  const [col, dir] = key.split('-'), d = dir === 'asc' ? 1 : -1, get = SORTS[col];
+  return list.sort((a, b) => {
+    let r = col === 'customer' ? collator.compare(a.customer.name, b.customer.name) : get(a) < get(b) ? -1 : get(a) > get(b) ? 1 : 0;
+    if (!r && col === 'status') return a.due < b.due ? -1 : a.due > b.due ? 1 : SORTS.number(a) - SORTS.number(b);
+    return r * d || (SORTS.number(a) - SORTS.number(b)) * d;
+  });
+}
+function compute() {
+  const base = invoices.filter(matcher(view)), counts = { all: base.length, overdue: 0, awaiting: 0, paid: 0, void: 0 };
+  base.forEach(i => counts[statusOf(i)]++);
+  let list = view.tab === 'all' ? base : base.filter(i => statusOf(i) === view.tab);
+  if (view.bucket) list = list.filter(BUCKETS[view.bucket].test);
+  sortList(list, view.sort || defaultSort(view.tab));
+  return { base, counts, list };
+}
+
+/* ==================================================================
+   Rendering
+   ================================================================== */
+const phone = matchMedia('(max-width: 979px)');
+let current = { list: [], rows: [] };
+
+const measureScrollbar = () => { if (!document.querySelector('dialog[open]')) document.documentElement.style.setProperty('--scrollbar', innerWidth - document.documentElement.clientWidth + 'px'); };
+addEventListener('resize', measureScrollbar);
+let shownTab = '';
+function render() {
+  measureScrollbar();
+  const fk = document.activeElement?.dataset?.fk;
+  const { counts, list } = compute();
+  const pages = Math.max(1, Math.ceil(list.length / size));
+  view.page = Math.min(view.page, pages);
+  const start = (view.page - 1) * size, rows = list.slice(start, start + size);
+  current = { list, rows };
+
+  $('as-of').textContent = longFmt.format(toUTC(today()));
+  renderSummary();
+  $('tabs').innerHTML = Object.entries(TABS).map(([k, label]) =>
+    `<button class="tab" type="button" data-tab="${k}" data-fk="tab-${k}" aria-pressed="${view.tab === k}">${label} <span class="count">${counts[k]}</span></button>`).join('');
+  if (shownTab !== view.tab) {   // on a phone the chosen status may be off the edge of the strip
+    shownTab = view.tab;
+    const strip = $('tabs'), on = strip.querySelector('[aria-pressed="true"]');
+    strip.scrollLeft += on.getBoundingClientRect().left - strip.getBoundingClientRect().left - 16;
+  }
+  if (document.activeElement !== $('q')) $('q').value = view.q;
+  $('q-clear').hidden = !$('q').value;
+  $('period').value = view.period; $('range').hidden = view.period !== 'custom';
+  for (const k of ['from', 'to']) if (document.activeElement !== $(k)) $(k).value = view[k];
+  $('sort-select').value = view.sort || defaultSort(view.tab);
+  renderResults(list);
+  $('data').innerHTML = !list.length ? emptyHTML(counts) : phone.matches ? listHTML(rows) : tableHTML(rows);
+  $('data').querySelectorAll('[data-mixed]').forEach(e => e.indeterminate = true);
+  renderPager(list.length, start, rows.length, pages);
+  $('export').disabled = !list.length;
+  renderBulk();
+  syncSheet();
+  if (fk && !document.querySelector('dialog[open]')) focusKey(fk);
+  document.title = `${view.open && byNumber.has(view.open) ? view.open : view.tab === 'all' ? 'Invoices' : TABS[view.tab] + ' invoices'} · ${COMPANY}`;
+}
+function focusKey(fk) { const el = document.querySelector(`[data-fk="${CSS.escape(fk)}"]`); if (el && el !== document.activeElement) el.focus({ preventScroll: true }); return !!el; }
+
+function renderSummary() {
+  const g = { overdue: [], awaiting: [], paid: [], void: [] };
+  invoices.forEach(i => g[statusOf(i)].push(i));
+  const total = sum(g.overdue), soon = g.awaiting.filter(BUCKETS['next-7'].test), recent = g.paid.filter(BUCKETS['last-30'].test);
+  const buckets = ['1-30', '31-60', '61-90', '90+'].map(k => {
+    const l = g.overdue.filter(BUCKETS[k].test), s = sum(l);
+    return `<button class="bucket" type="button" data-bucket="${k}" data-fk="b-${k}" aria-pressed="${view.bucket === k}" ${l.length ? '' : 'disabled'}>
+      <span class="label">${BUCKETS[k].label}</span><span class="amount">${money(s)}</span>
+      <span class="track" aria-hidden="true"><span class="fill" style="width:${total ? s / total * 100 : 0}%"></span></span>
+      <span class="count">${countInv(l.length)}</span></button>`;
+  }).join('');
+  $('summary').innerHTML = `
+    <div class="sum-overdue"><div><h2>Overdue</h2><p class="figure">${money(total)}</p>
+      ${g.overdue.length ? `<button class="link" type="button" data-tab="overdue" data-fk="s-overdue">${countInv(g.overdue.length)} overdue</button>` : '<p class="note">Nothing is late</p>'}</div>
+      <div class="ageing" role="group" aria-label="Overdue by how late">${buckets}</div></div>
+    <div class="sum-awaiting"><h2>Awaiting payment, not late</h2><p class="figure">${money(sum(g.awaiting))}</p>
+      ${soon.length ? `<button class="link" type="button" data-bucket="next-7" data-fk="b-next-7">${money(sum(soon))} due in 7 days</button>` : '<p class="note">None due in 7 days</p>'}</div>
+    <div class="sum-paid"><h2>Paid in the last 30 days</h2><p class="figure">${money(sum(recent))}</p>
+      ${recent.length ? `<button class="link" type="button" data-bucket="last-30" data-fk="b-last-30">${countInv(recent.length)} paid</button>` : '<p class="note">No payments recorded</p>'}</div>`;
+}
+
+let liveTimer;
+function announce(text) { clearTimeout(liveTimer); liveTimer = setTimeout(() => { $('live').textContent = text; }, 350); }
+let lastResults = '';
+function renderResults(list) {
+  const live = list.filter(i => i.state !== 'void'), owed = list.filter(payable);
+  let text = `<strong>${countInv(list.length)}</strong>`;
+  if (live.length) text += ` · ${money(sum(live))}${live.length < list.length ? ' excluding void' : ''}`;
+  if (owed.length && owed.length < live.length) text += ` · ${money(sum(owed))} unpaid`;
+  $('results-text').innerHTML = text;
+  if (lastResults && lastResults !== text) announce(`${countInv(list.length)} shown`);
+  lastResults = text;
+  const chip = (key, label) => `<span class="chip">${esc(label)}<button type="button" data-remove="${key}" data-fk="x-${key}" aria-label="Remove filter: ${esc(label)}" title="Remove filter">${icon('x')}</button></span>`;
+  $('chips').innerHTML = view.bucket ? chip('bucket', BUCKETS[view.bucket].label) : '';
+}
+
+function noteFor(i) {
+  const s = statusOf(i), late = daysLate(i);
+  if (s === 'overdue') return `<span class="note late">${plural(late, 'day')} late</span>`;
+  if (s === 'awaiting') return `<span class="note">${late === 0 ? 'due today' : late === -1 ? 'due tomorrow' : `due in ${-late} days`}</span>`;
+  if (s === 'paid') return `<span class="note">on ${fmtShort(i.payment.on)}</span>`;
+  return '';
+}
+const badge = i => { const s = statusOf(i); return `<span class="badge ${s}">${icon(s)}${STATUS[s]}</span>`; };
+const linkTo = i => esc(hashFor({ ...view, open: i.number }));
+
+function tableHTML(rows) {
+  const [col, dir] = (view.sort || defaultSort(view.tab)).split('-');
+  const on = rows.filter(i => selected.has(i.number)).length;
+  const head = (k, label) => {
+    const active = k === col, i = icon(active ? dir : k === 'customer' || k === 'number' || k === 'status' ? 'asc' : 'desc');
+    return `<th scope="col" class="c-${k}" ${active ? `aria-sort="${dir === 'asc' ? 'ascending' : 'descending'}"` : ''}><button class="sort" type="button" data-sort="${k}" data-fk="sort-${k}">${k === 'amount' ? i + label : label + i}</button></th>`;
+  };
+  return `<table><caption class="sr-only">Invoices. Select a column heading to sort.</caption><thead><tr>
+    <th scope="col" class="c-check"><label><input type="checkbox" id="check-all" data-fk="check-all" aria-label="Select all ${rows.length} on this page" ${on === rows.length ? 'checked' : on ? 'data-mixed' : ''}></label></th>
+    ${head('number', 'Invoice')}${head('customer', 'Customer')}${head('issued', 'Issued')}${head('due', 'Due')}${head('status', 'Status')}${head('amount', 'Amount')}
+    <th scope="col" class="c-action"><span class="sr-only">Action</span></th></tr></thead><tbody>${rows.map(i => {
+      const sel = selected.has(i.number), n = i.number, name = esc(i.customer.name);
+      return `<tr data-row="${n}" class="${sel ? 'selected' : ''} ${i.state === 'void' ? 'is-void' : ''}">
+      <td class="c-check"><label><input type="checkbox" data-check="${n}" data-fk="check-${n}" aria-label="Select ${n}, ${name}" ${sel ? 'checked' : ''}></label></td>
+      <th scope="row" class="c-number"><a class="number-link" href="${linkTo(i)}" data-open="${n}" data-fk="open-${n}">${n}</a></th>
+      <td class="c-customer"><span class="clip" title="${name}"><bdi>${name}</bdi></span></td>
+      <td class="c-issued num">${fmtDate(i.issued)}</td><td class="c-due num">${fmtDate(i.due)}</td>
+      <td class="c-status"><span class="status">${badge(i)}${noteFor(i)}</span></td>
+      <td class="c-amount"><span class="value">${money(i.amount)}</span></td>
+      <td class="c-action">${payable(i) ? `<button class="btn btn-row" type="button" data-pay="${n}" data-fk="pay-${n}" aria-label="Mark paid: ${n}, ${name}">Mark paid</button>` : ''}</td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+function listHTML(rows) {
+  return `<ul class="list" aria-label="Invoices">${rows.map(i => `<li class="${i.state === 'void' ? 'is-void' : ''}"><a href="${linkTo(i)}" data-open="${i.number}" data-fk="open-${i.number}">
+    <span class="name"><bdi>${esc(i.customer.name)}</bdi></span><span class="value">${money(i.amount)}</span>
+    <span class="meta"><span class="note">${i.number} · due ${fmtShort(i.due)}</span><span class="status">${noteFor(i).replace(/<span class="note">due .*/, '')}${badge(i)}</span></span></a></li>`).join('')}</ul>`;
+}
+function emptyHTML(counts) {
+  const q = view.q.trim(), what = view.tab === 'all' ? 'invoices' : { overdue: 'overdue invoices', awaiting: 'invoices awaiting payment', paid: 'paid invoices', void: 'void invoices' }[view.tab];
+  const filtered = q || view.period || view.bucket;
+  if (view.period === 'custom' && view.from && view.to && view.from > view.to)
+    return `<div class="empty"><h2>The “from” date is after the “to” date</h2><p class="muted">Change one of the two dates to see invoices.</p></div>`;
+  if (!filtered) return `<div class="empty"><h2>${view.tab === 'overdue' ? 'Nothing is overdue' : `No ${what}`}</h2><p class="muted">${view.tab === 'overdue' ? 'Every invoice past its due date has been paid.' : 'There are none at the moment.'}</p><div class="actions"><button class="btn btn-secondary" type="button" data-tab="all">Show all invoices</button></div></div>`;
+  const also = [view.period && 'the issue dates', view.bucket && `“${BUCKETS[view.bucket].label}”`].filter(Boolean).join(' and ');
+  return `<div class="empty"><h2>No ${what} match ${q ? `“${esc(q)}”` : 'these filters'}</h2>
+    <p class="muted">${q && also ? `The list is also limited by ${also}.` : q ? 'Try part of the customer name, the invoice number or the amount.' : `The list is limited by ${also}.`}</p>
+    <div class="actions">${view.tab !== 'all' && counts.all ? `<button class="btn btn-secondary" type="button" data-tab="all">Show ${counts.all} in other statuses</button>` : ''}
+    <button class="btn btn-secondary" type="button" data-clear>Clear search and filters</button></div></div>`;
+}
+function renderPager(total, start, shown, pages) {
+  $('pager').hidden = !total; if (!total) return;
+  const p = view.page, nums = [...new Set([1, p - 1, p, p + 1, pages])].filter(n => n >= 1 && n <= pages);
+  let last = 0; const links = nums.map(n => { const gap = n - last > 1 ? '<span class="page-num muted">…</span>' : ''; last = n; return `${gap}<button class="btn page-btn page-num" type="button" data-page="${n}" data-fk="page-${n}" aria-label="Page ${n}" ${n === p ? 'aria-current="page"' : ''}>${n}</button>`; }).join('');
+  $('pager').innerHTML = `<span class="num" id="page-range">${start + 1}–${start + shown} of ${total}</span>
+    ${total > SIZES[0] ? `<span class="select"><label class="sr-only" for="size">Invoices per page</label><select class="input" id="size" data-fk="size">${SIZES.map(s => `<option value="${s}" ${s === size ? 'selected' : ''}>${s} per page</option>`).join('')}</select>${icon('down')}</span>` : ''}
+    ${pages > 1 ? `<nav aria-label="Pages"><button class="btn btn-secondary" type="button" data-page="${p - 1}" data-fk="page-prev" ${p === 1 ? 'disabled' : ''}>${icon('prev')}Previous</button>${links}<button class="btn btn-secondary" type="button" data-page="${p + 1}" data-fk="page-next" ${p === pages ? 'disabled' : ''}>Next${icon('next')}</button></nav>` : ''}`;
+}
+function renderBulk() {
+  const sel = [...selected].map(n => byNumber.get(n)), pay = sel.filter(payable), skip = sel.length - pay.length;
+  const visible = new Set(current.list.map(i => i.number)), hidden = sel.filter(i => !visible.has(i.number)).length;
+  const on = sel.length > 0 && !phone.matches;
+  $('bulk').hidden = !on; document.body.classList.toggle('has-bulk', on); if (!on) return;
+  const notes = [skip && `${skip} already paid or void`, hidden && `${hidden} not in the current list`].filter(Boolean).join(', ');
+  const allListed = current.list.every(i => selected.has(i.number));
+  $('bulk').innerHTML = `<p class="grow num"><strong>${sel.length} selected</strong> · ${money(sum(pay))} unpaid${notes ? ` <span class="muted">(${notes})</span>` : ''}</p>
+    <button class="btn btn-ghost" type="button" data-bulk="clear" data-fk="bulk-clear">Clear selection</button>
+    ${!allListed && current.list.length > current.rows.length ? `<button class="btn btn-ghost" type="button" data-bulk="all" data-fk="bulk-all">Select all ${current.list.length} in this list</button>` : ''}
+    <button class="btn btn-secondary" type="button" data-bulk="export" data-fk="bulk-export">${icon('export')}Export ${sel.length}</button>
+    <button class="btn btn-primary" type="button" data-bulk="pay" data-fk="bulk-pay" ${pay.length ? '' : 'disabled'}>${pay.length ? `Mark ${pay.length} as paid` : 'Nothing to mark paid'}</button>`;
+}
+
+/* ==================================================================
+   Mark as paid: one form, used in the dialog and in the invoice panel
+   ================================================================== */
+const fieldsHTML = id => `<div class="fields">
+  <div class="field short"><label for="${id}-date">Date received</label><input class="input" type="date" id="${id}-date" name="on" value="${today()}" max="${today()}" required aria-describedby="${id}-err"><p class="error" id="${id}-err" hidden></p></div>
+  <div class="field"><label for="${id}-ref">Payment reference <span class="muted">(optional)</span></label><input class="input" id="${id}-ref" name="ref" maxlength="60" autocomplete="off" placeholder="As shown on the bank statement"></div></div>`;
+function showDateError(form, error) {
+  const input = form.elements.on, box = $(input.getAttribute('aria-describedby'));
+  box.hidden = !error; box.innerHTML = error ? icon('overdue') + `<span>${esc(error)}</span>` : '';
+  input.setAttribute('aria-invalid', !!error);
+}
+function submitPayment(form, list) {
+  const r = recordPayment(list, form.elements.on.value, form.elements.ref.value.trim());
+  if (!r.ok) { showDateError(form, r.error); form.elements.on.focus(); }
+  return r;
+}
+let paying = [], payReturn = null;
+function openPay(list, returnKey) {
+  paying = list.filter(payable); if (!paying.length) return;
+  payReturn = { key: returnKey, index: current.rows.findIndex(i => i.number === paying[0].number) };
+  const one = paying.length === 1, i = paying[0];
+  $('pay').innerHTML = `<form novalidate><div class="dlg-head"><div><h2 id="pay-title">Mark ${one ? i.number : countInv(paying.length)} as paid?</h2>
+      <p class="muted num">${one ? `<bdi>${esc(i.customer.name)}</bdi> · ` : 'Total '}${money(sum(paying))}</p></div>
+      <button class="btn btn-icon" type="button" data-close aria-label="Close" title="Close">${icon('x')}</button></div>
+    <div class="dlg-body">${one ? '' : `<ul class="pay-list" tabindex="0" aria-label="Invoices to mark as paid">${paying.map(x => `<li class="num"><span>${x.number}</span><span class="clip"><bdi>${esc(x.customer.name)}</bdi></span><span>${money(x.amount)}</span></li>`).join('')}</ul>
+      <p class="info-line">The date and reference below apply to all ${paying.length} invoices.</p>`}${fieldsHTML('pay')}</div>
+    <div class="dlg-foot"><button class="btn btn-secondary" type="button" data-close>Cancel</button><button class="btn btn-primary" type="submit">Mark ${one ? '' : paying.length + ' '}as paid</button></div></form>`;
+  $('pay').showModal();
+  $('pay-date').focus();
+}
+$('pay').addEventListener('input', e => { if (e.target.name === 'on' && e.target.getAttribute('aria-invalid') === 'true') showDateError(e.target.form, paymentDateError(paying, e.target.value)); });
+$('pay').addEventListener('click', e => { if (e.target.closest('[data-close]')) $('pay').close(); });
+$('pay').addEventListener('close', () => { if (payReturn) focusKey(payReturn.key); payReturn = null; });
+$('pay').addEventListener('submit', e => {
+  e.preventDefault();
+  const r = submitPayment(e.target, paying); if (!r.ok) return;
+  const index = payReturn?.index ?? 0; payReturn = null;
+  r.done.forEach(d => selected.delete(d.inv.number));
+  $('pay').close(); render();
+  // Keep the keyboard where the work is: the next unpaid invoice from the same place in the list
+  const next = current.rows.slice(Math.max(0, index)).find(payable) || current.rows.find(payable);
+  if (next && !phone.matches) { focusKey('pay-' + next.number); document.activeElement.scrollIntoView({ block: 'nearest' }); } else $('data').focus({ preventScroll: true });
+  const d = r.done;
+  if (d.length) toast(d.length === 1 ? `${d[0].inv.number} marked as paid, ${money(d[0].inv.amount)}` : `${d.length} invoices marked as paid, ${money(sum(d.map(x => x.inv)))}`, () => {
+    const n = removePayment(d); render(); toast(n === 1 ? `${d[0].inv.number} is unpaid again` : `${countInv(n)} unpaid again`); focusKey('pay-' + d[0].inv.number) || $('data').focus({ preventScroll: true });
+  });
+});
+
+/* ==================================================================
+   Invoice panel
+   ================================================================== */
+let sheetFor = '', step = '';
+function syncSheet() {
+  const i = byNumber.get(view.open), dlg = $('sheet');
+  if (view.open && !i) {
+    const missing = view.open; view.open = '';
+    try { history.replaceState({}, '', hashFor(view)); } catch { /* see go() */ }
+    toast(`There is no invoice ${missing}`);
+  }
+  if (!i) { if (dlg.open) { const key = 'open-' + sheetFor; sheetFor = ''; dlg.close(); if (!focusKey(key)) $('data').focus({ preventScroll: true }); } return; }
+  if (sheetFor !== i.number) { step = ''; sheetFor = i.number; drawSheet(i); }
+  if (!dlg.open) { hideToast(); dlg.showModal(); $('sheet-title').focus(); }
+}
+function drawSheet(i, focus) {
+  const s = statusOf(i), c = i.customer, owed = invoices.filter(x => x.customer === c && payable(x)), others = invoices.filter(x => x.customer === c).length;
+  const subject = `Invoice ${i.number}${s === 'overdue' ? ' is overdue' : ''}`;
+  const mail = `mailto:${c.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Hello,\n\nInvoice ${i.number} for ${money(i.amount)} was due on ${fmtDate(i.due)}. Could you let us know when we can expect payment?\n\nThank you,\n${COMPANY}`)}`;
+  const foot = step === 'pay' ? `<form class="sheet-step" novalidate data-form="pay"><h3>Mark as paid, ${money(i.amount)}</h3>${fieldsHTML('sheet')}<div class="step-actions"><button class="btn btn-secondary" type="button" data-step="">Cancel</button><button class="btn btn-primary" type="submit">Mark as paid</button></div></form>`
+    : step === 'unpay' ? `<form class="sheet-step" data-form="unpay"><h3 tabindex="-1" id="unpay-title">Remove this payment?</h3><p>${i.number} goes back to ${i.due < today() ? 'overdue' : 'awaiting payment'}. The removal stays in the history.</p><div class="step-actions"><button class="btn btn-secondary" type="button" data-step="">Keep payment</button><button class="btn btn-danger" type="submit">Remove payment</button></div></form>`
+    : payable(i) ? `<div class="dlg-foot"><a class="btn btn-secondary" href="${esc(mail)}">Email ${s === 'overdue' ? 'reminder' : 'customer'}</a><button class="btn btn-primary" type="button" data-step="pay" id="sheet-act">Mark as paid</button></div>`
+    : s === 'paid' ? `<div class="dlg-foot"><button class="btn btn-secondary" type="button" data-step="unpay" id="sheet-act">Remove payment</button></div>` : '';
+  $('sheet').innerHTML = `<div class="dlg-head"><div><h2 id="sheet-title" tabindex="-1" style="outline:0">${i.number}</h2><p class="muted"><bdi>${esc(c.name)}</bdi></p></div>
+      <button class="btn btn-icon" type="button" data-close aria-label="Close ${i.number}" title="Close">${icon('x')}</button></div>
+    <div class="dlg-body"><p class="sheet-amount ${s === 'void' ? 'is-void' : ''}"><span class="value">${money(i.amount)}</span></p><p class="status" role="status">${badge(i)}${noteFor(i)}</p>
+      <section class="sheet-section"><dl class="facts num"><dt>Issued</dt><dd>${fmtDate(i.issued)}</dd><dt>Due</dt><dd>${fmtDate(i.due)} <span class="muted">(${c.terms} days)</span></dd>
+        ${i.payment ? `<dt>Received</dt><dd>${fmtDate(i.payment.on)}</dd><dt>Reference</dt><dd>${i.payment.ref ? esc(i.payment.ref) : '<span class="muted">None recorded</span>'}</dd>` : ''}</dl></section>
+      <section class="sheet-section"><h3>Customer</h3><dl class="facts num"><dt>Email</dt><dd><a href="mailto:${c.email}">${c.email}</a></dd><dt>Phone</dt><dd><a href="tel:${c.phone.replace(/ /g, '')}">${c.phone}</a></dd>
+        <dt>Owes in total</dt><dd>${owed.length ? `${money(sum(owed))} on ${countInv(owed.length)}` : 'Nothing'}</dd></dl>
+        ${others > 1 ? `<button class="link" type="button" data-customer>Show all ${others} invoices for this customer</button>` : ''}</section>
+      <section class="sheet-section"><h3>History</h3><ol class="history num">${[...i.history].reverse().map(h => `<li><span class="muted">${fmtDate(h.on)}</span><span dir="auto">${esc(h.text)}</span></li>`).join('')}</ol></section>
+    </div>${foot}`;
+  if (focus) $(focus)?.focus();
+}
+function closeSheet() {
+  if (history.state?.sheet) history.back();   // popstate redraws the list underneath
+  else go({ open: '' }, { replace: true });
+}
+const setStep = s => { const from = step; step = s; drawSheet(byNumber.get(sheetFor), s === 'pay' ? 'sheet-date' : s === 'unpay' ? 'unpay-title' : from ? 'sheet-act' : 'sheet-title'); };
+$('sheet').addEventListener('cancel', e => { e.preventDefault(); step ? setStep('') : closeSheet(); });
+$('sheet').addEventListener('close', () => { if (view.open) go({ open: '' }, { replace: true }); });  // browser forced it shut
+$('sheet').addEventListener('mousedown', e => { if (e.target === $('sheet') && !step && e.clientX < $('sheet').getBoundingClientRect().left) closeSheet(); });
+$('sheet').addEventListener('click', e => {
+  const s = e.target.closest('[data-step]');
+  if (s) setStep(s.dataset.step);
+  else if (e.target.closest('[data-close]')) closeSheet();
+  else if (e.target.closest('[data-customer]')) { go({ ...fresh(), q: byNumber.get(sheetFor).customer.name, open: '' }, { top: true }); }
+});
+$('sheet').addEventListener('input', e => { if (e.target.name === 'on' && e.target.getAttribute('aria-invalid') === 'true') showDateError(e.target.form, paymentDateError([byNumber.get(sheetFor)], e.target.value)); });
+$('sheet').addEventListener('submit', e => {
+  e.preventDefault();
+  const i = byNumber.get(sheetFor);
+  if (e.target.dataset.form === 'pay') { if (!submitPayment(e.target, [i]).ok) return; selected.delete(i.number); }
+  else removePayment([{ inv: i, id: i.payment?.id }]);
+  step = ''; render(); drawSheet(i, 'sheet-title'); $('sheet').querySelector('.dlg-body').scrollTop = 0;
+});
+
+/* ==================================================================
+   Toast
+   ================================================================== */
+let toastTimer, toastUndo = null;
+function toast(text, undo) {
+  toastUndo = undo || null;
+  $('toast').innerHTML = `<p class="num">${esc(text)}</p>${undo ? '<button class="btn" type="button" data-undo>Undo</button>' : ''}<button class="btn btn-icon" type="button" data-dismiss aria-label="Dismiss message" title="Dismiss">${icon('x')}</button>`;
+  $('toast').hidden = false; announce(text + (undo ? '. Undo is available.' : '')); armToast();
+}
+const armToast = () => { clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, toastUndo ? 12000 : 6000); };
+function hideToast() { clearTimeout(toastTimer); $('toast').hidden = true; toastUndo = null; }
+for (const e of ['mouseenter', 'focusin']) $('toast').addEventListener(e, () => clearTimeout(toastTimer));
+for (const e of ['mouseleave', 'focusout']) $('toast').addEventListener(e, () => { if (!$('toast').hidden) armToast(); });
+$('toast').addEventListener('click', e => {
+  if (e.target.closest('[data-undo]') && toastUndo) { const u = toastUndo; toastUndo = null; u(); }
+  else if (e.target.closest('[data-dismiss]')) { hideToast(); $('data').focus({ preventScroll: true }); }
+});
+
+/* ==================================================================
+   Export
+   ================================================================== */
+function exportCSV(list, name) {
+  const cell = v => { v = String(v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
+  const lines = [['Invoice', 'Customer', 'Issued', 'Due', 'Status', 'Days late', `Amount (${CURRENCY})`, 'Date received', 'Payment reference'],
+    ...list.map(i => [i.number, i.customer.name, i.issued, i.due, STATUS[statusOf(i)], statusOf(i) === 'overdue' ? daysLate(i) : '', (i.amount / 100).toFixed(2), i.payment?.on || '', i.payment?.ref || ''])];
+  const a = document.createElement('a'), url = URL.createObjectURL(new Blob(['\ufeff' + lines.map(l => l.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  a.href = url; a.download = `${name}-${today()}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast(`Exported ${countInv(list.length)} to ${a.download}`);
+}
+
+/* ==================================================================
+   Events
+   ================================================================== */
+const fresh = () => ({ tab: 'all', q: '', bucket: '', period: '', from: '', to: '', sort: '', page: 1 });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab],[data-bucket],[data-remove],[data-clear],[data-sort],[data-page],[data-pay],[data-open],[data-bulk],[data-check]');
+  if (!t || t.closest('dialog')) {
+    const row = e.target.closest('tr[data-row]');
+    if (row && !e.target.closest('label, button, a, input') && !String(getSelection())) go({ open: row.dataset.row });
+    return;
+  }
+  const d = t.dataset;
+  // On a phone the list sits below the figures, so tapping a figure brings it into view
+  if (phone.matches && t.closest('#summary') && t.getAttribute('aria-pressed') !== 'true') setTimeout(() => scrollToList(true));
+  if (d.tab) go({ tab: d.tab, bucket: '', sort: '', page: 1, ...(t.closest('#summary') ? { q: '', period: '' } : {}) }, { top: true });
+  else if (d.bucket) {
+    // Summary figures cover every invoice, so opening one clears search and dates: the list then matches the figure
+    const off = view.bucket === d.bucket;
+    go(off ? { bucket: '', page: 1 } : { ...fresh(), tab: BUCKETS[d.bucket].tab, bucket: d.bucket }, { top: true });
+  }
+  else if (d.remove) { go({ bucket: '', page: 1 }); focusKey('tab-' + view.tab); }
+  else if ('clear' in d) { go(fresh()); $('q').value = ''; $('q').focus(); }
+  else if (d.sort) {
+    // first click, opposite, then back to the default order
+    const [col, dir] = (view.sort || defaultSort(view.tab)).split('-'), first = ['customer', 'number', 'status'].includes(d.sort) ? 'asc' : 'desc', other = first === 'asc' ? 'desc' : 'asc';
+    let next = col !== d.sort ? `${d.sort}-${first}` : !view.sort ? `${d.sort}-${dir === 'asc' ? 'desc' : 'asc'}` : dir === first ? `${d.sort}-${other}` : '';
+    if (next === defaultSort(view.tab)) next = '';
+    go({ sort: next, page: 1 });
+  }
+  else if (d.page) { go({ page: +d.page }, { top: true }); if (document.activeElement === document.body) focusKey('page-' + view.page) || $('data').focus({ preventScroll: true }); }
+  else if (d.pay) openPay([byNumber.get(d.pay)], 'pay-' + d.pay);
+  else if (d.open) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go({ open: d.open }); }
+  else if (d.check) {
+    const nums = current.rows.map(i => i.number), a = nums.indexOf(lastChecked), b = nums.indexOf(d.check);
+    const range = e.shiftKey && a >= 0 ? nums.slice(Math.min(a, b), Math.max(a, b) + 1) : [d.check];
+    range.forEach(n => t.checked ? selected.add(n) : selected.delete(n));
+    lastChecked = d.check; render();
+  }
+  else if (d.bulk === 'clear') { selected.clear(); render(); $('data').focus({ preventScroll: true }); }
+  else if (d.bulk === 'all') { current.list.forEach(i => selected.add(i.number)); render(); focusKey('bulk-pay'); }
+  else if (d.bulk === 'export') exportCSV(sortList([...selected].map(n => byNumber.get(n)), view.sort || defaultSort(view.tab)), 'invoices-selected');
+  else if (d.bulk === 'pay') openPay(sortList([...selected].map(n => byNumber.get(n)), 'number-asc'), 'bulk-pay');
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'check-all') { current.rows.forEach(i => t.checked ? selected.add(i.number) : selected.delete(i.number)); render(); }
+  else if (t.id === 'size') { const first = (view.page - 1) * size; size = +t.value; store.set('invoices.size', size); go({ page: Math.floor(first / size) + 1 }, { replace: true, top: true }); }
+  else if (t.id === 'period') { go({ period: t.value, page: 1 }); if (t.value === 'custom') $('from').focus(); }
+  else if (t.id === 'from' || t.id === 'to') go({ [t.id]: isDate(t.value) ? t.value : '', page: 1 }, { replace: true });
+  else if (t.id === 'sort-select') go({ sort: t.value === defaultSort(view.tab) ? '' : t.value, page: 1 });
+});
+let searchTimer;
+const runSearch = () => { clearTimeout(searchTimer); if ($('q').value !== view.q) go({ q: $('q').value, page: 1 }, { replace: true, top: true }); };
+$('q').addEventListener('input', () => { $('q-clear').hidden = !$('q').value; clearTimeout(searchTimer); searchTimer = setTimeout(runSearch, 120); });
+$('q').addEventListener('keydown', e => { if (e.key === 'Enter') { runSearch(); if (phone.matches) $('q').blur(); } else if (e.key === 'Escape' && $('q').value) { e.preventDefault(); $('q').value = ''; runSearch(); } });
+$('q-clear').addEventListener('click', () => { $('q').value = ''; runSearch(); $('q').focus(); });
+$('skip').addEventListener('click', e => { e.preventDefault(); $('data').focus(); $('data').scrollIntoView(); });
+$('export').addEventListener('click', () => exportCSV(current.list, view.tab === 'all' ? 'invoices' : `invoices-${view.tab}`));
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !document.querySelector('dialog[open]') && !e.target.closest('input, select, textarea')) { e.preventDefault(); $('q').focus(); $('q').select(); }
+});
+addEventListener('popstate', () => { clearTimeout(searchTimer); view = readView(); $('q').value = view.q; render(); });
+phone.addEventListener('change', render);
+new ResizeObserver(() => document.documentElement.style.setProperty('--toolbar-h', Math.floor($('toolbar').offsetHeight) + 'px')).observe($('toolbar'));
+// Left open overnight: yesterday's "due today" becomes overdue
+let shownDay = today();
+const newDay = () => { if (today() !== shownDay && !document.querySelector('dialog[open]')) { shownDay = today(); render(); } };
+document.addEventListener('visibilitychange', newDay); setInterval(newDay, 60000);
+
+view = readView();
+render();
+</script>
+</body>
+</html>

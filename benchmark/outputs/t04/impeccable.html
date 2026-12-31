@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Book a visit · Pellow Row Dental</title>
+<meta name="description" content="Book an appointment at Pellow Row Dental. Choose a service, a dentist and a time.">
+<meta name="theme-color" content="#F8BCC9">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230D5743'/%3E%3Cpath d='M16 9c-2-1.300-3.800-2-5.600-2C7.200 7 5.500 9.600 5.500 12.600c0 3 1.400 4.500 2 7.400.5 2.700.8 6 2.900 6 2.500 0 1.900-7 5.600-7s3.100 7 5.600 7c2.100 0 2.400-3.300 2.900-6 .6-2.900 2-4.400 2-7.400 0-3-1.700-5.600-4.900-5.600-1.800 0-3.600.7-5.600 2z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#12302A; --muted:#4D645C; --line:#D5DFDB; --edge:#738A82;
+  --mint:#0D5743; --mint-deep:#083F30; --mint-wash:#E6F2ED;
+  --gum:#F8BCC9; --gum-ink:#5B2436; --gum-line:#EFD3DA;
+  --err:#B01022; --err-wash:#FDEDEE; --paper:#fff;
+  --r:12px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  font-family:"Avenir Next",Avenir,"Segoe UI Variable Text","Segoe UI",Roboto,system-ui,-apple-system,sans-serif;
+  font-size:100%; line-height:1.45; color:var(--ink); background:var(--paper);
+  -webkit-text-size-adjust:100%;
+  accent-color:var(--mint); caret-color:var(--mint);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-wrap:break-word}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+::selection{background:var(--mint);color:#fff}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+h1:focus-visible,h2:focus-visible,h3:focus-visible{outline:none}
+svg{display:block;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The gum field: clinic, and the appointment card that fills in */
+.field{background:var(--gum);padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left));transition:background-color .5s var(--ease),color .5s var(--ease)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600}
+.call{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 2px;font-weight:600;text-decoration:none;white-space:nowrap}
+@media (hover:hover){.call:hover{text-decoration:underline}}
+h1{font-size:1.75rem;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin-top:8px;text-wrap:balance}
+.mid h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lede{margin-top:4px;color:var(--gum-ink)}
+.card{background:var(--paper);color:var(--ink);border-radius:var(--r);margin-top:8px;overflow:hidden}
+.card:empty,.card.none{display:none}
+.row{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:0 8px;align-items:center;width:100%;min-height:48px;padding:8px 14px;border:0;background:none;text-align:left}
+.row+.row{border-top:1px solid var(--gum-line)}
+.row dt,.row .k{color:var(--muted);font-size:.875rem}
+.row .v{font-weight:600;line-height:1.3}
+.row .do{font-size:.875rem;font-weight:600;color:var(--mint);text-decoration:underline;text-underline-offset:.2em}
+@media (hover:hover){button.row:hover{background:var(--mint-wash)}}
+button.row:active{background:#d5e9e1}
+button.row:focus-visible{outline-offset:-3px;border-radius:var(--r)}
+.row.now .v,.row.blank .v{font-weight:400;color:var(--muted)}
+.row.blank,.row.now{display:none}
+.row.new{animation:write .55s var(--ease)}
+@keyframes write{from{clip-path:inset(0 100% 0 0);background:var(--mint-wash)}to{clip-path:inset(0);background:transparent}}
+
+/* The question */
+main{flex:1;width:100%;padding:24px max(16px,env(safe-area-inset-right)) 32px max(16px,env(safe-area-inset-left))}
+.q{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+h2{font-size:1.375rem;line-height:1.2;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.count{color:var(--muted);font-size:.875rem;white-space:nowrap}
+.sub{color:var(--muted);margin-top:4px;max-width:60ch}
+h3{font-size:1rem;font-weight:700}
+
+.list{margin-top:16px;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:2px 10px;align-items:center;width:calc(100% + 24px);margin:0 -12px;padding:13px 12px;border:0;border-radius:var(--r);background:none;text-align:left;transition:background-color .15s}
+.opt b{font-weight:600;font-size:1.0625rem;line-height:1.3}
+.opt .side{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.opt .d{grid-column:1;color:var(--muted);font-size:.9375rem;line-height:1.4}
+.opt .chev{grid-column:3;grid-row:1/span 2;color:var(--mint)}
+.opt .side2{color:var(--muted);font-size:.875rem;text-align:right;white-space:nowrap;align-self:start;padding-top:1px}
+@media (hover:hover){.opt:hover{background:var(--mint-wash)}}
+.opt:active{background:#d5e9e1}
+.opt:focus-visible{outline-offset:-3px}
+.opt[aria-current]{background:var(--mint-wash)}
+.opt .free{grid-column:1;color:var(--mint);font-weight:600;font-size:.9375rem;margin-top:2px}
+
+.note{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px 14px;border-radius:var(--r);background:var(--mint-wash);max-width:68ch}
+.note svg{margin-top:2px}
+.note.warn{background:var(--err-wash)}
+.note.warn svg{color:var(--err)}
+.note a{font-weight:600;white-space:nowrap}
+
+/* Three weeks at a time */
+.when{margin-top:12px}
+.weeks{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.weeks p{font-weight:600}
+.nav{display:flex;gap:4px;margin-right:-8px}
+.ic{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--mint)}
+@media (hover:hover){.ic:hover:not(:disabled){background:var(--mint-wash)}}
+.ic:disabled{color:#a9b8b2;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:2px}
+.dow{text-align:center;font-size:.8125rem;color:var(--muted);padding-bottom:2px}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:center;height:48px;padding:0;border:1px solid transparent;border-radius:10px;background:none;font-variant-numeric:tabular-nums;line-height:1.1;transition:background-color .15s}
+.day small{font-size:.75rem;font-weight:500;line-height:1.1}
+.day.open{background:var(--mint-wash);font-weight:700}
+@media (hover:hover){.day.open:hover{background:#cfe6dc}}
+.day.full{color:var(--muted)}
+@media (hover:hover){.day.full:hover{background:#f1f5f3}}
+.day.off{color:#6d817a;cursor:default}
+.day[aria-pressed=true]{background:var(--mint);color:#fff}
+.day.full[aria-pressed=true]{background:none;border-color:var(--mint);color:var(--ink)}
+.times{margin-top:20px;scroll-margin:16px}
+.times .grp{margin-top:14px;color:var(--muted);font-size:.875rem}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:6px}
+.slot{height:46px;border:1px solid var(--edge);border-radius:10px;background:var(--paper);font-weight:600;font-variant-numeric:tabular-nums;transition:background-color .15s}
+@media (hover:hover){.slot:hover{background:var(--mint-wash);border-color:var(--mint)}}
+.slot[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 22px;border:1px solid var(--mint);border-radius:var(--r);background:var(--mint);color:#fff;font-weight:600;text-decoration:none;text-align:center;transition:background-color .15s}
+@media (hover:hover){.btn:hover{background:var(--mint-deep)}}
+.btn:active{background:#052d22}
+.btn.alt{background:none;color:var(--mint)}
+@media (hover:hover){.btn.alt:hover{background:var(--mint-wash)}}
+.btn.danger{background:var(--err);border-color:var(--err)}
+@media (hover:hover){.btn.danger:hover{background:#8a0b1a}}
+.btn[aria-disabled=true]{background:#3d7565;border-color:#3d7565;cursor:progress}
+.link{min-height:44px;padding:0;border:0;background:none;color:var(--mint);font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.link.err{color:var(--err)}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+.dock{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:24px -16px -32px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);animation:rise .25s var(--ease)}
+.dock p{line-height:1.3;min-width:0}
+.dock p b{display:block;font-weight:700}
+.dock p span{font-size:.875rem;color:var(--muted)}
+.dock .btn{flex:none}
+@keyframes rise{from{transform:translateY(40%);opacity:.3}}
+
+form{margin-top:18px;max-width:30rem}
+.f{margin-top:18px}
+.f>label,legend{display:block;font-weight:600;padding:0}
+.f .opt-t{font-weight:400;color:var(--muted)}
+.hint{color:var(--muted);font-size:.9375rem}
+.in{display:block;width:100%;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid var(--edge);border-radius:10px;background:var(--paper);font-size:1.0625rem}
+textarea.in{min-height:84px;resize:vertical}
+@media (hover:hover){.in:hover{border-color:var(--mint)}}
+.in:focus{outline:3px solid var(--mint);outline-offset:-1px;border-color:var(--mint)}
+.in[aria-invalid=true]{border-color:var(--err);background:var(--err-wash);outline-color:var(--err)}
+.msg{display:flex;gap:6px;margin-top:6px;color:var(--err);font-size:.9375rem;font-weight:600}
+.msg:empty{display:none}
+fieldset{border:0;margin:18px 0 0;padding:0;min-width:0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.pair label{display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 14px;border:1px solid var(--edge);border-radius:10px;cursor:pointer}
+@media (hover:hover){.pair label:hover{border-color:var(--mint)}}
+.pair label:has(:checked){background:var(--mint-wash);border-color:var(--mint)}
+.pair label:has(:focus-visible){outline:3px solid var(--mint);outline-offset:2px}
+.pair input{width:20px;height:20px;margin:0;flex:none;outline:none}
+form .btn{width:100%;margin-top:24px}
+.terms{margin-top:12px;color:var(--muted);font-size:.9375rem}
+
+/* Booked: the field turns to mint and the card is complete */
+.done .field{background:var(--mint);color:#fff;padding-bottom:28px}
+.done .lede{color:#D9EEE5}
+.done .field :focus-visible{outline-color:#fff}
+.done .card{margin-top:18px}
+.done .row{grid-template-columns:5.6rem minmax(0,1fr)}
+.done .row.lead{display:block;padding:16px 14px 14px;background:var(--gum)}
+.done .row.lead+.row{border-top:0}
+.done .lead .k{color:var(--gum-ink)}
+.done .lead .v{font-size:1.5rem;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.done .card.fresh{animation:land .6s var(--ease)}
+@keyframes land{from{transform:translateY(18px);clip-path:inset(0 0 70% 0 round 12px)}to{transform:none;clip-path:inset(0 0 0 0 round 12px)}}
+.acts{display:grid;gap:10px;margin-top:16px;max-width:30rem}
+.ask{margin-top:4px;padding:14px;border:1px solid var(--err);border-radius:var(--r)}
+.ask div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ask .btn{flex:1 1 9rem}
+.bring{margin-top:28px;max-width:60ch}
+.bring p{margin-top:4px;color:var(--muted)}
+
+footer{padding:16px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));color:var(--muted);font-size:.875rem;border-top:1px solid var(--line)}
+footer p+p{margin-top:4px}
+.has-dock footer{border-top:0}
+
+@media (max-width:359px){.row{grid-template-columns:3.9rem minmax(0,1fr) auto}.dock .btn{padding-inline:16px}.cal{gap:2px}}
+@media (min-width:600px) and (max-width:899px){.field>*,main>*,footer>*{max-width:36rem;margin-left:auto;margin-right:auto}.opt{margin-inline:0;width:100%}.dock{margin-left:auto;margin-right:auto}}
+@media (min-width:900px){
+  body{display:grid;grid-template-columns:minmax(22rem,38%) minmax(0,1fr);grid-template-rows:1fr auto}
+  .field{grid-row:1/3;padding:28px 40px}
+  .field-in{position:sticky;top:28px;max-width:26rem;margin-left:auto}
+  h1,.mid h1{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-size:2.25rem;margin-top:56px}
+  .lede{margin-top:8px}
+  .card,.card.none{margin-top:24px}
+  .card.none{display:block}
+  .row{min-height:56px}
+  .row.blank,.row.now{display:grid}
+  main{padding:44px 56px 40px;max-width:46rem}
+  .day{height:54px}
+  .dock{margin:28px 0 0;padding-inline:0;bottom:0}
+  footer{padding:16px 56px 24px;border:0}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.spin{animation-duration:2.4s!important}}
+@media (forced-colors:active){.day[aria-pressed=true],.slot[aria-pressed=true]{outline:3px solid Highlight}}
+</style>
+</head>
+<body>
+<header class="field"><div class="field-in">
+  <div class="bar">
+    <span class="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 7.500C13.600 6 11.600 5 9.400 5 5.700 5 3.500 8 3.500 11.700c0 3.500 1.700 5.300 2.400 8.700.6 3.200 1 7.600 3.500 7.600 3 0 2.300-8.500 6.600-8.500s3.600 8.500 6.600 8.500c2.500 0 2.900-4.400 3.500-7.600.7-3.400 2.400-5.200 2.400-8.700C28.500 8 26.300 5 22.600 5c-2.200 0-4.200 1-6.600 2.500z" fill="currentColor"/></svg>Pellow Row Dental</span>
+    <a class="call" href="tel:+441174960123" aria-label="Call the clinic on 0117 496 0123"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.700a12 12 0 0 0 5.800 5.800L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call</a>
+  </div>
+  <h1 id="title" tabindex="-1">Book a visit</h1>
+  <p class="lede" id="lede"></p>
+  <div class="card" id="card"></div>
+</div></header>
+<main id="main"><noscript><p>Online booking needs JavaScript. Please call us on 0117 496 0123 and we will book you in.</p></noscript></main>
+<footer>
+  <p>14 Pellow Row, Bristol. Step-free entrance. Closed Sundays and bank holidays.</p>
+  <p>Sample clinic with invented data. Nothing you enter leaves this page.</p>
+</footer>
+<div class="sr" role="status" id="live"></div>
+
+<script>
+(function(){
+'use strict';
+var PHONE='<a style="white-space:nowrap" href="tel:+441174960123">0117 496 0123</a>', ADDRESS='14 Pellow Row, Bristol';
+
+var SERVICES=[
+  {id:'checkup',name:'Check-up',d:'Full examination, with X‑rays if you need them',min:30,price:'£58'},
+  {id:'clean',name:'Scale and polish',d:'Plaque and stain removal',min:30,price:'£64'},
+  {id:'pain',name:'Toothache or broken tooth',d:'Find the cause and ease the pain',min:30,price:'£45'},
+  {id:'child',name:'Child check-up',d:'Under 18s, with a parent or guardian',min:20,price:'Free'},
+  {id:'filling',name:'Filling',d:'White filling for one tooth',min:60,price:'£125'},
+  {id:'whiten',name:'Whitening consultation',d:'Check it suits you and get a quote',min:20,price:'Free'}
+];
+/* days: 1 Mon to 6 Sat */
+var DENTISTS=[
+  {id:'osei',name:'Dr Amara Osei',d:'General dentist, good with nervous patients',does:['checkup','clean','pain','filling','child'],days:[1,2,3,4],busy:.62},
+  {id:'lindqvist',name:'Dr Per Lindqvist',d:'General and cosmetic dentist',does:['checkup','pain','filling','whiten'],days:[1,2,4,5,6],busy:.55},
+  {id:'rahman',name:'Dr Nadia Rahman',d:'Children’s and family dentist',does:['checkup','child','pain','clean'],days:[2,3,5,6],busy:.66},
+  {id:'costa',name:'Dr Rui Costa',d:'General dentist, also speaks Portuguese',does:['checkup','clean','filling','whiten','pain'],days:[1,3,4,5],busy:.5}
+];
+var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var PAGES=3, NOTICE=60; /* three pages of three weeks; an hour's notice for same-day visits */
+
+var S={step:'service',service:null,dentist:null,day:null,time:null,who:null,page:0,
+  form:{name:'',child:'',phone:'',email:'',before:'',notes:''},errs:{},notice:'',booking:null,moving:false,sending:false};
+var bookings=[], drawn={};
+
+/* ---------- dates ---------- */
+function pad(n){return (n<10?'0':'')+n}
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function date(k){var p=k.split('-');return new Date(+p[0],p[1]-1,+p[2])}
+function plus(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function today(){return plus(new Date(),0)}
+function monday(){var t=today();var m=plus(t,-((t.getDay()+6)%7));return t.getDay()===0?plus(m,7):m}
+function hm(t){return pad(Math.floor(t/60))+':'+pad(t%60)}
+function short(k){var d=date(k);return DAYS[d.getDay()].slice(0,3)+' '+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)}
+function long(k){var d=date(k);return DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()]}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,h=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,l=(32+2*(b%4)+2*Math.floor(c/4)-h-c%4)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(y,Math.floor(n/31)-1,n%31+1)}
+var hol={};
+function holidays(y){
+  if(hol[y])return hol[y];
+  var o={},e=easter(y);
+  function first(m){var d=new Date(y,m,1);while(d.getDay()!==1)d=plus(d,1);return d}
+  function last(m){var d=new Date(y,m+1,0);while(d.getDay()!==1)d=plus(d,-1);return d}
+  function sub(d){while(d.getDay()%6===0||o[key(d)])d=plus(d,1);o[key(d)]=1}
+  [plus(e,-2),plus(e,1),first(4),last(4),last(7)].forEach(function(d){o[key(d)]=1});
+  sub(new Date(y,0,1));sub(new Date(y,11,25));sub(new Date(y,11,26));
+  [[0,1],[11,25],[11,26]].forEach(function(a){o[key(new Date(y,a[0],a[1]))]=1});
+  return hol[y]=o;
+}
+function lastDay(){return plus(monday(),PAGES*21-1)}
+function closed(k){var d=date(k);return d.getDay()===0||!!holidays(d.getFullYear())[k]}
+
+/* ---------- invented diary, stable for a given day and dentist ---------- */
+function rnd(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return (h>>>0)/4294967296}
+function find(a,id){return a.filter(function(x){return x.id===id})[0]}
+function svc(){return find(SERVICES,S.service)}
+function hours(k){var w=date(k).getDay();return w===6?[[540,780]]:w===4?[[510,780],[840,1170]]:[[510,780],[840,1050]]}
+function dentistSlots(id,k){
+  var p=find(DENTISTS,id),d=date(k),t=today(),sv=svc();
+  if(d<t||d>lastDay()||closed(k)||p.days.indexOf(d.getDay())<0||p.does.indexOf(sv.id)<0)return [];
+  var ahead=Math.round((d-t)/864e5),now=new Date(),min=ahead===0?now.getHours()*60+now.getMinutes()+NOTICE:0;
+  var load=Math.min(.95,p.busy+(ahead<4?.22:ahead<10?.1:ahead>30?-.12:0));
+  if(rnd('day'+id+k)<.12)load=1;
+  var units=Math.ceil(sv.min/30),out=[];
+  function busy(u){
+    if(rnd(id+k+'/'+u)<load)return true;
+    return bookings.some(function(b){return !(S.moving&&b===S.booking)&&b.who===id&&b.day===k&&u<b.time+Math.ceil(b.min/30)*30&&u+30>b.time});
+  }
+  hours(k).forEach(function(h){
+    for(var x=h[0];x+units*30<=h[1];x+=30){
+      if(x<min)continue;
+      if(S.moving&&S.booking.day===k&&S.booking.time===x&&S.booking.who===id)continue;
+      var ok=true;for(var i=0;i<units;i++)if(busy(x+i*30)){ok=false;break}
+      if(ok)out.push({t:x,who:id});
+    }
+  });
+  return out;
+}
+function able(){return DENTISTS.filter(function(p){return p.does.indexOf(S.service)>=0})}
+function slots(k,id){
+  id=id||S.dentist;
+  if(id!=='any')return dentistSlots(id,k);
+  var by={};
+  able().forEach(function(p){dentistSlots(p.id,k).forEach(function(s){if(!by[s.t])by[s.t]=s})});
+  return Object.keys(by).map(function(t){return by[t]}).sort(function(a,b){return a.t-b.t});
+}
+function nextFree(id,after){
+  for(var d=after?plus(date(after),1):today(),e=lastDay();d<=e;d=plus(d,1)){var s=slots(key(d),id);if(s.length)return {day:key(d),t:s[0].t,who:s[0].who}}
+  return null;
+}
+function stillFree(){return S.day&&S.time!=null&&slots(S.day).some(function(s){return s.t===S.time&&(S.who===s.who||S.dentist==='any')})}
+function pageOf(k){return Math.max(0,Math.min(PAGES-1,Math.floor(Math.round((date(k)-monday())/864e5)/21)))}
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function icon(p,w){return '<svg width="'+(w||20)+'" height="'+(w||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+var I={right:'<path d="M9 5l7 7-7 7"/>',left:'<path d="M15 5l-7 7 7 7"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.01"/>',warn:'<path d="M12 4l9 16H3zM12 10v4M12 17v.01"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'};
+function say(t){var l=$('#live');l.textContent='';setTimeout(function(){l.textContent=t},60)}
+function heading(t,n){return '<div class="q"><h2 id="h" tabindex="-1">'+t+'</h2>'+(n?'<span class="count">Step '+n+' of 4</span>':'')+'</div>'}
+function note(t,warn){return '<div class="note'+(warn?' warn':'')+'">'+icon(warn?I.warn:I.info)+'<p>'+t+'</p></div>'}
+function whoName(){return S.who&&!(S.dentist==='any'&&S.step==='time')?find(DENTISTS,S.who).name:S.dentist==='any'?'Any dentist':S.dentist?find(DENTISTS,S.dentist).name:''}
+
+/* ---------- appointment card ---------- */
+function card(){
+  var c=$('#card'),h='';
+  c.className='card';
+  if(S.step==='cancelled'){c.innerHTML='';return}
+  if(S.step==='done'){
+    var b=S.booking,sv=find(SERVICES,b.service);
+    c.classList.add('fresh');
+    c.innerHTML='<dl><div class="row lead"><dt class="k">'+DAYS[date(b.day).getDay()]+'</dt><dd class="v">'+date(b.day).getDate()+' '+MONTHS[date(b.day).getMonth()]+' at '+hm(b.time)+'</dd></div>'+
+      [['For',esc(b.child||b.name)],['Service',sv.name+', '+sv.min+' min'],['Dentist',find(DENTISTS,b.who).name],['Where',ADDRESS],['To pay',sv.price==='Free'?'Nothing':sv.price+' at the clinic'],['Reference',b.ref]].map(function(r){return '<div class="row"><dt>'+r[0]+'</dt><dd class="v">'+r[1]+'</dd></div>'}).join('')+'</dl>';
+    return;
+  }
+  var rows=[
+    ['service','Service',S.service?svc().name:''],
+    ['dentist','Dentist',S.dentist?whoName():''],
+    ['time','When',S.time!=null&&S.step!=='time'?short(S.day)+' at '+hm(S.time):'']
+  ];
+  rows.forEach(function(r){
+    var cur=S.step===r[0];
+    if(r[2]&&!cur){
+      var fresh=drawn[r[0]]!==r[2];
+      drawn[r[0]]=r[2];
+      if(S.moving)h+='<div class="row"><span class="k">'+r[1]+'</span><span class="v">'+r[2]+'</span></div>';
+      else h+='<button type="button" class="row'+(fresh?' new':'')+'" data-edit="'+r[0]+'"><span class="k">'+r[1]+'</span><span class="v">'+r[2]+'</span><span class="do">Change</span></button>';
+    }else h+='<div class="row '+(cur?'now':'blank')+'"><span class="k">'+r[1]+'</span><span class="v">'+(cur?'Choosing now':'Not chosen yet')+'</span></div>';
+    if(!r[2])delete drawn[r[0]];
+  });
+  c.innerHTML=h;
+  if(!c.querySelector('button,.row:not(.now):not(.blank)'))c.classList.add('none');
+}
+
+/* ---------- screens ---------- */
+var V={};
+V.service=function(){
+  return heading('What do you need?',1)+(S.notice?note(S.notice):'')+'<ul class="list">'+SERVICES.map(function(s){
+    return '<li><button type="button" class="opt" data-service="'+s.id+'"'+(S.service===s.id?' aria-current="true"':'')+'><b>'+s.name+'</b><span class="side">'+s.price+'</span><span class="d">'+s.d+'</span><span class="side2">'+s.min+' min</span><span class="chev">'+icon(I.right)+'</span></button></li>'}).join('')+'</ul><p class="sub" style="margin-top:14px">Not sure? Choose a check-up. You pay at the clinic, not here.</p>';
+};
+V.dentist=function(){
+  var any=nextFree('any');
+  function li(id,name,d,n){return '<li><button type="button" class="opt" data-dentist="'+id+'"'+(S.dentist===id?' aria-current="true"':'')+'><b>'+name+'</b><span class="d">'+d+'</span><span class="free">'+(n?'Next free '+short(n.day)+', '+hm(n.t):'Nothing free in the next 9 weeks')+'</span><span class="chev" style="grid-row:1/span 3">'+icon(I.right)+'</span></button></li>'}
+  return heading('Who would you like to see?',2)+(S.notice?note(S.notice):'')+'<ul class="list">'+li('any','Any dentist','The widest choice of times',any)+able().map(function(p){return li(p.id,p.name,p.d,nextFree(p.id))}).join('')+'</ul>';
+};
+function calHTML(){
+  var start=plus(monday(),S.page*21),end=plus(start,20),t=today(),h='';
+  var lab=start.getDate()+' '+MONTHS[start.getMonth()].slice(0,3)+' to '+end.getDate()+' '+MONTHS[end.getMonth()].slice(0,3);
+  h+='<div class="weeks"><p id="range">'+lab+'</p><div class="nav"><button type="button" class="ic" data-page="-1" aria-label="Earlier weeks"'+(S.page===0?' disabled':'')+'>'+icon(I.left,22)+'</button><button type="button" class="ic" data-page="1" aria-label="Later weeks"'+(S.page===PAGES-1?' disabled':'')+'>'+icon(I.right,22)+'</button></div></div>';
+  h+='<div class="cal" role="group" aria-labelledby="range">'+[1,2,3,4,5,6,0].map(function(i){return '<span class="dow" aria-hidden="true">'+DAYS[i].slice(0,3)+'</span>'}).join('');
+  var tabbed=false,inPage=S.day&&date(S.day)>=start&&date(S.day)<=end;
+  for(var i=0;i<21;i++){
+    var d=plus(start,i),k=key(d),past=d<t,off=past||closed(k),n=off?0:slots(k).length,sel=S.day===k;
+    var sub=d.getDate()===1?MONTHS[d.getMonth()].slice(0,3):'';
+    var away=!off&&!n&&S.dentist!=='any'&&find(DENTISTS,S.dentist).days.indexOf(d.getDay())<0;if(!off&&!n)sub=away?'Away':'Full';
+    var can=!off,tab=can&&(inPage?sel:!tabbed);if(tab)tabbed=true;
+    h+='<button type="button" class="day '+(off?'off':n?'open':'full')+'" data-day="'+k+'" tabindex="'+(tab?0:-1)+'" aria-pressed="'+sel+'"'+(off?' disabled':'')+' aria-label="'+long(k)+', '+(past?'past':off?'closed':n?n+(n===1?' time free':' times free'):away?'dentist away':'fully booked')+'">'+d.getDate()+(sub?'<small>'+sub+'</small>':'')+'</button>';
+  }
+  return h+'</div>';
+}
+function timesHTML(){
+  if(!S.day)return '<p class="sub">Nothing is free in the next 9 weeks. Call '+PHONE+' and we will find you a time.</p>';
+  var a=slots(S.day),h='<h3 id="th" tabindex="-1">'+long(S.day)+'</h3>';
+  if(!a.length){
+    var n=nextFree(S.dentist,S.day),f=n||nextFree(S.dentist),any=S.dentist!=='any'&&!S.moving?slots(S.day,'any').length:0;
+    h+='<p class="sub">'+(S.dentist==='any'?'We are':find(DENTISTS,S.dentist).name+' is')+(S.dentist!=='any'&&find(DENTISTS,S.dentist).days.indexOf(date(S.day).getDay())<0?' away':' fully booked')+' that day.</p>';
+    if(f)h+='<button type="button" class="link" data-jump="'+f.day+'">See '+long(f.day)+'</button>';
+    if(any)h+='<br><button type="button" class="link" data-any>See other dentists that day ('+any+(any===1?' time':' times')+')</button>';
+    return h;
+  }
+  [['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]].forEach(function(g){
+    var s=a.filter(function(x){return x.t>=g[1]&&x.t<g[2]});if(!s.length)return;
+    h+='<p class="grp" id="g'+g[1]+'">'+g[0]+'</p><div class="slots" role="group" aria-labelledby="g'+g[1]+'">'+s.map(function(x){return '<button type="button" class="slot" data-time="'+x.t+'" data-who="'+x.who+'" aria-pressed="'+(S.time===x.t)+'">'+hm(x.t)+'</button>'}).join('')+'</div>';
+  });
+  return h;
+}
+function dockHTML(){
+  if(S.time==null)return '';
+  return '<div class="dock"><p><b>'+short(S.day)+' at '+hm(S.time)+'</b><span>'+find(DENTISTS,S.who).name+'</span></p><button type="button" class="btn" data-go>'+(S.moving?'Move visit':'Continue')+'</button></div>';
+}
+V.time=function(){
+  return heading(S.moving?'Pick a new time':'When suits you?',S.moving?0:3)+
+    (S.moving?'<p class="sub">You keep '+short(S.booking.day)+' at '+hm(S.booking.time)+' until you move it.</p><button type="button" class="link" data-keep>Keep my current time</button>':'')+
+    (S.notice?note(S.notice,S.noticeWarn):'')+
+    (S.service==='pain'?note('Need help sooner? Call '+PHONE+'. If swelling makes it hard to breathe or swallow, call 999.',true):'')+
+    '<div class="when" id="cal">'+calHTML()+'</div><section class="times" id="times">'+timesHTML()+'</section><div id="dock" style="display:contents">'+dockHTML()+'</div>';
+};
+function fld(id,label,o){
+  var e=S.errs[id]||'',d=(o.hint?id+'-h ':'')+id+'-e';
+  var at=' class="in" id="'+id+'" name="'+id+'" aria-describedby="'+d+'"'+(e?' aria-invalid="true"':'')+(o.opt?'':' required')+' '+(o.at||'');
+  return '<div class="f"><label for="'+id+'">'+label+(o.opt?' <span class="opt-t">(optional)</span>':'')+'</label>'+(o.hint?'<p class="hint" id="'+id+'-h">'+o.hint+'</p>':'')+
+    (o.area?'<textarea'+at+' rows="3" maxlength="500">'+esc(S.form[id])+'</textarea>':'<input'+at+' value="'+esc(S.form[id])+'">')+'<p class="msg" id="'+id+'-e">'+e+'</p></div>';
+}
+V.details=function(){
+  var kid=S.service==='child',b=S.form.before;
+  function r(v,t){return '<label><input type="radio" name="before" value="'+v+'"'+(b===v?' checked':'')+'>'+t+'</label>'}
+  return heading('Your details',4)+'<form id="form" novalidate>'+
+    (kid?fld('child','Child’s full name',{at:'autocomplete="off" autocapitalize="words" maxlength="80"'}):'')+
+    fld('name',kid?'Your full name':'Full name',{at:'autocomplete="name" autocapitalize="words" maxlength="80"',hint:kid?'The parent or guardian coming along':''})+
+    fld('phone','Mobile number',{at:'type="tel" inputmode="tel" autocomplete="tel" maxlength="24"',hint:'In case we need to reach you about this visit'})+
+    fld('email','Email',{opt:1,at:'type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120"'})+
+    '<fieldset><legend>'+(kid?'Has your child':'Have you')+' been here before? <span class="opt-t" style="font-weight:400;color:var(--muted)">(optional)</span></legend><div class="pair">'+r('yes','Yes')+r('no','No')+'</div></fieldset>'+
+    fld('notes','Anything we should know?',{opt:1,area:1,hint:'Such as allergies, medicines, access needs or nerves'})+
+    '<button class="btn" type="submit" id="send">Confirm booking</button><p class="terms">'+long(S.day)+' at '+hm(S.time)+' with '+whoName()+'. '+(svc().price==='Free'?'Nothing to pay.':svc().price+', paid at the clinic.')+(plus(date(S.day),0).getTime()+S.time*6e4-Date.now()>864e5?' Change or cancel free up to 24 hours before.':'')+'</p></form>';
+};
+V.done=function(){
+  return '<h2>Your visit</h2><div class="acts"><button type="button" class="btn" data-ics>'+icon(I.cal)+'Add to calendar</button><button type="button" class="btn alt" data-move>Change the time</button><div id="cancel"><button type="button" class="link err" data-cancel>Cancel this visit</button></div></div>'+
+    '<div class="bring"><h3>On the day</h3><p>Arrive 5 minutes early'+(S.booking.before==='no'?', or 10 for a first visit, so we can set up your record':'')+'. Bring a list of any medicines you take. Running late? Call '+PHONE+'.</p></div>'+
+    '<p style="margin-top:20px"><button type="button" class="link" data-again>Book another visit</button></p>';
+};
+V.cancelled=function(){
+  return '<h2>Still need to see us?</h2><p class="sub">Your time has gone back in the diary. Your details are still here, so booking again is quick.</p><div class="acts"><button type="button" class="btn" data-again>Book a new visit</button></div>';
+};
+
+function render(focus){
+  var s=S.step,over=s==='done'||s==='cancelled';
+  document.body.className=(s==='done'?'done':'')+(s==='service'||over?'':' mid')+(s==='time'?' has-dock':'');
+  $('meta[name=theme-color]').content=s==='done'?'#0D5743':'#F8BCC9';
+  $('#title').textContent=s==='done'?(S.moved?'Your visit has moved':'You’re booked in'):s==='cancelled'?'Visit cancelled':S.moving?'Change your visit':'Book a visit';
+  $('#lede').textContent=s==='done'?'Save this card: take a screenshot or add it to your calendar.':s==='cancelled'?long(S.booking.day)+' at '+hm(S.booking.time)+' is no longer booked.':s==='service'?'Pick a time that suits you, then confirm.':'';
+  document.title=$('#title').textContent+' · Pellow Row Dental';
+  card();
+  $('#main').innerHTML=V[s]();
+  if(focus!==false){window.scrollTo(0,0);(over?$('#title'):$('#h')).focus({preventScroll:true})}
+}
+function push(){try{history.pushState({step:S.step},'')}catch(e){}}
+function go(step,keep){if(!keep){S.notice='';S.noticeWarn=false}S.step=step;render();push()}
+function openDay(){
+  if(S.day&&S.time!=null&&stillFree()){S.page=pageOf(S.day);return}
+  var n=nextFree(S.dentist);S.time=null;S.who=null;S.day=n?n.day:null;S.page=n?pageOf(n.day):0;
+}
+/* After an edit, keep whatever still works and ask only for what does not */
+function onward(){
+  S.notice='';S.noticeWarn=false;
+  if(S.dentist&&S.dentist!=='any'&&find(DENTISTS,S.dentist).does.indexOf(S.service)<0){
+    S.notice=find(DENTISTS,S.dentist).name+' doesn’t offer this service. Please choose someone else.';S.dentist=null;S.day=S.time=S.who=null;
+  }
+  if(!S.dentist)return go('dentist',true);
+  if(S.time!=null){
+    if(stillFree()){
+      if(S.dentist==='any')S.who=slots(S.day).filter(function(s){return s.t===S.time})[0].who;
+      return go('details',true);
+    }
+    S.notice=short(S.day)+' at '+hm(S.time)+' isn’t free for this choice. Please pick another time.';
+  }
+  openDay();go('time',true);
+}
+function gone(){
+  S.notice='Sorry, '+short(S.day)+' at '+hm(S.time)+' is no longer free. Pick another time'+(S.moving?'.':' and your details will still be here.');S.noticeWarn=true;
+  S.time=null;S.who=null;openDay();go('time',true);
+}
+
+/* ---------- partial updates on the time screen ---------- */
+function drawTime(sel){$('#cal').innerHTML=calHTML();$('#times').innerHTML=timesHTML();$('#dock').innerHTML=dockHTML();if(sel){var e=$(sel);if(e)e.focus({preventScroll:true})}}
+function setDay(k,focus){
+  S.day=k;S.time=null;S.who=null;S.page=pageOf(k);drawTime(focus||'[data-day="'+k+'"]');
+  var n=slots(k).length;say(long(k)+', '+(n?n+(n===1?' time free':' times free'):'no times free'));
+  var b=$('#times').getBoundingClientRect();
+  if(b.top>innerHeight-190)$('#times').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+
+/* ---------- form ---------- */
+function check(id){
+  var v=S.form[id].trim();
+  if(id==='child'&&S.service==='child'&&v.length<2)return 'Enter your child’s full name';
+  if(id==='name'&&v.length<2)return S.service==='child'?'Enter your full name':'Enter the patient’s full name';
+  if(id==='phone'){
+    if(!v)return 'Enter a mobile number';
+    var n=v.replace(/\D/g,'');
+    if(/[^\d\s()+.\-]/.test(v)||n.length<10||n.length>15)return 'Check the number. It should have at least 10 digits, like 07700 900123';
+  }
+  if(id==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v))return 'Check the email address. It should look like name@example.com';
+  return '';
+}
+function show(id){
+  var e=S.errs[id]||'',i=document.getElementById(id);if(!i)return;
+  if(e)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');
+  $('#'+id+'-e').textContent=e;
+}
+function submit(){
+  if(S.sending)return;
+  var bad=null;
+  ['child','name','phone','email'].forEach(function(id){S.errs[id]=check(id);show(id);if(S.errs[id]&&!bad&&document.getElementById(id))bad=id});
+  if(bad){var el=document.getElementById(bad);el.focus({preventScroll:true});el.parentNode.scrollIntoView({block:'center'});return}
+  S.sending=true;
+  var b=$('#send');b.setAttribute('aria-disabled','true');b.innerHTML='<span class="spin"></span>Booking your visit';say('Booking your visit');
+  setTimeout(function(){
+    S.sending=false;
+    if(S.step!=='details')return;
+    if(!stillFree())return gone();
+    var f=S.form,sv=svc();
+    S.booking={ref:ref(),service:S.service,min:sv.min,who:S.who,day:S.day,time:S.time,name:f.name.trim(),child:S.service==='child'?f.child.trim():'',before:f.before};
+    bookings.push(S.booking);S.moved=false;drawn={};go('done');
+  },900);
+}
+function ref(){var a='BCDFGHJKLMNPQRSTVWXZ23456789',s='';for(var i=0;i<6;i++)s+=a[Math.floor(Math.random()*a.length)];return s.slice(0,3)+' '+s.slice(3)}
+function ics(){
+  var b=S.booking,sv=find(SERVICES,b.service),d=b.day.replace(/-/g,''),n=new Date();
+  function T(t){return d+'T'+pad(Math.floor(t/60))+pad(t%60)+'00'}
+  function U(x){return x.toISOString().replace(/[-:]|\.\d+/g,'')}
+  var t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pellow Row Dental//Booking//EN','BEGIN:VEVENT','UID:'+b.ref.replace(' ','')+'@pellowrow.example','DTSTAMP:'+U(n),'SEQUENCE:'+(b.seq||0),'DTSTART;TZID=Europe/London:'+T(b.time),'DTEND;TZID=Europe/London:'+T(b.time+b.min),
+    'SUMMARY:Dentist: '+sv.name,'LOCATION:Pellow Row Dental\\, '+ADDRESS.replace(/,/g,'\\,'),'DESCRIPTION:'+find(DENTISTS,b.who).name+'\\nReference '+b.ref+'\\nCall 0117 496 0123 to change',
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Dentist appointment','TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'];
+  /* London clock rules, so the time is right on a phone set to another zone */
+  t.splice(3,0,'BEGIN:VTIMEZONE','TZID:Europe/London','BEGIN:DAYLIGHT','TZOFFSETFROM:+0000','TZOFFSETTO:+0100','TZNAME:BST','DTSTART:19700329T010000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','END:DAYLIGHT','BEGIN:STANDARD','TZOFFSETFROM:+0100','TZOFFSETTO:+0000','TZNAME:GMT','DTSTART:19701025T020000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','END:STANDARD','END:VTIMEZONE');
+  var u=URL.createObjectURL(new Blob([t.map(function(l){return l.replace(/(.{70})(?=.)/g,'$1\r\n ')}).join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');
+  a.href=u;a.download='dentist-'+b.day+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4e3);
+  say('Calendar file ready');
+}
+function restore(){var b=S.booking;S.moving=false;S.service=b.service;S.dentist=S.who=b.who;S.day=b.day;S.time=b.time}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||b.disabled)return;var d=b.dataset;
+  if(S.sending)return;
+  if(d.service){S.service=d.service;onward()}
+  else if(d.dentist){
+    if(d.dentist!==S.dentist){S.dentist=d.dentist;if(d.dentist!=='any')S.who=d.dentist}
+    onward();
+  }
+  else if(d.edit){if(d.edit==='time')openDay();go(d.edit)}
+  else if(d.page){S.page+=+d.page;drawTime();var nb=$('[data-page="'+d.page+'"]');if(nb.disabled)nb=$('[data-page="'+(-d.page)+'"]');nb.focus({preventScroll:true});say($('#range').textContent)}
+  else if(d.day)setDay(d.day);
+  else if(d.jump)setDay(d.jump,'#th');
+  else if('any' in d){S.dentist='any';S.who=null;card();setDay(S.day,'#th')}
+  else if(d.time){
+    S.time=+d.time;S.who=d.who;
+    document.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    $('#dock').innerHTML=dockHTML();
+    var top=innerHeight-$('.dock').offsetHeight,r=b.getBoundingClientRect();if(r.bottom>top-8)scrollBy(0,r.bottom-top+16);
+    say(hm(S.time)+' with '+find(DENTISTS,S.who).name+' selected');
+  }
+  else if('go' in d){
+    if(!stillFree())return gone();
+    if(S.moving){var o=S.booking;o.day=S.day;o.time=S.time;o.who=S.who;o.seq=(o.seq||0)+1;S.moving=false;S.moved=true;go('done')}
+    else go('details');
+  }
+  else if('ics' in d)ics();
+  else if('move' in d){var m=S.booking;S.moving=true;S.service=m.service;S.dentist=S.who=m.who;S.day=S.time=null;openDay();go('time')}
+  else if('keep' in d){restore();go('done')}
+  else if('cancel' in d){$('#cancel').innerHTML='<div class="ask" role="group" aria-labelledby="ct"><h3 id="ct" tabindex="-1">Cancel '+short(S.booking.day)+' at '+hm(S.booking.time)+'?</h3><div><button type="button" class="btn danger" data-yes>Yes, cancel it</button><button type="button" class="btn alt" data-no>Keep it</button></div></div>';$('#ct').focus();$('#cancel').scrollIntoView({block:'nearest'})}
+  else if('no' in d){$('#cancel').innerHTML='<button type="button" class="link err" data-cancel>Cancel this visit</button>';$('[data-cancel]').focus()}
+  else if('yes' in d){bookings=bookings.filter(function(x){return x!==S.booking});go('cancelled')}
+  else if('again' in d){S.service=S.dentist=S.day=S.time=S.who=null;S.page=0;S.form.notes='';S.form.child='';S.errs={};S.moved=false;drawn={};go('service')}
+});
+document.addEventListener('submit',function(e){e.preventDefault();submit()});
+document.addEventListener('input',function(e){
+  var n=e.target.name;if(!(n in S.form))return;S.form[n]=e.target.value;
+  if(S.errs[n]){S.errs[n]=check(n);show(n)}
+});
+document.addEventListener('focusout',function(e){
+  var n=e.target.name;if(!n||n==='before'||n==='notes'||!(n in S.form)||S.step!=='details'||!S.form[n].trim())return;
+  var was=S.errs[n];S.errs[n]=check(n);if(S.errs[n]!==was)show(n);
+});
+document.addEventListener('keydown',function(e){
+  var t=e.target;if(!t.dataset||!t.dataset.day)return;
+  var st={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(!st)return;
+  e.preventDefault();
+  var lo=today(),hi=lastDay(),d=plus(date(t.dataset.day),st);
+  while(d>=lo&&d<=hi&&closed(key(d)))d=plus(d,st);
+  if(d<lo||d>hi)return;
+  var k=key(d);if(pageOf(k)!==S.page){S.page=pageOf(k);$('#cal').innerHTML=calHTML()}
+  document.querySelectorAll('.day').forEach(function(x){x.tabIndex=x.dataset.day===k?0:-1});
+  $('[data-day="'+k+'"]').focus();
+});
+/* The phone's back button moves one step back; a finished booking is never reopened as a form */
+addEventListener('popstate',function(e){
+  var to=e.state&&e.state.step||'service';
+  if(S.sending){push();return}
+  if(S.moving){restore();S.step='done';render();return}
+  if(S.step==='done'||S.step==='cancelled'){push();return}
+  if(to==='done'||to==='cancelled'){
+    if(!S.booking)to='service';
+    else{if(bookings.indexOf(S.booking)<0)to='cancelled';else{to='done';restore()}}
+  }
+  if(to==='details'&&S.time==null)to='time';
+  if((to==='time')&&!S.dentist)to='dentist';
+  if(to==='dentist'&&!S.service)to='service';
+  if(to==='time')openDay();
+  S.notice='';S.step=to;render();
+});
+try{history.replaceState({step:'service'},'')}catch(e){}
+render(false);
+})();
+</script>
+</body>
+</html>

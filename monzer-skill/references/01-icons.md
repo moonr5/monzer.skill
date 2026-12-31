@@ -30,7 +30,7 @@ These are defaults. An existing design system's sizes win, provided it uses them
 
 ## Rules
 
-- **ICO-01** Icon size follows the adjacent text: about 1.15–1.25× the font size. A 14px label takes a 16px icon.
+- **ICO-01** Icon size follows the adjacent text: about 1.15–1.25× the font size. A 14px label takes a 16px icon. [detail]
 - **ICO-02** Keep one icon scale for the product, such as 12, 14, 16, 20, 24, 32. A 17px or 22px icon is a mistake unless tokenised.
 - **ICO-03** In a tile, the icon is about half the tile. Larger looks cramped, smaller looks lost.
 - **ICO-04** Match stroke to text weight: 1.5px beside 400, 2px beside 500–600, 2.5px beside 700.

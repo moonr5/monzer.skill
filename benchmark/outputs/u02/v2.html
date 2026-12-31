@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>استقبال المرضى – عيادات المرجان</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#eef2f2; --surface:#fff; --surface-hover:#f5f8f8; --surface-done:#f3f6f6;
+  --text:#14262a; --text-muted:#51646a; --border:#dbe3e4; --control-border:#7b8f95;
+  --accent:#0b5d6b; --accent-hover:#084a56; --accent-subtle:#e0eff1; --on-accent:#fff; --ring:#0b5d6b;
+  --late:#8f4300; --late-subtle:#fdf0e1; --ok:#1c6440;
+  --fs-title:1.375rem; --fs-section:1.0625rem; --fs-body:.9375rem; --fs-small:.8125rem;
+  --control:36px; --radius:8px; --gutter:24px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:400 var(--fs-body)/1.6 "Segoe UI","SF Arabic","Noto Sans Arabic","IBM Plex Sans Arabic","Geeza Pro",Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.nw{white-space:nowrap}
+
+.app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 372px}
+.topbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:10px var(--gutter);background:var(--surface);border-block-end:1px solid var(--border)}
+.topbar h1{font-size:var(--fs-title);font-weight:600;line-height:1.4}
+.topbar p{color:var(--text-muted);font-size:var(--fs-small)}
+.clock{font-size:var(--fs-title);font-weight:600;white-space:nowrap}
+
+/* appointments */
+.schedule{min-height:0;display:flex;flex-direction:column;background:var(--surface)}
+.toolbar{display:flex;align-items:center;gap:16px;padding:16px var(--gutter)}
+.search{position:relative;flex:1 1 320px;max-width:440px}
+.search svg{position:absolute;inset-inline-start:12px;top:50%;translate:0 -50%;color:var(--text-muted);pointer-events:none}
+.search input{width:100%;height:40px;padding-inline:40px;border:1px solid var(--control-border);border-radius:var(--radius);background:var(--surface)}
+.search input::placeholder{color:var(--text-muted);opacity:1}
+.search input:focus{outline:2px solid var(--ring);outline-offset:-1px;border-color:var(--ring)}
+.search button{position:absolute;inset-inline-end:4px;top:4px;width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:6px;background:none;color:var(--text-muted);cursor:pointer}
+.search button svg{position:static;translate:none}
+.search button:hover{background:var(--surface-hover);color:var(--text)}
+.tabs{display:flex;gap:4px;margin-inline-start:auto}
+.tab{height:40px;padding-inline:12px;border:1px solid transparent;border-radius:var(--radius);background:none;cursor:pointer;white-space:nowrap;color:var(--text-muted)}
+.tab b{font-weight:600;margin-inline-start:4px}
+.tab:hover{background:var(--surface-hover);color:var(--text)}
+.tab[aria-pressed=true]{background:var(--accent-subtle);color:var(--accent);font-weight:600}
+.tab-wait{display:none}
+
+.scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scroll-padding-block:48px 16px;padding-block-end:24px}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{text-align:start;padding:6px 8px;vertical-align:middle}
+tr>:first-child{padding-inline-start:var(--gutter)}
+tr>:last-child{padding-inline-end:var(--gutter)}
+thead tr th{position:sticky;top:0;z-index:10;background:var(--surface);border-block-end:1px solid var(--border);font-size:var(--fs-small);font-weight:400;color:var(--text-muted)}
+tbody td,tbody th[scope=row]{border-block-end:1px solid var(--border);height:60px;font-weight:400}
+tbody tr.rec:hover>*{background:var(--surface-hover)}
+.group th{padding-block:20px 6px;font-size:var(--fs-section);font-weight:600;border-block-end:1px solid var(--border)}
+.group .n{color:var(--text-muted);font-weight:400;margin-inline-start:6px}
+.group.late th{color:var(--late)} .group.late .n{color:inherit}
+.c-time{width:96px;white-space:nowrap}
+td.c-time{font-weight:600}
+.c-doc{width:138px}.c-phone{width:122px}.c-state{width:138px}.c-act{width:216px}
+.name{font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.sub{display:block;font-size:var(--fs-small);color:var(--text-muted);line-height:1.5}
+.same{color:var(--late);font-weight:600}
+.late-t{color:var(--late);font-weight:600}
+.state{display:flex;align-items:center;gap:6px;line-height:1.5}
+.state.arr{color:var(--accent);font-weight:600}.state.in{color:var(--ok);font-weight:600}
+.muted{color:var(--text-muted)}
+tr.done>*{background:var(--surface-done)}
+.acts{display:flex;justify-content:flex-end;gap:8px}
+
+.btn{min-height:var(--control);padding:4px 14px;border:1px solid transparent;border-radius:var(--radius);cursor:pointer;white-space:nowrap;font-weight:600;line-height:1.5}
+.btn-go{background:var(--accent-subtle);color:var(--accent)}
+tr:hover .btn-go,li:hover .btn-go,.btn-go:focus-visible{background:var(--accent);color:var(--on-accent)}
+tr .btn-go:hover,li .btn-go:hover{background:var(--accent-hover);color:var(--on-accent)}
+.btn-go:active{background:var(--accent-hover)!important}
+.btn-quiet{background:none;color:var(--text-muted);font-weight:400;padding-inline:10px}
+.btn-quiet:hover{background:var(--border);color:var(--text)}
+.btn-undo{background:var(--surface);border-color:var(--control-border);font-weight:400}
+.btn-undo:hover{background:var(--surface-hover);border-color:var(--text)}
+
+.empty{padding:64px 24px;text-align:center}
+.empty h2,.empty h3{font-size:var(--fs-section);font-weight:600}
+.empty p{color:var(--text-muted);margin-block:4px 16px}
+
+/* waiting room */
+.waiting{min-height:0;display:flex;flex-direction:column;border-inline-start:1px solid var(--border)}
+.waiting>header{padding:16px 20px 12px;border-block-end:1px solid var(--border)}
+.waiting h2{font-size:var(--fs-section);font-weight:600}
+.waiting h2 b{font-weight:600;color:var(--accent);margin-inline-start:4px}
+.waiting>header p{font-size:var(--fs-small);color:var(--text-muted)}
+.waiting .scroll{padding-block:16px 24px;padding-inline:20px 8px}
+.doc{margin-block-end:20px}
+.doc h3{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-body);font-weight:600;margin-block-end:6px}
+.doc h3 span{font-weight:400;color:var(--text-muted);font-size:var(--fs-small);align-self:center}
+.doc ol{list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.doc li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:10px 12px}
+.doc li+li{border-block-start:1px solid var(--border)}
+.doc .btn{padding-inline:10px}
+.doc li.done{background:var(--surface-done)}
+.turn{align-self:start;color:var(--text-muted);line-height:1.5}
+.doc li.new{animation:arrive 2.4s ease-out}
+.doc li.new .btn-go{animation:arrive-btn 2.4s ease-out}
+@keyframes arrive-btn{0%,40%{background:var(--surface)}}
+@keyframes arrive{0%,40%{background:var(--accent-subtle)}}
+.wait{font-size:var(--fs-small);color:var(--text)}
+.wait.late-t{color:var(--late)}
+
+@media (min-width:1600px){
+  .app{grid-template-columns:minmax(0,1fr) 440px}
+  .c-time{width:120px}.c-doc{width:22%}.c-phone{width:15%}.c-state{width:15%}.c-act{width:240px}
+}
+@media (max-width:1279px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .tab-wait{display:block}
+  .toolbar{border-block-end:1px solid var(--border)}
+  .waiting{border:0}
+  .app.show-wait{grid-template-rows:auto auto minmax(0,1fr)}
+  .app.show-wait .schedule{display:block}
+  .app.show-wait #listScroll{display:none}
+  .app:not(.show-wait) .waiting{display:none}
+}
+@media (max-width:767px){
+  :root{--control:44px;--gutter:16px}
+  .topbar h1{font-size:1.125rem}.clock{font-size:1.125rem}
+  .toolbar{flex-wrap:wrap;gap:8px}
+  .search{flex-basis:100%;max-width:none}.search input{height:44px;font-size:1rem}.search button{width:36px;height:36px}
+  .tabs{width:100%;display:grid;grid-template-columns:repeat(4,auto);gap:2px}
+  .tab{height:44px;padding-inline:2px;font-size:var(--fs-small)}.tab b{margin-inline-start:2px}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody{display:block}
+  .group{display:block}.group th{display:block;padding-inline:16px}
+  tr.rec{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 8px;padding:12px 16px;border-block-end:1px solid var(--border)}
+  tr.rec>*{border:0!important;padding:0!important;height:auto!important;width:auto!important}
+  tr.rec.done{background:var(--surface-done)}
+  .c-time{grid-area:1/1}.c-name{grid-area:1/2/2/4}
+  .c-doc{grid-area:2/2}.c-phone{grid-area:2/3}
+  .c-state{grid-area:3/2/4/4}.c-act{grid-area:4/1/5/4;padding-block-start:4px!important}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div><h1>استقبال المرضى</h1><p id="date"></p></div>
+    <time class="clock" id="clock"></time>
+  </header>
+
+  <main class="schedule" aria-label="مواعيد اليوم">
+    <div class="toolbar">
+      <div class="search" role="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <label class="sr" for="q">بحث في كل مواعيد اليوم</label>
+        <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="الاسم أو الجوال أو رقم الملف أو الطبيب">
+        <button id="clear" type="button" aria-label="مسح البحث" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="عرض المواعيد">
+        <button class="tab" type="button" data-tab="pending">لم يصلوا<b></b></button>
+        <button class="tab tab-wait" type="button" data-tab="waiting">في الانتظار<b></b></button>
+        <button class="tab" type="button" data-tab="absent">الغياب<b></b></button>
+        <button class="tab" type="button" data-tab="all">الكل<b></b></button>
+      </div>
+    </div>
+    <div class="scroll" id="listScroll"></div>
+  </main>
+
+  <aside class="waiting" aria-labelledby="wh">
+    <header>
+      <h2 id="wh">في الانتظار<b id="wn"></b></h2>
+      <p>الدور بوقت الموعد، ولمن تأخر بوقت وصوله</p>
+    </header>
+    <div class="scroll" id="waitScroll"></div>
+  </aside>
+</div>
+<div class="sr" role="status" id="live"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const LONG_WAIT = 15;      // دقائق بعد حلول الدور
+const LINGER = 6000;       // بقاء الصف في مكانه بعد الإجراء
+const GUARD = 500;         // تجاهل النقرة الثانية من النقر المزدوج
+
+/* ---------- الوقت ---------- */
+let offset = 0;
+const now = () => new Date(Date.now() + offset);
+const dayKey = d => d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+const mins = d => d.getHours() * 60 + d.getMinutes();
+const clock = m => `<span class="nw">${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, '0')} ${m < 720 ? 'ص' : 'م'}</span>`;
+function unit(n, one, two, few, many) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  const r = n % 100;
+  return `${n} ${r >= 3 && r <= 10 ? few : many}`;
+}
+function duration(n) {
+  if (n < 1) return 'أقل من دقيقة';
+  const h = Math.floor(n / 60), m = n % 60;
+  const hs = h && unit(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة');
+  const ms = m && unit(m, 'دقيقة', 'دقيقتين', 'دقائق', 'دقيقة');
+  return hs && ms ? `${hs} و${ms}` : hs || ms;
+}
+
+/* ---------- البيانات (تجريبية) ---------- */
+const DOCTORS = [
+  { name: 'د. هند باوزير', room: 'عيادة 1' },
+  { name: 'د. فيصل الزهراني', room: 'عيادة 2' },
+  { name: 'د. ريم الحربي', room: 'عيادة 3' },
+  { name: 'د. طارق فلمبان', room: 'عيادة 4' },
+];
+// [الموعد، الطبيب، الاسم، الوصول، الدخول] بالدقائق حول آخر ربع ساعة؛ 'x' = غياب
+const SEED = [
+  [-75,0,'سعاد عبدالله عمر باجبير',-82,-74],[-75,1,'خالد منصور علي القرني',-79,-72],[-75,3,'ليان ماجد فهد العتيبي',-77,-70],
+  [-60,1,'عبدالعزيز سالم محمد الشهري','x'],[-60,2,'نورة إبراهيم حسن فقيه',-66,-58],[-60,3,'يوسف هاني عبدالرحمن كردي',-61,-50],
+  [-45,0,'وليد سعود ناصر المطيري',-52,-41],[-45,1,'فاطمة حسين أحمد الأهدل',-40,-29],[-45,3,'جنى بندر صالح الحارثي'],
+  [-30,1,'محمد أحمد سعيد الغامدي',-38],[-30,2,'أمل طلال يحيى مليباري',-33,-21],[-30,3,'سلطان راشد عايض الدوسري',-28,-11],
+  [-15,0,'عائشة محمد أبو بكر سندي',-23],[-15,1,'حسن علي جابر عسيري'],[-15,2,'رهف عادل مصطفى بخاري'],[-15,3,'ريان وائل سامي خوجة',-2],
+  [0,0,'مها فؤاد عبدالقادر جمجوم'],[0,1,'صالح عوض مبارك باعشن',-12],[0,2,'Maria Santos Dela Cruz',-6],[0,3,'تالا نواف خالد السلمي'],
+  [15,0,'إبراهيم زكي محمود الصبياني',-4],[15,1,'محمد علي صالح الغامدي'],[15,2,'غادة سليمان داود قطان'],[15,3,'فارس عمر عبدالإله بن محفوظ'],
+  [30,1,'منى عبدالرحيم يوسف تركستاني'],[30,3,'دانة أيمن حمزة أبو الجدايل'],
+  [45,0,'عبدالرحمن عبدالمحسن عبدالكريم آل الشيخ مبارك'],[45,2,'بدر حمد ضيف الله الجهني'],[45,3,'سما محمد فاروق نيازي'],
+  [60,1,'هدى سعيد عبدالله العمودي'],[60,2,'شهد فيصل تركي الثبيتي'],
+  [75,0,'أحمد ياسر كمال عبدالجواد'],[75,3,'آدم حسام الدين طه'],
+  [90,1,'Imran Khan'],[90,2,'لطيفة مساعد عبيد الرشيدي'],
+  [105,0,'زينب جعفر عبدالله الشريف'],[120,1,'ناصر دخيل الله سعد البقمي'],[120,3,'لمار أنس محمد صبان'],
+  [135,2,'ابتسام عمر سالم باحارث'],[150,0,'طلال عبدالرزاق أمين غزاوي'],[180,0,'عبير منير رضا شاولي'],
+];
+let recs = [], day = '';
+function seed() {
+  const anchor = Math.floor(mins(now()) / 15) * 15;
+  recs = params.has('empty') ? [] : SEED.map(([t, d, name, arr, inn], i) => ({
+    id: i + 1, time: anchor + t, doc: d, name,
+    file: String(20418 + i * 137), phone: '05' + String(53140726 + i * 1187431 % 46000000).slice(0, 8),
+    status: arr === 'x' ? 'absent' : inn !== undefined ? 'in' : arr !== undefined ? 'waiting' : 'booked',
+    arrived: typeof arr === 'number' ? anchor + arr : null,
+    entered: inn !== undefined ? anchor + inn : null,
+  }));
+  day = dayKey(now());
+}
+const STORE = 'reception-demo';
+function save() { try { sessionStorage.setItem(STORE, JSON.stringify({ day, offset, recs })); } catch {} }
+function start() {
+  if (!params.has('empty') && !params.has('now')) {
+    try {
+      const s = JSON.parse(sessionStorage.getItem(STORE));
+      if (s) { offset = s.offset; if (s.day === dayKey(now())) { ({ day, recs } = s); return; } offset = 0; }
+    } catch {}
+  }
+  // خارج ساعات الدوام تبدأ البيانات التجريبية من 10:24 صباحاً
+  const forced = /^(\d{1,2}):(\d{2})$/.exec(params.get('now') || '');
+  const real = mins(new Date());
+  if (forced || real < 615 || real > 1080) {
+    const d = new Date();
+    d.setHours(forced ? +forced[1] : 10, forced ? +forced[2] : 24, 0, 0);
+    offset = d - Date.now();
+  }
+  seed();
+  if (!params.has('empty') && !params.has('now')) save();
+}
+
+/* ---------- القواعد ---------- */
+const lateBy = r => r.status === 'booked' ? Math.max(0, mins(now()) - r.time) : 0;
+const dueAt = r => Math.max(r.time, r.arrived);
+const byTime = (a, b) => a.time - b.time || a.doc - b.doc;
+const byTurn = (a, b) => dueAt(a) - dueAt(b) || a.time - b.time || a.id - b.id;
+const shortName = r => { const p = r.name.split(' '); return p[0] + ' ' + p.at(-1); };
+const sameName = r => recs.some(o => o !== r && shortName(o) === shortName(r));
+
+function apply(r, action) {
+  const t = mins(now());
+  if (action === 'arrive' && (r.status === 'booked' || r.status === 'absent')) { r.status = 'waiting'; r.arrived = t; }
+  else if (action === 'absent' && r.status === 'booked') r.status = 'absent';
+  else if (action === 'enter' && r.status === 'waiting') { r.status = 'in'; r.entered = t; }
+  else if (action === 'undo' && r.status === 'in') { r.status = 'waiting'; r.entered = null; }
+  else if (action === 'undo' && r.status !== 'booked') { r.status = 'booked'; r.arrived = null; }
+  else return false;
+  return true;
+}
+
+/* ---------- البحث ---------- */
+const norm = s => s.normalize('NFKC').toLowerCase()
+  .replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+  .replace(/[٠-٩]/g, c => c.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 0x6F0)
+  .replace(/عبد\s+(?=ال)/g, 'عبد').replace(/\s+/g, ' ').trim();
+function matches(r, q) {
+  if (/^[+\d][\d\s()-]*$/.test(q)) {
+    const n = q.replace(/\D/g, '').replace(/^(00)?966/, '0').replace(/^00/, '0');
+    return n !== '' && (r.file.startsWith(n) || r.phone.includes(n));
+  }
+  const words = norm(r.name + ' ' + DOCTORS[r.doc].name + ' ' + DOCTORS[r.doc].room).split(' ');
+  return q.split(' ').every(w => words.some(x => x.startsWith(w) || x.replace(/^ال/, '').startsWith(w)));
+}
+
+/* ---------- العرض ---------- */
+const TABS = ['pending', 'waiting', 'absent', 'all'];
+let tab = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'pending';
+let query = '', fresh = null;
+const linger = new Map();   // id -> {at, place}
+const narrow = matchMedia('(max-width:1279px)');
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ICON = {
+  clock: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+};
+const btn = (r, action, label, cls) =>
+  `<button type="button" class="btn ${cls}" data-id="${r.id}" data-action="${action}">${label}<span class="sr"> ${esc(r.name)}</span></button>`;
+
+function stateCell(r) {
+  if (r.status === 'waiting') return `<span class="state arr">${ICON.clock}في الانتظار</span><span class="sub">الوصول ${clock(r.arrived)}</span>`;
+  if (r.status === 'in') return `<span class="state in">${ICON.check}تم الدخول</span><span class="sub">${clock(r.entered)}</span>`;
+  if (r.status === 'absent') return '<span class="state">غياب</span>';
+  const late = lateBy(r);
+  if (late) return `<span class="late-t">تأخير ${duration(late)}</span>`;
+  const left = r.time - mins(now());
+  return `<span class="muted">${left < 1 ? 'الآن' : left < 60 ? 'بعد ' + duration(left) : 'لاحقاً'}</span>`;
+}
+function row(r) {
+  const d = DOCTORS[r.doc];
+  const acts = r.status === 'booked'
+    ? (lateBy(r) ? btn(r, 'absent', 'غياب', 'btn-quiet') : '') + btn(r, 'arrive', 'تسجيل الوصول', 'btn-go')
+    : btn(r, 'undo', 'تراجع', linger.has(r.id) ? 'btn-undo' : 'btn-quiet') + (r.status === 'absent' && !linger.has(r.id) ? btn(r, 'arrive', 'تسجيل الوصول', 'btn-go') : '');
+  return `<tr class="rec${linger.has(r.id) ? ' done' : ''}">
+    <td class="c-time">${clock(r.time)}</td>
+    <th scope="row" class="c-name"><bdi class="name">${esc(r.name)}</bdi><span class="sub">ملف <span class="ltr">${r.file}</span>${sameName(r) ? ' <span class="same">· اسم مشابه اليوم</span>' : ''}</span></th>
+    <td class="c-doc">${d.name}<span class="sub">${d.room}</span></td>
+    <td class="c-phone"><span class="ltr">${r.phone.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3')}</span></td>
+    <td class="c-state">${stateCell(r)}</td>
+    <td class="c-act"><div class="acts">${acts}</div></td></tr>`;
+}
+const group = (title, list, n, cls = '') => list.length
+  ? `<tbody><tr class="group ${cls}"><th scope="rowgroup" colspan="6">${title}<span class="n">${n}</span></th></tr>${list.map(row).join('')}</tbody>` : '';
+const empty = (title, text, action = '') => `<div class="empty"><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}${action}</div>`;
+
+function listHTML() {
+  if (!recs.length) return empty('لا توجد مواعيد اليوم', '');
+  let body, list;
+  const kept = r => linger.get(r.id)?.place === tab;
+  if (query) {
+    list = recs.filter(r => matches(r, query)).sort(byTime);
+    if (!list.length) return empty('لا يوجد موعد اليوم بهذا البحث', 'جرّب رقم الجوال أو رقم الملف.', '<button type="button" class="btn btn-undo" data-clear>مسح البحث</button>');
+    body = group('نتائج البحث', list, list.length);
+  } else if (tab === 'absent') {
+    list = recs.filter(r => r.status === 'absent' || kept(r)).sort(byTime);
+    if (!list.length) return empty('لا يوجد غياب مسجل اليوم', '');
+    body = `<tbody>${list.map(row).join('')}</tbody>`;
+  } else if (tab === 'all') {
+    body = `<tbody>${[...recs].sort(byTime).map(row).join('')}</tbody>`;
+  } else {
+    list = recs.filter(r => r.status === 'booked' || kept(r)).sort(byTime);
+    if (!list.length) return empty('لا أحد متبقٍ', 'سُجّل وصول أو غياب جميع مرضى اليوم.');
+    const t = mins(now()), open = l => l.filter(r => r.status === 'booked').length;
+    const late = list.filter(r => r.time < t), next = list.filter(r => r.time >= t);
+    body = group('المتأخرون', late, open(late), 'late') + group('القادمون', next, open(next));
+  }
+  return `<table><caption class="sr">مواعيد اليوم</caption><thead><tr><th scope="col" class="c-time">الموعد</th><th scope="col">المريض</th><th scope="col" class="c-doc">الطبيب</th><th scope="col" class="c-phone">الجوال</th><th scope="col" class="c-state">الحالة</th><th scope="col" class="c-act"><span class="sr">الإجراء</span></th></tr></thead>${body}</table>`;
+}
+function waitHTML() {
+  const t = mins(now());
+  const html = DOCTORS.map((d, i) => {
+    const list = recs.filter(r => r.doc === i && (r.status === 'waiting' || (r.status === 'in' && linger.get(r.id)?.place === 'room'))).sort(byTurn);
+    if (!list.length) return '';
+    let turn = 0;
+    return `<section class="doc"><h3>${d.name}<span>${d.room}</span></h3><ol>${list.map(r => {
+      const gone = r.status === 'in', over = t - dueAt(r), long = !gone && over >= LONG_WAIT;
+      return `<li class="${gone ? 'done' : ''}${fresh === r.id ? ' new' : ''}" data-row="${r.id}"><span class="turn">${gone ? '' : ++turn}</span>
+        <div><bdi class="name">${esc(r.name)}</bdi>
+        <span class="sub"><span class="nw">موعد ${clock(r.time)}،</span> <span class="nw">وصول ${clock(r.arrived)}</span>${sameName(r) ? `، <span class="nw">ملف <span class="ltr">${r.file}</span></span>` : ''}</span>
+        ${gone ? `<span class="state in">${ICON.check}تم الدخول</span>` : `<span class="wait${long ? ' late-t' : ''}">انتظار ${duration(t - r.arrived)}${long ? '، الدخول متأخر' : ''}</span>`}</div>
+        ${gone ? btn(r, 'undo', 'تراجع', 'btn-undo') : btn(r, 'enter', 'إدخال', 'btn-go')}</li>`;
+    }).join('')}</ol></section>`;
+  }).join('');
+  return html || '<div class="empty"><h3>لا أحد في الانتظار</h3><p>يظهر هنا من يُسجَّل وصوله.</p></div>';
+}
+
+let shiftedAt = -Infinity, pointerDown = false, lastMove = 0;
+function render() {
+  const el = document.activeElement, key = el?.dataset?.id && { id: el.dataset.id, action: el.dataset.action, box: el.closest('.scroll')?.id };
+  const tops = ['listScroll', 'waitScroll'].map(id => $(id).scrollTop);
+  if (!narrow.matches && tab === 'waiting') tab = 'pending';
+  $('app').classList.toggle('show-wait', tab === 'waiting' && !query);
+  const t = now(), count = s => recs.filter(r => r.status === s).length;
+  $('clock').innerHTML = clock(mins(t));
+  const f = (cal, o) => new Intl.DateTimeFormat('ar-SA', { calendar: cal, numberingSystem: 'latn', day: 'numeric', month: 'long', year: 'numeric', ...o }).format(t);
+  $('date').textContent = `عيادات المرجان، جدة · ${f('gregory', { weekday: 'long' })} · ${f('islamic-umalqura')}`;
+  const n = { pending: count('booked'), waiting: count('waiting'), absent: count('absent'), all: recs.length };
+  for (const b of $('tabs').children) {
+    b.setAttribute('aria-pressed', !query && b.dataset.tab === tab);
+    b.lastElementChild.textContent = n[b.dataset.tab];
+  }
+  $('wn').textContent = n.waiting;
+  $('clear').hidden = !$('q').value;
+  $('listScroll').innerHTML = listHTML();
+  $('waitScroll').innerHTML = waitHTML();
+  ['listScroll', 'waitScroll'].forEach((id, i) => $(id).scrollTop = tops[i]);
+  if (key && key.box) {
+    const same = $(key.box).querySelectorAll(`[data-id="${key.id}"]`);
+    ([...same].find(b => b.dataset.action === key.action) || same[0] || $('q')).focus({ preventScroll: true });
+  }
+  fresh = null;
+}
+
+/* ---------- الأحداث ---------- */
+let actedAt = -Infinity;
+const SAID = { arrive: 'سُجّل وصول', absent: 'سُجّل غياب', enter: 'سُجّل دخول', undo: 'تم التراجع عن آخر إجراء:' };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-clear]')) return setQuery('', true);
+  const b = e.target.closest('[data-action]');
+  if (!b) return;
+  const t = performance.now();
+  if (t - actedAt < GUARD || t - shiftedAt < GUARD) return;
+  const r = recs.find(x => x.id === +b.dataset.id), action = b.dataset.action;
+  if (!r || !apply(r, action)) return;
+  actedAt = t;
+  const place = b.closest('#waitScroll') ? 'room' : tab;
+  if (action === 'undo') linger.delete(r.id); else linger.set(r.id, { at: t, place });
+  if (action === 'arrive') fresh = r.id;
+  save(); render();
+  if (action === 'arrive') document.querySelector(`[data-row="${r.id}"]`)?.scrollIntoView({ block: 'nearest' });
+  $('live').textContent = `${SAID[action]} ${r.name}`;
+  // بعد الفأرة أو البحث يعود المؤشر للبحث، جاهزاً للمريض التالي
+  if (place !== 'room' && (query || e.detail > 0) && matchMedia('(pointer:fine)').matches) { $('q').focus(); $('q').select(); }
+});
+function setQuery(v, focus) {
+  if (focus) { $('q').value = v; $('q').focus(); }
+  query = norm(v); linger.clear();
+  $('listScroll').scrollTop = 0;
+  render();
+  $('live').textContent = query ? `نتائج البحث: ${recs.filter(r => matches(r, query)).length}` : '';
+}
+$('q').addEventListener('input', e => setQuery(e.target.value));
+$('q').addEventListener('keydown', e => {
+  if (e.isComposing) return;
+  if (e.key === 'Escape' && e.target.value) { e.preventDefault(); setQuery('', true); }
+  if (e.key === 'Enter' && query) { e.preventDefault(); if (!e.repeat) $('listScroll').querySelector('[data-action=arrive]')?.focus(); }
+});
+$('clear').addEventListener('click', () => setQuery('', true));
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('[data-tab]'); if (!b) return;
+  tab = b.dataset.tab; $('q').value = ''; setQuery('');
+  history.replaceState(null, '', '#' + tab);
+});
+narrow.addEventListener('change', render);
+addEventListener('pointerdown', () => pointerDown = true, true);
+for (const ev of ['pointerup', 'pointercancel', 'blur']) addEventListener(ev, () => setTimeout(() => pointerDown = false), true);
+addEventListener('pointermove', () => lastMove = performance.now(), true);
+
+/* كل نصف ثانية: الدقيقة الجديدة، وإخفاء الصفوف المنتهية دون تحريك القائمة تحت المؤشر */
+let shown = '';
+function tick() {
+  if (pointerDown) return;
+  const t = performance.now();
+  if (day !== dayKey(now())) { offset = 0; linger.clear(); start(); shown = ''; }
+  let changed = false;
+  for (const [id, l] of linger) {
+    const box = $(l.place === 'room' ? 'waitScroll' : 'listScroll');
+    const busy = (box.matches(':hover') && t - lastMove < 3000) || document.activeElement?.dataset?.id === String(id);
+    if (t - l.at > LINGER && !busy) { linger.delete(id); changed = true; }
+  }
+  const m = day + mins(now());
+  if (changed || m !== shown) { shown = m; shiftedAt = t; render(); }
+}
+start();
+shown = day + mins(now());
+render();
+$('q').focus({ preventScroll: true });
+setInterval(tick, 500);
+</script>
+</body>
+</html>

@@ -25,6 +25,8 @@
 - **QA-19** When a check fails, find out whether the product or the check is wrong before changing either.
 - **QA-20** When comparing before and after, capture the "before" first. It cannot be recovered later.
 - **QA-21** Check printed and PDF output by turning every page into an image and looking. Extracted text hides split tables and near-empty pages.
+- **QA-22** After success: refresh, press Back, and double-click the button. The result stays right, and Back is not trapped.
+- **QA-23** Point at each control and block of text and name who would miss it. Delete those with no answer.
 
 ## Reviewing against a reference image
 

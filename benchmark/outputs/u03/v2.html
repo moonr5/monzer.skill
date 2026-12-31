@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Running out · Stock</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%231c6349'/%3E%3Cpath d='M4 5h8M4 8h8M4 11h5' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f7f5; --surface:#fff; --sunken:#e9eeeb; --hover:#f0f4f2;
+  --text:#17211c; --muted:#54625b; --border:#dce3df; --border-strong:#7f8e86;
+  --accent:#1c6349; --accent-hover:#164f3a; --on-accent:#fff; --accent-subtle:#e2efe9; --accent-text:#1c6349;
+  --danger:#a3201a; --danger-bg:#fde9e7; --danger-line:#d98a84;
+  --warn:#744700; --warn-bg:#fdf0d5; --warn-line:#cfa052;
+  --toast:#17211c; --toast-text:#fff; --toast-link:#a5dcc4;
+  --lift:0 1px 2px rgb(15 35 25/.08),0 8px 24px rgb(15 35 25/.16);
+  --z-sticky:10; --z-toast:50;
+  --ctl:40px; --bar:65px; --nav:0px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#111613; --surface:#1a211d; --sunken:#262f2a; --hover:#212a25;
+  --text:#e8eeea; --muted:#a3b1a9; --border:#2f3a34; --border-strong:#75857c;
+  --accent:#7cc9a9; --accent-hover:#97d8bd; --on-accent:#0d2219; --accent-subtle:#21382e; --accent-text:#8fd3b6;
+  --danger:#ffaaa1; --danger-bg:#43211e; --danger-line:#8d4a44;
+  --warn:#f3c876; --warn-bg:#392c12; --warn-line:#80642d;
+  --toast:#e8eeea; --toast-text:#17211c; --toast-link:#1c6349;
+  --lift:0 0 0 1px #37433d,0 12px 32px rgb(0 0 0/.5);
+}}
+*{box-sizing:border-box}
+html{scroll-padding:calc(var(--bar) + 48px) 0 calc(var(--nav) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 .875rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:var(--accent-text)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.muted{color:var(--muted)}
+.nb{white-space:nowrap}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:var(--z-sticky);background:var(--surface);border-bottom:1px solid var(--border)}
+.topbar-in{max-width:1240px;margin:auto;padding:12px 32px;display:flex;align-items:center;gap:12px 24px}
+h1{font-size:1.125rem;line-height:1.35;font-weight:600}
+nav{display:flex;gap:4px;margin-inline-end:auto}
+nav a{display:flex;align-items:center;gap:8px;height:var(--ctl);padding:0 12px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap}
+nav a svg{display:none}
+nav a:hover{background:var(--hover);color:var(--text)}
+nav a[aria-current]{background:var(--accent-subtle);color:var(--accent-text);font-weight:600}
+.n{font-weight:500;opacity:.9}
+.search{position:relative;width:230px}
+.search svg{position:absolute;inset-inline-start:10px;top:10px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:var(--ctl);padding:0 12px 0 38px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);appearance:none}
+.search input::placeholder{color:var(--muted);opacity:1}
+.seg{display:flex;background:var(--sunken);border-radius:8px;padding:3px}
+.seg button{border:1px solid transparent;background:none;height:34px;padding:0 12px;border-radius:6px;color:var(--muted);font-weight:500;white-space:nowrap}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--text);border-color:var(--border-strong);font-weight:600}
+
+main{max-width:1240px;margin:auto;padding:24px 32px 96px}
+.head{margin-bottom:20px}
+h2{font-size:1.5rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.head p{color:var(--muted);margin-top:4px;max-width:75ch;text-wrap:balance}
+
+/* Stock table */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th,td{padding:8px 12px;text-align:start;vertical-align:middle}
+th:first-child,td:first-child{padding-inline-start:20px}
+th:last-child,td:last-child{padding-inline-end:20px}
+thead th{position:sticky;top:var(--bar);z-index:2;background:var(--surface);color:var(--muted);font-size:.8125rem;font-weight:500;border-bottom:1px solid var(--border)}
+thead th:first-child{border-start-start-radius:12px}thead th:last-child{border-start-end-radius:12px}
+.group th{padding-top:24px;font-size:1rem;font-weight:600;border-bottom:1px solid var(--border)}
+tbody:first-of-type .group th{padding-top:16px}
+.group th .muted{font-weight:400;font-size:.875rem;margin-inline-start:6px}
+tbody tr:not(.group) td{border-bottom:1px solid var(--border)}
+tbody:last-child tr:last-child td{border-bottom:0}
+tbody tr:not(.group):hover td{background:var(--hover)}
+tbody:last-child tr:last-child td:first-child{border-end-start-radius:12px}
+tbody:last-child tr:last-child td:last-child{border-end-end-radius:12px}
+.c-count{width:148px}.c-order{width:210px}
+.name{border:0;background:none;padding:4px 0;text-align:start;font-weight:500;border-radius:4px;overflow-wrap:anywhere}
+.name:hover{text-decoration:underline;text-underline-offset:3px}
+.sub{color:var(--muted);font-size:.8125rem}
+.blab{display:none}
+.count{display:flex;align-items:baseline;justify-content:space-between;gap:8px;width:124px;height:var(--ctl);line-height:calc(var(--ctl) - 2px);padding:0 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface)}
+.count b{font-size:1rem;font-weight:600}
+.count span{font-size:.8125rem;color:var(--muted);white-space:nowrap}
+.count:hover{background:var(--sunken)}
+.count.low{background:var(--warn-bg);border-color:var(--warn-line)}.count.low span,.count.low b{color:var(--warn)}
+.count.out{background:var(--danger-bg);border-color:var(--danger-line)}.count.out span,.count.out b{color:var(--danger)}
+.count.low:hover,.count.out:hover{border-color:currentColor}
+.count.out span{font-weight:600}
+.otext strong{font-weight:600}.otext div+div{margin-top:2px}
+
+/* Buttons and steppers */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--ctl);padding:0 16px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);font-weight:500;white-space:nowrap;text-decoration:none;color:var(--text)}
+.btn:hover{background:var(--hover)}.btn:active{background:var(--sunken)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.link{border:0;background:none;padding:8px 0;min-height:24px;color:var(--accent-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.step{display:inline-flex;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);overflow:hidden}
+.step:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.step button{width:36px;height:calc(var(--ctl) - 2px);border:0;background:none;display:grid;place-items:center;color:var(--muted)}
+.step button:hover{background:var(--hover);color:var(--text)}.step button:active{background:var(--sunken)}
+.step button:focus-visible{outline-offset:-3px}
+.step svg{width:16px;height:16px;stroke-width:2}
+.step input{width:44px;border:0;background:none;text-align:center;font-weight:600;font-size:1rem;outline:0;padding:0}
+
+/* Orders */
+.supplier{margin-bottom:24px}
+.sup-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:16px 20px;border-bottom:1px solid var(--border)}
+.sup-head>div:first-child{flex:1 1 200px;min-width:0}
+h3{font-size:1rem;line-height:1.4;font-weight:600}
+.acts{display:flex;gap:8px}
+.total{font-size:1rem;font-weight:600;text-align:end}
+.supplier thead th{position:static}
+.supplier .c-count{width:170px}
+.cell-note{font-size:.8125rem;color:var(--muted);margin-top:4px}
+.cell-note.low{color:var(--warn)}.cell-note.out{color:var(--danger);font-weight:500}
+.money{text-align:end!important;width:110px}
+.done{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:12px 20px}
+.done svg{color:var(--accent-text)}
+.done p{flex:0 1 auto}
+.way{margin-top:40px}.way>h2{font-size:1.125rem;letter-spacing:0;margin-bottom:12px}
+.way li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:14px 20px}
+.way li.done{display:flex}
+.way ul{list-style:none;margin:0;padding:0}.way li+li{border-top:1px solid var(--border)}
+.late{color:var(--danger);font-weight:500}
+details{margin-top:4px}
+summary{cursor:pointer;color:var(--accent-text);width:max-content;padding:4px 0;border-radius:4px}
+.lines{color:var(--muted);columns:2;column-gap:32px;padding:4px 0 0!important}
+.way .lines li{display:block;padding:2px 0;border:0;break-inside:avoid}
+.empty{padding:48px 24px;text-align:center}.empty p{color:var(--muted);margin:4px auto 16px;max-width:48ch}
+
+/* Dialog */
+dialog{border:0;padding:0;color:var(--text);background:var(--surface);border-radius:16px;box-shadow:var(--lift);width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overscroll-behavior:contain}
+dialog.wide{width:min(600px,calc(100vw - 32px))}
+dialog::backdrop{background:rgb(8 16 12/.5)}
+dialog h2{font-size:1.125rem;letter-spacing:0;line-height:1.35}
+.dh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:20px 24px 0}
+.x{border:0;background:none;width:40px;height:40px;margin:-8px -10px 0 0;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+.x:hover{background:var(--hover);color:var(--text)}
+.db{padding:16px 24px 24px}
+.db label{display:block;font-weight:500;margin-bottom:8px}
+.step.big{display:flex}.step.big button{width:64px;height:60px}.step.big svg{width:22px;height:22px}
+.step.big input{flex:1;min-width:0;font-size:1.75rem}
+.step.bad{border-color:var(--danger)}
+.diff{margin-top:8px;min-height:1.45em}.diff.err{color:var(--danger)}
+.df{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+.bran{border-top:1px solid var(--border);padding:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:end}
+.bran:last-child{padding-bottom:0}
+.bran h3{margin-bottom:2px}
+.fl{font-size:.8125rem;color:var(--muted);margin-bottom:4px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 16px;color:var(--muted)}
+
+#toast{position:fixed;inset:auto 0 calc(var(--nav) + 16px) 0;margin:0 auto;width:max-content;max-width:calc(100vw - 32px);z-index:var(--z-toast);background:var(--toast);color:var(--toast-text);border:1px solid transparent;border-radius:10px;box-shadow:var(--lift);padding:4px 8px 4px 16px;display:flex;align-items:center;gap:8px}
+#toast[hidden]{display:none}
+#toast p{padding:8px 8px 8px 0}
+#toast button{border:0;background:none;color:var(--toast-link);font-weight:600;min-height:40px;padding:0 12px;border-radius:6px}
+#toast :focus-visible{outline-color:var(--toast-link)}
+
+@media (max-width:1139px){
+  :root{--bar:117px}
+  .topbar-in{display:grid;grid-template-columns:auto 1fr auto;padding-inline:24px}
+  .topbar-in nav{grid-column:2/4}
+  .topbar-in .search{grid-column:1/3;width:auto}
+  main{padding-inline:24px}
+}
+@media (min-width:768px) and (max-width:1139px){
+  th,td{padding-inline:6px}
+  .c-count{width:120px}.count{width:108px;padding:0 8px}.c-order{width:170px}
+  .supplier .c-count{width:134px}.money{width:90px}
+}
+@media (max-width:767px){
+  :root{--ctl:44px;--bar:113px;--nav:calc(60px + env(safe-area-inset-bottom))}
+  input,.step input{font-size:1rem}
+  .topbar-in{grid-template-columns:auto minmax(0,1fr);padding:8px 16px;gap:8px 16px}
+  .topbar-in .search{grid-column:2}.search svg{top:12px}
+  .seg{grid-column:1/3}.seg button{flex:1 1 auto;padding:0 4px;height:38px}
+  .topbar-in nav{position:fixed;z-index:var(--z-sticky);inset:auto 0 0 0;background:var(--surface);border-top:1px solid var(--border);padding:4px 8px calc(4px + env(safe-area-inset-bottom));gap:4px;margin:0}
+  nav a{flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:center;align-content:center;gap:0 4px;height:52px;padding:0;font-size:.75rem;line-height:1.3}
+  nav a svg{display:block;width:22px;height:22px;margin:0 calc(50% - 11px) 2px}
+  main{padding:16px 16px calc(var(--nav) + 72px)}
+  .head{margin-bottom:12px}h2{font-size:1.25rem}
+  .panel{border-radius:12px}
+  .stock table,.stock tbody,.stock tr,.stock td,.stock th,.supplier table,.supplier tbody,.supplier tr,.supplier td{display:block}
+  .stock thead,.supplier thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .c-count,.c-order,.supplier .c-count,.money{width:auto}
+  .stock tr:not(.group){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;padding:10px 16px 14px;border-bottom:1px solid var(--border)}
+  tbody:last-child tr:last-child{border-bottom:0!important}
+  .stock tr:not(.group) td,.supplier td{border:0!important;padding:0!important;background:none!important}
+  .group th{padding:16px 16px 8px!important}
+  tbody:first-of-type .group th{padding-top:14px!important}
+  .stock .c-name{grid-column:1/4}
+  .stock .c-order{grid-column:1/4;grid-row:2;color:var(--muted);margin-bottom:8px}
+  .stock .c-order.none{display:none}
+  .otext div{display:inline}.otext div+div::before{content:" · "}
+  .name{font-size:1rem;padding:6px 0;min-height:36px}
+  .stock .c-name .sub{display:none}
+  .blab{display:block;font-size:.8125rem;color:var(--muted);margin-bottom:4px}
+  .count{width:100%;padding:0 8px;gap:4px}
+  .count b{font-size:1.125rem}.count span{font-size:.75rem}
+  .one tr:not(.group){grid-template-columns:minmax(0,1fr) 128px;align-items:center;padding-block:12px}
+  .one .c-name,.one .c-order,.one .c-other{grid-column:1!important}
+  .one .c-order{margin:0!important}
+  .one .name{min-height:0;padding:2px 0}
+  .one .c-count{grid-column:2;grid-row:1/4}
+  .one .solo .c-name{grid-row:1/4}
+  .one .blab,.one .c-sells{display:none!important}
+  .one .c-other.none{display:none}
+  .sup-head{padding:16px}
+  .sup-head>div:first-child{flex-basis:100%}
+  .acts{width:100%}.acts .btn{flex:1;padding:0 8px}
+  .total{text-align:start}
+  .supplier tr{position:relative;padding:12px 16px;border-bottom:1px solid var(--border)}
+  .supplier .c-name{padding-inline-end:80px!important;margin-bottom:4px}
+  .supplier .money{position:absolute;top:18px;inset-inline-end:16px}
+  .supplier .c-count{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;padding:4px 0!important}
+  .supplier .c-count.none{display:none}
+  .supplier .blab{grid-column:1;margin:0;color:var(--text);font-size:.875rem;align-self:end}
+  .supplier .cell-note{grid-column:1;grid-row:2;margin:0;align-self:start}
+  .supplier .step{grid-column:2;grid-row:1/3}
+  .step:not(.big) button{width:44px}
+  .done{padding:12px 16px}
+  .way li{padding:14px 16px;grid-template-columns:minmax(0,1fr)}
+  .way li>.btn{width:100%;margin-top:8px}
+  .lines{columns:1}
+  .way .lines li{padding:4px 0}
+  dialog{margin:12px auto auto;width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)}
+  dialog.wide{margin:auto auto 12px}
+  .dh{padding:16px 16px 0}.x{margin-inline-end:-6px;width:44px;height:44px}
+  .db{padding:12px 16px 16px}
+  .df .btn{flex:1}
+  .bran{grid-template-columns:minmax(0,128px) 1fr}
+  .bran>div:first-child{grid-column:1/3}
+  .bran>div:last-child{justify-self:end}
+  #toast{width:calc(100vw - 32px);justify-content:space-between}
+}
+@media (max-width:359px){.bran .step input{width:36px}.bran{column-gap:8px}.seg button{font-size:.8125rem}.stock:not(.one) .count{padding:0 6px}.stock:not(.one) .count span{font-size:.6875rem}}
+@media (max-height:480px) and (max-width:1139px){.topbar{position:static}:root{--bar:0px}}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:in .16s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <h1>Stock</h1>
+  <nav aria-label="Stock views" id="nav"></nav>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+    <input id="q" type="search" aria-label="Find a product" placeholder="Find a product" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+  </div>
+  <div class="seg" role="group" aria-label="Branch" id="seg"></div>
+</div></header>
+<main id="main"></main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" hidden><p id="toastText"></p><button type="button" id="toastBtn">Undo</button></div>
+<div class="sr" role="status" id="live"></div>
+
+<script>
+'use strict';
+/* ---------- Sample data ---------- */
+const BRANCHES = [{id:'oldtown',name:'Old Town'},{id:'harbour',name:'Harbour'},{id:'station',name:'Station'}];
+const SUPPLIERS = [
+  {name:'Fenwick Wholesale',lead:2,phone:'01632 960114'},
+  {name:'Marsh & Daughters',lead:3,phone:'01632 960127'},
+  {name:'Northgate Drinks',lead:2,phone:'01632 960158'},
+  {name:'Cleanline Supplies',lead:5,phone:'01632 960171'},
+  {name:'Sweetbriar Foods',lead:4,phone:'01632 960189'}
+];
+// Category, supplier index, then: name | units per case | cost per case in pence | units sold per day in an average branch
+const CATALOGUE = [
+['Rice, pasta and grains',0,`Basmati rice 1 kg|10|1690|3.4;Basmati rice 5 kg|4|3180|.9;Long grain rice 1 kg|10|1150|2.6;Risotto rice 500 g|8|1240|.6;Spaghetti 500 g|12|900|4.8;Penne 500 g|12|900|4.1;Fusilli 500 g|12|930|3;Lasagne sheets 500 g|10|1080|.9;Egg noodles 250 g|12|1140|1.7;Couscous 500 g|10|1050|1.1;Bulgur wheat 500 g|8|920|.4;Red lentils 500 g|10|1120|1.3;Porridge oats 1 kg|10|1190|2.9;Quinoa 300 g|8|1520|.5;Plain flour 1.5 kg|8|760|2.2`],
+['Tins and jars',0,`Chopped tomatoes 400 g|24|1080|8.6;Baked beans 415 g|24|1560|7.4;Chickpeas 400 g|24|1200|3.2;Kidney beans 400 g|24|1200|2.4;Butter beans 400 g|12|720|.9;Sweetcorn 340 g|12|890|2.8;Tuna chunks in brine 145 g|24|2110|5.1;Sardines in tomato 120 g|12|1090|1.1;Coconut milk 400 ml|12|1130|2.3;Tomato soup 400 g|12|1020|3.5;Mushroom soup 400 g|12|1020|1.2;Peach slices 415 g|12|1090|.8;Green olives 330 g|6|830|.9;Pickled gherkins 670 g|6|910|.6;Tomato puree 200 g|12|760|2.1`],
+['Oils, sauces and spices',1,`Sunflower oil 1 L|12|1990|3.3;Olive oil 500 ml|6|2940|1.8;Extra virgin olive oil 750 ml|6|4860|.8;Tomato ketchup 460 g|10|2150|2.7;Mayonnaise 400 ml|8|1680|2.2;Soy sauce 150 ml|12|1510|1.2;Hot chilli sauce 435 ml|12|3120|1;Malt vinegar 568 ml|12|1060|.7;Brown sauce 450 g|8|1720|.8;Dijon mustard 215 g|6|870|.4;Table salt 750 g|12|680|1.5;Black pepper, ground 50 g|10|1290|.9;Paprika 45 g|10|890|.5;Cumin, ground 40 g|10|890|.6;Vegetable stock cubes, 12 pack|12|1580|1.6`],
+['Breakfast and spreads',1,`Corn flakes 500 g|8|1440|2;Wheat biscuits, 24 pack|10|2090|2.4;Fruit and nut muesli 750 g|6|1590|.8;Honey granola 500 g|6|1470|1;Strawberry jam 340 g|6|840|1.4;Orange marmalade 340 g|6|860|.9;Clear honey 340 g|6|1390|1.3;Smooth peanut butter 340 g|6|1080|1.9;Crunchy peanut butter 340 g|6|1080|1.1;Hazelnut chocolate spread 350 g|8|1920|1.6;Yeast extract 250 g|6|1750|.5;Maple syrup 250 ml|6|2340|.3;Golden syrup 454 g|6|960|.4;Lemon curd 312 g|6|890|.3;Rice puffs 375 g|8|1480|.9`],
+['Tea, coffee and long life',1,`Breakfast tea, 80 bags|12|2280|3.8;Earl Grey tea, 50 bags|6|1150|.7;Green tea, 20 bags|6|790|.8;Peppermint tea, 20 bags|6|790|.7;Instant coffee 200 g|6|2690|2.1;Decaf instant coffee 100 g|6|1770|.5;Ground coffee, medium roast 227 g|8|2510|1.7;Coffee beans, dark roast 1 kg|6|6240|.4;Hot chocolate 300 g|6|1260|1;Granulated sugar 1 kg|15|1480|3.6;Caster sugar 500 g|10|1090|.8;Long-life whole milk 1 L|12|1160|4.4;Long-life oat drink 1 L|6|890|3.1;Evaporated milk 410 g|12|1390|.7;Condensed milk 397 g|12|1810|.6`],
+['Drinks',2,`Still water 500 ml|24|480|11.5;Still water 2 L|6|330|4.6;Sparkling water 1 L|6|360|2.9;Cola 330 ml can|24|1130|9.8;Cola 2 L|6|1020|3.2;Diet cola 330 ml can|24|1130|7.1;Lemonade 2 L|6|540|2.4;Orange juice 1 L|8|1040|3.9;Apple juice 1 L|8|960|2.7;Cranberry juice 1 L|8|1290|.8;Ginger beer 330 ml can|24|1190|1.6;Tonic water 1 L|6|690|1.4;Blackcurrant squash 1 L|8|1310|1.2;Orange squash 1 L|8|1010|1.7;Energy drink 250 ml can|24|1820|5.3`],
+['Crisps, biscuits and sweets',4,`Ready salted crisps, 6 pack|12|1560|4.2;Cheese and onion crisps, 6 pack|12|1560|4.9;Salt and vinegar crisps, 6 pack|12|1560|3.1;Tortilla chips 200 g|10|1090|2;Salted peanuts 200 g|12|1210|1.8;Digestive biscuits 400 g|12|1320|3.7;Chocolate digestives 266 g|12|1690|4.4;Shortbread fingers 160 g|12|1480|1;Custard creams 300 g|12|890|1.6;Cream crackers 300 g|12|910|1.4;Milk chocolate bar 180 g|14|2130|3.3;Dark chocolate bar 100 g|12|1790|1.5;Fruit gums 150 g|12|1140|1.2;Mint imperials 200 g|12|1080|.6;Cereal bars, 5 pack|10|1450|1.9`],
+['Baking',4,`Self-raising flour 1.5 kg|8|790|1.7;Strong white bread flour 1.5 kg|8|1010|1.1;Baking powder 170 g|6|700|.5;Bicarbonate of soda 200 g|6|630|.3;Dried yeast sachets, 8 pack|12|1140|.7;Icing sugar 500 g|10|1080|.6;Dark brown sugar 500 g|10|1190|.5;Vanilla extract 38 ml|6|1080|.3;Cocoa powder 250 g|6|1430|.5;Chocolate chips 100 g|12|1290|.8;Ground almonds 150 g|8|1610|.4;Desiccated coconut 200 g|8|930|.3;Raisins 500 g|10|1560|.9;Strawberry jelly 135 g|12|730|.6;Custard powder 300 g|6|1190|.5`],
+['Cleaning and laundry',3,`Washing-up liquid 500 ml|8|760|2.9;Laundry liquid 1.5 L|4|1980|1.3;Washing capsules, 30 pack|4|2690|.9;Fabric softener 1 L|8|1270|1.1;Thick bleach 750 ml|12|880|2;Multi-surface spray 750 ml|8|1240|1.5;Bathroom spray 750 ml|8|1360|.9;Glass cleaner 500 ml|8|990|.6;Limescale remover 500 ml|6|1130|.4;Dishwasher tablets, 40 pack|5|2940|.8;Dishwasher salt 2 kg|6|1020|.2;Sponge scourers, 6 pack|12|780|1.4;Rubber gloves, medium|12|960|.5;Bin bags 50 L, 20 pack|12|1390|1.7;Microfibre cloths, 4 pack|10|1290|.5`],
+['Paper and personal care',3,`Toilet roll, 9 pack|5|1790|3.8;Kitchen roll, 2 pack|12|1880|2.8;Tissues, box of 80|12|1010|2.1;Kitchen foil 10 m|12|1330|1;Cling film 30 m|12|1130|.9;Baking paper 10 m|12|1170|.7;Hand soap 250 ml|6|550|1.9;Shower gel 250 ml|6|810|1.3;Shampoo 400 ml|6|1190|1;Toothpaste 75 ml|12|1320|1.8;Toothbrush, medium|12|990|.7;Deodorant spray 150 ml|6|1080|1.2;Cotton wool pads, 100 pack|12|890|.4;Plasters, assorted, 40 pack|12|1380|.3;AA batteries, 4 pack|12|2590|1.1`]];
+const PRODUCTS = [];
+for (const [cat,sup,rows] of CATALOGUE) for (const r of rows.split(';')) {
+  const [name,size,cost,sells] = r.split('|');
+  PRODUCTS.push({id:PRODUCTS.length,cat,sup,name:name.replace(/(\d+) (kg|g|ml|L|m|pack|bags)\b/g,'$1\u00a0$2'),size:+size,cost:+cost,
+    sells:[1,.7,1.3].map(f=>Math.max(.1,Math.round(sells*f*10)/10))});
+}
+PRODUCTS.find(p=>p.name.startsWith('Maple')).sells[1] = 0; // one line that no longer sells in one branch
+
+/* ---------- Rules: each is defined once ---------- */
+const SPARE_DAYS = 3;   // safety margin on top of the supplier's delivery time
+const COVER_DAYS = 14;  // an order should last two weeks after it arrives
+const DAY = 864e5;
+const today = () => { const d=new Date(); return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); };
+let S; // {count[p][b], counted[p][b], ov{'p-b':cases}, orders[], next}
+
+const count = (p,b) => S.count[p.id][b];
+const incoming = (p,b) => S.orders.reduce((n,o)=>o.b===b ? n+o.lines.reduce((m,l)=>l.p===p.id?m+l.units:m,0) : n, 0);
+const daysLeft = (p,b) => p.sells[b] ? count(p,b)/p.sells[b] : Infinity;
+const lead = p => SUPPLIERS[p.sup].lead;
+// Running out: sells out before an order placed today could arrive, plus the safety margin
+const runningOut = (p,b) => daysLeft(p,b) < lead(p)+SPARE_DAYS;
+const suggested = (p,b) => {
+  const have = count(p,b)+incoming(p,b), s = p.sells[b];
+  return have < s*(lead(p)+SPARE_DAYS) ? Math.ceil((s*(lead(p)+SPARE_DAYS+COVER_DAYS)-have)/p.size) : 0;
+};
+const key = (p,b) => p.id+'-'+b;
+const cases = (p,b) => S.ov[key(p,b)] ?? suggested(p,b);
+const isLine = (p,b) => S.ov[key(p,b)]!==undefined || suggested(p,b)>0;
+const lineCost = (p,bs) => bs.reduce((n,b)=>n+cases(p,b)*p.cost,0);
+
+/* ---------- State ---------- */
+const STORE = 'stock-page-v1';
+function seed(){
+  let x = 20261; const rnd = () => (x = (x*48271)%2147483647)/2147483647;
+  const t = today();
+  S = {count:[],counted:[],ov:{},orders:[],next:1};
+  for (const p of PRODUCTS) {
+    const L = lead(p)+SPARE_DAYS;
+    S.count.push(p.sells.map(s => {
+      const r = rnd(), v = rnd();
+      if (r<.014) return 0;
+      if (r<.058) return Math.floor(s*L*v*.95);
+      return Math.max(1,Math.ceil(s*(L+1+v*24)));
+    }));
+    S.counted.push(p.sells.map(()=>t-DAY*Math.ceil(3+rnd()*50)));
+  }
+  // Deliveries already on the way; one is late
+  for (const [sup,b,due] of [[0,1,1],[1,0,-2],[2,0,1]]) {
+    const lines = PRODUCTS.filter(p=>p.sup===sup&&suggested(p,b)).map(p=>({p:p.id,units:suggested(p,b)*p.size,cost:suggested(p,b)*p.cost}));
+    if (lines.length) S.orders.push({id:S.next++,sup,b,due:t+due*DAY,lines});
+  }
+}
+function load(){
+  let raw=null; try { raw = localStorage.getItem(STORE); } catch { /* reported on the first save */ }
+  if (raw && !new URLSearchParams(location.search).has('fresh')) {
+    try { const s=JSON.parse(raw); if (s.count.length===PRODUCTS.length) { S=s; return; } } catch { /* unreadable: fall through to new data */ }
+  }
+  seed();
+}
+function save(){
+  try { localStorage.setItem(STORE,JSON.stringify(S)); return true; }
+  catch { return false; }
+}
+
+/* ---------- Words ---------- */
+const esc = s => String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pl = (n,one,many=one+'s') => `${n.toLocaleString('en-GB')}\u00a0${n===1?one:many}`;
+const money = p => new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(p/100);
+const day = t => new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(t).replace(',','').replace(/ /g,'\u00a0');
+const when = t => { const d=Math.round((t-today())/DAY); return d===0?'today':d===1?'tomorrow':day(t); };
+const lateBy = o => Math.round((today()-o.due)/DAY);
+const lasts = (p,b) => { const c=count(p,b), d=daysLeft(p,b);
+  return c===0 ? 'Out' : d===Infinity ? 'No sales' : d<1 ? '<1 day' : d>=60 ? '60+ days' : pl(Math.floor(d),'day'); };
+const tone = (p,b) => count(p,b)===0 && p.sells[b] ? 'out' : runningOut(p,b) ? 'low' : '';
+const fold = s => s.replace(/\u00a0/g,' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+const I = {
+  minus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>',
+  x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  running:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v14M20 5v14M4 19h16M4 13h16M7.500 13v-3h4v3"/></svg>',
+  order:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3.500V17h-7M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17.500 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>',
+  all:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 6H20M8.500 12H20M8.500 18H20M4 6h.01M4 12h.01M4 18h.01"/></svg>'
+};
+const $ = s => document.querySelector(s);
+
+/* ---------- Address: #view/branch?q= ---------- */
+const VIEWS = {running:'Running out',order:'Order',all:'All products'};
+let V = {view:'running',b:-1,q:''}, before = 'running';
+let ordered = [], received = []; // finished on this visit; shown in place, with Undo
+const url = v => '#'+v.view+(v.b<0?'':'/'+BRANCHES[v.b].id)+(v.q?'?q='+encodeURIComponent(v.q):'');
+function parse(){
+  const m = location.hash.match(/^#(\w+)(?:\/(\w+))?(?:\?q=(.*))?$/);
+  let q=''; try { q=decodeURIComponent(m?.[3]||''); } catch { q=''; }
+  V = {view:VIEWS[m?.[1]]?m[1]:'running', b:BRANCHES.findIndex(b=>b.id===m?.[2]), q};
+}
+function go(v){ history.replaceState(null,'',url(v)); leave(); parse(); render(); }
+function leave(){
+  ordered=[]; received=[];
+  for (const k in S.ov) if (S.ov[k]===0) { const [p,b]=k.split('-'); if (!suggested(PRODUCTS[p],+b)) delete S.ov[k]; }
+}
+const shown = () => V.b<0 ? [0,1,2] : [V.b];
+
+/* ---------- Views ---------- */
+const runningList = bs => PRODUCTS.filter(p=>bs.some(b=>runningOut(p,b)));
+const orderList = bs => PRODUCTS.filter(p=>bs.some(b=>cases(p,b)>0));
+
+function chrome(){
+  const bs=shown(), n={running:runningList(bs).length,order:orderList(bs).length,all:PRODUCTS.length};
+  $('#nav').innerHTML = Object.entries(VIEWS).map(([k,t])=>
+    `<a href="${url({view:k,b:V.b,q:''})}"${V.view===k?' aria-current="page"':''} data-f="nav-${k}">${I[k]}<span>${t}</span> <span class="n">${n[k]||''}</span></a>`).join('');
+  $('#seg').innerHTML = [['All',-1],...BRANCHES.map((b,i)=>[b.name,i])].map(([t,i])=>
+    `<button type="button" data-act="branch" data-b="${i}" data-f="seg${i}" aria-pressed="${V.b===i}"${i<0?' aria-label="All branches"':''}>${t}</button>`).join('');
+  if ($('#q').value!==V.q) $('#q').value=V.q;
+  document.title = VIEWS[V.view]+(V.b<0?'':', '+BRANCHES[V.b].name)+' · Stock';
+}
+function countBtn(p,b,f='c'){
+  const t = lasts(p,b);
+  const say = t==='Out'?'out of stock':t==='No sales'?'no sales in the last 4 weeks':'lasts '+t.replace('<1','less than 1');
+  return `<button type="button" class="count ${tone(p,b)}" data-act="count" data-p="${p.id}" data-b="${b}" data-f="${f}${key(p,b)}" aria-label="${esc(p.name)}, ${BRANCHES[b].name}: ${count(p,b)}, ${say}. Correct count"><b>${count(p,b)}</b><span>${t}</span></button>`;
+}
+function orderText(p,bs){
+  const out=[], n=bs.reduce((s,b)=>s+cases(p,b),0);
+  if (n) out.push(`<div><strong>Order ${pl(n,'case')}</strong></div>`);
+  else if (bs.some(b=>suggested(p,b)&&S.ov[key(p,b)]===0)) out.push('<div>Left off the order</div>');
+  const os=S.orders.filter(o=>bs.includes(o.b)&&o.lines.some(l=>l.p===p.id)).sort((a,b)=>a.due-b.due);
+  if (os.length) {
+    const u=os.reduce((s,o)=>s+o.lines.find(l=>l.p===p.id).units,0), late=lateBy(os[0]);
+    out.push(late>0 ? `<div>${u} on the way, <span class="late">${pl(late,'day')} late</span></div>` : `<div>${u} arriving ${when(os[0].due)}</div>`);
+  }
+  return out.join('');
+}
+function otherText(p,b){
+  if (!runningOut(p,b)) return '';
+  const o=[0,1,2].filter(i=>i!==b && count(p,i)>p.size/2 && daysLeft(p,i)>lead(p)+SPARE_DAYS+COVER_DAYS);
+  return o.map(i=>`${BRANCHES[i].name} has ${count(p,i)}`).join(', ');
+}
+function stockTable(groups){
+  const bs=shown(), one=V.b>=0;
+  const heads = one ? '<th scope="col" class="c-count">In stock</th><th scope="col" class="c-sells">Sells per day</th><th scope="col" class="c-other">Spare elsewhere</th>'
+    : bs.map(b=>`<th scope="col" class="c-count">${BRANCHES[b].name}</th>`).join('');
+  return `<div class="panel stock${one?' one':''}"><table role="table"><caption class="sr">${VIEWS[V.view]}</caption>
+  <thead role="rowgroup"><tr role="row"><th scope="col">Product</th>${heads}<th scope="col" class="c-order">Order</th></tr></thead>
+  ${groups.filter(g=>g.items.length).map(g=>`<tbody role="rowgroup"><tr class="group" role="row"><th colspan="5" scope="rowgroup">${g.title}<span class="muted">${g.items.length}</span></th></tr>
+  ${g.items.map(p=>{ const o=orderText(p,bs), e=one&&otherText(p,V.b);
+    return `<tr role="row"${one&&!o&&!e?' class="solo"':''}><td role="cell" class="c-name"><button type="button" class="name" data-act="product" data-p="${p.id}" data-f="p${p.id}">${esc(p.name)}</button><div class="sub">${esc(SUPPLIERS[p.sup].name)}</div></td>${
+    bs.map(b=>`<td role="cell" class="c-count"><span class="blab" aria-hidden="true">${BRANCHES[b].name}</span>${countBtn(p,b)}</td>`).join('')}${
+    one?`<td role="cell" class="c-sells">${p.sells[V.b]||'—'}</td><td role="cell" class="c-other muted${e?'':' none'}">${e||'—'}</td>`:''}<td role="cell" class="c-order otext${o?'':' none'}">${o||'<span class="muted">—</span>'}</td></tr>`; }).join('')}</tbody>`).join('')}
+  </table></div>`;
+}
+const at = () => V.b<0?'':` at ${BRANCHES[V.b].name}`;
+
+function viewRunning(){
+  const bs=shown(), worst=p=>Math.floor(Math.min(...bs.map(b=>daysLeft(p,b)))), lost=p=>bs.reduce((n,b)=>runningOut(p,b)?n+p.sells[b]:n,0); // same days left: best seller first
+  const list=runningList(bs).sort((a,b)=>worst(a)-worst(b)||lost(b)-lost(a)||a.name.localeCompare(b.name));
+  if (!list.length) return `<div class="panel empty"><h2>Nothing is running out${at()}</h2><p>Every product will last until an order placed today could arrive.</p><a class="btn" href="${url({view:'all',b:V.b,q:''})}">See all products</a></div>`;
+  const todo=list.filter(p=>bs.some(b=>suggested(p,b)>0)), out=list.filter(p=>bs.some(b=>tone(p,b)==='out')).length;
+  return `<div class="head"><h2>${pl(list.length,'product')} running out${at()}</h2><p>${out?`<strong class="late">${out} already out${V.b<0?' in a branch':''}.</strong> `:''}Select a count to correct it.</p></div>`
+    + stockTable([{title:'Not ordered yet',items:todo},{title:'On the way',items:list.filter(p=>!todo.includes(p))}]);
+}
+function viewAll(){
+  const words=fold(V.q).split(/\s+/).filter(Boolean);
+  const list=PRODUCTS.filter(p=>{ const h=fold(p.name+' '+p.name.replace(/(\d)\s(?=(kg|g|ml|L|m)\b)/g,'$1')+' '+p.cat+' '+SUPPLIERS[p.sup].name); return words.every(w=>h.includes(w)); });
+  if (!list.length) return `<div class="panel empty"><h2>No product matches “${esc(V.q)}”</h2><p>Try fewer letters, or a simpler word such as “rice”.</p><button type="button" class="btn" data-act="clear">Clear search</button></div>`;
+  const groups=CATALOGUE.map(c=>({title:c[0],items:list.filter(p=>p.cat===c[0]).sort((a,b)=>a.name.localeCompare(b.name))}));
+  return `<div class="head"><h2>${words.length?`${pl(list.length,'product')} for “${esc(V.q)}”`:`All products${at()}`}</h2><p>Select a count to correct it.</p></div>`+stockTable(groups);
+}
+
+function stepper(p,b,f='q'){
+  const n=cases(p,b), who=`${esc(p.name)}, ${BRANCHES[b].name}`;
+  const at=`data-p="${p.id}" data-b="${b}"`;
+  return `<div class="step"><button type="button" data-act="less" ${at} aria-label="One case fewer: ${who}">${I.minus}</button><input inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="3" data-qty ${at} data-f="${f}${key(p,b)}" value="${n}" aria-label="Cases to order: ${who}"><button type="button" data-act="more" ${at} aria-label="One case more: ${who}">${I.plus}</button></div>`;
+}
+const supLines = (s,bs) => PRODUCTS.filter(p=>p.sup===s&&bs.some(b=>isLine(p,b))).sort((a,b)=>a.name.localeCompare(b.name));
+function supSummary(s){
+  const bs=shown(), ls=supLines(s,bs), n=ls.filter(p=>bs.some(b=>cases(p,b)>0)).length;
+  return {n,cost:ls.reduce((t,p)=>t+lineCost(p,bs),0)};
+}
+const sumText = s => { const m=supSummary(s); return m.n ? `${money(m.cost)} <span class="muted" style="font-weight:400;font-size:.875rem">for ${pl(m.n,'product')}</span>` : '<span class="muted">Nothing to order</span>'; };
+const tel = s => `<a class="nb" href="tel:${SUPPLIERS[s].phone.replace(/ /g,'')}">${SUPPLIERS[s].phone}</a>`;
+
+function viewOrder(){
+  const bs=shown(), hs=[];
+  SUPPLIERS.forEach((sup,s)=>{
+    const d=ordered.find(o=>o.sup===s);
+    if (d) {
+      const ok=d.ids.every(id=>S.orders.some(o=>o.id===id));
+      hs.push(`<section class="panel supplier done">${I.tick}<p><strong>${esc(sup.name)}: ordered.</strong> ${pl(d.n,'product')}, ${money(d.cost)}, arriving ${when(d.due)}.</p>${ok?`<button type="button" class="link" data-act="unorder" data-s="${s}" data-f="uo${s}">Undo</button>`:''}</section>`);
+      return;
+    }
+    const ls=supLines(s,bs); if (!ls.length) return;
+    hs.push(`<section class="panel supplier" aria-labelledby="s${s}"><div class="sup-head"><div><h3 id="s${s}">${esc(sup.name)}</h3><p class="muted">Delivers in ${pl(sup.lead,'day')} · ${tel(s)}</p></div>
+    <p class="total" id="sum${s}">${sumText(s)}</p>
+    <div class="acts"><button type="button" class="btn" data-act="copy" data-s="${s}" data-f="cp${s}">Copy order</button><button type="button" class="btn primary" data-act="order" data-s="${s}" data-f="or${s}">Mark as ordered</button></div></div>
+    <table role="table"><caption class="sr">Order for ${esc(sup.name)}, in cases</caption><thead role="rowgroup"><tr role="row"><th scope="col">Product</th>${bs.map(b=>`<th scope="col" class="c-count">${BRANCHES[b].name}, cases</th>`).join('')}<th scope="col" class="money">Cost</th></tr></thead><tbody role="rowgroup">
+    ${ls.map(p=>`<tr role="row"><td role="cell" class="c-name"><button type="button" class="name" data-act="product" data-p="${p.id}" data-f="p${p.id}">${esc(p.name)}</button><div class="sub">Case of ${p.size}, ${money(p.cost)}</div></td>${
+      bs.map(b=>{ const c=count(p,b), l=isLine(p,b), t=c===0?'Out now':`${c} left, ${lasts(p,b).toLowerCase()}`;
+        return `<td role="cell" class="c-count${l?'':' none'}"><span class="blab" aria-hidden="true">${BRANCHES[b].name}</span>${l?stepper(p,b):''}<div class="cell-note ${l?tone(p,b):''}">${t}</div></td>`; }).join('')}<td role="cell" class="money" id="lc${p.id}">${money(lineCost(p,bs))}</td></tr>`).join('')}</tbody></table></section>`);
+  });
+  const total=SUPPLIERS.reduce((t,_,s)=>ordered.some(o=>o.sup===s)?t:t+supSummary(s).cost,0);
+  const nothing=!hs.length;
+  let h = nothing ? `<div class="panel empty"><h2>Nothing to order${at()}</h2><p>What is in stock or on the way is enough. To order something anyway, open the product.</p><a class="btn" href="${url({view:'all',b:V.b,q:''})}">See all products</a></div>`
+    : `<div class="head"><h2 id="ohead">${total?`${money(total)} to order${at()}`:`Nothing left to order${at()}`}</h2><p>Quantities cover the delivery time plus two weeks of sales, in full cases.</p></div>${hs.join('')}`;
+  const way=[...S.orders.filter(o=>bs.includes(o.b)),...received.map(r=>r.o)].sort((a,b)=>a.due-b.due||a.id-b.id);
+  if (way.length) h+=`<section class="way"><h2>On the way</h2><ul class="panel">${way.map(o=>{
+    const name=`${esc(SUPPLIERS[o.sup].name)} to ${BRANCHES[o.b].name}`, r=received.find(r=>r.o===o), units=o.lines.reduce((n,l)=>n+l.units,0);
+    if (r) return `<li class="done">${I.tick}<p><strong>${name}: received.</strong> ${pl(units,'unit')} added to stock.</p>${r.after.every((n,i)=>S.count[o.lines[i].p][o.b]===n)?`<button type="button" class="link" data-act="unreceive" data-o="${o.id}" data-f="ur${o.id}">Undo</button>`:''}</li>`;
+    const late=lateBy(o);
+    return `<li><div><h3>${name}</h3><p>${late>0?`<span class="late">${pl(late,'day')} late</span>, was due ${day(o.due)} <span class="nb">· ${tel(o.sup)}</span>`:`Due ${when(o.due)}`}</p>
+    <details><summary>${pl(o.lines.length,'product')}, ${money(o.lines.reduce((n,l)=>n+l.cost,0))}</summary><ul class="lines">${o.lines.map(l=>`<li>${l.units} × ${esc(PRODUCTS[l.p].name)}</li>`).join('')}</ul></details></div>
+    <button type="button" class="btn" data-act="receive" data-o="${o.id}" data-f="rc${o.id}" aria-label="Add to stock: ${name}">Add to stock</button></li>`; }).join('')}</ul></section>`;
+  return h;
+}
+let lastHead='';
+function render(focus){
+  const f = focus || document.activeElement?.dataset?.f;
+  const open = [...document.querySelectorAll('details[open]')].map(d=>d.closest('li')?.querySelector('[data-o]')?.dataset.o);
+  chrome();
+  $('#main').innerHTML = {running:viewRunning,order:viewOrder,all:viewAll}[V.view]();
+  for (const o of open) { const el=document.querySelector(`[data-act=receive][data-o="${o}"]`); if (el) el.closest('li').querySelector('details').open=true; }
+  if (f && !$('#dlg').open) { const el=document.querySelector(`[data-f="${f}"]`); if (el && el!==document.activeElement) el.focus({preventScroll:true}); }
+  const head=$('#main h2')?.textContent; if (head!==lastHead) { if (lastHead) say(head); lastHead=head; }
+}
+let sayT; const say = t => { clearTimeout(sayT); sayT=setTimeout(()=>{$('#live').textContent=t;},300); };
+function commit(focus){ const ok=save(); render(focus); if (!ok) toast('This browser is not keeping changes. They will be lost when you close the page.'); return ok; }
+
+/* ---------- Toast ---------- */
+let toastT, toastUndo;
+function toast(text,undo){
+  clearTimeout(toastT); toastUndo=undo; $('#toastText').textContent=text; $('#toastBtn').textContent=undo?'Undo':'Close';
+  $('#toast').hidden=false; say(text+(undo?' Undo is available.':'')); arm();
+}
+const arm = () => { clearTimeout(toastT); if (toastUndo) toastT=setTimeout(hideToast,8000); };
+const hideToast = () => { $('#toast').hidden=true; toastUndo=null; };
+for (const e of ['mouseenter','focusin']) $('#toast').addEventListener(e,()=>clearTimeout(toastT));
+for (const e of ['mouseleave','focusout']) $('#toast').addEventListener(e,arm);
+$('#toastBtn').onclick = () => { const u=toastUndo; hideToast(); if (u) u(); };
+
+/* ---------- Dialog: one product, or one count ---------- */
+const dlg=$('#dlg'); let D=null; // {p,b,from,opener}
+function show(d){
+  const fresh=!dlg.open; D={...d,opener:fresh?document.activeElement?.dataset?.f:D.opener};
+  dlg.className = D.b===undefined?'wide':'';
+  dlg.innerHTML = D.b===undefined ? productHtml(D.p) : countHtml(D.p,D.b);
+  if (fresh) { dlg.showModal(); document.documentElement.style.overflow='hidden'; history.pushState({dlg:1},''); }
+  dlg.scrollTop=0;
+  if (D.b!==undefined) { const i=$('#cnt'); i.focus(); i.select(); }
+  else (dlg.querySelector(`[data-f="${d.focus}"]`)||dlg.querySelector('.x')).focus({preventScroll:!d.focus});
+}
+const productHtml = p => `<div class="dh"><h2 id="dt">${esc(p.name)}</h2><button type="button" class="x" data-act="close" aria-label="Close">${I.x}</button></div><div class="db">
+  <div class="facts"><span>Case of ${p.size}, ${money(p.cost)}</span><span>${esc(SUPPLIERS[p.sup].name)}, ${tel(p.sup)}</span><span>Delivers in ${pl(lead(p),'day')}</span></div>
+  ${BRANCHES.map((br,b)=>`<div class="bran"><div><h3>${br.name}</h3><p class="muted">${p.sells[b]?`Sells ${p.sells[b]} a day`:'No sales in 4 weeks'} · Counted ${when(S.counted[p.id][b])}</p>${
+    S.orders.some(o=>o.b===b&&o.lines.some(l=>l.p===p.id))?`<div class="otext">${S.orders.filter(o=>o.b===b).flatMap(o=>o.lines.filter(l=>l.p===p.id).map(l=>`<div>${l.units} ${lateBy(o)>0?`on the way, <span class="late">${pl(lateBy(o),'day')} late</span>`:`arriving ${when(o.due)}`}</div>`)).join('')}</div>`:''}</div>
+    <div><div class="fl" aria-hidden="true">In stock</div>${countBtn(p,b,'dc')}</div><div><div class="fl" aria-hidden="true">Cases to order</div>${stepper(p,b,'dq')}</div></div>`).join('')}</div>`;
+const countHtml = (p,b) => `<form novalidate data-form><div class="dh"><h2 id="dt">${esc(p.name)}</h2><button type="button" class="x" data-act="close" aria-label="Close">${I.x}</button></div><div class="db">
+  <label for="cnt">How many are at ${BRANCHES[b].name}, shelf and stockroom?</label>
+  <div class="step big"><button type="button" data-act="cless" aria-label="One fewer">${I.minus}</button><input id="cnt" inputmode="numeric" enterkeyhint="done" autocomplete="off" maxlength="6" value="${count(p,b)}" aria-describedby="diff"><button type="button" data-act="cmore" aria-label="One more">${I.plus}</button></div>
+  <p class="diff muted" id="diff" aria-live="polite">Recorded: ${count(p,b)}</p>
+  <div class="df"><button type="button" class="btn" data-act="${D.from?'back':'close'}">Cancel</button><button class="btn primary">Save count</button></div></div></form>`;
+const digits = s => s.trim().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+const readCount = () => { const s=digits($('#cnt').value); return /^\d{1,5}$/.test(s)?+s:null; };
+function showDiff(err){
+  const n=readCount(), c=count(D.p,D.b), el=$('#diff');
+  const bad = err && n===null; $('#cnt').setAttribute('aria-invalid',bad); $('#cnt').parentNode.classList.toggle('bad',!!bad);
+  el.className='diff '+(bad?'err':'muted');
+  el.textContent = bad ? 'Enter a whole number, 0 or more, such as 12.' : `Recorded: ${c}`+(n===null||n===c?'':`. That is ${Math.abs(n-c)} ${n<c?'fewer':'more'}.`);
+}
+let ending=false;
+function closeDlg(){ if (dlg.open && !ending) { ending=true; finish(); history.back(); } }
+function finish(){ const f=D?.opener; dlg.close(); document.documentElement.style.overflow=''; D=null; render(f); }
+addEventListener('popstate',()=>{ if (ending) { ending=false; return; } if (dlg.open) finish(); });
+dlg.addEventListener('cancel',e=>{ e.preventDefault(); D.from?show({p:D.p,focus:'dc'+key(D.p,D.b)}):closeDlg(); });
+dlg.addEventListener('mousedown',e=>{ // a click outside never throws away a typed number
+  if (e.target!==dlg) return; const r=dlg.getBoundingClientRect();
+  if (e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom) return;
+  if (D.b===undefined || $('#cnt').value===String(count(D.p,D.b))) { e.preventDefault(); closeDlg(); }
+});
+dlg.addEventListener('submit',e=>{
+  e.preventDefault(); if (!D||D.b===undefined) return;
+  const n=readCount(); if (n===null) { showDiff(true); $('#cnt').focus(); return; }
+  const {p,b,from}=D, was=count(p,b), wasDay=S.counted[p.id][b];
+  S.count[p.id][b]=n; S.counted[p.id][b]=today();
+  const kept=save();
+  if (from) { hideToast(); show({p,focus:'dc'+key(p,b)}); } else closeDlg();
+  if (!kept) return toast('This browser is not keeping changes. They will be lost when you close the page.');
+  const undo=()=>{ S.count[p.id][b]=was; S.counted[p.id][b]=wasDay; commit('c'+key(p,b)); };
+  if (from) say(`${BRANCHES[b].name} is now ${n}`);
+  else toast(n===was?`${p.name}: ${n} confirmed at ${BRANCHES[b].name}.`:`${p.name}: ${BRANCHES[b].name} is now ${n}, was ${was}.`, undo);
+});
+
+/* ---------- Actions ---------- */
+function setQty(p,b,n){
+  n=Math.max(0,Math.min(999,n));
+  if (n===suggested(p,b) && n>0) delete S.ov[key(p,b)]; else S.ov[key(p,b)]=n;
+  save();
+  document.querySelectorAll(`[data-qty][data-p="${p.id}"][data-b="${b}"]`).forEach(i=>i.value=n);
+  if (V.view==='order' && !dlg.open) { // update totals only, so focus and position stay put
+    $('#lc'+p.id).textContent=money(lineCost(p,shown())); $('#sum'+p.sup).innerHTML=sumText(p.sup);
+    const t=SUPPLIERS.reduce((t,_,s)=>ordered.some(o=>o.sup===s)?t:t+supSummary(s).cost,0);
+    $('#ohead').textContent=t?`${money(t)} to order${at()}`:`Nothing left to order${at()}`;
+    document.querySelector('[data-f=nav-order] .n').textContent=orderList(shown()).length||'';
+  }
+}
+function orderMessage(s){
+  const bs=shown().filter(b=>PRODUCTS.some(p=>p.sup===s&&cases(p,b)>0));
+  return `Order for ${SUPPLIERS[s].name}, ${day(today()).replace(/\u00a0/g,' ')}\n`+bs.map(b=>`\nDeliver to ${BRANCHES[b].name}:\n`+supLines(s,[b]).filter(p=>cases(p,b)>0).map(p=>`${cases(p,b)} × case of ${p.size}, ${p.name}`).join('\n')).join('\n')+'\n';
+}
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; } catch { /* older or non-secure page: use the fallback */ }
+  const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.append(a); a.select();
+  let ok=false; try { ok=document.execCommand('copy'); } catch { ok=false; } a.remove(); return ok;
+}
+const ACT = {
+  branch:d=>go({...V,b:+d.b}),
+  clear:()=>{ go({...V,q:'',view:before}); $('#q').focus(); },
+  product:d=>show({p:PRODUCTS[d.p]}),
+  count:d=>show({p:PRODUCTS[d.p],b:+d.b,from:dlg.open}),
+  close:closeDlg,
+  back:()=>show({p:D.p,focus:'dc'+key(D.p,D.b)}),
+  less:d=>setQty(PRODUCTS[d.p],+d.b,cases(PRODUCTS[d.p],+d.b)-1),
+  more:d=>setQty(PRODUCTS[d.p],+d.b,cases(PRODUCTS[d.p],+d.b)+1),
+  cless:()=>{ $('#cnt').value=Math.max(0,(readCount()??count(D.p,D.b))-1); showDiff(); },
+  cmore:()=>{ $('#cnt').value=Math.min(99999,(readCount()??count(D.p,D.b))+1); showDiff(); },
+  async copy(d,btn){
+    const s=+d.s; if (!supSummary(s).n) return toast('Every quantity is 0. Set at least one case first.');
+    const ok=await copyText(orderMessage(s));
+    if (!ok) return toast('Copying is blocked in this browser. Call the supplier with the list on screen.');
+    btn.style.minWidth=btn.offsetWidth+'px'; btn.textContent='Copied'; say('Order copied'); setTimeout(()=>{btn.textContent='Copy order';},2000);
+  },
+  order(d){
+    const s=+d.s, m=supSummary(s); if (!m.n) return toast('Every quantity is 0. Set at least one case first.');
+    const due=today()+SUPPLIERS[s].lead*DAY, ids=[], ov={...S.ov}, made=[];
+    for (const b of shown()) {
+      const lines=supLines(s,[b]).filter(p=>cases(p,b)>0).map(p=>({p:p.id,units:cases(p,b)*p.size,cost:cases(p,b)*p.cost}));
+      if (lines.length) { made.push({id:S.next,sup:s,b,due,lines}); ids.push(S.next++); }
+    }
+    for (const o of made) for (const l of o.lines) delete S.ov[l.p+'-'+o.b];
+    S.orders.push(...made);
+    ordered.push({sup:s,ids,ov,n:m.n,cost:m.cost,due}); commit('uo'+s); say(`${SUPPLIERS[s].name}: ordered`);
+  },
+  unorder(d){
+    const s=+d.s, o=ordered.find(o=>o.sup===s); if (!o) return;
+    S.orders=S.orders.filter(x=>!o.ids.includes(x.id));
+    for (const k in o.ov) if (PRODUCTS[k.split('-')[0]].sup===s) S.ov[k]=o.ov[k];
+    ordered=ordered.filter(x=>x!==o); commit('or'+s);
+  },
+  receive(d){
+    const o=S.orders.find(o=>o.id===+d.o); if (!o) return;
+    const after=o.lines.map(l=>S.count[l.p][o.b]+=l.units);
+    S.orders=S.orders.filter(x=>x!==o); received.push({o,after}); commit('ur'+o.id); say('Added to stock');
+  },
+  unreceive(d){
+    const r=received.find(r=>r.o.id===+d.o); if (!r) return;
+    r.o.lines.forEach(l=>S.count[l.p][r.o.b]-=l.units);
+    S.orders.push(r.o); received=received.filter(x=>x!==r); commit('rc'+r.o.id);
+  }
+};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]'); if (!el) return;
+  // The second half of a double click must not hit whatever took the button's place
+  if (e.detail>1 && ['order','unorder','receive','unreceive'].includes(el.dataset.act)) return;
+  ACT[el.dataset.act](el.dataset,el);
+});
+document.addEventListener('focusin',e=>{ if (e.target.matches('[data-qty]')) e.target.select(); });
+document.addEventListener('change',e=>{
+  if (!e.target.matches('[data-qty]')) return;
+  const p=PRODUCTS[e.target.dataset.p], b=+e.target.dataset.b, s=digits(e.target.value);
+  if (/^\d+$/.test(s)) setQty(p,b,+s); else { e.target.value=cases(p,b); say('Enter a whole number of cases'); }
+});
+document.addEventListener('keydown',e=>{
+  if (!e.target.matches?.('[data-qty]')) return;
+  if (e.key==='Enter') e.target.blur();
+  if (e.key==='ArrowUp'||e.key==='ArrowDown') { e.preventDefault(); const {p,b}=e.target.dataset; ACT[e.key==='ArrowUp'?'more':'less']({p,b}); e.target.select(); }
+});
+dlg.addEventListener('input',e=>{ if (e.target.id==='cnt') showDiff(e.target.getAttribute('aria-invalid')==='true'); });
+
+$('#q').addEventListener('input',e=>{ // search always covers every product, whichever view it starts from
+  const q=e.target.value;
+  if (q && !V.q) before=V.view;
+  history.replaceState(null,'',url({...V,q,view:q?'all':before})); const v=V.view; parse(); V.q=q; if (v!==V.view) leave(); render(); scrollTo(0,0);
+});
+$('#q').addEventListener('keydown',e=>{ if (e.key==='Enter') e.target.blur(); });
+addEventListener('hashchange',()=>{ leave(); parse(); before=V.view; render(); scrollTo(0,0); });
+addEventListener('storage',e=>{ if (e.key===STORE && e.newValue) { load(); ordered=[]; received=[]; if (dlg.open) { if (D.b===undefined) show({p:D.p}); else showDiff(); } render(); } });
+// A page left open overnight moves to the new day
+let shownDay=today(); document.addEventListener('visibilitychange',()=>{ if (!document.hidden && today()!==shownDay) { shownDay=today(); if (!dlg.open) render(); } });
+
+load();
+if (history.state?.dlg) history.replaceState(null,'');
+parse(); if (V.q) { before='running'; V.view='all'; }
+if (!location.hash) { let b=null; try { b=localStorage.getItem(STORE+'-branch'); } catch { b=null; } const i=BRANCHES.findIndex(x=>x.id===b); if (i>=0) V.b=i; history.replaceState(null,'',url(V)); }
+const goBranch=ACT.branch; ACT.branch=d=>{ goBranch(d); try { localStorage.setItem(STORE+'-branch',V.b<0?'':BRANCHES[V.b].id); } catch { /* only a convenience: starts on All next time */ } };
+render();
+</script>
+</body>
+</html>

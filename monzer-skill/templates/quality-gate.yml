@@ -1,0 +1,20 @@
+# Fails a pull request that adds a new serious problem. Old problems do not block it.
+# 1. Copy this to .github/workflows/quality-gate.yml
+# 2. Copy the skill's quality.py, audit_ui.py and engine/ into tools/quality/ of the project
+# 3. Run once and commit the result: python3 tools/quality/quality.py audit . --save
+name: quality gate
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/quality/quality.py gate . --baseline .quality/audit.json

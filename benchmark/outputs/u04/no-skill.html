@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout – Hayl Coffee</title>
+<meta name="theme-color" content="#12382c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312382c'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='10' fill='%23f5b82e' transform='rotate(30 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --green:#12382c; --green-2:#1d4b3c; --ink:#14251e; --muted:#50625a;
+  --leaf:#eef3e6; --rule:#d3dccb; --edge:#76867c;
+  --saffron:#f5b82e; --saffron-2:#e5a512; --red:#b3261e;
+  --bar:64px; --gut:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 24px)}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.45 "Avenir Next",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,p,ul,dl,dd,fieldset{margin:0;padding:0}
+ul{list-style:none} fieldset{border:0;min-width:0} legend{padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Header and basket */
+.brand{background:var(--green);color:#fff;padding:14px var(--gut) 6px;font-size:22px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.basket{position:sticky;top:0;z-index:5;background:var(--green);color:#fff}
+.bar{width:100%;height:var(--bar);padding:0 var(--gut);border:0;background:none;color:#fff;display:flex;align-items:center;gap:12px;text-align:start}
+.bar:focus-visible{outline-color:var(--saffron);outline-offset:-5px}
+.stack{display:flex}
+.stack svg{width:30px;height:38px;margin-inline-end:-9px;filter:drop-shadow(0 0 1.5px var(--green))}
+.bar .count{margin-inline-start:6px;flex:1;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:4px}
+.bar .amt{font-weight:700;font-size:18px}
+.chev{width:16px;height:16px;flex:none;transition:transform .18s}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+.panel{display:none;position:absolute;inset-inline:0;top:100%;background:var(--leaf);color:var(--ink);padding:8px var(--gut) 20px;max-height:calc(100vh - var(--bar) - 48px);max-height:calc(100dvh - var(--bar) - 48px);overflow:auto;overscroll-behavior:contain}
+.open .panel{display:block}
+.scrim{display:none}
+.scrim.on{display:block;position:fixed;inset:0;z-index:4;background:#0b1f18a6}
+.panel h2{display:none}
+.item{display:grid;grid-template-columns:46px 1fr auto;gap:4px 14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rule)}
+.item>svg{width:46px;height:58px;grid-row:1/3}
+.item .nm{font-weight:600;line-height:1.25}
+.item .meta{color:var(--muted);font-size:14px}
+.item .price{font-weight:600;align-self:start}
+.step{grid-column:2/4;display:flex;align-items:center;gap:2px;margin-inline-start:-10px}
+.step button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:50%}
+.step button span{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--edge);display:grid;place-items:center;background:#fff}
+.step button svg{width:14px;height:14px}
+.step button:disabled{opacity:.4;cursor:default}
+.step output{min-width:24px;text-align:center;font-weight:600}
+.undo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--muted);font-size:15px}
+.link{border:0;background:none;padding:0;min-height:44px;font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.sum{padding-top:14px;display:grid;gap:8px}
+.sum div{display:flex;justify-content:space-between;gap:16px}
+.sum .total{font-size:20px;font-weight:700;padding-top:4px;align-items:baseline}
+.sum .vat{color:var(--muted);font-size:14px}
+.panel .done{width:100%;margin-top:16px;background:var(--green);color:#fff}
+
+/* Form */
+main{padding:26px var(--gut) 40px;max-width:600px;margin:0 auto}
+h1{font-size:28px;line-height:1.15;letter-spacing:-.025em;font-weight:700}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.015em;font-weight:700}
+.sec{padding-top:26px}
+.sec+.sec{margin-top:30px;border-top:1px solid var(--rule)}
+.f{margin-top:18px}
+.f>label,.lab{display:block;font-weight:600;margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted)}
+.hint{color:var(--muted);font-size:14px;margin-top:6px}
+.in{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--edge);border-radius:8px;background:#fff;font-size:16px;appearance:none;-webkit-appearance:none}
+.in:focus,.tel:focus-within{outline:3px solid var(--green);outline-offset:0;border-color:var(--green)}
+select.in{padding-inline-end:42px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2312382c' stroke-width='2'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center/16px}
+.tel{display:flex;border:1.5px solid var(--edge);border-radius:8px;overflow:hidden;background:#fff}
+.tel span{display:grid;place-items:center;padding:0 12px;background:var(--leaf);border-inline-end:1px solid var(--rule)}
+.tel .in{border:0;outline:0;height:49px;border-radius:0}
+.in[aria-invalid=true],.tel:has([aria-invalid=true]){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.tel .in[aria-invalid=true]{box-shadow:none}
+.err{color:var(--red);font-size:15px;font-weight:500;margin-top:6px}
+.err:empty{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.arrive{margin-top:10px;padding:13px 14px;background:var(--leaf);border-radius:8px}
+.arrive strong{font-weight:700}
+.pays{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pay{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px;border:1.5px solid var(--edge);border-radius:10px;font-weight:600;line-height:1.25;cursor:pointer}
+.pay input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pay svg{width:28px;height:28px}
+.pay i{position:absolute;top:14px;inset-inline-end:14px;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--edge);background:#fff}
+.pay:has(:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:var(--leaf)}
+.pay:has(:checked) i{border:6px solid var(--green)}
+.pay:has(:focus-visible){outline:3px solid var(--green);outline-offset:2px}
+.cardno{position:relative}
+.cardno .in{padding-inline-end:104px}
+.cardno b{position:absolute;inset-inline-end:14px;top:0;line-height:52px;font-size:14px;color:var(--green)}
+.cash{margin-top:18px}
+.cash p+p{margin-top:8px;color:var(--muted)}
+details.code summary{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+details.code summary::-webkit-details-marker{display:none}
+.apply{display:flex;gap:10px;margin-top:4px}
+.apply .in{text-transform:uppercase}.apply .in::placeholder{text-transform:none}
+.btn{min-height:52px;padding:10px 20px;border-radius:10px;border:0;font-weight:700}
+.btn.line{background:#fff;border:1.5px solid var(--green);color:var(--green)}
+.applied{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sec .sum{padding:10px 0 0}
+.go{width:100%;min-height:58px;margin-top:22px;background:var(--saffron);color:var(--ink);font-size:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.go:active{background:var(--saffron-2)}
+.go[aria-disabled=true]{background:var(--leaf);cursor:progress}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #14251e40;border-top-color:var(--ink);animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(1turn)}}
+.after{margin-top:12px;color:var(--muted);font-size:14px;text-align:center}
+.fail{margin-top:20px;padding:14px;border:1.5px solid var(--red);border-radius:10px}
+.fail strong{color:var(--red)}
+.fail .link{display:block}
+.empty{text-align:center;padding:56px 0}
+.empty p{margin:8px 0 22px;color:var(--muted)}
+.empty .btn{background:var(--green);color:#fff}
+
+/* Confirmation */
+.ok h1{margin-top:18px}.ok h1:focus{outline:0}
+.ok .lead{margin-top:8px;font-size:17px}
+.tick{width:52px;height:52px;border-radius:50%;background:var(--saffron);display:grid;place-items:center}
+.tick svg{width:26px;height:26px}
+.facts{margin-top:26px;border-top:1px solid var(--rule)}
+.facts>div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.facts dt{color:var(--muted)} .facts dd{font-weight:600;overflow-wrap:anywhere} .facts dd span{font-weight:400}
+
+.item.got>svg{grid-row:auto}.item.got .price{align-self:center}
+
+@media (hover:hover){
+  .go:not([aria-disabled=true]):hover{background:var(--saffron-2)}
+  .step button:not(:disabled):hover span{border-color:var(--green);background:var(--leaf)}
+  .bar:hover .count{text-decoration-color:#fff}
+  .pay:hover{border-color:var(--green)}
+}
+@media (max-width:899px){.wide{display:none}}
+@media (min-width:900px){
+  html{scroll-padding-top:32px}
+  .brand{padding:18px max(32px,calc(50vw - 508px));font-size:24px}
+  .layout{display:grid;grid-template-columns:minmax(0,560px) 380px;gap:72px;justify-content:center;padding:0 32px;align-items:start}
+  main{grid-column:1;grid-row:1;width:100%;padding:44px 0 72px;max-width:none}
+  .basket{grid-column:2;grid-row:1;top:24px;margin-top:44px;background:none;z-index:0}
+  .bar,.scrim.on,.panel .done{display:none}
+  .panel{display:block;position:static;border-radius:14px;padding:22px 24px 24px;max-height:calc(100vh - 48px)}
+  .panel h2{display:block}
+  .narrow{display:none!important}
+  h1{font-size:34px}
+  .solo{grid-template-columns:minmax(0,600px)}
+}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}.spin{animation-duration:2.5s}}
+</style>
+</head>
+<body>
+<header class="brand"><svg width="18" height="26" viewBox="0 0 18 26" aria-hidden="true"><g transform="rotate(24 9 13)"><ellipse cx="9" cy="13" rx="6" ry="11" fill="#f5b82e"/><path d="M9 3v20M6 5.5Q4.500 13 6 20.500M12 5.500Q13.500 13 12 20.500" fill="none" stroke="#12382c" stroke-width="1.100"/></g></svg>Hayl Coffee</header>
+
+<div class="scrim" id="scrim"></div>
+<div class="layout" id="layout">
+  <aside class="basket" id="basket" aria-label="Your basket">
+    <button class="bar" id="bar" type="button" aria-expanded="false" aria-controls="panel">
+      <span class="stack" id="stack" aria-hidden="true"></span>
+      <span class="count" id="count"></span>
+      <span class="amt num" id="barTotal"></span>
+      <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+    </button>
+    <div class="panel" id="panel">
+      <h2>Your basket</h2>
+      <ul id="items"></ul>
+      <div class="sum" data-sum></div>
+      <button class="btn done" id="done" type="button">Back to checkout</button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <form id="form" novalidate>
+      <h1>Checkout</h1>
+
+      <section class="sec" aria-labelledby="h-del">
+        <h2 id="h-del">Delivery</h2>
+        <div class="f">
+          <label for="name">Full name</label>
+          <input class="in" id="name" name="name" autocomplete="name" autocapitalize="words" dir="auto" maxlength="80" enterkeyhint="next" aria-required="true">
+        </div>
+        <div class="f">
+          <label for="phone">UAE mobile number</label>
+          <div class="tel" dir="ltr"><span aria-hidden="true">+971</span><input class="in" id="phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="22" placeholder="50 123 4567" enterkeyhint="next" aria-required="true" data-hint="phone-h"></div>
+          <p class="hint" id="phone-h">We text your order details here, and the courier calls it on the day.</p>
+        </div>
+        <div class="f">
+          <label for="emirate">Emirate</label>
+          <select class="in" id="emirate" name="emirate" autocomplete="address-level1" aria-required="true">
+            <option value="">Choose an emirate</option>
+            <option>Abu Dhabi</option><option>Dubai</option><option>Sharjah</option><option>Ajman</option><option>Umm Al Quwain</option><option>Ras Al Khaimah</option><option>Fujairah</option>
+          </select>
+        </div>
+        <p class="arrive" id="arrive" aria-live="polite"></p>
+        <div class="f">
+          <label for="area">Area</label>
+          <input class="in" id="area" name="area" autocomplete="address-level2" dir="auto" maxlength="80" enterkeyhint="next" aria-required="true" data-hint="area-h">
+          <p class="hint" id="area-h">For example, Al Barsha 1 or Khalidiyah</p>
+        </div>
+        <div class="f">
+          <label for="building">Street and building or villa</label>
+          <input class="in" id="building" name="building" autocomplete="address-line1" dir="auto" maxlength="120" enterkeyhint="next" aria-required="true">
+        </div>
+        <div class="f">
+          <label for="flat">Flat or office number <span class="opt">(optional)</span></label>
+          <input class="in" id="flat" name="flat" autocomplete="address-line2" dir="auto" maxlength="40" enterkeyhint="next">
+        </div>
+        <div class="f">
+          <label for="notes">Landmark or directions <span class="opt">(optional)</span></label>
+          <input class="in" id="notes" name="notes" autocomplete="off" dir="auto" maxlength="160" enterkeyhint="next">
+        </div>
+      </section>
+
+      <section class="sec">
+        <fieldset>
+          <legend><h2>Payment</h2></legend>
+          <div class="pays">
+            <label class="pay"><input type="radio" name="pay" value="card" checked>
+              <svg viewBox="0 0 28 28" fill="none" stroke="#12382c" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="3"/><path d="M2 11h24" stroke-width="3.500"/><path d="M6 18h6"/></svg>Card<i aria-hidden="true"></i></label>
+            <label class="pay"><input type="radio" name="pay" value="cash">
+              <svg viewBox="0 0 28 28" fill="none" stroke="#12382c" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="24" height="14" rx="2"/><circle cx="14" cy="14" r="3.500"/><path d="M6 14h.1M22 14h.1" stroke-width="2.500" stroke-linecap="round"/></svg>Cash on delivery<i aria-hidden="true"></i></label>
+          </div>
+        </fieldset>
+        <div id="cardBox">
+          <div class="f">
+            <label for="card">Card number</label>
+            <div class="cardno" dir="ltr"><input class="in num" id="card" name="cardnumber" inputmode="numeric" autocomplete="cc-number" maxlength="24" enterkeyhint="next" aria-required="true" data-hint="card-h"><b id="cardBrand" aria-hidden="true"></b></div>
+            <p class="hint" id="card-h">Visa or Mastercard. Your bank may text you a code to confirm.</p>
+          </div>
+          <div class="two">
+            <div class="f">
+              <label for="exp">Expiry date</label>
+              <input class="in num" id="exp" name="cc-exp" inputmode="numeric" autocomplete="cc-exp" maxlength="9" placeholder="MM/YY" dir="ltr" enterkeyhint="next" aria-required="true">
+            </div>
+            <div class="f">
+              <label for="cvv">Security code</label>
+              <input class="in num" id="cvv" name="cvc" inputmode="numeric" autocomplete="cc-csc" maxlength="3" placeholder="CVV" dir="ltr" enterkeyhint="done" aria-required="true" aria-label="Security code, the 3 digits on the back of the card">
+            </div>
+          </div>
+        </div>
+        <div class="cash" id="cashBox" hidden>
+          <p>Pay the courier <strong class="num" data-total></strong> in cash when your coffee arrives. There is no extra fee.</p>
+          <p>Please have the amount ready, as couriers carry little change.</p>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="h-ord">
+        <h2 id="h-ord">Your order</h2>
+        <details class="code" id="codeBox"><summary>Add a discount code</summary>
+          <label class="sr" for="code">Discount code</label>
+          <div class="apply"><input class="in" id="code" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="done"><button class="btn line" id="applyBtn" type="button">Apply</button></div>
+        </details>
+        <div class="applied" id="applied" hidden><span id="appliedTxt" tabindex="-1"></span><button class="link" id="codeOff" type="button">Remove<span class="sr"> discount code</span></button></div>
+        <div class="sum narrow" data-sum></div>
+        <div class="fail" id="fail" role="alert" hidden></div>
+        <button class="btn go" id="go" type="submit"></button>
+        <p class="after" id="after"></p>
+      </section>
+    </form>
+    <div class="empty" id="empty" hidden>
+      <h1 tabindex="-1" id="emptyH">Your basket is empty</h1>
+      <p>Removed something by mistake? You can bring it all back.</p>
+      <button class="btn" id="restore" type="button">Put my items back</button>
+    </div>
+    <div class="ok" id="ok" hidden></div>
+  </main>
+</div>
+<p class="sr" id="say" aria-live="polite"></p>
+
+<script>
+(() => {
+'use strict';
+/* ---------- Shop data: change prices and rules here ---------- */
+const SHOP = {
+  deliveryFee: 15, freeFrom: 150, vat: 0.05, maxQty: 10,
+  codes: { HAYL10: 10 },                                   // code: percent off
+  nextDay: ['Dubai', 'Sharjah', 'Ajman'],                  // the rest take 2 days
+  declineCard: '4000000000000002'                          // simulates a bank refusal
+};
+const START = [
+  { id: 'guji',  name: 'Ethiopia Guji',    meta: 'Whole beans, 250 g', price: 68,  qty: 1, bg: '#c8372d', art: '<circle cx="23" cy="35" r="8" fill="#f5b82e"/>' },
+  { id: 'huila', name: 'Colombia Huila',   meta: 'Whole beans, 250 g', price: 62,  qty: 1, bg: '#2557a7', art: '<path d="M11 43l8-14 5 8 3-5 8 11z" fill="#cfe3f7"/>' },
+  { id: 'house', name: 'Hayl House Blend', meta: 'Whole beans, 1 kg',  price: 145, qty: 1, bg: '#f5b82e', art: '<g fill="#12382c"><ellipse cx="18" cy="36" rx="3.500" ry="8" transform="rotate(-18 18 36)"/><ellipse cx="28" cy="36" rx="3.500" ry="8" transform="rotate(18 28 36)"/></g>' }
+];
+
+const $ = id => document.getElementById(id);
+const state = { items: START.map(i => ({ ...i })), removed: null, code: null, busy: false };
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const aed = n => 'AED\u00a0' + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+const digits = s => s.replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, d => d.charCodeAt(0) - 0x6f0).replace(/\D/g, '');
+const payBy = () => document.querySelector('[name=pay]:checked').value;
+const bag = i => `<svg viewBox="0 0 46 58" aria-hidden="true"><path d="M6 3h34l3 9v41q0 3-3 3H6q-3 0-3-3V12z" fill="${i.bg}"/><path d="M6 3h34l3 9H3z" fill="#0003"/><circle cx="23" cy="18" r="1.800" fill="#0005"/>${i.art}<path d="M12 49h22" stroke="#ffffffb3" stroke-width="2"/></svg>`;
+
+function totals() {
+  const cents = n => Math.round(n * 100) / 100;
+  const sub = state.items.reduce((s, i) => s + i.price * i.qty, 0);
+  const off = state.code ? cents(sub * SHOP.codes[state.code] / 100) : 0;
+  const ship = sub >= SHOP.freeFrom ? 0 : SHOP.deliveryFee;
+  const total = cents(sub - off + ship);
+  return { sub, off, ship, total, vat: cents(total * SHOP.vat / (1 + SHOP.vat)), count: state.items.reduce((s, i) => s + i.qty, 0) };
+}
+const sumHTML = t => `<div><span>Subtotal</span><span class="num">${aed(t.sub)}</span></div>
+  ${t.off ? `<div><span>Discount ${esc(state.code)}</span><span class="num">−${aed(t.off)}</span></div>` : ''}
+  <div><span>Delivery</span><span class="num">${t.ship ? aed(t.ship) : 'Free'}</span></div>
+  ${t.ship ? `<div class="vat"><span>Free delivery from ${aed(SHOP.freeFrom)}</span></div>` : ''}
+  <div class="total"><span>Total</span><span class="num">${aed(t.total)}</span></div>
+  <div class="vat"><span>Includes ${SHOP.vat * 100}% VAT</span><span class="num">${'AED\u00a0' + t.vat.toFixed(2)}</span></div>`;
+
+/* ---------- Rendering ---------- */
+const ICON = {
+  minus: '<svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7h10"/></svg>',
+  plus: '<svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg>',
+  bin: '<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.400" aria-hidden="true"><path d="M1.500 3.500h11M5 3.500v-2h4v2M3 3.500l.6 9h6.800l.6-9M5.800 6v4M8.200 6v4"/></svg>'
+};
+function render() {
+  const t = totals(), focusKey = document.activeElement?.dataset?.k;
+  const rows = state.items.map(i => `<li class="item">${bag(i)}
+    <div><div class="nm">${i.name}</div><div class="meta">${i.meta}</div></div><div class="price num">${aed(i.price * i.qty)}</div>
+    <div class="step">
+      <button type="button" data-k="${i.id}-" data-id="${i.id}" data-d="-1" aria-label="${i.qty > 1 ? 'One less' : 'Remove'} ${i.name}"><span>${i.qty > 1 ? ICON.minus : ICON.bin}</span></button>
+      <output aria-label="Quantity">${i.qty}</output>
+      <button type="button" data-k="${i.id}+" data-id="${i.id}" data-d="1" aria-label="One more ${i.name}"${i.qty >= SHOP.maxQty ? ' disabled' : ''}><span>${ICON.plus}</span></button>
+    </div></li>`);
+  if (state.removed) rows.splice(state.removed.at, 0, `<li class="undo"><span>${state.removed.item.name} removed</span><button class="link" type="button" data-k="undo" data-undo>Undo</button></li>`);
+  $('items').innerHTML = rows.join('');
+  $('stack').innerHTML = state.items.map(bag).join('');
+  $('count').textContent = `${t.count} ${t.count === 1 ? 'item' : 'items'}`;
+  $('barTotal').textContent = aed(t.total);
+  document.querySelectorAll('[data-sum]').forEach(e => e.innerHTML = sumHTML(t));
+  document.querySelectorAll('[data-total]').forEach(e => e.textContent = aed(t.total));
+  if (focusKey) ($('items').querySelector(`[data-k="${focusKey}"]:not(:disabled)`) || $('items').querySelector('[data-undo]') || $('items').querySelector('button'))?.focus();
+
+  const empty = !state.items.length;
+  $('form').hidden = empty; $('empty').hidden = !empty; $('basket').hidden = empty;
+  $('layout').classList.toggle('solo', empty);
+  if (empty) { openBasket(false); $('emptyH').focus(); }
+  renderPay();
+}
+function renderPay() {
+  const t = totals(), card = payBy() === 'card';
+  $('cardBox').hidden = !card; $('cashBox').hidden = card;
+  $('go').innerHTML = state.busy ? `<span class="spin" aria-hidden="true"></span>${card ? 'Confirming payment' : 'Placing your order'}` : card ? `Pay ${aed(t.total)}` : 'Place order';
+  $('go').setAttribute('aria-disabled', state.busy);
+  $('after').textContent = card ? 'Your card is charged once, when you tap Pay.' : `You pay ${aed(t.total)} in cash on delivery.`;
+}
+function arrival(em) {
+  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Dubai' }).format(new Date());   // shop's date, not the phone's
+  const d = new Date(p + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + (SHOP.nextDay.includes(em) ? 1 : 2));
+  return d.toLocaleDateString('en-GB', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long' });
+}
+function renderArrival() {
+  const em = $('emirate').value;
+  $('arrive').innerHTML = em ? `Arrives in ${em} on <strong>${arrival(em)}</strong>` : 'Next-day delivery in Dubai, Sharjah and Ajman. Two days for other emirates.';
+}
+
+/* ---------- Basket ---------- */
+function openBasket(on) {
+  $('basket').classList.toggle('open', on); $('scrim').classList.toggle('on', on);
+  $('bar').setAttribute('aria-expanded', on);
+}
+const isOpen = () => $('basket').classList.contains('open');
+$('bar').onclick = () => openBasket(!isOpen());
+$('done').onclick = () => { openBasket(false); $('bar').focus({ preventScroll: true }); };
+$('scrim').onclick = () => openBasket(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { openBasket(false); $('bar').focus({ preventScroll: true }); } });
+document.addEventListener('focusin', e => { if (isOpen() && !$('basket').contains(e.target)) openBasket(false); });
+$('items').onclick = e => {
+  const b = e.target.closest('button'); if (!b || state.busy) return;
+  if ('undo' in b.dataset) {
+    const { item, at } = state.removed; state.items.splice(at, 0, item); state.removed = null;
+    b.dataset.k = item.id + '-'; $('say').textContent = `${item.name} is back in your basket`;
+  } else {
+    const at = state.items.findIndex(i => i.id === b.dataset.id), it = state.items[at], q = it.qty + +b.dataset.d;
+    if (q < 1) { state.items.splice(at, 1); state.removed = { item: it, at }; }
+    else { it.qty = Math.min(q, SHOP.maxQty); state.removed = null; }
+    $('say').textContent = `${q < 1 ? it.name + ' removed' : it.name + ', quantity ' + it.qty}. Total ${aed(totals().total)}`;
+  }
+  render();
+};
+$('restore').onclick = () => { state.items = START.map(i => ({ ...i })); state.removed = null; render(); window.scrollTo(0, 0); $('name').focus({ preventScroll: true }); };
+
+/* ---------- Validation ---------- */
+const mobile = v => digits(v).replace(/^00/, '').replace(/^971/, '').replace(/^0/, '');
+const luhn = n => [...n].reverse().reduce((s, c, i) => { let d = +c; if (i % 2 && (d *= 2) > 9) d -= 9; return s + d; }, 0) % 10 === 0;
+const brand = n => /^4/.test(n) ? 'Visa' : /^(5[1-5]|2(2[2-9]|[3-6]|7[01]|720))/.test(n) ? 'Mastercard' : '';
+const CHECK = {
+  name: v => v.trim().length > 1 ? '' : 'Enter your full name',
+  phone: v => !v.trim() ? 'Enter your mobile number' : /^5\d{8}$/.test(mobile(v)) ? '' : 'Enter a UAE mobile number with 9 digits, starting with 5',
+  emirate: v => v ? '' : 'Choose your emirate',
+  area: v => v.trim() ? '' : 'Enter your area',
+  building: v => v.trim() ? '' : 'Enter your street and building or villa',
+  card: v => { const n = digits(v); return !n ? 'Enter your card number' : n.length > 1 && !brand(n) ? 'We accept Visa and Mastercard only' : n.length < 16 ? 'The card number should have 16 digits' : luhn(n) ? '' : 'Check the card number, a digit looks wrong'; },
+  exp: v => {
+    const n = digits(v); if (!n) return 'Enter the expiry date';
+    const m = +n.slice(0, 2), y = 2000 + +n.slice(2), now = new Date();
+    if (n.length !== 4 || m < 1 || m > 12) return 'Use month and year, like 08/28';
+    return y * 12 + m < now.getFullYear() * 12 + now.getMonth() + 1 ? 'This card has expired' : y > now.getFullYear() + 20 ? 'Check the expiry year' : '';
+  },
+  cvv: v => digits(v).length === 3 ? '' : 'Enter the 3 digits on the back',
+  code: v => v.trim() && !state.code ? 'Tap Apply to use this code, or clear it' : ''
+};
+for (const id in CHECK) {                                    // error slots, tied to their fields
+  const el = $(id), p = document.createElement('p');
+  p.className = 'err'; p.id = id + '-e';
+  id === 'code' ? $('codeBox').append(p) : el.closest('.f').append(p);
+  el.setAttribute('aria-describedby', [p.id, el.dataset.hint].filter(Boolean).join(' '));
+}
+function setErr(id, msg) {
+  $(id + '-e').textContent = msg;
+  msg ? $(id).setAttribute('aria-invalid', 'true') : $(id).removeAttribute('aria-invalid');
+  return !msg;
+}
+const check = id => setErr(id, CHECK[id]($(id).value));
+
+/* An error appearing on blur can push a button away mid-tap, so skip it when a tap caused the blur. */
+let tapping = false;
+document.addEventListener('pointerdown', e => { tapping = !!e.target.closest('button,label,summary'); }, true);
+document.addEventListener('click', () => { tapping = false; });
+for (const id in CHECK) {
+  const el = $(id);
+  el.addEventListener('blur', () => {
+    if (id === 'phone' && /^5\d{8}$/.test(mobile(el.value))) el.value = mobile(el.value).replace(/(..)(...)(.*)/, '$1 $2 $3');
+    if (id !== 'code' && el.value.trim() && !tapping) check(id);
+  });
+  el.addEventListener(id === 'emirate' ? 'change' : 'input', () => { if (el.hasAttribute('aria-invalid')) id === 'code' ? setErr('code', '') : check(id); });
+}
+$('emirate').addEventListener('change', renderArrival);
+
+/* Format while typing and keep the caret after the same digit. */
+function mask(el, fmt) {
+  el.addEventListener('input', e => {
+    const before = digits(el.value.slice(0, el.selectionStart)).length, atEnd = el.selectionStart === el.value.length;
+    const v = fmt(el.value, e.inputType || ''); if (v === el.value) return;
+    el.value = v;
+    let p = v.length;
+    if (!atEnd) for (p = 0; p < v.length && digits(v.slice(0, p)).length < before; p++);
+    el.setSelectionRange(p, p);
+  });
+}
+mask($('card'), v => digits(v).slice(0, 16).replace(/(.{4})(?=.)/g, '$1 '));
+mask($('exp'), (v, type) => {
+  let n = digits(v);
+  if (/^\d\D/.test(v.trim()) || /^[2-9]/.test(n)) n = '0' + n;
+  if (n.length === 6) n = n.slice(0, 2) + n.slice(4);       // autofill sends MM/YYYY
+  n = n.slice(0, 4);
+  return n.length > 2 || (n.length === 2 && !type.startsWith('delete')) ? n.slice(0, 2) + '/' + n.slice(2) : n;
+});
+mask($('cvv'), v => digits(v).slice(0, 3));
+$('card').addEventListener('input', () => { $('cardBrand').textContent = brand(digits($('card').value)); });
+
+/* ---------- Discount ---------- */
+function applyCode() {
+  const c = $('code').value.trim().toUpperCase();
+  if (!c) { setErr('code', 'Enter your code first'); return $('code').focus(); }
+  if (!Object.hasOwn(SHOP.codes, c)) { setErr('code', `We don't recognise ${c}. Check the spelling`); return $('code').focus(); }
+  state.code = c; setErr('code', '');
+  $('codeBox').hidden = true; $('applied').hidden = false;
+  $('appliedTxt').textContent = `${c} applied, ${SHOP.codes[c]}% off`;
+  render(); $('appliedTxt').focus({ preventScroll: true });
+}
+$('applyBtn').onclick = () => { if (!state.busy) applyCode(); };
+$('code').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); applyCode(); } });
+$('codeOff').onclick = () => {
+  if (state.busy) return;
+  state.code = null; $('code').value = ''; $('applied').hidden = true; $('codeBox').hidden = false; $('codeBox').open = true;
+  render(); $('code').focus({ preventScroll: true });
+};
+
+/* ---------- Placing the order ---------- */
+document.querySelectorAll('[name=pay]').forEach(r => r.onchange = () => { $('fail').hidden = true; renderPay(); });
+/* Enter moves to the next field instead of placing an order by accident. */
+$('form').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !e.target.matches('input') || e.target.id === 'code') return;
+  e.preventDefault();
+  const f = [...$('form').querySelectorAll('input:not([type=radio]),select,#go')].filter(x => x.offsetParent && x.id !== 'code');
+  if (e.target.type !== 'radio') f[f.indexOf(e.target) + 1]?.focus();
+});
+
+/* Stand-in for the payment provider and order API. */
+const send = o => new Promise(r => setTimeout(() => r({ ok: !(o.pay === 'card' && o.card === SHOP.declineCard), no: 'HY-' + (10000 + Math.floor(Math.random() * 90000)) }), 1400));
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault(); if (state.busy) return;
+  $('fail').hidden = true;
+  const pay = payBy();
+  const ids = Object.keys(CHECK).filter(id => pay === 'card' || !['card', 'exp', 'cvv'].includes(id));
+  const bad = ids.filter(id => !check(id));
+  if (bad.length) {
+    if (bad[0] === 'code') $('codeBox').open = true;
+    $(bad[0]).focus({ preventScroll: true });
+    return $(bad[0]).closest('.f,details').scrollIntoView({ block: 'start' });
+  }
+  state.busy = true; openBasket(false); renderPay(); lock(true);
+  $('say').textContent = pay === 'card' ? 'Confirming payment' : 'Placing your order';
+  const res = await send({ pay, card: digits($('card').value) });
+  state.busy = false; lock(false); renderPay();
+  if (!res.ok) {
+    $('fail').innerHTML = `<strong>Your bank declined this card.</strong> You have not been charged. Try another card, or pay in cash when it arrives.<button class="link" type="button" id="toCash">Switch to cash on delivery</button>`;
+    $('fail').hidden = false;
+    $('toCash').onclick = () => { document.querySelector('[value=cash]').checked = true; $('fail').hidden = true; renderPay(); $('go').focus(); };
+    return $('fail').scrollIntoView({ block: 'center' });
+  }
+  confirmOrder(res.no, pay);
+});
+function lock(on) { $('basket').inert = on; $('form').querySelectorAll('.sec > *:not(.go)').forEach(x => x.inert = on); }
+
+function confirmOrder(no, pay) {
+  const t = totals(), v = id => esc($(id).value.trim());
+  const tel = '+971 ' + mobile($('phone').value).replace(/(..)(...)(.*)/, '$1 $2 $3');
+  const line = [v('flat') && 'Flat ' + v('flat').replace(/^(flat|office)\s+/i, ''), v('building'), v('area'), v('emirate')].filter(Boolean).map(x => `<bdi>${x}</bdi>`).join(', ');
+  $('ok').innerHTML = `<div class="tick" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none" stroke="#12382c" stroke-width="3.500"><path d="M4 14l6.500 6.500L22 7"/></svg></div>
+    <h1 tabindex="-1">Order placed</h1>
+    <p class="lead">Thank you, <bdi>${v('name')}</bdi>. We are texting the details to <span class="num" dir="ltr">${tel}</span>.</p>
+    <dl class="facts">
+      <div><dt>Order</dt><dd class="num">${no}</dd></div>
+      <div><dt>Arrives</dt><dd>${arrival($('emirate').value)}</dd></div>
+      <div><dt>Address</dt><dd>${line}${v('notes') ? `<br><span dir="auto">${v('notes')}</span>` : ''}</dd></div>
+      <div><dt>Payment</dt><dd>${pay === 'card' ? `${aed(t.total)} paid<br><span>${brand(digits($('card').value))} ending ${digits($('card').value).slice(-4)}</span>` : `${aed(t.total)} to pay in cash<br><span>Please have the amount ready for the courier.</span>`}</dd></div>
+    </dl>
+    <h2 class="sec">What you ordered</h2>
+    <ul>${state.items.map(i => `<li class="item got">${bag(i)}<div><div class="nm">${i.name}</div><div class="meta">${i.meta}, quantity ${i.qty}</div></div><div class="price num">${aed(i.price * i.qty)}</div></li>`).join('')}</ul>
+    <div class="sum">${sumHTML(t)}</div>`;
+  ['card', 'exp', 'cvv'].forEach(id => $(id).value = '');
+  $('form').hidden = true; $('basket').hidden = true; $('ok').hidden = false;
+  $('layout').classList.add('solo'); document.title = 'Order placed – Hayl Coffee';
+  window.scrollTo(0, 0); $('ok').querySelector('h1').focus({ preventScroll: true });
+}
+
+renderArrival(); render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+@font-face { font-family: Onest; src: url(assets/onest.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --ink: #12271f; --soft: #52645c; --line: #dbe4df; --edge: #84958d;
+  --ground: #edf2ef; --card: #ffffff; --well: #f4f7f5;
+  --pine: #14362b; --pine-2: #1f4a3c; --lime: #dcf53c; --lime-deep: #c9e424;
+  --coral: #ea7a5c; --coral-tint: #fbe4dc; --sky: #cfe2f3; --bad: #a8331a;
+  --t-xs: 0.75rem; --t-s: 0.875rem; --t-m: 1rem; --t-l: 1.25rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font: 400 var(--t-m)/1.45 Onest, system-ui, sans-serif; color: var(--ink); background: var(--ground); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 650; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+button { padding: 0; background: none; border: 0; cursor: pointer; }
+img { display: block; }
+:focus-visible { outline: 3px solid var(--pine); outline-offset: 2px; }
+.i { width: 20px; height: 20px; flex: none; }
+.num { font-variant-numeric: tabular-nums; }
+.soft { color: var(--soft); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; font-weight: 600; border-radius: 12px; white-space: nowrap; transition: background-color 0.15s, scale 0.15s var(--ease); }
+.btn:active { scale: 0.97; }
+.btn.main { background: var(--lime); }
+.btn.main:hover { background: var(--lime-deep); }
+.btn.dark { color: #fff; background: var(--pine); }
+.btn.dark:hover { background: var(--pine-2); }
+.btn.line { background: var(--card); box-shadow: inset 0 0 0 1px var(--edge); }
+.btn.line:hover { background: var(--well); }
+.btn:disabled { color: var(--soft); background: var(--line); cursor: not-allowed; }
+
+.face { width: var(--f, 36px); height: var(--f, 36px); flex: none; border-radius: 50%; object-fit: cover; background: var(--sky); }
+.face.text { display: inline-grid; place-items: center; font-size: calc(var(--f, 36px) * 0.36); font-weight: 650; color: var(--ink); background: #f3c6b6; }
+.face.none { display: inline-grid; place-items: center; color: var(--ink); background: var(--lime); }
+.face.none .i { width: 50%; height: 50%; }
+.faces { display: inline-flex; }
+.faces .face { box-shadow: 0 0 0 2px var(--on, var(--card)); }
+.faces .face + .face { margin-inline-start: calc(var(--f, 36px) * -0.25); }
+
+/* a court seen from above, with its four players */
+.plan { position: relative; aspect-ratio: 2 / 1; border-radius: 14px; background: var(--art) center / cover; }
+.plan li { position: absolute; display: grid; justify-items: center; gap: 4px; width: 6rem; translate: -50% -50%; }
+.plan li:nth-child(1) { left: 21%; top: 29%; } .plan li:nth-child(2) { left: 21%; top: 73%; }
+.plan li:nth-child(3) { left: 79%; top: 29%; } .plan li:nth-child(4) { left: 79%; top: 73%; }
+.plan .face { box-shadow: 0 0 0 3px #fff, 0 6px 14px rgb(18 39 31 / 0.3); }
+.plan .face.none { box-shadow: 0 0 0 3px var(--ink); }
+.plan .tag { padding: 1px 8px; font-size: var(--t-xs); font-weight: 600; background: #fff; border-radius: 20px; white-space: nowrap; }
+
+#toast { position: fixed; z-index: 30; inset-inline: 16px; bottom: var(--toast, 24px); display: flex; align-items: center; justify-content: space-between; gap: 16px; width: fit-content; max-width: min(26rem, calc(100% - 32px)); margin-inline: auto; padding: 12px 16px; font-size: var(--t-s); color: #fff; background: var(--ink); border-radius: 12px; box-shadow: 0 12px 32px rgb(18 39 31 / 0.3); visibility: hidden; opacity: 0; translate: 0 8px; transition: opacity 0.2s, translate 0.2s var(--ease), visibility 0.2s; }
+#toast.on { visibility: visible; opacity: 1; translate: 0 0; }
+#toast button { min-height: 28px; padding: 0 4px; font-weight: 650; color: var(--lime); }
+#toast :focus-visible { outline-color: var(--lime); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
