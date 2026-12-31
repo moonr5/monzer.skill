@@ -1,0 +1,32 @@
+name: Something does not work
+description: The skill, a script or an instruction fails or gives a bad result
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please remove passwords, keys and personal data before sending.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you asked or ran, and what you got. Paste any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you use it?
+      options: [Claude Code, Claude app or web, The scripts by themselves, Other]
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: What is the app made with?
+      placeholder: For example Lovable with Supabase, or Next.js

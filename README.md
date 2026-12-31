@@ -1,65 +1,162 @@
+<p align="center"><img src=".github/assets/cover.png" alt="monzer.skill: from it runs to it is ready. The same clinic booking page on a phone, before and after" width="100%"></p>
+
 # monzer.skill
 
-One skill that makes Claude build software with every detail decided, and take an app you already have, from Lovable, Bolt, Replit, v0, Cursor or a developer, and make it professional, safe and ready to launch.
+[![Tests](https://github.com/moonr5/monzer.skill/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/moonr5/monzer.skill/actions/workflows/test.yml)
 
-## Improve an app you already have
+A skill for Claude that does two jobs:
 
-Open Claude Code in the app's folder and say:
+- **Improves an app you already have.** Made with Lovable, Bolt, Replit, v0, Cursor, Claude Code, a template or a developer: it finds what is broken, unsafe or only pretending to work, repairs it, and proves the result.
+- **Builds new software with every detail decided.** Layout, states, forms, tables, business rules, security, speed, accessibility, Arabic and right-to-left.
 
-> Make this application professional and production-ready.
+You do not need to be a programmer. You say what you want in ordinary words.
 
-It maps the app, finds what is broken, unsafe or only pretending to work, repairs it step by step, asks before touching live data, and proves the result in a real browser. On a test clinic app the score went from 29 to 83, and bookings that used to vanish are kept. [How it works, results and limits](docs/quality-engine.md)
-
-![The test app on a phone, before and after](examples/clinic-before-after.png)
-
-## Does it work?
-
-In a blind test on six tasks it had never seen, results made with the skill averaged 34.1 out of 40, against 32.2 without it. It helps most with pages and screens; on small coding tasks plain Claude scored slightly higher. The current version, with deeper rules and ready-made code, then tied with the one before it on six more tasks: better on pages (33.2 against 32.0), slightly behind on code (29.3 against 30.5). These are small tests, judged by Claude rather than people. [Scores, outputs and limits](benchmark/README.md)
+**Contents:** [Install](#install) · [Use it](#use-it) · [What it does to an app](#what-it-does-to-an-app) · [Does it work?](#does-it-work) · [What it asks first](#what-it-asks-first) · [Tools](#tools-you-can-run-yourself) · [What is inside](#what-is-inside) · [The 1,000 skills](#the-1000-skills) · [Questions](#questions) · [Licence](#licence-and-credits)
 
 ## Install
 
-**Claude app (web or desktop):** download [`monzer.skill`](monzer.skill) and upload it where you manage your skills.
+**Claude app, web or desktop**
 
-**Claude Code, all your projects:**
+1. [Download `monzer.skill`](https://github.com/moonr5/monzer.skill/raw/main/monzer.skill) (21.5 MB).
+2. Upload it in Claude's settings, where you manage your skills.
+
+**Claude Code, for all your projects**
 
 ```bash
-git clone https://github.com/moonr5/monzer.skill && mkdir -p ~/.claude/skills && cp -r monzer.skill/monzer-skill ~/.claude/skills/
+git clone --depth 1 https://github.com/moonr5/monzer.skill && mkdir -p ~/.claude/skills && cp -r monzer.skill/monzer-skill ~/.claude/skills/
 ```
 
-Its internal name is `monzer-skill`, because skill names cannot contain a dot. It normally starts by itself for app and design work. In Claude Code you can also type `/monzer-skill`.
+**To update,** run this in the folder you cloned:
 
-## Browse the 1,000 skills
+```bash
+git pull && rm -rf ~/.claude/skills/monzer-skill && cp -r monzer-skill ~/.claude/skills/
+```
 
-- **Design and interface:** [Design system foundations](skills/01-design-system-foundations/README.md) · [UI micro-details](skills/02-ui-micro-details/README.md) · [Layout and information architecture](skills/04-layout-and-information-architecture/README.md) · [Interaction design](skills/05-interaction-design/README.md) · [Motion and animation](skills/06-motion-and-animation/README.md) · [Typography and readability](skills/07-typography-and-readability/README.md) · [Responsive and adaptive interfaces](skills/08-responsive-and-adaptive-interfaces/README.md) · [Accessibility and inclusive design](skills/09-accessibility-and-inclusive-design/README.md) · [Forms and input experiences](skills/10-forms-and-input-experiences/README.md) · [Data tables and dashboards](skills/11-data-tables-and-dashboards/README.md)
-- **Users, content and product:** [UX psychology and behavior](skills/03-ux-psychology-and-behavior/README.md) · [Content and product communication](skills/19-content-and-product-communication/README.md) · [Product maturity and operational excellence](skills/20-product-maturity-and-operational-excellence/README.md)
-- **Engineering:** [Complex application architecture](skills/12-complex-application-architecture/README.md) · [Frontend engineering excellence](skills/13-frontend-engineering-excellence/README.md) · [Backend engineering excellence](skills/14-backend-engineering-excellence/README.md) · [AI-native product experiences](skills/15-ai-native-product-experiences/README.md)
-- **Security, speed and quality:** [Security and privacy](skills/16-security-and-privacy/README.md) · [Performance and reliability](skills/17-performance-and-reliability/README.md) · [QA and testing methodology](skills/18-qa-and-testing-methodology/README.md)
+It starts by itself when you ask for app or design work. In Claude Code you can also type `/monzer-skill`. The internal name has a dash because skill names cannot contain a dot.
 
-Start at [`skills/README.md`](skills/README.md) for counts, search and how to install one.
+## Use it
 
-## Inside
+Open Claude Code in your app's folder and say one of these:
+
+| Say | You get |
+|---|---|
+| "Make this application professional and production-ready." | Everything: audit, plan, repairs, tests, proof |
+| "Audit my app and change nothing." | A report with a score and a plan |
+| "Is it ready to launch?" | A yes or no, and what stands in the way |
+| "Is it secure?" | A security report in plain words |
+| "It works on my computer but not online." | The cause, and the repair |
+| "It is slow." | Measurements before and after |
+| "It looks cheap. Keep the features." | Better design, same functions |
+| "Build a booking page for my clinic, in Arabic and English." | A new screen, finished |
+
+## What it does to an app
+
+1. **Understands it:** what it is made of, its pages, its data, and what is real or pretend.
+2. **Audits it** with 108 scanner rules, and opens it in a real browser at phone and desktop sizes.
+3. **Scores it** in 12 categories. Points come only from evidence, so nobody can score well on looks alone.
+4. **Repairs it** in order: stop harm first, polish last. It keeps your framework and what already works.
+5. **Proves it** by trying things: booking the same time twice, opening private pages signed out, restarting the server.
+6. **Reports** in plain words, with a separate verdict: ready, ready with accepted risks, not proven, or not ready.
+
+## Does it work?
+
+**Improving an app.** One full run, on a small clinic booking app written for the test:
+
+| | Before | After |
+|---|---|---|
+| Score | 29 | 83 |
+| Verdict | Not ready | Ready |
+| Two people book the same time | Both told "Success" | One is booked, the others are told |
+| Restart the server | Bookings gone | Bookings kept |
+| Patient records without signing in | Open to anyone | Refused |
+
+The same Claude session wrote the app, the tools and the repair, so this shows that the process works from start to end. It has not yet been tried blind on apps it has never seen. [Full report](examples/clinic-report.md) · [Results, safety and limits](docs/quality-engine.md)
+
+**Building something new.** In a blind test on six new tasks, work done with the skill averaged 34.1 out of 40, against 32.2 without it. It helped most with pages. On small coding tasks plain Claude scored slightly higher. A later version tied with that one. These are small tests, judged by Claude and not by people. [All scores and outputs](benchmark/README.md)
+
+## What it asks first
+
+It asks before deleting or changing stored data, deploying, replacing keys, changing how people sign in, changing prices or rules, sending real messages, or spending money.
+
+It is told never to switch off a security control to make something work, never to show a secret, and never to report a test it did not run. These are instructions to Claude, not locks. **Keep a backup, and read its plan before you say yes.**
+
+It is a careful review, not a penetration test, legal advice or a certificate.
+
+## Tools you can run yourself
+
+They work without Claude. The first needs only Python 3.10 or newer.
+
+**Audit an app.** Reads only, changes nothing:
+
+```bash
+python3 monzer-skill/scripts/quality.py audit path/to/app
+```
+
+**Check it in a browser.** Needs Node and Playwright. It stops every request that could change data:
+
+```bash
+node monzer-skill/scripts/browser_check.mjs http://localhost:3000
+```
+
+**Find design and accessibility slips in front-end code:**
+
+```bash
+python3 monzer-skill/scripts/audit_ui.py path/to/src
+```
+
+To run the audit on each pull request, see [quality-gate.yml](monzer-skill/templates/quality-gate.yml).
+
+## What is inside
 
 | Path | What it is |
 |---|---|
-| `monzer-skill/SKILL.md` | How Claude works: what to read, build order, what to leave out, when to ask |
-| `monzer-skill/references/01–17` | 791 numbered rules in 17 modules, including Arabic/RTL and Saudi/UAE business |
-| `monzer-skill/references/18–20` | Improving an existing app: the workflow, what breaks in each stack, and safe repairs |
-| `monzer-skill/scripts/quality.py` | Maps, audits, scores and compares an app, and says whether it is ready to launch |
-| `monzer-skill/scripts/browser_check.mjs` | Opens every page in a real browser and reports what is broken, without changing data |
-| `monzer-skill/templates/` | Improvement plan, security report, final report, and a check for pull requests |
-| `monzer-skill/detail/` | 68 of those rules in depth: exact values, wrong and right, and how to prove it. Open with `scripts/rule.py` |
-| `monzer-skill/kit/` | Tested, dependency-free code for money, VAT, dates, Arabic input, Gulf numbers, Excel files, statuses and screens |
-| `monzer-skill/rules/` | 18,552 more rules collected from 63 open-source checkers, with source and licence. Search with `scripts/rules.py` |
-| `monzer-skill/library/` | All 1,000 collected skills: 875 in full with 4,103 of their extra files, 125 as summaries because their licence does not allow a copy. Claude opens the author's full text for those when it needs it (`library.py online ID`, needs internet) |
-| `monzer-skill/references/source-catalogue.tsv` | Index of the library, with licence and source link |
-| `monzer-skill/scripts/audit_ui.py` | Finds common detail mistakes in front-end code |
-| `monzer-skill/scripts/library.py` | Searches the library and opens one skill at a time |
-| `monzer-skill/scripts/ledger.py` | Checklist that fails until every rule is answered |
-| `benchmark/` | Blind test with and without the skill: tasks, every score, every output, and the limits |
-| `examples/` | The same screen before and after, and a full quality report |
-| `tests/` | 62 automated tests and nine small test apps. Run with `python3 -m unittest discover -s tests` |
-| `skills/` | The collected skills as separate, installable folders, and `clone_skills.py`, which fetches all 1,000 in full. See [`skills/README.md`](skills/README.md) |
+| [`monzer.skill`](monzer.skill) | The package to install |
+| [`monzer-skill/SKILL.md`](monzer-skill/SKILL.md) | Where Claude starts: how to work, what to read, what to leave out |
+| [`monzer-skill/references/`](monzer-skill/references) | 17 modules with 791 numbered rules, and 3 guides for improving an existing app |
+| [`monzer-skill/detail/`](monzer-skill/detail) | 68 of those rules in depth: exact values, wrong and right, how to prove it |
+| [`monzer-skill/kit/`](monzer-skill/kit) | Tested code for money, VAT, dates, Arabic input, Gulf numbers, Excel files and statuses |
+| [`monzer-skill/scripts/`](monzer-skill/scripts) | The tools above, and search for the collections |
+| [`monzer-skill/templates/`](monzer-skill/templates) | Improvement plan, security report, final report, pull request check |
+| [`monzer-skill/rules/`](monzer-skill/rules) | 18,552 more rules collected from 63 open-source checkers |
+| [`monzer-skill/library/`](monzer-skill/library) | The 1,000 collected skills in the form Claude searches |
+| [`skills/`](skills/README.md) | The same 1,000 as separate folders you can browse and install |
+| [`benchmark/`](benchmark/README.md) · [`examples/`](examples) | Blind tests with every output · before and after |
+| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 62 automated tests and nine small test apps |
 
-After editing the skill, rebuild `monzer.skill` with `python3 build.py`, then run the tests.
+## The 1,000 skills
 
-Library texts belong to their authors; see `monzer-skill/library/LICENSES.md`, `monzer-skill/NOTICE.md` and `monzer-skill/THIRD_PARTY_NOTICES.md`.
+Collected from 110 public repositories: 875 in full, and 125 as a short summary with a link, because their licence does not allow a copy.
+
+- **Design and interface:** [Design systems](skills/01-design-system-foundations/README.md) · [Micro-details](skills/02-ui-micro-details/README.md) · [Layout](skills/04-layout-and-information-architecture/README.md) · [Interaction](skills/05-interaction-design/README.md) · [Motion](skills/06-motion-and-animation/README.md) · [Typography](skills/07-typography-and-readability/README.md) · [Responsive](skills/08-responsive-and-adaptive-interfaces/README.md) · [Accessibility](skills/09-accessibility-and-inclusive-design/README.md) · [Forms](skills/10-forms-and-input-experiences/README.md) · [Tables and dashboards](skills/11-data-tables-and-dashboards/README.md)
+- **Users and product:** [UX psychology](skills/03-ux-psychology-and-behavior/README.md) · [Content](skills/19-content-and-product-communication/README.md) · [Product maturity](skills/20-product-maturity-and-operational-excellence/README.md)
+- **Engineering:** [Architecture](skills/12-complex-application-architecture/README.md) · [Front end](skills/13-frontend-engineering-excellence/README.md) · [Back end](skills/14-backend-engineering-excellence/README.md) · [AI features](skills/15-ai-native-product-experiences/README.md)
+- **Security, speed and quality:** [Security](skills/16-security-and-privacy/README.md) · [Performance](skills/17-performance-and-reliability/README.md) · [Testing](skills/18-qa-and-testing-methodology/README.md)
+
+[Counts, search and how to install one](skills/README.md)
+
+They are other people's work. They were screened by a program, not reviewed one by one. Read a skill before you install it alone.
+
+## Questions
+
+**Will it rewrite my app?** No. It keeps the framework and structure, and makes the smallest repair that truly solves the problem. A rewrite needs your yes.
+
+**Can I keep using Lovable or Bolt afterwards?** Yes, if the repairs go back into the project they edit. Tell Claude which builder you use, so that the next prompt does not overwrite them.
+
+**Which languages does the scanner know?** JavaScript, TypeScript and Python best. PHP, Ruby, Go and Java less. Others hardly.
+
+**Is my code sent anywhere?** The scripts send nothing. Claude itself reads your files as it does in any session.
+
+**Why did my score start so low?** Something that was not tried earns no points. Part of a low first score means "not proven yet".
+
+## Help and contribute
+
+- Something wrong, or an idea: [open an issue](https://github.com/moonr5/monzer.skill/issues/new/choose)
+- A security problem: [SECURITY.md](SECURITY.md)
+- Change the skill: [CONTRIBUTING.md](CONTRIBUTING.md)
+- What changed and when: [CHANGELOG.md](CHANGELOG.md)
+
+## Licence and credits
+
+The collected skills and rules belong to their authors and keep their own licences: [library](monzer-skill/library/LICENSES.md), [rules](monzer-skill/rules/LICENSES.md), [sources](monzer-skill/NOTICE.md), [third-party notices](monzer-skill/THIRD_PARTY_NOTICES.md).
+
+No licence has been chosen yet for the original parts of this repository.
