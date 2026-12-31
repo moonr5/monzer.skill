@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/cover.png" alt="monzer.skill: from it runs to it is ready. The same clinic booking page on a phone, before and after" width="100%"></p>
+<p align="center"><img src=".github/assets/cover.jpg" alt="monzer.skill, beside a club schedule on the web and a match finder on a phone" width="100%"></p>
 
 # monzer.skill
 
@@ -11,7 +11,17 @@ A skill for Claude that does two jobs:
 
 You do not need to be a programmer. You say what you want in ordinary words.
 
-**Contents:** [Install](#install) · [Use it](#use-it) · [What it does to an app](#what-it-does-to-an-app) · [Does it work?](#does-it-work) · [What it asks first](#what-it-asks-first) · [Tools](#tools-you-can-run-yourself) · [What is inside](#what-is-inside) · [The 1,000 skills](#the-1000-skills) · [Questions](#questions) · [Licence](#licence-and-credits)
+**Contents:** [Example](#an-example-web-and-phone) · [Install](#install) · [Use it](#use-it) · [What it does to an app](#what-it-does-to-an-app) · [Does it work?](#does-it-work) · [What it asks first](#what-it-asks-first) · [Tools](#tools-you-can-run-yourself) · [What is inside](#what-is-inside) · [The 1,000 skills](#the-1000-skills) · [Questions](#questions) · [Licence](#licence-and-credits)
+
+## An example, web and phone
+
+**Fourth** helps padel players find the missing fourth person, and helps the club run its evening. It was made for this repository with the skill's rules. Both apps work: join a match on the phone app and the club's screen updates.
+
+![Fourth Club on the web: tonight's courts, who has paid, and who could fill the free place](.github/assets/web-app.jpg)
+
+![Fourth on the phone: matches that need a player, your place on the court, and booking a court](.github/assets/phone-app.jpg)
+
+Try it: [download this repository](https://github.com/moonr5/monzer.skill/archive/refs/heads/main.zip), then open `examples/fourth/player.html` and `examples/fourth/club.html` in the same browser. Nothing to install. The people and bookings are invented, and there is no server behind it. [Code and artwork](examples/fourth)
 
 ## Install
 
@@ -120,7 +130,7 @@ To run the audit on each pull request, see [quality-gate.yml](monzer-skill/templ
 | [`monzer-skill/rules/`](monzer-skill/rules) | 18,552 more rules collected from 63 open-source checkers |
 | [`monzer-skill/library/`](monzer-skill/library) | The 1,000 collected skills in the form Claude searches |
 | [`skills/`](skills/README.md) | The same 1,000 as separate folders you can browse and install |
-| [`benchmark/`](benchmark/README.md) · [`examples/`](examples) | Blind tests with every output · before and after |
+| [`benchmark/`](benchmark/README.md) · [`examples/`](examples) | Blind tests with every output · the example apps, and earlier before and after screens |
 | [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 62 automated tests and nine small test apps |
 
 ## The 1,000 skills

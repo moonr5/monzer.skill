@@ -5,6 +5,7 @@
 - Quality engine: `quality.py` maps, audits, scores and compares an app, and gives a separate verdict on whether it is ready to launch.
 - `browser_check.mjs` opens an app in a real browser without changing its data.
 - Guides for improving an app, for what breaks in each stack, and for risky repairs. Templates for the plan and reports.
+- Example apps: Fourth, for the web and the phone, with its own 3D artwork.
 - 62 automated tests, nine small test apps, and one complete before and after.
 - Two false alarms fixed in `audit_ui.py`.
 - MIT licence for the original parts. Collected skills and rules keep their own licences.
