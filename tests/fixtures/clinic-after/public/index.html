@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a visit · SmileCare dental clinic</title>
+<meta name="description" content="Choose a service, a day and a free time at SmileCare. Your place is confirmed at once.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="icon.svg" alt="" width="28" height="28">SmileCare</a>
+  <nav aria-label="Main"><a href="#contact">Contact</a><a href="/admin">Staff</a></nav>
+</header>
+<main>
+  <h1>Book a dental visit</h1>
+  <p class="lead">Pick a free time and it is yours. You pay at the clinic.</p>
+
+  <form id="booking" class="panel" novalidate>
+    <fieldset>
+      <legend>Service</legend>
+      <div id="services" class="choices" aria-busy="true"><p class="hint">Loading services…</p></div>
+      <p class="error" id="serviceId-error"></p>
+    </fieldset>
+    <div class="field">
+      <label for="day">Day</label>
+      <input id="day" name="day" type="date" required aria-describedby="day-hint day-error">
+      <p class="hint" id="day-hint">Saturday to Thursday</p>
+      <p class="error" id="day-error"></p>
+    </div>
+    <fieldset>
+      <legend>Time</legend>
+      <div id="times" class="choices times" aria-live="polite"></div>
+      <p class="error" id="time-error"></p>
+    </fieldset>
+    <div class="pair">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-error">
+        <p class="error" id="name-error"></p>
+      </div>
+      <div class="field">
+        <label for="phone">Mobile number</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="phone-error">
+        <p class="error" id="phone-error"></p>
+      </div>
+    </div>
+    <p class="notice" id="booking-notice" role="alert" hidden></p>
+    <button class="primary" type="submit">Book this visit</button>
+  </form>
+
+  <section id="done" class="panel" tabindex="-1" hidden aria-labelledby="done-title">
+    <h2 id="done-title">Your visit is booked</h2>
+    <dl id="done-facts"></dl>
+    <p>Keep the reference. To change or cancel, send us a message below and include it.</p>
+    <button class="secondary" type="button" id="again">Book another visit</button>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Ask the clinic</h2>
+    <form id="message" class="panel" novalidate>
+      <div class="field">
+        <label for="email">Email for our answer</label>
+        <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+        <p class="error" id="email-error"></p>
+      </div>
+      <div class="field">
+        <label for="body">Message</label>
+        <textarea id="body" name="body" rows="4" maxlength="2000" required aria-describedby="body-error"></textarea>
+        <p class="error" id="body-error"></p>
+      </div>
+      <p class="notice" id="message-notice" role="alert" hidden></p>
+      <button class="secondary" type="submit">Send message</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

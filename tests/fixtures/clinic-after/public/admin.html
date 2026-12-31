@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Visits · SmileCare staff</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="admin.js" type="module"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/"><img src="icon.svg" alt="" width="28" height="28">SmileCare</a>
+  <button class="link" id="signout" type="button" hidden>Sign out</button>
+</header>
+<main>
+  <h1 id="title">Staff sign-in</h1>
+  <form id="login" class="panel narrow" novalidate>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="password-error">
+      <p class="error" id="password-error"></p>
+    </div>
+    <p class="notice" id="login-notice" role="alert" hidden></p>
+    <button class="primary" type="submit">Sign in</button>
+  </form>
+  <div id="staff" hidden>
+    <p class="lead" id="today"></p>
+    <p class="notice" id="staff-notice" role="status" hidden></p>
+    <div id="visits"></div>
+    <h2>Messages</h2>
+    <div id="messages"></div>
+  </div>
+</main>
+</body>
+</html>

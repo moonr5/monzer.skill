@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>My App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="nav">
+  <div class="logo">🦷 SmileCare</div>
+  <a href="#">Home</a><a href="#">About</a><a href="/pricing">Pricing</a><a href="/admin.html">Admin</a>
+</div>
+<div class="hero">
+  <h1>Unlock the Power of Your Smile</h1>
+  <p>Seamlessly book world-class dental care. Lorem ipsum dolor sit amet.</p>
+  <button class="cta">Get Started</button>
+</div>
+<div class="card">
+  <h2>Book an appointment</h2>
+  <input id="name" placeholder="Name">
+  <input id="phone" placeholder="Phone">
+  <select id="service"></select>
+  <input id="day" type="date">
+  <select id="time"><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option></select>
+  <div class="btn" onclick="book()">Submit</div>
+  <p id="msg"></p>
+</div>
+<div class="card" style="background:#f3e8ff">
+  <h2>Contact us</h2>
+  <input id="cemail" placeholder="Email">
+  <textarea id="cmsg" placeholder="Message"></textarea>
+  <button onclick="sendMessage()" class="btn2">Send</button>
+  <p id="cres"></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

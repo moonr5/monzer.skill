@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Document</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="card">
+  <h2>Admin</h2>
+  <input id="pass" type="password" placeholder="Password">
+  <div class="btn" onclick="login()">OK</div>
+</div>
+<div id="panel" style="display:none;width:1100px;margin:20px auto">
+  <h2>Dashboard</h2>
+  <div id="stats"></div>
+  <table id="rows"></table>
+</div>
+<script>
+function login() {
+  const password = document.getElementById("pass").value;
+  if (password === "smile2024") {
+    localStorage.setItem("isAdmin", "true");
+    show();
+  } else alert("Oops! Something went wrong");
+}
+async function show() {
+  document.getElementById("login").style.display = "none";
+  document.getElementById("panel").style.display = "block";
+  const s = await (await fetch("/api/stats")).json();
+  document.getElementById("stats").innerHTML = "Revenue: " + s.revenue + " SAR · Visits: " + s.visits;
+  const rows = await (await fetch("/api/bookings")).json();
+  document.getElementById("rows").innerHTML = rows.map((b) => `<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.service}</td><td>${b.day} ${b.time}</td><td><span onclick="del(${b.id})">🗑️</span></td></tr>`).join("");
+}
+async function del(id) {
+  await fetch("/api/bookings/" + id, { method: "DELETE" });
+  show();
+}
+if (localStorage.getItem("isAdmin")) show();
+</script>
+</body>
+</html>
