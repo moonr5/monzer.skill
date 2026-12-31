@@ -1,6 +1,6 @@
 ---
 name: monzer-skill
-description: Turns basic software into premium, production-grade product work by covering every detail - icon sizing, layout naming, spacing, typography, colour, all component states, tables, dashboards, forms, motion, UX flows, copy, business logic, permissions, data, security, performance, AI features, accessibility, RTL/Arabic and verification. Use whenever the user builds, designs, redesigns, reviews, fixes or finishes any app, website, dashboard, CRM, ERP, HR, clinic, shop, portal, landing page or component, shares a UI screenshot or reference image, or says things like "make it professional", "make it better", "premium", "polish", "looks cheap", "complete it", "full system", "UI/UX" or "monzer". Use it even when they ask for only one screen or feature, since related states and logic need covering too.
+description: Turns any app into premium, secure, production-ready software, whether new or already built with Lovable, Bolt, Replit, v0, Cursor, Claude Code, Windsurf, a template or by hand. Audits, scores, repairs and proves the whole product - design, UX, every component state, forms, tables, dashboards, front end, back end, database, security, performance, tests, deployment, accessibility and Arabic/RTL. Use whenever the user builds, designs, redesigns, reviews, fixes or finishes an app, website, dashboard, CRM, ERP, clinic, shop, landing page or component, shares a UI screenshot, or says things like "make it professional", "production-ready", "ready to launch?", "audit my app", "is it secure?", "why is it slow?", "works locally but not online", "AI built this", "vibe-coded", "premium", "polish", "looks cheap", "complete it", "UI/UX" or "monzer". Use it even for one screen or feature, since related states and logic need covering too.
 ---
 
 # monzer.skill
@@ -12,6 +12,17 @@ Three commitments:
 1. **Decide, do not default.** Sizes, names, states and rules come from reasons in the reference files or the project's own system.
 2. **Finish what was asked.** Every state and edge case of the requested job works. A screen without its states, or a button that does nothing, is unfinished.
 3. **Add nothing that does not earn its place.** In blind tests of this skill, extra features were its biggest weakness: the results were more correct than work done without it, then lost the gain to exports, history logs and settings nobody asked for. Depth goes into the job, not around it.
+
+## New work or an existing app?
+
+**An app that already exists, and the request is about its quality** (professional, production-ready, audit, secure, slow, broken, ready to launch): follow [18-improve-an-app](references/18-improve-an-app.md). It covers permissions, modes from one bug to a complete transformation, the audit tools and the release verdict:
+
+```bash
+python3 <skill-folder>/scripts/quality.py audit .       # reads only: problems, scores, release conditions, plan
+node <skill-folder>/scripts/browser_check.mjs http://localhost:3000   # opens every page; stops anything that would change data
+```
+
+**A new screen, feature or product**, or a change to one: the workflow below.
 
 ## Workflow
 
@@ -40,6 +51,9 @@ If there is a reference image, use "Reviewing against a reference image" in [15-
 | CRM, ERP, HR, clinic, shop, booking, SaaS and other system types | [14-domains](references/14-domains.md) |
 | Arabic interface or Arabic data, beyond the basics in 13 | [16-arabic-rtl](references/16-arabic-rtl.md) |
 | Saudi or UAE invoicing, payroll, HR, IDs, privacy, WhatsApp | [17-gulf-business](references/17-gulf-business.md) |
+| Improving, auditing or launching an existing app | [18-improve-an-app](references/18-improve-an-app.md) |
+| What usually breaks in this stack or AI builder; "works here, fails online" | [19-stacks](references/19-stacks.md) |
+| Risky repairs: keys, access, live data, pretend features | [20-repairs](references/20-repairs.md) |
 | Checking and reviewing (always, before finishing) | [15-verify](references/15-verify.md) |
 
 Read by size of job, because reading everything for a small fix wastes the attention the fix needs. The tables and lists in these files describe what a *complete product* may contain. They are not a list of things to add to one screen.
@@ -47,7 +61,7 @@ Read by size of job, because reading everything for a small fix wastes the atten
 - **Function, script or small API**: 09 or 10, whichever fits, plus 15. In tests the skill did not improve small code tasks, so read little and keep to the given contract. Add 17 for Gulf money, tax, HR or IDs.
 - **Screen or component**: 04 and 15, then only those of 02, 03, 05, 06, 08 and 13 that the screen needs.
 - **Feature**: the screen set, plus 08, 09, 10.
-- **Whole system or "make it premium"**: 01 to 15, one area at a time, starting with 14 and 09. Add 16 for any Arabic, and 17 for Saudi or UAE business.
+- **New whole system or "make it premium"**: 01 to 15, one area at a time, starting with 14 and 09. Add 16 for any Arabic, and 17 for Saudi or UAE business.
 
 **Rules marked `[detail]`** are the ones that go wrong most expensively. Each has exact values, a wrong and a right version, and a check that proves it. Open only those the job touches:
 
