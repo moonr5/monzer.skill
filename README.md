@@ -157,6 +157,6 @@ They are other people's work. They were screened by a program, not reviewed one 
 
 ## Licence and credits
 
-The collected skills and rules belong to their authors and keep their own licences: [library](monzer-skill/library/LICENSES.md), [rules](monzer-skill/rules/LICENSES.md), [sources](monzer-skill/NOTICE.md), [third-party notices](monzer-skill/THIRD_PARTY_NOTICES.md).
+The original parts of this repository are under the [MIT licence](LICENSE): you may use, change and sell them, as long as the copyright notice stays.
 
-No licence has been chosen yet for the original parts of this repository.
+**MIT does not cover the collected work** in `skills/`, `monzer-skill/library/` and `monzer-skill/rules/`. It belongs to its authors and keeps their licences: [library](monzer-skill/library/LICENSES.md), [rules](monzer-skill/rules/LICENSES.md), [sources](monzer-skill/NOTICE.md), [third-party notices](monzer-skill/THIRD_PARTY_NOTICES.md).

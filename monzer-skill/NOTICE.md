@@ -1,5 +1,7 @@
 # Sources and licence notices
 
+The original parts of this skill are under the MIT licence in [LICENSE](LICENSE). That licence does not cover `library/` or `rules/`: those texts belong to their authors and keep the licences listed below.
+
 The rules here are written fresh. They distil common practice and ideas from the public skills below, all consulted on 23 December 2026. Values such as radius, icon stroke, press scale and hit-area sizes were informed by them.
 
 | Source | Licence | Copyright |

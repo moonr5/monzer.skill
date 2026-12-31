@@ -38,4 +38,6 @@ python3 -m unittest discover -s tests
 - **Claims need evidence.** Do not write that something was tested if it was not.
 - **Other people's work** needs a licence that allows it, and a line in `THIRD_PARTY_NOTICES.md`. A public repository without a licence may not be copied.
 
+What you contribute is published under the MIT licence.
+
 Never include real keys, passwords or personal data, even in examples.

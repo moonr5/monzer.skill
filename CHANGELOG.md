@@ -7,6 +7,7 @@
 - Guides for improving an app, for what breaks in each stack, and for risky repairs. Templates for the plan and reports.
 - 62 automated tests, nine small test apps, and one complete before and after.
 - Two false alarms fixed in `audit_ui.py`.
+- MIT licence for the original parts. Collected skills and rules keep their own licences.
 - Repository: full README, guides for contributing and security, issue forms, automatic tests, cover image.
 
 ## 25 December 2026: third blind test
