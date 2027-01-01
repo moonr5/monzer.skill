@@ -39,6 +39,11 @@ const count = () => {
     await send("touchStart", 300); for (let x = 286; x >= 146; x -= 14) { await send("touchMove", x); await a.waitForTimeout(16); } await send("touchEnd"); await a.waitForTimeout(700); };
   const left = (id) => a.$eval(`li[data-id="${id}"] .swipe`, (e) => Math.round(e.scrollLeft)), front = () => a.$eval(".card:not([inert])", (e) => e.dataset.card);
   await top(); await swipe('li[data-id="2"] .row'); A.swiped = await left(2); await swipe('li[data-id="3"] .row'); A.swipedNext = [await left(2), await left(3)];
+  // One row still sliding shut while the next is open: the closing one must not shut the other.
+  A.overlap = await a.evaluate(async () => {
+    const wait = (t) => new Promise((r) => setTimeout(r, t)), row = (id) => document.querySelector(`li[data-id="${id}"] .swipe`), pull = (id) => { row(id).dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); row(id).scrollTo({ left: 152, behavior: "instant" }); };
+    pull(2); await wait(400); pull(3); await wait(900); return [2, 3].map((id) => row(id).scrollLeft > 100);
+  });
   await a.click('li[data-id="3"] .acts [data-edit]'); A.swipeEdit = await a.inputValue("[name=name]"); await a.click("#close");
   await top(); A.cards = [await front()]; await swipe(".card:not([inert])"); A.cards.push(await front());
   for (const k of ["1", "1", "1", "-1"]) { await a.focus(`[data-step="${k}"]`); await a.keyboard.press("Enter"); await a.waitForTimeout(400); A.cards.push(await front()); }

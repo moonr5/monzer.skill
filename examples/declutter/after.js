@@ -79,8 +79,10 @@ list.onclick = (e) => {
   if (selecting) { if (picked.has(id)) picked.delete(id); else picked.add(id); b.ariaChecked = picked.has(id); for (const i of ["ok", "msg", "del"]) $(`#${i}`).disabled = !picked.size; return; }
   open = open === id ? 0 : id; draw(); $(".opened")?.scrollIntoView({ block: "nearest", behavior: calm.matches ? "instant" : "smooth" });
 };
-// Opening one row by swipe closes the others.
-list.addEventListener("scroll", (e) => { const far = Math.abs(e.target.scrollLeft); e.target.classList.toggle("swiped", far > 4); if (far > 24) for (const s of $$(".swipe", list)) if (s !== e.target && s.scrollLeft) s.scrollTo({ left: 0, behavior: "smooth" }); }, true);
+// Opening one row by swipe closes the others. Only the row under the finger may do it: a row that is sliding shut also scrolls.
+let held = null;
+for (const type of ["pointerdown", "wheel"]) list.addEventListener(type, (e) => { held = e.target.closest(".swipe"); }, { passive: true });
+list.addEventListener("scroll", (e) => { const s = e.target, far = Math.abs(s.scrollLeft); s.classList.toggle("swiped", far > 4); if (s === held && far > 24) for (const x of $$(".swipe", list)) if (x !== s && x.scrollLeft) x.scrollTo({ left: 0, behavior: "smooth" }); }, true);
 
 // ---- the sheet: also closes by pulling it down
 $("#add").onclick = () => edit(); $("#close").onclick = () => sheet.close(); sheet.onclick = (e) => { if (e.target === sheet) sheet.close(); };

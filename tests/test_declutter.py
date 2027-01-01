@@ -43,6 +43,7 @@ class Declutter(unittest.TestCase):
         self.assertGreater(self.a["swiped"], 100)
         self.assertEqual(self.a["swipedNext"][0], 0, "opening a row closes the one before")
         self.assertGreater(self.a["swipedNext"][1], 100)
+        self.assertEqual(self.a["overlap"], [False, True])
         self.assertEqual(self.a["swipeEdit"], "Imani Cole")
 
     def test_cards(self):
