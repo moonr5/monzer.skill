@@ -50,7 +50,8 @@ Read the request, pick the smallest mode that answers it, and say which one you 
 | "Make it professional and production-ready" | **Complete transformation** | Every step below | Verdict with proof |
 | "Is it ready to launch?" | **Production readiness** | Only the release conditions, each one tried | Verdict and what blocks it |
 | "Is it secure?" | **Security audit** | `--only security`, then try access by hand | Security report |
-| "It looks cheap" | **Design refinement** | `--only visual,ux,accessibility`, modules 02 to 08 | Same features, before and after screenshots |
+| "It looks cheap" | **Design refinement** | `--only visual,ux,accessibility`, modules 02 to 08, and 21 if it is crowded | Same features, before and after screenshots |
+| "It is messy", "too much on the screen" | **Declutter** | [21-declutter](21-declutter.md), one screen at a time | Same features, controls and records in view before and after |
 | "Fix the front end" | **Front end only** | `--only frontend,visual,ux,accessibility,performance` | Report what the back end lacks, do not fake it |
 | "Fix the API" | **Back end only** | `--only backend,database,security,reliability` | Keep the API's shape, or list every change |
 | "It is slow" | **Performance** | Measure, change one thing, measure again | Numbers before and after, same machine |

@@ -79,6 +79,15 @@ class Routing(unittest.TestCase):
         for step in ("discover", "map", "audit", "score", "prioritise", "plan", "approve", "implement", "test", "inspect", "refine", "verify", "report"):
             self.assertRegex(t, rf"\*\*{step}")
 
+    def test_a_messy_screen_has_a_path(self):
+        self.assertIn("messy", re.search(r"description: (.+)", read("SKILL.md"))[1])
+        for f in ("SKILL.md", os.path.join("references", "18-improve-an-app.md")):
+            self.assertIn("21-declutter.md", read(f))
+        t = read("references", "21-declutter.md")
+        for n in range(4, 10):  # every fix in the table has its rule
+            self.assertRegex(t, rf"\| DCL-0{n} \|")
+            self.assertRegex(t, rf"(?m)^- \*\*DCL-0{n}\*\*")
+
     def test_new_work_still_uses_the_old_path(self):
         t = read("SKILL.md")
         for part in ("### 1. Understand", "### 3. Set the contract", "### 5. Complete the job, then cut", "### 6. Verify", "18-improve-an-app.md"):

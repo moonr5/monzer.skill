@@ -15,6 +15,8 @@ The rules here are written fresh. They distil common practice and ideas from the
 | connerkward/ckw-design-skill (design-ux) | MIT | Conner K Ward |
 | vibeforge1111/vibeship-spawner-skills (file-uploads) | Apache-2.0 | See repository |
 
+The six fixes in `references/21-declutter.md` come from a short public video, "6 fixes for a messy app" (its creator is not named in the file we had), watched on 1 January 2027. The ideas are restated in our own words; the working method, limits and checks were added here. Nothing was copied from the video or from the guide it offers.
+
 ## The collected rules
 
 `rules/collected.tsv` holds 18,552 rules from 63 open-source repositories, collected by program on 24 December 2026. Licences: MIT, MIT-0, ISC, BSD, Apache-2.0, MPL-2.0, CC BY 4.0 and CC BY-SA 4.0. The commit and licence of each repository are in `rules/sources.tsv`, and the licence texts in `rules/LICENSES.md`. Titles and explanations were shortened. Identical titles within one topic were merged, but tools overlap, so some ideas appear more than once in different words. A random sample was read, not every rule.

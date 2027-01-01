@@ -115,3 +115,18 @@ row.addEventListener('click', (e) => {
 **Wrong:** type "sa", then "sara"; the slower answer for "sa" arrives last and replaces the right list.
 **Right:** cancel the older request, and ignore its answer if it still comes. `latest` in `kit/ui.mjs`.
 **Check:** delay the first answer by 2 seconds and the second by nothing.
+
+### DCL-04
+**Do:** a sideways scroller with `scroll-snap-type: x mandatory`, cards about 90% wide so the next one shows, and dots or "1 of 4". Each card holds one figure, its period and its comparison, and opens the records behind it.
+**Wrong:** cards that move by themselves; a problem that is visible only on card 3; four cards drawn on top of each other with no way to reach them by keyboard.
+**Check:** reach every card by swipe, by Tab and with a screen reader. If a figure on a later card needs action today, it is shown first or flagged on the first card.
+
+### DCL-05
+**Right:** a button named "Filter, 2 on" with a mark, and above the list "Theo, by price · 6 of 9 · Clear".
+**Wrong:** the same plain icon whether or not rows are hidden. People then report lost records.
+**Check:** filter, leave, come back. Can a colleague looking over your shoulder tell that the list is not complete?
+
+### DCL-07
+**Do:** a short swipe reveals the buttons, each at least 44px wide with a word. Opening one row closes the other. Scrolling up and down never opens one. On a phone browser keep clear of the screen edge, which belongs to Back.
+**Wrong:** swipe as the only way; a full swipe that deletes at once without undo.
+**Check:** edit and delete one record without swiping, by keyboard and with a screen reader. Delete by mistake and get it back.

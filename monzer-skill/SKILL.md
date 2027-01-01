@@ -1,6 +1,6 @@
 ---
 name: monzer-skill
-description: Turns any app into premium, secure, production-ready software, whether new or already built with Lovable, Bolt, Replit, v0, Cursor, Claude Code, Windsurf, a template or by hand. Audits, scores, repairs and proves the whole product - design, UX, every component state, forms, tables, dashboards, front end, back end, database, security, performance, tests, deployment, accessibility and Arabic/RTL. Use whenever the user builds, designs, redesigns, reviews, fixes or finishes an app, website, dashboard, CRM, ERP, clinic, shop, landing page or component, shares a UI screenshot, or says things like "make it professional", "production-ready", "ready to launch?", "audit my app", "is it secure?", "why is it slow?", "works locally but not online", "AI built this", "vibe-coded", "premium", "polish", "looks cheap", "complete it", "UI/UX" or "monzer". Use it even for one screen or feature, since related states and logic need covering too.
+description: Turns any app into premium, secure, production-ready software, whether new or already built with Lovable, Bolt, Replit, v0, Cursor, Claude Code, Windsurf, a template or by hand. Audits, scores, repairs and proves the whole product - design, UX, every component state, forms, tables, dashboards, front end, back end, database, security, performance, tests, deployment, accessibility and Arabic/RTL. Use whenever the user builds, designs, redesigns, reviews, fixes or finishes an app, website, dashboard, CRM, ERP, clinic, shop, landing page or component, shares a UI screenshot, or says things like "make it professional", "production-ready", "ready to launch?", "audit my app", "is it secure?", "why is it slow?", "works locally but not online", "AI built this", "vibe-coded", "premium", "polish", "looks cheap", "messy", "cluttered", "complete it", "UI/UX" or "monzer". Use it even for one screen or feature, since related states and logic need covering too.
 ---
 
 # monzer.skill
@@ -41,6 +41,7 @@ If there is a reference image, use "Reviewing against a reference image" in [15-
 | Buttons, dialogs, menus, toasts, any component or state | [04-components](references/04-components.md) |
 | Tables, lists, charts, KPIs, dashboards | [05-tables-dashboards](references/05-tables-dashboards.md) |
 | Any input, form, import | [06-forms](references/06-forms.md) |
+| A messy or crowded screen, "too much on it", a busy phone list | [21-declutter](references/21-declutter.md) |
 | Animation, shortcuts, undo, response feel | [07-motion](references/07-motion.md) |
 | Flows, navigation, onboarding, wording | [08-ux](references/08-ux.md) |
 | Statuses, roles, money, dates, approvals, history, bulk work | [09-product-logic](references/09-product-logic.md) |
@@ -59,9 +60,9 @@ If there is a reference image, use "Reviewing against a reference image" in [15-
 Read by size of job, because reading everything for a small fix wastes the attention the fix needs. The tables and lists in these files describe what a *complete product* may contain. They are not a list of things to add to one screen.
 - **Small fix** (one element): the one matching module, plus 15.
 - **Function, script or small API**: 09 or 10, whichever fits, plus 15. In tests the skill did not improve small code tasks, so read little and keep to the given contract. Add 17 for Gulf money, tax, HR or IDs.
-- **Screen or component**: 04 and 15, then only those of 02, 03, 05, 06, 08 and 13 that the screen needs.
+- **Screen or component**: 04 and 15, then only those of 02, 03, 05, 06, 08 and 13 that the screen needs. Add 21 when a phone screen has figures, filters, a form and a list together.
 - **Feature**: the screen set, plus 08, 09, 10.
-- **New whole system or "make it premium"**: 01 to 15, one area at a time, starting with 14 and 09. Add 16 for any Arabic, and 17 for Saudi or UAE business.
+- **New whole system or "make it premium"**: 01 to 15, one area at a time, starting with 14 and 09. Add 21 for phone screens, 16 for any Arabic, and 17 for Saudi or UAE business.
 
 **Rules marked `[detail]`** are the ones that go wrong most expensively. Each has exact values, a wrong and a right version, and a check that proves it. Open only those the job touches:
 

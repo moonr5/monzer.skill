@@ -1,5 +1,9 @@
 # Changelog
 
+## 1 January 2027: decluttering a screen
+
+- New module 21, for messy and crowded screens: six fixes, how to apply them one at a time, and when not to. 15 rules, 3 in depth. Not yet blind tested.
+
 ## 1 January 2027: two repairs to the quality engine
 
 - The scanner now finds an address taken straight from the request, such as `fetch(req.query.url)` and `res.redirect(req.query.next)`. Before, it found these only when the value was first put in a variable.

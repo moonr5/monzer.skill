@@ -57,6 +57,7 @@ Open Claude Code in your app's folder and say one of these:
 | "It works on my computer but not online." | The cause, and the repair |
 | "It is slow." | Measurements before and after |
 | "It looks cheap. Keep the features." | Better design, same functions |
+| "This screen is messy." | The same features, with the work first and the rest one tap away |
 | "Build a booking page for my clinic, in Arabic and English." | A new screen, finished |
 
 ## What it does to an app
@@ -122,8 +123,8 @@ To run the audit on each pull request, see [quality-gate.yml](monzer-skill/templ
 |---|---|
 | [`monzer.skill`](monzer.skill) | The package to install |
 | [`monzer-skill/SKILL.md`](monzer-skill/SKILL.md) | Where Claude starts: how to work, what to read, what to leave out |
-| [`monzer-skill/references/`](monzer-skill/references) | 17 modules with 791 numbered rules, and 3 guides for improving an existing app |
-| [`monzer-skill/detail/`](monzer-skill/detail) | 68 of those rules in depth: exact values, wrong and right, how to prove it |
+| [`monzer-skill/references/`](monzer-skill/references) | 18 modules with 806 numbered rules, and 3 guides for improving an existing app |
+| [`monzer-skill/detail/`](monzer-skill/detail) | 71 of those rules in depth: exact values, wrong and right, how to prove it |
 | [`monzer-skill/kit/`](monzer-skill/kit) | Tested code for money, VAT, dates, Arabic input, Gulf numbers, Excel files and statuses |
 | [`monzer-skill/scripts/`](monzer-skill/scripts) | The tools above, and search for the collections |
 | [`monzer-skill/templates/`](monzer-skill/templates) | Improvement plan, security report, final report, pull request check |
@@ -131,7 +132,7 @@ To run the audit on each pull request, see [quality-gate.yml](monzer-skill/templ
 | [`monzer-skill/library/`](monzer-skill/library) | The 1,000 collected skills in the form Claude searches |
 | [`skills/`](skills/README.md) | The same 1,000 as separate folders you can browse and install |
 | [`benchmark/`](benchmark/README.md) · [`examples/`](examples) | Blind tests with every output · the example apps, and earlier before and after screens |
-| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 65 automated tests and nine small test apps |
+| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 66 automated tests and nine small test apps |
 
 ## The 1,000 skills
 
