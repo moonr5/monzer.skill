@@ -1,23 +1,33 @@
 # Before and after: a messy screen
 
-The same small app twice: a bike workshop's jobs for today. Same data, same features, same code for the data ([store.js](store.js)). Only the screen differs. It was made to try [module 21, decluttering](../../monzer-skill/references/21-declutter.md).
+A salon's booking app, twice. Same data, same features, same code behind them ([store.js](store.js)). Only the screen differs. It follows [module 21, decluttering](../../monzer-skill/references/21-declutter.md).
 
-![Before and after, and where each thing went](before-after.jpg)
+![A crowded booking screen, and the same app after the six fixes](before-after.jpg)
 
-Open [before.html](before.html) and [after.html](after.html) from a copy of this repository, in a window as narrow as a phone. Nothing to install. People and jobs are invented, and a reload starts again.
+**Try it:** [download the repository](https://github.com/moonr5/monzer.skill/archive/refs/heads/main.zip) and open `examples/declutter/index.html`. Both phones work: flick the card, swipe a row, tap Select, press +. Nothing to install. A reload starts again.
 
-| In view at 390 × 844 | Before | After |
+| In view on a 390 × 844 screen | Before | After |
 |---|---|---|
-| Whole jobs you can read | 0 | 8 |
-| Controls | 19 | 13, and 8 of them are the jobs themselves |
+| Whole bookings you can read | 0 | 6 |
+| Controls | 26 | 11, and 6 of them are the bookings |
 
 | Was | Now |
 |---|---|
-| Four figure tiles | One card at a time; swipe for the rest. What needs action is flagged on the first |
-| Eight filter and sort chips | One button that says when a filter is on |
-| Phone, mechanic and "Confirmed" on every row | Opens on tap. "Not confirmed" stays on the row |
+| Four figure tiles | One deck of cards. Flick the front one away |
+| Two rows of chips | One button. It turns green and shows a number when a filter is on |
+| Phone and "Confirmed" on every row | Opens on tap. "Unconfirmed" stays on the row |
 | Edit and delete icons on every row | Swipe the row, or tap it open |
-| Checkboxes and a bulk bar | After "Select" |
+| Circles and a second floating bar | After "Select", in place of the tabs |
 | A form on the page | The + button |
 
-A test uses both pages in a real browser and checks that every feature gives the same result, with a finger, with the keyboard, and right to left: [test_declutter.py](../../tests/test_declutter.py). It was not tried on a real phone. The same Claude session wrote the messy page and repaired it, so this shows how the rules are applied, not that they work on every app.
+## Checked
+
+[A test](../../tests/test_declutter.py) uses both pages in a real browser: every feature gives the same result, by touch and by keyboard; nothing scrolls sideways from 320 to 1280 pixels; the layout mirrors for right-to-left. The automatic accessibility checker axe found nothing at phone size in the five states tried. It was not tried on a real phone.
+
+The same Claude session wrote the crowded page and repaired it, so this shows how to apply the rules, not that they help every app.
+
+## Credits
+
+- The six fixes, and the style of the finished screen, come from a short public video, "6 fixes for a messy app"; its creator is not named in the file we had. Code, pictures, names and data here are our own.
+- Pictures: modelled and rendered in Blender from [art.py](art.py), MIT licence. The people are invented.
+- Font: [Inter](https://rsms.me/inter/), SIL Open Font License 1.1, [licence](assets/INTER-LICENSE.txt). Apple devices use their own system font.

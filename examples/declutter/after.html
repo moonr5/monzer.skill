@@ -2,23 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>After: workshop jobs</title><link rel="icon" href="data:,"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="after.css">
+<title>Fringe, after</title><link rel="icon" href="data:,"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="after.css">
 </head>
 <body>
-<header><h1>Spoke Workshop</h1>
-  <button id="filter" type="button" popovertarget="menu"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filter</span></button></header>
+<header><h1>Fringe<span>salon</span></h1><button id="filter" type="button" aria-haspopup="dialog" popovertarget="menu"></button><img class="face me" src="assets/s1.webp" alt="Ines"></header>
 <main>
-  <div id="menu" popover aria-label="Filter and sort"></div>
-  <section aria-label="Today's figures"><ul id="cards"></ul><div id="dots" aria-hidden="true"></div></section>
-  <section aria-labelledby="day">
-    <div class="head"><h2 id="day">Thursday 14 January</h2><button id="select" type="button">Select</button></div>
+  <div id="menu" popover role="dialog" aria-label="Filter and sort"></div>
+  <div id="home">
+    <section id="deck" aria-roledescription="carousel" aria-label="Today's figures"><button type="button" class="step" data-step="-1">Previous card</button><button type="button" class="step" data-step="1">Next card</button><p class="sr" role="status"></p></section>
+    <div class="head"><h2>Thursday, January 14</h2><button id="select" type="button">Select</button></div>
     <p id="state" role="status" hidden></p>
     <ul id="list"></ul>
-  </section>
-  <div id="bulk" role="group" aria-label="Selected jobs" hidden><span id="count"></span><button id="all" type="button">All</button><button id="ok" type="button">Confirm</button><button id="del" type="button">Delete</button></div>
+  </div>
+  <section id="other" hidden></section>
 </main>
-<button id="add" type="button" aria-label="New job"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
-<dialog id="sheet" aria-labelledby="sheet-title"><div class="head"><h2 id="sheet-title">New job</h2><button id="close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><form id="form"></form></dialog>
+<nav class="bar" id="tabs" aria-label="Main"></nav>
+<button id="add" type="button" aria-label="New booking"></button>
+<section class="bar" id="bulk" aria-label="Selected bookings" hidden></section>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="store.js"></script><script src="after.js"></script>
 </body>

@@ -23,7 +23,9 @@ You do not need to be a programmer. You say what you want in ordinary words.
 
 Try it: [download this repository](https://github.com/moonr5/monzer.skill/archive/refs/heads/main.zip), then open `examples/fourth/player.html` and `examples/fourth/club.html` in the same browser. Nothing to install. The people and bookings are invented, and there is no server behind it. [Code and artwork](examples/fourth)
 
-**A messy screen, decluttered.** Same data and features; eight jobs in view instead of none. [See it before and after](examples/declutter/README.md)
+**A messy screen, decluttered.** The same salon app twice, with the same data and features. [How it was done, and how to try it](examples/declutter/README.md)
+
+![A crowded booking screen, and the same app after the six fixes](examples/declutter/before-after.jpg)
 
 ## Install
 
@@ -125,8 +127,8 @@ To run the audit on each pull request, see [quality-gate.yml](monzer-skill/templ
 |---|---|
 | [`monzer.skill`](monzer.skill) | The package to install |
 | [`monzer-skill/SKILL.md`](monzer-skill/SKILL.md) | Where Claude starts: how to work, what to read, what to leave out |
-| [`monzer-skill/references/`](monzer-skill/references) | 18 modules with 806 numbered rules, and 3 guides for improving an existing app |
-| [`monzer-skill/detail/`](monzer-skill/detail) | 71 of those rules in depth: exact values, wrong and right, how to prove it |
+| [`monzer-skill/references/`](monzer-skill/references) | 18 modules with 809 numbered rules, and 3 guides for improving an existing app |
+| [`monzer-skill/detail/`](monzer-skill/detail) | 72 of those rules in depth: exact values, wrong and right, how to prove it |
 | [`monzer-skill/kit/`](monzer-skill/kit) | Tested code for money, VAT, dates, Arabic input, Gulf numbers, Excel files and statuses |
 | [`monzer-skill/scripts/`](monzer-skill/scripts) | The tools above, and search for the collections |
 | [`monzer-skill/templates/`](monzer-skill/templates) | Improvement plan, security report, final report, pull request check |
@@ -134,7 +136,7 @@ To run the audit on each pull request, see [quality-gate.yml](monzer-skill/templ
 | [`monzer-skill/library/`](monzer-skill/library) | The 1,000 collected skills in the form Claude searches |
 | [`skills/`](skills/README.md) | The same 1,000 as separate folders you can browse and install |
 | [`benchmark/`](benchmark/README.md) · [`examples/`](examples) | Blind tests with every output · the example apps, and earlier before and after screens |
-| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 71 automated tests and nine small test apps |
+| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 72 automated tests and nine small test apps |
 
 ## The 1,000 skills
 

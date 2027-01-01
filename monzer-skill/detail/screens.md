@@ -130,3 +130,9 @@ row.addEventListener('click', (e) => {
 **Do:** a short swipe reveals the buttons, each at least 44px wide with a word. Opening one row closes the other. Scrolling up and down never opens one. On the web, let the browser do the swipe: a row in an `overflow-x: auto` box with `scroll-snap-type: x mandatory`, the buttons after it. It needs no gesture code and mirrors in Arabic. On a phone browser keep clear of the screen edge, which belongs to Back.
 **Wrong:** swipe as the only way; a full swipe that deletes at once without undo.
 **Check:** edit and delete one record without swiping, by keyboard and with a screen reader. Delete by mistake and get it back.
+
+### DCL-16
+**Right:** the card 250px high on a 390px phone, radius 32 or more, label 17, figure 60 to 66 at weight 700 with tight letter spacing; a photographed or rendered object at the side, the chart's bars standing on the same floor line, the latest bar in the brand colour and the rest pale. The cards behind show as thin edges below, each a little narrower. A flick throws the front card away and it returns at the back.
+**Pictures:** the owner's own photos first; then a render or a licensed photo. Never another product's pictures, and no stand-in people presented as real customers. An object looks right at any size; a drawn face only when small.
+**Wrong:** bars that mean nothing, a stock photo unrelated to the work, text over a busy part of the picture.
+**Check:** cover the figure. Can a stranger still tell what kind of business this is? Then measure the text's contrast on the picture.

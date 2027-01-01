@@ -19,22 +19,22 @@ class Declutter(unittest.TestCase):
         cls.a, cls.b = cls.r["after"], cls.r["before"]
 
     def test_less_to_look_at_and_more_work_in_view(self):
-        self.assertEqual(self.b["records"], 0)
-        self.assertGreaterEqual(self.a["records"], 7)
+        self.assertLessEqual(self.b["records"], 1)
+        self.assertGreaterEqual(self.a["records"], 5)
         self.assertLess(self.a["controls"], self.b["controls"])
         self.assertEqual((self.r["errors"], self.r["sideways"]), ([], []))
 
     def test_every_feature_is_still_there(self):
-        for k in ("ana", "price", "added", "edited", "deleted", "undone", "confirmed"):
+        for k in ("ines", "price", "added", "edited", "deleted", "undone", "confirmed", "tabs"):
             self.assertEqual(self.a[k], self.b[k], k)
-        self.assertEqual((self.a["added"], self.a["edited"], self.a["deleted"]), ("Test Rider", "Bo Chan", True))
+        self.assertEqual((self.a["added"], self.a["edited"], self.a["deleted"]), ("Test Client", "Mateo Cruz", True))
 
     def test_hidden_things_leave_a_sign_and_another_way(self):
         a = self.a
         self.assertEqual(a["filter"][0], "Filter, 1 on")
         self.assertIn("3 of 9", a["filter"][1])
         self.assertEqual(a["exceptions"], 3)  # two unconfirmed, and the one just added
-        self.assertEqual(a["phone"], "555-0129")  # reached with the keyboard alone
+        self.assertEqual(a["phone"], "(503) 555-0117")  # reached with the keyboard alone
         self.assertEqual(a["draft"], "Half typed")
         self.assertTrue(a["lastRowClear"] and a["fabHidden"])
         self.assertEqual((a["boxesBefore"], a["boxesAfter"]), (0, 0))
@@ -43,10 +43,15 @@ class Declutter(unittest.TestCase):
         self.assertGreater(self.a["swiped"], 100)
         self.assertEqual(self.a["swipedNext"][0], 0, "opening a row closes the one before")
         self.assertGreater(self.a["swipedNext"][1], 100)
-        self.assertEqual(self.a["swipeEdit"], "Maryam Al-Sayed")
+        self.assertEqual(self.a["swipeEdit"], "Imani Cole")
+
+    def test_cards(self):
+        """One flick with a finger, then the keyboard: round the whole deck, and one step back."""
+        self.assertEqual(self.a["cards"], ["revenue", "bookings", "clients", "reviews", "revenue", "reviews"])
+        self.assertIn("4.9", self.a["cardSaid"])
 
     def test_right_to_left(self):
-        self.assertEqual(self.r["rtl"], {"addOnLeft": True, "nextCardOnLeft": True, "sideways": 0})
+        self.assertEqual(self.r["rtl"], {"addOnLeft": True, "sideways": 0})
 
 
 if __name__ == "__main__":

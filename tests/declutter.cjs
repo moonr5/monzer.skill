@@ -11,39 +11,43 @@ const count = () => {
   const browser = await chromium.launch(), out = { errors: [] };
   const open = async (f, width = 390) => { const c = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true }), p = await c.newPage(); p.setDefaultTimeout(5000); p.on("pageerror", (e) => out.errors.push(`${f}: ${e.message}`)); await p.goto(at(f)); return p; };
   const names = (p) => p.$$eval("#list li[data-id] b", (x) => x.map((e) => e.textContent)), toast = (p) => p.textContent("#toast");
-  const fill = async (p, name) => { await p.fill("[name=name]", name); await p.fill("[name=phone]", "555-0199"); await p.selectOption("[name=work]", "Puncture"); };
+  const fill = async (p, name) => { await p.fill("[name=name]", name); await p.fill("[name=phone]", "(503) 555-0199"); await p.selectOption("[name=service]", "Skin fade"); };
   const wide = (p) => p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
 
   const b = await open("before.html"), B = (out.before = await b.evaluate(count));
-  await b.click("[data-who=Ana]"); B.ana = await names(b); await b.click('[data-who=""]');
+  await b.click("[data-who=Ines]"); B.ines = await names(b); await b.click('[data-who=""]');
   await b.click("[data-sort=price]"); B.price = await names(b); await b.click("[data-sort=time]");
-  await fill(b, "Test Rider"); await b.click("form .primary"); B.added = (await names(b)).at(-1);
-  await b.click('[aria-label="Edit Bo Chen"]'); await b.fill("[name=name]", "Bo Chan"); await b.click("form .primary"); B.edited = (await names(b))[3];
-  await b.click('[aria-label="Delete Bo Chan"]'); B.deleted = !(await names(b)).includes("Bo Chan"); await b.click("#toast button"); B.undone = (await names(b))[3];
+  await fill(b, "Test Client"); await b.click("form .solid"); B.added = (await names(b)).at(-1);
+  await b.click('[aria-label="Edit Mateo Ruiz"]'); await b.fill("[name=name]", "Mateo Cruz"); await b.click("form .solid"); B.edited = (await names(b))[1];
+  await b.click('[aria-label="Delete Mateo Cruz"]'); B.deleted = !(await names(b)).includes("Mateo Cruz"); await b.click("#toast button"); B.undone = (await names(b))[1];
   await b.click("#all"); await b.click("#ok"); B.confirmed = await toast(b);
+  B.tabs = []; for (const t of ["clients", "reports"]) { await b.click(`[data-tab=${t}]`); B.tabs.push(await b.textContent("#other")); }
 
   const a = await open("after.html"), A = (out.after = await a.evaluate(count));
-  await a.click("#filter"); await a.click('#menu label:has-text("Ana")'); A.ana = await names(a); await a.keyboard.press("Escape");
-  A.filter = [await a.textContent("#filter"), await a.textContent("#state")]; await a.click("#state button");
+  await a.click("#filter"); await a.click('#menu label:has-text("Ines")'); A.ines = await names(a); await a.keyboard.press("Escape");
+  A.filter = [await a.getAttribute("#filter", "aria-label"), await a.textContent("#state")]; await a.click("#state button");
   await a.click("#filter"); await a.click('#menu label:has-text("Price")'); A.price = await names(a); await a.keyboard.press("Escape"); await a.click("#state button");
   await a.click("#add"); await a.fill("[name=name]", "Half typed"); await a.keyboard.press("Escape"); await a.click("#add"); A.draft = await a.inputValue("[name=name]");
-  await fill(a, "Test Rider"); await a.click("form .primary"); A.added = (await names(a)).at(-1);
-  A.exceptions = await a.$$eval("#list .wait", (x) => x.length);
+  await fill(a, "Test Client"); await a.click("form .solid"); A.added = (await names(a)).at(-1); A.exceptions = await a.$$eval("#list .wait", (x) => x.length);
   // Without swiping, by keyboard: open the row, edit, delete, undo.
-  await a.focus('li[data-id="4"] .row'); await a.keyboard.press("Enter"); await a.keyboard.press("Tab"); A.phone = await a.evaluate(() => document.activeElement.textContent);
-  await a.keyboard.press("Tab"); await a.keyboard.press("Enter"); await a.fill("[name=name]", "Bo Chan"); await a.keyboard.press("Enter"); A.edited = (await names(a))[3];
-  await a.click(".more [data-del]"); A.deleted = !(await names(a)).includes("Bo Chan"); await a.click("#toast button"); A.undone = (await names(a))[3];
-  // A real finger: drag the second row, then the third, which closes the second.
-  const touch = await a.context().newCDPSession(a);
-  const swipe = async (id) => { const r = await a.locator(`li[data-id="${id}"] .row`).boundingBox(), y = r.y + r.height / 2, send = (type, x) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: x ? [{ x, y }] : [] });
-    await send("touchStart", 300); for (let x = 286; x >= 160; x -= 14) { await send("touchMove", x); await a.waitForTimeout(16); } await send("touchEnd"); await a.waitForTimeout(700); };
-  const left = (id) => a.$eval(`li[data-id="${id}"] .swipe`, (e) => Math.round(e.scrollLeft));
-  await a.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await swipe(2); A.swiped = await left(2); await swipe(3); A.swipedNext = [await left(2), await left(3)];
+  await a.focus('li[data-id="2"] .row'); await a.keyboard.press("Enter"); await a.keyboard.press("Tab"); A.phone = await a.evaluate(() => document.activeElement.textContent);
+  await a.keyboard.press("Tab"); await a.keyboard.press("Enter"); await a.fill("[name=name]", "Mateo Cruz"); await a.keyboard.press("Enter"); A.edited = (await names(a))[1];
+  await a.click(".more [data-del]"); A.deleted = !(await names(a)).includes("Mateo Cruz"); await a.click("#toast button"); A.undone = (await names(a))[1];
+  // A real finger.
+  const touch = await a.context().newCDPSession(a), top = () => a.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  const swipe = async (where) => { const r = await a.locator(where).boundingBox(), y = r.y + r.height / 2, send = (type, x) => touch.send("Input.dispatchTouchEvent", { type, touchPoints: x ? [{ x, y }] : [] });
+    await send("touchStart", 300); for (let x = 286; x >= 146; x -= 14) { await send("touchMove", x); await a.waitForTimeout(16); } await send("touchEnd"); await a.waitForTimeout(700); };
+  const left = (id) => a.$eval(`li[data-id="${id}"] .swipe`, (e) => Math.round(e.scrollLeft)), front = () => a.$eval(".card:not([inert])", (e) => e.dataset.card);
+  await top(); await swipe('li[data-id="2"] .row'); A.swiped = await left(2); await swipe('li[data-id="3"] .row'); A.swipedNext = [await left(2), await left(3)];
   await a.click('li[data-id="3"] .acts [data-edit]'); A.swipeEdit = await a.inputValue("[name=name]"); await a.click("#close");
-  A.boxesBefore = await a.$$eval("[role=checkbox]", (x) => x.length); await a.click("#select"); A.fabHidden = await a.isHidden("#add"); await a.click("#all"); await a.click("#ok"); A.confirmed = await toast(a); A.boxesAfter = await a.$$eval("[role=checkbox]", (x) => x.length);
+  await top(); A.cards = [await front()]; await swipe(".card:not([inert])"); A.cards.push(await front());
+  for (const k of ["1", "1", "1", "-1"]) { await a.focus(`[data-step="${k}"]`); await a.keyboard.press("Enter"); await a.waitForTimeout(400); A.cards.push(await front()); }
+  A.cardSaid = await a.textContent("#deck [role=status]");
+  A.boxesBefore = await a.$$eval("[role=checkbox]", (x) => x.length); await a.click("#select"); A.fabHidden = (await a.isHidden("#add")) && (await a.isHidden("#tabs")); await a.click("#all"); await a.click("#ok"); A.confirmed = await toast(a); A.boxesAfter = await a.$$eval("[role=checkbox]", (x) => x.length);
   await a.evaluate(() => { scrollTo({ top: document.body.scrollHeight, behavior: "instant" }); }); A.lastRowClear = await a.evaluate(() => document.querySelector("#list > li:last-child").getBoundingClientRect().bottom <= document.querySelector("#add").getBoundingClientRect().top);
+  A.tabs = []; for (const t of ["clients", "reports"]) { await a.click(`[data-tab=${t}]`); A.tabs.push(await a.textContent("#other")); }
 
   out.sideways = []; for (const f of ["before.html", "after.html"]) for (const w of [320, 390, 1280]) { const p = await open(f, w), x = await wide(p); if (x > 0) out.sideways.push([f, w, x]); await p.context().close(); }
-  const r = await open("after.html"); await r.evaluate(() => { document.documentElement.dir = "rtl"; }); out.rtl = await r.evaluate(() => ({ addOnLeft: document.querySelector("#add").getBoundingClientRect().left < 40, nextCardOnLeft: document.querySelectorAll("#cards li")[1].getBoundingClientRect().right < 60, sideways: document.documentElement.scrollWidth - innerWidth }));
+  const r = await open("after.html"); await r.evaluate(() => { document.documentElement.dir = "rtl"; }); out.rtl = await r.evaluate(() => ({ addOnLeft: document.querySelector("#add").getBoundingClientRect().left < 40, sideways: document.documentElement.scrollWidth - innerWidth }));
   await browser.close(); console.log(JSON.stringify(out));
 })().catch((e) => { console.error(e); process.exit(1); });

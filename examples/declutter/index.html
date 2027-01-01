@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fringe, before and after</title><link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: "Inter App"; src: url(assets/inter.woff2) format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; } body { min-height: 100dvh; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px 88px; padding: 40px 24px; background: #dcd7d0; color: #111113; font: 600 20px/1.3 -apple-system, "Inter App", system-ui, sans-serif; letter-spacing: -0.02em; }
+  figure { display: grid; justify-items: center; gap: 20px; }
+  .phone { position: relative; width: 426px; height: 886px; padding: 12px; border-radius: 68px; background: #0b0b0c; box-shadow: 0 0 0 2px #55555a, 0 0 0 5px #c9c8cc, 0 0 0 6px #8b8a90, 0 40px 80px rgb(50 40 30 / 0.28), 0 12px 24px rgb(50 40 30 / 0.16); }
+  iframe { width: 402px; height: 862px; border: 0; border-radius: 56px; background: #f4f3f4; }
+  .top { position: absolute; inset: 12px 12px auto; height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 6px 34px 0 46px; font-size: 17px; pointer-events: none; } .top::before { content: ""; position: absolute; top: 12px; left: 50%; width: 122px; height: 36px; margin-left: -61px; border-radius: 20px; background: #000; }
+  .top svg { width: 78px; height: 14px; } .home { position: absolute; bottom: 20px; left: 50%; width: 138px; height: 5px; margin-left: -69px; border-radius: 9px; background: #111; pointer-events: none; }
+  @media (max-width: 480px) { body { padding: 24px 0; } .phone { zoom: 0.84; } }
+</style>
+</head>
+<body>
+<script>
+  for (const [file, name] of [["before", "Before"], ["after", "After"]]) document.body.insertAdjacentHTML("beforeend", `<figure><figcaption>${name}</figcaption><div class="phone"><iframe src="${file}.html?phone" title="${name}"></iframe><div class="top" aria-hidden="true"><span>8:24</span><svg viewBox="0 0 78 14"><path d="M0 10h3v4H0zM5 7h3v7H5zM10 4h3v10h-3zM15 1h3v13h-3z"/><path d="M34 2.300c3 0 5.700 1.200 7.700 3.100l1.500-1.600A13.300 13.300 0 0 0 34 0c-3.600 0-6.800 1.400-9.200 3.800l1.500 1.600A11 11 0 0 1 34 2.300zM34 7c1.700 0 3.200.7 4.300 1.800l1.600-1.600A8.400 8.400 0 0 0 34 4.700c-2.300 0-4.400 1-5.900 2.500l1.600 1.600A6 6 0 0 1 34 7zM34 9.300c-1 0-1.900.4-2.600 1.100L34 13.300l2.600-2.900A3.700 3.700 0 0 0 34 9.300z"/><rect x="50.500" y=".7" width="23.500" height="12.600" rx="3.800" fill="none" stroke="#111" opacity=".4"/><rect x="52.300" y="2.500" width="18" height="9" rx="2.300"/><path d="M75.500 5v4c.9-.3 1.500-1.100 1.500-2s-.6-1.700-1.500-2z" opacity=".5"/></svg></div><div class="home"></div></div></figure>`);
+</script>
+</body>
+</html>

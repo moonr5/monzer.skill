@@ -40,6 +40,11 @@ Take a phone screenshot and give every visible thing one label:
 - **DCL-08** Checkboxes and the bulk bar appear after "Select", which becomes "Done". Leaving the mode clears the selection. The bar takes the place of other floating bars instead of adding one.
 - **DCL-09** A create form leaves the page. One floating + button opens it in a bottom sheet with sensible defaults filled in, one clear button, and typed text kept if the sheet is closed by accident.
 
+**The look**
+- **DCL-16** Give the space gained to one strong thing. The front card takes about a third of the screen, its figure is three to four times the text size, and it has a real picture from the trade, drawn for this use, with the chart standing in the scene. A flat coloured box with a number is only a bigger tile. [detail]
+- **DCL-17** Everything that floats is one family: header button, tab bar, + button, menu and sheet share round shapes, one translucent surface and one soft shadow. The + sits beside the tab bar, not over the list's corner.
+- **DCL-18** With a reference, put your screen beside it at the same size before showing anyone, and write down every difference in size, weight, pictures, depth and spacing. Close each one or say why not. Same features in the right places is not yet the same quality.
+
 **Limits**
 - **DCL-10** Never hide the exception. If "Confirmed" leaves the row, "Not confirmed", "Late" and "Unpaid" stay on it.
 - **DCL-11** Do not hide what is used on most visits. An action done all day stays one tap away, even if the screen is busier for it.
@@ -50,4 +55,4 @@ Take a phone screenshot and give every visible thing one label:
 
 ## Order
 
-Form out (DCL-09), filters in (DCL-05), figures into one card (DCL-04): these free the most height. Then the rows: DCL-06, DCL-07, DCL-08. Look again and stop when the work fills the screen. Last, use the space gained for size and breathing room, not for new features.
+Form out (DCL-09), filters in (DCL-05), figures into one card (DCL-04): these free the most height. Then the rows: DCL-06, DCL-07, DCL-08. Look again and stop when the work fills the screen. Last, work on the look (DCL-16 to 18): hiding things is half the job. Use the space gained for size, pictures and breathing room, not for new features.

@@ -26,7 +26,7 @@ The first needs Python 3.10 or newer and nothing else. The second needs Node and
 
 ## 1. What there was
 
-A skill of one workflow file and 18 modules with 806 rules, 71 of them in depth; tested code for money, dates, Arabic and Excel; 18,552 collected checks; a library of 1,000 skills; a scanner for front-end details; and a checklist tool. It was strong at **building** new screens. All of it stays as it was, except for two corrected false alarms in the front-end scanner.
+A skill of one workflow file and 18 modules with 809 rules, 72 of them in depth; tested code for money, dates, Arabic and Excel; 18,552 collected checks; a library of 1,000 skills; a scanner for front-end details; and a checklist tool. It was strong at **building** new screens. All of it stays as it was, except for two corrected false alarms in the front-end scanner.
 
 ## 2. What was missing
 
@@ -83,7 +83,7 @@ The 12 modules in the request are not 12 new folders. Design, front end, back en
 
 All run on 31 December 2026.
 
-**Automated tests: 71 run, 71 passed.** 43 for the engine, 5 for the browser check against planted faults, 5 for the declutter example, 18 for structure, routing words, links, the pull request check, and everything the skill could do before. Routing is tested by the words in the description, not by watching Claude choose the skill.
+**Automated tests: 72 run, 72 passed.** 43 for the engine, 5 for the browser check against planted faults, 6 for the declutter example, 18 for structure, routing words, links, the pull request check, and everything the skill could do before. Routing is tested by the words in the description, not by watching Claude choose the skill.
 
 ```bash
 python3 -m unittest discover -s tests
