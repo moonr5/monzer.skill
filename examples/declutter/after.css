@@ -1,0 +1,49 @@
+header { position: sticky; top: 0; z-index: 10; background: var(--page); }
+header, .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+header, main { width: 100%; max-width: 960px; margin-inline: auto; padding-inline: 16px; }
+header { min-height: 60px; }
+main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); } /* the last row scrolls clear of the + button */
+#filter { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-inline-end: -12px; padding: 0 12px; border-radius: var(--r); font-weight: 600; }
+#filter.on { margin-inline-end: 0; background: var(--act-soft); color: var(--act); }
+
+/* 1. Figures: one card at a time; the edge of the next shows there is more */
+#cards { display: flex; gap: 8px; margin-inline: -16px; padding-inline: 16px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
+#cards li { flex: 0 0 calc(100% - 24px); padding: 16px 20px 8px; border-radius: 20px; background: #16326f; color: #fff; scroll-snap-align: start; }
+#cards b { display: block; font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; } #cards small { display: block; font-size: 14px; color: #d5def5; }
+#cards button { min-height: 44px; padding: 0; color: #fff; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-align: start; }
+#dots { display: flex; justify-content: center; gap: 8px; padding: 8px 0 12px; } #dots i { width: 6px; height: 6px; border-radius: 6px; background: #a7b0bc; } #dots .on { width: 18px; background: var(--ink); }
+
+/* 2. Filters: one menu */
+#menu { position: fixed; inset: 60px auto auto; inset-inline-end: max(16px, calc(50vw - 464px)); width: 224px; padding: 8px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: 0 12px 32px rgb(20 30 45 / 0.18); }
+#menu fieldset { padding: 0; border: 0; } #menu fieldset + fieldset { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); } #menu legend { float: inline-start; width: 100%; padding: 4px 8px; color: var(--soft); font-size: 13px; } #menu legend + label { clear: both; }
+#menu label { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 8px; border-radius: 8px; color: var(--ink); font-size: 16px; cursor: pointer; }
+#menu input { order: 1; width: 20px; height: 20px; min-height: 0; accent-color: var(--act); }
+#state { padding-bottom: 8px; color: var(--soft); font-size: 14px; } #state button { min-height: 44px; margin-block: -12px; padding: 0 8px; color: var(--act); font-weight: 600; }
+
+/* 3 and 4. A row: two lines, more on tap, edit and delete behind a swipe. The browser's own scrolling does the swipe. */
+#select { min-height: 44px; margin-inline-end: -8px; padding: 0 8px; color: var(--act); font-weight: 600; }
+#list { overflow: hidden; border-radius: 16px; background: var(--card); } #list > li + li { border-top: 1px solid var(--line); }
+.swipe { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.selecting .swipe { overflow-x: hidden; }
+.row { flex: 0 0 100%; min-width: 0; min-height: 64px; display: grid; grid-template-columns: 48px minmax(0, 1fr) 16px; gap: 12px; align-items: center; padding: 8px 12px 8px 16px; text-align: start; scroll-snap-align: start; }
+.selecting .row { grid-template-columns: 24px minmax(0, 1fr); }
+.text > span { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; } .row small { color: var(--soft); font-size: 14px; }
+.row:focus-visible, .more :focus-visible { outline-offset: -3px; }
+.row svg { color: var(--soft); } .row[aria-expanded=true] svg { transform: rotate(180deg); }
+.tick { display: grid; place-items: center; width: 24px; height: 24px; border: 2px solid #78838f; border-radius: 50%; color: transparent; } [aria-checked=true] .tick { border-color: var(--act); background: var(--act); } [aria-checked=true] .tick svg { color: #fff; } [aria-checked=true] { background: var(--act-soft); }
+.acts { flex: none; display: flex; scroll-snap-align: end; } .acts button { width: 76px; font-size: 14px; font-weight: 600; background: #e4e8ee; } .acts .bad { background: var(--bad); color: #fff; }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding: 0 16px 8px 76px; font-size: 14px; color: var(--soft); } .more a, .more button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; color: var(--act); font-weight: 600; text-decoration: none; } .more .bad { color: var(--bad); } .more span { flex-basis: 100%; }
+.empty { padding: 32px 16px; text-align: center; } .empty button { min-height: 44px; color: var(--act); font-weight: 600; }
+
+/* 5. Selecting: the bar takes the place of the + button */
+#bulk { position: fixed; z-index: 20; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); max-width: 480px; margin-inline: auto; display: flex; align-items: center; gap: 4px; padding: 4px 8px 4px 16px; border-radius: 16px; background: var(--card); box-shadow: 0 8px 24px rgb(20 30 45 / 0.2); }
+#bulk span { flex: 1; font-weight: 600; } #bulk button { min-height: 48px; padding: 0 12px; color: var(--act); font-weight: 600; } #bulk #del { color: var(--bad); } #bulk button:disabled { color: #6b7685; cursor: default; }
+
+/* 6. Adding: one button, one sheet */
+#add { position: fixed; z-index: 20; inset-inline-end: max(16px, calc(50vw - 464px)); bottom: calc(16px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--act); color: #fff; box-shadow: 0 6px 16px rgb(29 78 216 / 0.35); }
+#sheet { width: 100%; max-width: 480px; max-height: calc(100dvh - 32px); margin: auto auto 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); border: 0; border-radius: 20px 20px 0 0; color: var(--ink); overscroll-behavior: contain; }
+#sheet::backdrop { background: rgb(20 30 45 / 0.45); } #close { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -12px; }
+#sheet form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; } #sheet label:nth-of-type(-n+2), #sheet .primary { grid-column: 1 / -1; } #sheet .primary { min-height: 48px; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (min-width: 800px) { #cards li { flex: 1 1 0; min-width: 0; } #cards b { font-size: 32px; } #dots { display: none; } #cards { margin-bottom: 20px; } #sheet { margin: auto; border-radius: 20px; } }

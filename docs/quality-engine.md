@@ -83,7 +83,7 @@ The 12 modules in the request are not 12 new folders. Design, front end, back en
 
 All run on 31 December 2026.
 
-**Automated tests: 66 run, 66 passed.** 43 for the engine, 5 for the browser check against planted faults, 18 for structure, routing words, links, the pull request check, and everything the skill could do before. Routing is tested by the words in the description, not by watching Claude choose the skill.
+**Automated tests: 71 run, 71 passed.** 43 for the engine, 5 for the browser check against planted faults, 5 for the declutter example, 18 for structure, routing words, links, the pull request check, and everything the skill could do before. Routing is tested by the words in the description, not by watching Claude choose the skill.
 
 ```bash
 python3 -m unittest discover -s tests

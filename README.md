@@ -23,6 +23,8 @@ You do not need to be a programmer. You say what you want in ordinary words.
 
 Try it: [download this repository](https://github.com/moonr5/monzer.skill/archive/refs/heads/main.zip), then open `examples/fourth/player.html` and `examples/fourth/club.html` in the same browser. Nothing to install. The people and bookings are invented, and there is no server behind it. [Code and artwork](examples/fourth)
 
+**A messy screen, decluttered.** Same data and features; eight jobs in view instead of none. [See it before and after](examples/declutter/README.md)
+
 ## Install
 
 **Claude app, web or desktop**
@@ -132,7 +134,7 @@ To run the audit on each pull request, see [quality-gate.yml](monzer-skill/templ
 | [`monzer-skill/library/`](monzer-skill/library) | The 1,000 collected skills in the form Claude searches |
 | [`skills/`](skills/README.md) | The same 1,000 as separate folders you can browse and install |
 | [`benchmark/`](benchmark/README.md) · [`examples/`](examples) | Blind tests with every output · the example apps, and earlier before and after screens |
-| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 66 automated tests and nine small test apps |
+| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 71 automated tests and nine small test apps |
 
 ## The 1,000 skills
 

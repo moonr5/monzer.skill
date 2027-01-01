@@ -3,6 +3,7 @@
 ## 1 January 2027: decluttering a screen
 
 - New module 21, for messy and crowded screens: six fixes, how to apply them one at a time, and when not to. 15 rules, 3 in depth. Not yet blind tested.
+- Example: the same workshop app before and after, with a test that both do the same things.
 
 ## 1 January 2027: two repairs to the quality engine
 

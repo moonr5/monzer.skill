@@ -127,6 +127,6 @@ row.addEventListener('click', (e) => {
 **Check:** filter, leave, come back. Can a colleague looking over your shoulder tell that the list is not complete?
 
 ### DCL-07
-**Do:** a short swipe reveals the buttons, each at least 44px wide with a word. Opening one row closes the other. Scrolling up and down never opens one. On a phone browser keep clear of the screen edge, which belongs to Back.
+**Do:** a short swipe reveals the buttons, each at least 44px wide with a word. Opening one row closes the other. Scrolling up and down never opens one. On the web, let the browser do the swipe: a row in an `overflow-x: auto` box with `scroll-snap-type: x mandatory`, the buttons after it. It needs no gesture code and mirrors in Arabic. On a phone browser keep clear of the screen edge, which belongs to Back.
 **Wrong:** swipe as the only way; a full swipe that deletes at once without undo.
 **Check:** edit and delete one record without swiping, by keyboard and with a screen reader. Delete by mistake and get it back.

@@ -35,7 +35,7 @@ Take a phone screenshot and give every visible thing one label:
 **The fixes**
 - **DCL-04** Put summary figures in one container: one large card, the others behind it, swiped through. The first card is the figure people open the app for, with its comparison. [detail]
 - **DCL-05** Gather filters and sorting in one button. Its menu separates the two groups and ticks the current choices. When a filter is on, the button shows it and the list says what is hidden. [detail]
-- **DCL-06** A row shows what tells records apart and what people act on, in two lines at most. Phone, notes and normal status open on tap, in place, one row at a time.
+- **DCL-06** A row shows what tells records apart and what people act on, in two lines at most. Phone, notes and normal status open on tap, in place, one row at a time. Put a badge on the second line, or it cuts the name.
 - **DCL-07** Edit and Delete leave the row and wait behind a swipe, with Delete last, in red, with undo. The same actions are also in the opened row or a menu, because a swipe is invisible and some people cannot do it. [detail]
 - **DCL-08** Checkboxes and the bulk bar appear after "Select", which becomes "Done". Leaving the mode clears the selection. The bar takes the place of other floating bars instead of adding one.
 - **DCL-09** A create form leaves the page. One floating + button opens it in a bottom sheet with sensible defaults filled in, one clear button, and typed text kept if the sheet is closed by accident.
