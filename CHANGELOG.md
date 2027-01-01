@@ -1,5 +1,10 @@
 # Changelog
 
+## 1 January 2027: two repairs to the quality engine
+
+- The scanner now finds an address taken straight from the request, such as `fetch(req.query.url)` and `res.redirect(req.query.next)`. Before, it found these only when the value was first put in a variable.
+- The browser check now stops messages a page sends over a WebSocket. What it cannot stop is written down. It needs Playwright 1.48 or newer.
+
 ## 31 December 2026: improve an existing app
 
 - Quality engine: `quality.py` maps, audits, scores and compares an app, and gives a separate verdict on whether it is ready to launch.

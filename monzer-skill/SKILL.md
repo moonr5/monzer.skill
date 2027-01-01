@@ -19,7 +19,7 @@ Three commitments:
 
 ```bash
 python3 <skill-folder>/scripts/quality.py audit .       # reads only: problems, scores, release conditions, plan
-node <skill-folder>/scripts/browser_check.mjs http://localhost:3000   # opens every page; stops anything that would change data
+node <skill-folder>/scripts/browser_check.mjs http://localhost:3000   # opens every page; stops writes and WebSocket messages, not a GET that changes data
 ```
 
 **A new screen, feature or product**, or a change to one: the workflow below.
