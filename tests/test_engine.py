@@ -131,6 +131,22 @@ res.cookie("session", token, { httpOnly: true, secure: true, sameSite: "lax" });
 """})
         self.assertEqual([x["rule"] for x in f if x["check"].startswith(("SEC", "BE")) and x["confidence"] != "look"], [])
 
+    def addresses(self, code, name="server.js"):
+        """Lines where the visitor chooses the address, for an app with this code."""
+        _, _, f = make({"package.json": '{"dependencies":{"express":"5.0.0"}}', name: "const app = express();\n" + code})
+        return [(x["rule"], x["line"]) for x in f if x["rule"] in {"ssrf", "open-redirect"}]
+
+    def test_address_chosen_by_the_visitor(self):
+        for code, rule in (("await fetch(req.query.url)", "ssrf"), ("await axios.get(req.body.target.url, { timeout: 5 })", "ssrf"), ("await fetch(req.query['url'])", "ssrf"), ("await fetch(`${req.query.url}`)", "ssrf"), ("await fetch(searchParams.get('url')!)", "ssrf"),
+                           ("const { url } = req.query; await fetch(url)", "ssrf"), ("const b = req.body; await fetch(b.url)", "ssrf"),
+                           ("res.redirect(req.query.next)", "open-redirect"), ("res.redirect(302, req.query.next)", "open-redirect"), ("res.redirect(req.query.next || '/')", "open-redirect"), ("const next = req.query.next; res.redirect(next)", "open-redirect")):
+            self.assertEqual(self.addresses(f"app.get('/x', async (req, res) => {{ {code}; }});\n"), [(rule, 2)], code)
+        self.assertEqual(self.addresses("@app.get('/x')\ndef x():\n    return redirect(request.args.get('next') or '/')\n", "app.py"), [("open-redirect", 4)])
+
+    def test_fixed_or_checked_addresses_are_quiet(self):
+        for code in ("await fetch('https://api.example.com/items', { body: req.body.name })", "await fetch(API_URL, { method: 'POST' })", "res.redirect('/orders/' + req.params.id)", "res.redirect(safeNext(req.query.next))", "if (ALLOWED.has(req.query.url)) await fetch(req.query.url)"):
+            self.assertEqual(self.addresses(f"app.get('/x', async (req, res) => {{ {code}; }});\n"), [], code)
+
     def test_secret_is_found_but_never_printed(self):
         key = "sk_" + "live_" + "4eC39HqLyjWDarjtT1zdp7dc"
         d, _, f = make({"pay.js": f'const stripe = new Stripe("{key}");\n'})

@@ -233,9 +233,11 @@ class Scan:
             tainted |= {n for g in re.findall(r"(?:const|let|var)\s*\{([^}]*)\}\s*=\s*(?:await\s+)?(?:req(?:uest)?\.(?:body|query|params|json\(\))|params\b)", t) for n in re.findall(r"\b(\w+)\s*(?=,|$|=)", g)}
             names = "|".join(map(re.escape, sorted(tainted))) or r"(?!)"
             bad = rf"(?:{INPUT}|\b(?:{names})\b)"
-            for rule, rx in (("ssrf", rf"\b(?:fetch|axios(?:\.\w+)?|got|needle(?:\.\w+)?|request(?:\.get)?|superagent\.\w+|requests\.\w+|urllib\.request\.urlopen|httpx\.\w+)\(\s*(?:`\$\{{)?\s*{bad}\s*(?:\}}`)?\s*[,)]"),
+            # The value itself, or a part of it: req.query.url, body["url"], searchParams.get("url")
+            part = rf"(?:{INPUT}\w*|\b(?:{names})\b)(?:\??\.\w+(?:\([^()\n]*\))?|(?:\?\.)?\[[^\]\n]+\])*!?"
+            for rule, rx in (("ssrf", rf"\b(?:fetch|axios(?:\.\w+)?|got|needle(?:\.\w+)?|request(?:\.get)?|superagent\.\w+|requests\.\w+|urllib\.request\.urlopen|httpx\.\w+)\(\s*(?:`\$\{{)?\s*{part}\s*(?:\}}`)?\s*(?:[,)]|\|\||\?\?|or\b)"),
                              ("path-traversal", rf"\b(?:readFile(?:Sync)?|createReadStream|sendFile|writeFile(?:Sync)?|unlink(?:Sync)?|open|send_file|FileResponse)\([^)\n]*{bad}"),
-                             ("open-redirect", rf"\b(?:redirect|res\.redirect|RedirectResponse|HttpResponseRedirect)\(\s*{bad}\s*\)")):
+                             ("open-redirect", rf"\b(?:redirect|res\.redirect|RedirectResponse|HttpResponseRedirect)\(\s*(?:\d{{3}}\s*,\s*)?{part}\s*(?:[,)]|\|\||\?\?|or\b)")):
                 for m in re.finditer(rx, t):
                     if self.server(p) and not re.search(r"allow|startsWith\(|start_?with|basename|safe_join|secure_filename|ALLOWED", t[max(0, m.start() - 500):m.end()], I):
                         self.add(rule, p, self.at(p, m.start()))

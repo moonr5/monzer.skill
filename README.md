@@ -102,7 +102,7 @@ They work without Claude. The first needs only Python 3.10 or newer.
 python3 monzer-skill/scripts/quality.py audit path/to/app
 ```
 
-**Check it in a browser.** Needs Node and Playwright. It stops every request that could change data:
+**Check it in a browser.** Needs Node and Playwright. It stops form posts, other writing requests and WebSocket messages. It cannot stop an app that changes data on a plain GET request, so use test data if yours does:
 
 ```bash
 node monzer-skill/scripts/browser_check.mjs http://localhost:3000
@@ -131,7 +131,7 @@ To run the audit on each pull request, see [quality-gate.yml](monzer-skill/templ
 | [`monzer-skill/library/`](monzer-skill/library) | The 1,000 collected skills in the form Claude searches |
 | [`skills/`](skills/README.md) | The same 1,000 as separate folders you can browse and install |
 | [`benchmark/`](benchmark/README.md) · [`examples/`](examples) | Blind tests with every output · the example apps, and earlier before and after screens |
-| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 62 automated tests and nine small test apps |
+| [`docs/`](docs/quality-engine.md) · [`tests/`](tests) | How the quality engine is built · 65 automated tests and nine small test apps |
 
 ## The 1,000 skills
 

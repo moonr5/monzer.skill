@@ -9,9 +9,10 @@
      --production           the address serves a production build, so speed may be recorded
      --clicks 20            most buttons to try per page; 0 turns it off
      --allow-remote         needed for an address that is not on this computer
-     --allow-writes         lets the page send POST, PUT, PATCH and DELETE; use only on test data
+     --allow-writes         lets the page send POST, PUT, PATCH, DELETE and WebSocket messages; use only on test data
 
-   By default every request that could change data is stopped before it leaves the browser.
+   By default POST, PUT, PATCH, DELETE and messages a page sends over a WebSocket are stopped before they leave the browser.
+   Not stopped: a GET that changes data, and a WebSocket opened inside a web worker. Use test data if the app has either.
    Then: python3 quality.py record PROJECT --browser result.json */
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -47,7 +48,7 @@ const max = Number(opt('max', 12)), clicks = Number(opt('clicks', 20));
 const shots = opt('shots');
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const RISKY = /log\s*-?out|sign\s*-?out|delete|remove|unsubscribe|deactivate|cancel (?:my )?(?:account|subscription)/i;
-const seen = new Set(), queue = [], results = [], blocked = new Set();
+const seen = new Set(), queue = [], results = [], blocked = new Set(), stoppedMessages = new Map();
 const add = u => {
   let x; try { x = new URL(u, base); } catch { return; }
   if (x.origin !== base.origin || RISKY.test(x.pathname) || /\.(pdf|zip|png|jpe?g|svg|csv|xlsx?|ics|webp)$/i.test(x.pathname)) return;
@@ -60,7 +61,14 @@ const follow = !opt('pages');
 const browser = await chromium.launch().catch(e => stop('the browser did not start: ' + e.message.split('\n')[0]));
 async function context(width) {
   const c = await browser.newContext({ viewport: { width, height: width < 700 ? 800 : 900 }, storageState: opt('storage') });
-  if (!flag('allow-writes')) await c.route('**/*', r => {
+  if (flag('allow-writes')) return c;
+  if (!c.routeWebSocket) stop('this Playwright cannot stop WebSocket messages. Use version 1.48 or newer, or --allow-writes on test data.');
+  // The page still connects and receives, so live screens and development servers work; what it sends goes nowhere.
+  await c.routeWebSocket(/.*/, ws => {
+    ws.connectToServer();
+    ws.onMessage(() => { stoppedMessages.set(c, (stoppedMessages.get(c) ?? 0) + 1); blocked.add(`WebSocket message ${new URL(ws.url()).pathname}`); });
+  });
+  await c.route('**/*', r => {
     const q = r.request();
     if (['GET', 'HEAD', 'OPTIONS'].includes(q.method())) return r.fallback();
     blocked.add(`${q.method()} ${new URL(q.url()).pathname}`);
@@ -164,12 +172,12 @@ async function deadButtons(ctx, url) {
       window.__o.observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
       for (const t of ['invalid', 'scroll', 'input', 'change']) document.addEventListener(t, () => { window.__n++; }, { capture: true, once: true });
     });
-    const before = [requests, dialogs, p.url()]; await p.evaluate(() => { window.__c = 0; const w = navigator.clipboard?.writeText; if (w) navigator.clipboard.writeText = async () => { window.__c++; }; });
+    const before = [requests, dialogs, p.url()], sent = stoppedMessages.get(ctx); await p.evaluate(() => { window.__c = 0; const w = navigator.clipboard?.writeText; if (w) navigator.clipboard.writeText = async () => { window.__c++; }; });
     if (!(await b.click({ timeout: 1500 }).then(() => true, () => false))) continue;
     await p.waitForTimeout(250);
     const moved = p.url().replace(/#$/, '') !== before[2].replace(/#$/, '');
     const did = await p.evaluate(() => window.__n + window.__c + (document.activeElement?.matches?.('input,select,textarea') ? 1 : 0)).catch(() => 1);
-    if (!did && !moved && requests === before[0] && dialogs === before[1]) dead.push(name || '(no name)');
+    if (!did && !moved && requests === before[0] && dialogs === before[1] && stoppedMessages.get(ctx) === sent) dead.push(name || '(no name)');
     if (did || moved || dialogs !== before[1]) await open();
   }
   await p.close();
